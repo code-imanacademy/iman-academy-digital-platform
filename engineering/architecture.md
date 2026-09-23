@@ -2,7 +2,7 @@ schema: 1
 version: 2
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
-created: 2026-09-23T09:35Z
+created: 2026-09-23T08:15Z (no later than: first committed in 9e5d77f; the exact creation time was not recorded, corrected 2026-09-23)
 status: proposed (version 2, 2026-09-23: corrections after the independent review, reports/review-2026-09-23.md)
 based-on: PROJECT_SCOPE scope.md@2 (proposed, D-011), requirements/cross-cutting.md@1, requirements/m0-m1.md@1, features.md@1, reports/audit-2026-09-23.md, ux/charter.md
 writer: eng-architect

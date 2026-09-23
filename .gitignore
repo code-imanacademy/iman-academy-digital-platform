@@ -13,9 +13,10 @@ dist/
 coverage/
 *.log
 
-# Generated project map and local Obsidian state. Rebuild with: node tools/project-map/build.mjs
-map/
-.obsidian/
+# The project map (map/) and the Obsidian settings (.obsidian/) are committed. Only per-person Obsidian state is ignored.
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
 
 # Engineering working files: run ledger, crawl scratch, large evidence (state-model section 22).
 engineering/work/

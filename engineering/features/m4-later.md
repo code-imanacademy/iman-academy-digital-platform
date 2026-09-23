@@ -2,7 +2,7 @@ schema: 1
 version: 1
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
-created: 2026-09-23T08:40Z
+created: 2026-09-23T08:15Z (no later than: first committed in 9e5d77f; the exact creation time was not recorded, corrected 2026-09-23)
 status: proposed
 based-on: PRD v0.3 sections 4.2, 20, 23, 24.1, 31; Open Questions v0.2 PAY2, ADM9; Clarification C2, O1, O2, Q5
 writer: eng-scope (INTENDED facet)

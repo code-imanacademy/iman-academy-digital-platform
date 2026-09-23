@@ -2,7 +2,7 @@ schema: 1
 version: 1
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
-created: 2026-09-23T11:05Z
+created: 2026-09-23T08:48Z (no later than: first committed in 7fbd018; the exact creation time was not recorded, corrected 2026-09-23)
 status: snapshot (written once; a later disposition is a new report that links back)
 based-on: the "Findings for the scope writer" sections of the Milestone 2 and Milestone 3 drafts (WF-001), and review finding RF-L3 of the independent review of 2026-09-23
 

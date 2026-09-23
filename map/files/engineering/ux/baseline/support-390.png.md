@@ -1,0 +1,25 @@
+---
+path: "engineering/ux/baseline/support-390.png"
+group: "UX"
+tags: [area/ux, ext/png]
+bytes: 862922
+commits: 1
+first_commit: 2026-09-23
+last_commit: "2026-09-23 9e5d77f"
+---
+# support-390.png
+
+`engineering/ux/baseline/support-390.png` in **UX**. [Open the file](../../../../../engineering/ux/baseline/support-390.png).
+
+## Links to
+
+- none
+
+## Linked from
+
+- [[files/engineering/ux/baseline/ATTRIBUTION.md.md|engineering/ux/baseline/ATTRIBUTION.md]] (mention, line 29)
+- [[files/engineering/ux/current-site-audit.md.md|engineering/ux/current-site-audit.md]] (mention, line 259)
+
+## Changes
+
+- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+- --)
