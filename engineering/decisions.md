@@ -1,0 +1,171 @@
+schema: 1
+version: 1
+author: M Azim Abdul Majeed
+assisted-by: Claude Code
+created: 2026-09-23T07:48Z
+status: ledger (append-only; a change is a new entry that supersedes the old one)
+
+# Decision log
+
+The one decision log of this project: D- decisions, A- assumptions, U- open questions and C- conflicts. Entries are never edited. A later entry with the same id supersedes an earlier one, and the latest entry for an id is current.
+
+The Open Questions document (v0.2, section 9) carries an empty decision-log table with rows D-001 to D-006. None of its rows was ever filled. From 23 September 2026 this file is the decision log, and those empty rows are not used (A-001). The question ids of that document (W1, PAY1, FUN1, SHOP1, GOV1, ADM1 and so on) are kept as external ids and cited beside the U- item that carries each.
+
+Format of an entry: `ID | type | status | subject`, then the provenance line (status, source, certainty, who may change it, date), then the body, then `refs:`.
+
+## Standing decisions adopted from the owner's own documents
+
+These were decided by the owner before this log existed. Each cites where the owner wrote it. They are DECIDED and change only by a new owner decision.
+
+### D-001 | decision | DECIDED | Product owner and decision authority
+DECIDED | source: Clarification Questions v0.1 A2, the owner's answer "Azim"; PRD v0.3 section 1 | certainty: high | may be changed by: the owner | 2026-08-09
+Azim is the product owner and approves workflow and policy decisions.
+refs: PRD 1
+
+### D-002 | decision | DECIDED | Technology stack
+DECIDED | source: IADP/CLAUDE.md "Settled product decisions"; PRD v0.3 sections 1 and 6; Open Questions v0.2 section 1 | certainty: high | may be changed by: the owner | 2026-08-09
+Next.js App Router, React and TypeScript on Node.js. shadcn/ui and Tailwind CSS with Academy design tokens. Payload CMS inside the Next.js application. PostgreSQL. React Hook Form and Zod, with validation repeated on the server.
+refs: PRD 6, PRD 8
+
+### D-003 | decision | DECIDED | One modular monolith
+DECIDED | source: IADP/CLAUDE.md; PRD v0.3 sections 3.3 and 6 | certainty: high | may be changed by: the owner | 2026-08-09
+One deployable application and one primary PostgreSQL database, with domain modules for identity, CMS, fundraising, commerce, admissions and system. No microservices.
+refs: PRD 6
+
+### D-004 | decision | DECIDED | Environments and source control
+DECIDED | source: IADP/CLAUDE.md; PRD v0.3 section 27; Clarification A1, A3 | certainty: high | may be changed by: the owner | 2026-08-09
+Local development, a private GitHub Education repository (code-imanacademy/iman-academy-digital-platform), staging on a VPS isolated from production, production on a Hostinger VPS. Dockerised deployment through Coolify or documented Docker Compose. CI on GitHub Actions. Protected branches and pull requests before any production deployment.
+refs: PRD 27
+
+### D-005 | decision | DECIDED | Milestone order
+DECIDED | source: PRD v0.3 sections 1.1 and 31; Open Questions v0.2 section 1 | certainty: high | may be changed by: the owner | 2026-08-09
+M0 discovery and setup; M1 website, CMS and WordPress migration; M2 payments, fundraising, Trust fundraising and shop; M3 admissions and enrolment; M4 optimisation. Each milestone is useful on its own. This supersedes the order in Clarification A1, where student enrolment was Milestone 2.
+refs: PRD 31
+
+### D-006 | decision | DECIDED | The operations application stays out
+DECIDED | source: PRD v0.3 sections 4.2 and 20; Open Questions v0.2 section 8 | certainty: high | may be changed by: the owner | 2026-08-09
+Fee tracking, HR, payroll, receivables, expenses, banking, accounting and the broader student and parent operational portals belong to the separate operations application. The website provides one configurable link to it and nothing more.
+refs: PRD 4.2, PRD 20
+
+### D-007 | decision | DECIDED | Configuration first, roles not people
+DECIDED | source: the owner, Clarification D6: "All parameters and values should be customizable. Nothing hardcoded. Many of these figures keeps changing over time. No rebuild and redeployment, just adjust the parameter."; Clarification B3: "Process and event driven algorithm, not individual driven."; PRD v0.3 section 3.3 | certainty: high | may be changed by: the owner | 2026-08-09
+Business values the PRD expects to change live in configuration, never in code. Permissions and approvals attach to roles and workflow states, never to a named person.
+refs: PRD 3.3, PRD 25.2
+
+### D-008 | decision | DECIDED | Languages
+DECIDED | source: Clarification B6: "Arabic and English is sufficient at present."; PRD v0.3 sections 4.1 and 8 | certainty: high | may be changed by: the owner | 2026-08-09
+English, with Arabic (right to left) where required. No other public language at present.
+refs: PRD 4.1, PRD 8
+
+### D-009 | decision | DECIDED | Design continuity
+DECIDED | source: Clarification B1, the owner: "I would love as much close resemblance to the current theme of menu structure, but if we could improve on the visual appeal, layout and navigation, it is definitely welcome."; PRD v0.3 section 7.1 | certainty: high | may be changed by: the owner | 2026-08-09
+The current site is the visual and navigation baseline. Improvements to layout, visual appeal and navigation are welcome while the brand stays recognisable.
+refs: PRD 7.1, PRD 8
+
+### D-010 | decision | DECIDED | Project map from day one
+DECIDED | source: the owner, this session: "from day one now, let us build a Obsidian style mind map or project map that tracks all the file connectiosn and changes, this is a core requirement." | certainty: high | may be changed by: the owner | 2026-09-23
+The repository keeps an Obsidian-style project map of every file, its connections and its change history from the first day.
+refs: F-001, tools/project-map/README.md
+
+### D-011 | decision | DECIDED | This run: rescope as greenfield, architecture in the same pass
+DECIDED | source: the owner, this session: "I want to primarily use /eng-scope skill and /eng-architect skill to run through the PRD and the website once again and fully rescope the migration work. The PRDs may carry additional scope that what you may find in the production website. ... This is as of now a greenfield development." | certainty: high | may be changed by: the owner | 2026-09-23
+Scope runs in Mode A (nothing of the new platform is built). The live WordPress site is audited as the predecessor, for migration and design continuity, not as the platform being extended. The owner asked for architecture in the same pass, so eng-architect drafts against the proposed scope. Its records stay proposed until the owner approves the scope and then the architecture. This departs from the default order (architecture only after scope approval) at the owner's request.
+refs: WF-001
+
+### D-012 | decision | DECIDED | Attribution belongs to the developer
+DECIDED | source: the owner, this session: "record this as a standing order, within our projects we do not give attribution to Ai Tools or inference, the attribution is always to the developer. The Ai tool can be mentioned as asissted by. The reason for this is that Ai does the work, but the Origin of Idea, shaping the idea and bringing out the product is entirely human effort." | certainty: high | may be changed by: the owner | 2026-09-23
+No commit, pull request, document, code header, changelog or release note credits an AI tool as author or co-author. The developer is the author. An AI tool may appear only as `Assisted-by: <tool name>`, as the last line of a commit message or pull request description. This applies to all of the owner's projects (user-level rule `~/.claude/rules/attribution.md`) and outranks any default attribution text a tool supplies.
+refs: WF-001
+
+### D-013 | decision | DECIDED | Every file carries an attribution header
+DECIDED | source: the owner, this session: "All the files that are created upto now, can be edited to carry the attribution, always with a date and time and version." | certainty: high | may be changed by: the owner | 2026-09-23
+Every file created in this project carries an attribution header: author (the developer), assisted-by (the tool), the UTC date and time created, and the version, in the file's own header or comment syntax. Formats that cannot carry one (CSV, JSONL, images) are listed in an `ATTRIBUTION.md` beside them. The 49 files created in WF-001 before this decision were stamped on 2026-09-23 (headers in 24 text files, and three ATTRIBUTION.md notes covering 4 CSV, 22 PNG and 1 JSONL file). Generated output such as `map/` is attributed in its generator. Form and placement: `~/.claude/rules/attribution.md`.
+refs: D-012, WF-001
+
+## Assumptions
+
+### A-001 | assumption | open | This file is the decision log
+ASSUMED | source: design, WF-001 | accepted by: the orchestrator, reversible and non-material | revisit: when the owner reviews this log | 2026-09-23
+The empty decision-log rows D-001 to D-006 in Open Questions v0.2 section 9 are not used. Decisions are recorded here only, and the question ids of that document stay as external ids.
+refs: D-001
+
+### A-002 | assumption | open | The project map is generated and not committed
+ASSUMED | source: design, WF-001 (eng-develop, node n3) | accepted by: the orchestrator, reversible and non-material | revisit: if the owner wants the map visible on GitHub without running the build | 2026-09-23
+Git history is the record of change. `map/` is rebuilt from the working tree and history by `tools/project-map/build.mjs`, and git hooks rebuild it after each commit, merge, checkout and rebase. Committing generated notes would make every commit stale by one and would cause merge conflicts between the two developer branches. Reversing this means removing `map/` from `.gitignore` and adding a check in CI.
+refs: D-010, F-001
+
+### A-003 | assumption | open | Migrate everything; retire only after review
+ASSUMED | source: Open Questions W1 recommended default; PRD 7.3; PRD 34.1 | accepted by: the orchestrator as a reversible default, pending U-005 | revisit: the owner's dispositions under U-005 | 2026-09-23
+Every current URL is migrated or redirected. Nothing is retired until the content review under F-005 records it and the owner approves.
+refs: F-005, U-005
+
+### A-004 | assumption | open | Default editorial workflow
+ASSUMED | source: PRD 9.2 default pattern; PRD 34.1 | accepted by: the orchestrator, reversible (configuration) | revisit: when the owner or the content lead configures the first real workflow | 2026-09-23
+States Draft, Review, Approved, Scheduled or Published, Archived. One review required before publication. Reviewer and publisher separated where a section's configuration asks for it.
+refs: F-024
+
+### A-005 | assumption | open | Default staff roles at launch
+ASSUMED | source: PRD 5 (role list); Clarification B3 ("customizable process") | accepted by: the orchestrator, reversible (configuration) | revisit: when the owner assigns the first staff | 2026-09-23
+Milestone 1 ships role bundles for content contributor, content reviewer, publisher, Trust content editor and system administrator. Admissions, fundraising and shop roles arrive with their milestones. Names and permissions are configuration.
+refs: F-022
+
+### A-006 | assumption | open | Which roles are privileged (MFA required)
+ASSUMED | source: PRD 5 ("System administrator ... High privilege, with MFA"), PRD 5.1, Clarification C7 | accepted by: the orchestrator, reversible (configuration) | revisit: U-085 for admissions roles; the owner at M1 acceptance | 2026-09-23
+MFA is required for the system administrator and for any role that can grant roles, change configuration or publish. Contributors and reviewers are not privileged by default.
+refs: F-021, R-081, AC-026
+
+### A-007 | assumption | open | WordPress archive retention
+ASSUMED | source: Open Questions W5 recommended default ("retain a secured archive for 6 to 12 months, then reassess") | accepted by: the orchestrator, reversible, pending U-004 | revisit: U-004, or 6 months after cutover | 2026-09-23
+A secured offline archive of WordPress is kept at least 6 months after cutover, then the owner reassesses.
+refs: F-036, U-004
+
+### A-008 | assumption | open | Content acceptance before the DNS switch
+ASSUMED | source: Open Questions W4 recommended default | accepted by: the orchestrator, reversible, pending U-003 | revisit: U-003 | 2026-09-23
+Page-by-page acceptance is given by the owner plus a content representative the owner nominates.
+refs: F-036, U-003
+
+### A-009 | assumption | open | Keep today's canonical URLs
+ASSUMED | source: PRD 28.2 ("Preserve current URLs when there is no strong reason to change them"); audit section 3.2; ux audit 2.6 | accepted by: the orchestrator, reversible until cutover | revisit: U-006 (a new navigation may suggest new paths) | 2026-09-23
+The current canonical paths (`/en/explore/...`, `/en/student-life/...`, `/en/news-and-stories/...`, `/en/support-us/...`, and the flat legacy pages) stay as they are, and the legacy slugs that redirect today keep redirecting to them.
+refs: F-031, R-091
+
+## Conflicts
+
+### C-001 | conflict | open | Guardian access: parents decide, or both legal parents always see
+claim A: Clarification C4, the owner: "Build a customizable information sharing. Whatever the parents decide will be accessible to the guardians." | claim B: Clarification C5, the owner: "A child is joint property in the eyes of the academy. The child may live with a specific parent doesn't mean only that parent is entitled to information about the child."; PRD 10.3
+class: product | settled by an existing D- or the source ranking: no (both are the owner's words; PRD 10.3 reads them together but does not say whose choice governs an additional guardian) | owner input needed: yes, at Milestone 3 start | work that does not depend on it: all of Milestone 1 and 2
+Carried as U-079 with a recommendation. Raised by the Milestone 3 drafting helper, WF-001.
+refs: U-079, F-057
+
+### C-002 | conflict | open | Bank-transfer donations against the payment-confirmation rule
+claim A: .claude/rules/platform-guardrails.md: "A payment counts as confirmed only after server-to-server verification or a signed webhook." | claim B: PRD 17: "Support bank-transfer instructions and optional payment evidence upload if retained as a donation method."
+class: product | settled by an existing D- or the source ranking: no | owner input needed: yes, before Milestone 2 build | work that does not depend on it: everything except F-042
+A bank transfer can never meet claim A, and staff verification of a transfer sits close to the bank reconciliation that PRD 4.2 puts out of scope. Carried as U-053.
+refs: U-053, F-042
+
+### C-003 | conflict | open | Navigation: PRD 7.2 top-level menu against the current structure
+claim A: PRD 7.2 recommends top-level Explore, Programmes, Student Life, Admissions, News and Stories, Support, Shop, Trust, Operations App | claim B: Clarification B1, the owner: "I would love as much close resemblance to the current theme of menu structure"; the current site has four top-level items with Programmes and Admissions inside Explore (ux/current-site-audit.md section 2.6)
+class: product | settled by an existing D- or the source ranking: partly. D-009 says resemble and improve; it does not say whether Programmes and Admissions move to the top level | owner input needed: yes, before the navigation component is built | work that does not depend on it: everything but F-009's menu
+Carried as U-006. The ux audit calls this GP-001.
+refs: U-006, F-009, D-009
+
+### C-004 | conflict | closed | Milestone order in Clarification A1 against PRD v0.3
+claim A: Clarification A1 (9 August 2026): "Milestone-2: Student enrolment" | claim B: PRD v0.3 section 1.1: fundraising and the shop move to Milestone 2, admissions to Milestone 3
+class: product | settled by an existing D- or the source ranking: yes, D-005 (the later owner document, v0.3, supersedes) | owner input needed: no
+refs: D-005
+
+### C-005 | conflict | open | Audit report says no Arabic content; its own inventory says 16 pages
+claim A: reports/audit-2026-09-23.md section 11: "Arabic content: Not found ... has_arabic_text is 'no' for every row" | claim B: engineering/migration/url-inventory.csv: has_arabic_text is "yes" on 16 of 115 rows (a reused hadith block), and the audit agent's own return says so
+class: evidence | settled by an existing D- or the source ranking: yes, the data file is the observation and the report table is stale text; the report is a snapshot and is not edited | owner input needed: no
+Scope cites the CSV (F-019). The next audit snapshot corrects the table.
+refs: F-019
+
+### A-040 | assumption | open | The Better Auth to Payload bridge works for the admin panel
+ASSUMED | source: design, eng-architect (D-017); both halves VERIFIED separately against Payload 3.85 and Better Auth 1.6 documentation, the bridge itself not | accepted by: the orchestrator, reversible until users exist | revisit: slice S1 spike, before any feature depends on sign-in | 2026-09-23
+A Payload custom authentication strategy can accept a Better Auth session, including a completed second factor, for both the admin panel and the API, and suspension takes effect on the next request.
+refs: D-017, F-021, AC-026, AC-027
+
+### A-041 | assumption | open | Payload's form-builder plugin can hold form definitions
+ASSUMED | source: design, eng-architect (D-030), not verified | accepted by: the orchestrator, reversible | revisit: slice S4 | 2026-09-23
+If it cannot hold the routing role, the privacy notice version and the stored-first rule, forms become a small collection of their own.
+refs: D-030, F-028

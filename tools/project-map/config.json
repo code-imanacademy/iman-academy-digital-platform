@@ -1,0 +1,157 @@
+{
+  "_attribution": {
+    "author": "M Azim Abdul Majeed",
+    "assistedBy": "Claude Code",
+    "created": "2026-09-23T07:16Z",
+    "version": 1
+  },
+  "outDir": "map",
+  "exclude": [
+    ".git/**",
+    "map/**",
+    ".obsidian/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    ".next/**",
+    "dist/**",
+    "coverage/**",
+    "engineering/work/**",
+    ".claude/settings.local.json"
+  ],
+  "excludeGeneratedHarness": ".claude/.workspace-link.json",
+  "skipContent": [
+    "tools/project-map/build.mjs",
+    "tools/project-map/build.test.mjs"
+  ],
+  "groups": [
+    {
+      "name": "Specification",
+      "tag": "specification",
+      "color": "#b45309",
+      "match": [
+        "*.docx",
+        "*.pdf",
+        "*.doc"
+      ]
+    },
+    {
+      "name": "Tests",
+      "tag": "tests",
+      "color": "#7c3aed",
+      "match": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "tests/**",
+        "e2e/**"
+      ]
+    },
+    {
+      "name": "UX",
+      "tag": "ux",
+      "color": "#db2777",
+      "match": [
+        "engineering/ux/**"
+      ]
+    },
+    {
+      "name": "Migration",
+      "tag": "migration",
+      "color": "#0891b2",
+      "match": [
+        "engineering/migration/**"
+      ]
+    },
+    {
+      "name": "Engineering records",
+      "tag": "engineering",
+      "color": "#2563eb",
+      "match": [
+        "engineering/**"
+      ]
+    },
+    {
+      "name": "Application",
+      "tag": "application",
+      "color": "#16a34a",
+      "match": [
+        "apps/**",
+        "src/**",
+        "packages/**"
+      ]
+    },
+    {
+      "name": "Tools",
+      "tag": "tools",
+      "color": "#475569",
+      "match": [
+        "tools/**",
+        ".githooks/**",
+        "scripts/**"
+      ]
+    },
+    {
+      "name": "Harness",
+      "tag": "harness",
+      "color": "#a16207",
+      "match": [
+        ".claude/**",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "name": "Delivery",
+      "tag": "delivery",
+      "color": "#dc2626",
+      "match": [
+        ".github/**",
+        "docker/**",
+        "**/Dockerfile",
+        "**/docker-compose*.yml",
+        "infra/**"
+      ]
+    },
+    {
+      "name": "Other",
+      "tag": "other",
+      "color": "#6b7280",
+      "match": [
+        "**"
+      ]
+    }
+  ],
+  "idPrefixes": [
+    "F",
+    "R",
+    "AC",
+    "D",
+    "A",
+    "U",
+    "C",
+    "GP",
+    "V",
+    "RF",
+    "DB",
+    "WF",
+    "FL",
+    "MG",
+    "DP",
+    "TS"
+  ],
+  "externalIdPattern": "\\b(?:W|PAY|FUN|SHOP|GOV|ADM)[1-9][0-9]?\\b",
+  "sourceAliases": [
+    {
+      "pattern": "\\bPRD\\b",
+      "file": "Iman_Academy_Digital_Platform_PRD_v0.3.docx"
+    },
+    {
+      "pattern": "\\bOpen Questions\\b",
+      "file": "Iman_Academy_Open_Questions_v0.2.docx"
+    },
+    {
+      "pattern": "\\bClarification Questions\\b",
+      "file": "Iman_Academy_Clarification_Questions_v0.1.docx"
+    }
+  ],
+  "maxTextBytes": 1048576,
+  "recentChangesPerFile": 10
+}

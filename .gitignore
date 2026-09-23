@@ -13,6 +13,16 @@ dist/
 coverage/
 *.log
 
+# Generated project map and local Obsidian state. Rebuild with: node tools/project-map/build.mjs
+map/
+.obsidian/
+
+# Engineering working files: run ledger, crawl scratch, large evidence (state-model section 22).
+engineering/work/
+
+# Browser-automation byproducts (console logs and page snapshots written by the Playwright tool).
+.playwright-mcp/
+
 # Office lock files and OS clutter.
 ~$*
 .DS_Store
