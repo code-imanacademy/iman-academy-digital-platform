@@ -1,5 +1,5 @@
 #!/bin/sh
-# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T09:25Z | Version: 2 (2026-09-23: commits through a temporary index)
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T09:25Z | Version: 3 (2026-09-23T10:34Z: --after-rewrite from post-rewrite, test H4)
 # Rebuilds the project map from the commit just made or merged and, when it changed, records it
 # as a separate map-only commit. The map leaves map-only commits out of its own history, so this
 # converges after one extra commit. The commit is made with plumbing through a temporary index:
@@ -7,8 +7,11 @@
 # developer has staged untouched. It never blocks git: a failure prints one line and exits 0.
 root="$(git rev-parse --show-toplevel)" || exit 0
 gitdir="$(git rev-parse --absolute-git-dir)" || exit 0
-# Not in the middle of a rebase; post-rewrite runs once it finishes.
-[ -d "$gitdir/rebase-merge" ] || [ -d "$gitdir/rebase-apply" ] && exit 0
+# Not in the middle of a rebase; post-rewrite runs once it finishes and passes --after-rewrite,
+# because git removes the rebase folder only after that hook.
+if [ "${1:-}" != "--after-rewrite" ]; then
+  [ -d "$gitdir/rebase-merge" ] || [ -d "$gitdir/rebase-apply" ] && exit 0
+fi
 command -v node >/dev/null 2>&1 || { echo "project-map: node not found, map not updated"; exit 0; }
 cd "$root" || exit 0
 node tools/project-map/build.mjs --quiet >/dev/null || { echo "project-map: build failed, run node tools/project-map/build.mjs to see why"; exit 0; }

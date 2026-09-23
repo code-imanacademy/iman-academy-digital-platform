@@ -4,12 +4,13 @@ author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-23T08:15Z (no later than: first committed in 9e5d77f; the exact creation time was not recorded, corrected 2026-09-23)
 status: proposed (version 2, 2026-09-23: corrections after the independent review, reports/review-2026-09-23.md)
+revised: 2026-09-23T10:35Z (text only: section 10 restore rehearsal moved to the restore target of D-044; the delivery-spec revisions D-045 to D-050 amend records named in the introduction)
 based-on: PROJECT_SCOPE scope.md@2 (proposed, D-011), requirements/cross-cutting.md@1, requirements/m0-m1.md@1, features.md@1, reports/audit-2026-09-23.md, ux/charter.md
 writer: eng-architect
 
 # Architecture: Iman Academy Digital Platform
 
-Decisions are D-014 to D-041 in `decisions-architecture.md`, all proposed; D-034 to D-041 amend earlier records after the independent review. This document states each fact once and points to the decision that governs it. No machine-readable source exists yet; until code exists this document is the source. Nothing here is DECIDED until the owner approves this version and the D- ids.
+Decisions are D-014 to D-041 in `decisions-architecture.md`, all proposed; D-034 to D-041 amend earlier records after the independent review. D-045 to D-050 amend them again after the review of the delivery specs (four database roles, emergency sign-out, fail-safe unpublishing and the public-consent image zone, the static-page CSP, no personal values in audit events, the import through the workflow); where this document and a later D- differ, the later D- wins until this document is next revised. This document states each fact once and points to the decision that governs it. No machine-readable source exists yet; until code exists this document is the source. Nothing here is DECIDED until the owner approves this version and the D- ids.
 
 ## 1. Scope of this design
 
@@ -188,7 +189,7 @@ Critical components (T3 scrutiny): identity, access, workflow, audit, forms, red
 
 Transaction boundaries: a workflow transition with its version change and audit event; a configuration change with its audit event; a submission with its outbox row. Consistency: strong within PostgreSQL; the public cache is eventually consistent, revalidated on publish within seconds.
 Recovery objectives: tolerable outage UNKNOWN (U-011; recommended 4 hours), tolerable loss UNKNOWN (U-011; recommended 24 hours).
-Backup and restore: nightly database dump and media sync, encrypted, to a second failure domain; restore rehearsed on staging on a schedule eng-devsecops sets (AC-005).
+Backup and restore: nightly database dump and media sync, encrypted, to a second failure domain; restore rehearsed on the separate, locked-down restore target, never on staging (D-044), on a schedule eng-devsecops sets (AC-005).
 
 ## 11. State and processing
 

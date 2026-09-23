@@ -35,7 +35,7 @@ git fetch origin
 node tools/project-map/setup.mjs
 ```
 
-The last line makes sure this clone keeps the committed project map current: it turns on the hooks in `.githooks/` and the `merge=ours` driver for `map/`, and changes nothing when both are already set. Every merge and commit in this sync then adds a map-only commit, "chore(map): update the project map", which is expected and is pushed with the rest.
+The last line makes sure this clone keeps the committed project map current: it turns on the hooks in `.githooks/` and the `merge=ours` driver for `map/`, and changes nothing when both are already set. Every merge and commit in this sync then adds a map-only commit, "chore(map): update the project map", which is expected and is pushed with the rest. The same setup turns on the pre-push hook, so each push in the recipe first runs the local CI (`tools/ci/README.md`, D-043). A push it stops is a STOP: report the failing stage and fix it, never skip it.
 
 Stop, report and do not work around any of these:
 
