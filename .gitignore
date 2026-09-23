@@ -13,13 +13,13 @@ dist/
 coverage/
 *.log
 
-# The project map (map/) is committed, and so are the two shared Obsidian settings (D-042):
-# app.json (what the vault shows) and graph.json (the graph view). Everything else Obsidian writes
-# to .obsidian/ is per-person state (open tabs, theme, plugins) and is ignored, so opening the vault
-# never leaves the working tree dirty and never blocks sync-dev.
+# The project map (map/) is committed, and so is the shared Obsidian setting app.json (what the vault
+# shows) (D-042). graph.json is ignored (D-052): Obsidian rewrites its zoom and panel state whenever
+# the graph is used, and build.mjs recreates the default graph view in any clone that lacks it.
+# Everything else Obsidian writes to .obsidian/ is per-person state (open tabs, theme, plugins) and
+# is ignored, so opening the vault never leaves the working tree dirty and never blocks sync-dev.
 .obsidian/*
 !.obsidian/app.json
-!.obsidian/graph.json
 !.obsidian/daily-notes.json
 # Obsidian puts new notes, daily notes, canvases and attachments here (app.json, daily-notes.json):
 # personal scratch space that never reaches git, so a stray click in Obsidian never blocks a sync.
