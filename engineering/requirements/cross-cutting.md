@@ -223,3 +223,53 @@ R-054 | kind: failure expectation | critical: yes | source tag: design | status:
 When an enquiry cannot be delivered to its recipient mailbox, it is still stored and visible to the staff role that handles enquiries.
 INTENDED, ASSUMED | source: proposed by eng-scope from R-050 | certainty: medium | may be changed by: the owner | 2026-09-23
 refs: F-028
+
+## Additions after the independent review of 2026-09-23
+
+R-298 | kind: NFR | class: security | critical: yes | source tag: document | status: ASSUMED (owner-documented)
+Staff can recover a lost password and a lost second factor safely: a password by an expiring single-use link, a second factor only through a reset by a system administrator (with a second administrator's approval for a privileged role), and every reset is audited.
+required level: every listed recovery path exists and is audited | measurement method: security tests per path | proved by: eng-test, checked by eng-review
+INTENDED, ASSUMED | source: PRD 26.1 ("Secure session handling, account recovery"); the reset procedure is a design proposal (D-034) | certainty: medium | may be changed by: the owner | 2026-09-23
+refs: F-021, D-034, AC-186
+
+R-299 | kind: NFR | class: reliability | critical: yes | source tag: document | status: ASSUMED (owner-documented)
+An incident response procedure and an emergency maintenance procedure exist, name who acts, and include rapid revocation of a staff account; both are rehearsed before production.
+required level: both procedures written and rehearsed once on staging | measurement method: a timed rehearsal | proved by: eng-devsecops, eng-verify
+INTENDED, ASSUMED | source: PRD 26.1 ("Incident response and rapid account revocation process"), PRD 27.2 ("Document rollback, database restore and emergency maintenance procedures") | certainty: high | may be changed by: the owner | 2026-08-09
+refs: F-003, AC-188
+
+R-300 | kind: NFR | class: other (visual acceptance) | critical: no | source tag: document | status: ASSUMED (owner-documented)
+Key rebuilt templates are compared with the current site's screenshots at desktop, tablet and mobile widths, and each page passes a page-by-page visual and content acceptance on staging before cutover.
+required level: every template in engineering/ux/baseline/ compared; every inventory page accepted | measurement method: automated screenshot comparison plus the acceptance record of U-003 | proved by: eng-test, eng-verify
+INTENDED, ASSUMED | source: PRD 29 ("Visual regression"), PRD 28.1 step 9 | certainty: high | may be changed by: the owner | 2026-08-09
+refs: F-008, F-036, AC-189
+
+R-302 | kind: functional | critical: yes | source tag: document | status: UNKNOWN
+A person whose data the platform holds can ask to see, correct, export or delete it, and authorised staff handle the request within a recorded process.
+UNKNOWN | source: Clarification R5 (asked, unanswered); PRD 26.3 (retention and deletion workflows); the obligation itself waits for U-013 | certainty: low | may be changed by: the owner | 2026-09-23
+refs: F-084, U-013, AC-183
+
+R-306 | kind: never-event | critical: yes | source tag: document | status: ASSUMED (owner-documented)
+A user holding a privileged role never reaches a privileged action through any sign-in path that did not verify their second factor, including a framework's built-in login endpoint.
+INTENDED, ASSUMED | source: PRD 5.1, PRD 26.1 (MFA for privileged roles); review finding RF-L4 | certainty: high | may be changed by: the owner | 2026-09-23
+refs: F-021, D-034, AC-187
+
+AC-183 | req: R-302 | check: real-system | risk: high | critical: yes | status: UNKNOWN (U-013)
+Given a verified request from an enquirer to delete their enquiry data, when authorised staff complete it, then the submission's personal fields are removed or anonymised, an audit event records the request and the action without the personal values, and the enquirer is told.
+refs: F-084
+
+AC-186 | req: R-298 | check: automated | risk: high | critical: yes | status: ASSUMED
+Given a privileged staff member who lost their second factor, when one system administrator resets it, then the reset takes effect only after a second administrator approves, and both actions appear in the audit log.
+refs: F-021, D-034
+
+AC-187 | req: R-306 | check: automated | risk: high | critical: yes | status: ASSUMED
+Given the deployed application, when a request is sent to the framework's built-in login and forgot-password endpoints for staff users, then no session is issued and no reset email is sent, and the only working sign-in path requires the second factor for privileged roles.
+refs: F-021, D-034
+
+AC-188 | req: R-299 | check: real-system | risk: high | critical: yes | status: ASSUMED
+Given the incident procedure, when the rehearsal on staging revokes a compromised staff account and restores service from the runbook, then every step completes as written, and the time taken is recorded.
+refs: F-003
+
+AC-189 | req: R-300 | check: automated | risk: medium | critical: no | status: ASSUMED
+Given the baseline screenshots in engineering/ux/baseline/, when the visual comparison runs against staging at 1440, 768 and 390 pixels, then each template's result is recorded, and differences are accepted or fixed before cutover.
+refs: F-008, F-036

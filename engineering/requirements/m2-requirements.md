@@ -672,3 +672,15 @@ refs: F-048, F-022, U-041
 
 ---
 
+
+## Additions after the independent review of 2026-09-23
+
+R-304 | kind: functional | critical: yes | source tag: design | status: ASSUMED
+Authorised finance and fundraising staff see every payment that is pending too long, failed, mismatched against its order or donation, or whose webhook was rejected, with the action taken on each.
+ASSUMED | source: proposal from drafting finding G-12, serving R-105 and R-182 | certainty: medium | may be changed by: the owner | 2026-09-23
+refs: F-086, AC-185
+
+R-305 | kind: functional | critical: yes | source tag: document | status: ASSUMED (owner-documented)
+Each donation links to a donor record, and a donor's name appears publicly only when the donor explicitly opted in to public recognition.
+ASSUMED | source: PRD 17 ("Support donor privacy choices for any public recognition"), PRD 25.1 (Donor), Open Questions FUN5 default | certainty: high | may be changed by: the owner | 2026-08-09
+refs: F-087, U-036, AC-190

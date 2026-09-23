@@ -416,3 +416,13 @@ refs: F-038, F-040, F-046, R-101, R-103, R-104
 
 ---
 
+
+## Additions after the independent review of 2026-09-23
+
+AC-185 | req: R-304 | check: automated | risk: high | critical: yes | status: ASSUMED
+Given a payment whose webhook signature failed verification, when finance staff open the payment exceptions view, then the payment appears with the reason and remains unconfirmed, and no donation or order is marked paid.
+refs: F-086
+
+AC-190 | req: R-305 | check: automated | risk: high | critical: yes | status: ASSUMED (owner-documented, PRD 17)
+Given a donor who did not opt in to public recognition, when a campaign page lists supporters, then that donor's name does not appear anywhere public.
+refs: F-087

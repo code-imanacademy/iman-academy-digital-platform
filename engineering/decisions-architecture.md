@@ -24,7 +24,7 @@ Owner decision needed: yes, it sets the structure every later change follows.
 ## D-015: Modules and their data ownership
 
 status: proposed | refs: R-002, R-042, R-007
-Recommendation: twelve modules, each the single writer of its data: `identity` (people, accounts, sessions, MFA), `access` (roles, permission bundles, compartments, the policy function), `sites` (sites and hostnames), `config` (typed configuration and its versions), `workflow` (definitions and instances of state machines), `audit` (append-only events), `notify` (templates, outbox, channels), `files` (file references, versions, storage zones), `cms` (pages, programmes, news, events, people, testimonials, galleries, publications, documents, navigation, redirects, forms and submissions), and, built later, `payments`, `fundraising`, `commerce`, `admissions`. `system` holds health, jobs and settings glue.
+Recommendation: fourteen modules, each the single writer of its data: `identity` (people, accounts, sessions, MFA), `access` (roles, permission bundles, compartments, the policy function), `sites` (sites and hostnames), `config` (typed configuration and its versions), `workflow` (definitions and instances of state machines), `audit` (append-only events), `notify` (templates, outbox, channels), `files` (file references, versions, storage zones), `cms` (pages, programmes, news, events, people, testimonials, galleries, publications, documents, navigation, redirects, forms and submissions), and, built later, `payments`, `fundraising`, `commerce`, `admissions`. `system` holds health, jobs and settings glue.
 Reason: these are the domains of PRD 25.1 plus the cross-cutting services that the structural deferrals of scope.md section 9 require from Milestone 1. Rejected: one flat collection folder (no boundaries, the drift risk R-007 grows).
 Reversibility: reversible before code; a moved boundary later costs a refactor.
 
@@ -135,3 +135,64 @@ Recommendation: when U-022 enables analytics, a self-hosted, cookieless analytic
 
 status: proposed | refs: R-023, R-027, R-061
 Recommendation: a unit and integration runner for TypeScript, real PostgreSQL in containers for integration tests, a browser end-to-end runner with an automated accessibility scanner for R-023, all in CI. The strategy (levels, what each proves) is eng-test's; eng-dependency accepts the packages.
+
+## Revisions after the independent review of 2026-09-23
+
+The review (reports/review-2026-09-23.md) found gaps in the records above. Each revision below is a new proposed record that amends or supersedes the one it names; the original stays as written.
+
+## D-034: Harden staff sign-in: one sign-in path, recovery, MFA reset and sessions (amends D-017)
+
+status: proposed | refs: R-081, R-027, R-298, R-306, AC-026, AC-027, AC-186, AC-187, review RF-L4
+Requirement: MFA for privileged roles cannot be bypassed (R-306); account recovery and MFA reset exist and are safe (R-298, PRD 26.1).
+Recommendation:
+- One sign-in path. Payload's own local strategy on the users collection is disabled (`disableLocalStrategy`, VERIFIED in the Payload 3.85 authentication documentation), so its login and forgot-password endpoints do not exist; every sign-in goes through Better Auth and the bridge (A-040).
+- Recovery. A staff member without Google sign-in recovers a password by an emailed single-use link that expires. A lost second factor is reset only by a system administrator, with a second administrator approving when the account holds a privileged role, and every reset is audited. Backup codes are offered at MFA enrolment if Better Auth provides them (A-043).
+- Sessions. HttpOnly, Secure, SameSite=Lax cookies; state-changing requests checked for origin; an idle timeout and an absolute lifetime, shorter for privileged roles. The durations are design defaults held as configuration (recommended 30 minutes idle and 12 hours absolute for privileged roles, 8 hours idle and 7 days absolute for others) until the owner changes them.
+- Admin hostname. The admin panel stays on the main hostname behind the same proxy, with stricter rate limits on its sign-in route. Runner-up: a separate admin hostname, better if U-094 brings in a proxy that can restrict it by network.
+- Offboarding. Removing a Workspace account stops new Google sign-ins but does not end an existing platform session; offboarding therefore suspends the platform account, which ends every session on the next request (AC-027). This corrects architecture.md section 9.
+Reversibility: reversible before users exist. Owner decision needed: yes (security boundary).
+
+## D-035: Files carry category and an end date; a private zone exists from Milestone 2 (amends D-022)
+
+status: proposed | refs: R-078, R-045, F-042, F-051, F-060, F-061, review RF-L2
+Recommendation: every file reference also carries a category and an optional terminal date (the date after which it is kept only for retention, F-060). Zones: `public-media` in Milestone 1; `private-money` from Milestone 2 for payment evidence (F-042) and paid downloads (F-051), served only through an authorised, expiring link; `private-admissions` and `private-trust` in Milestone 3. The storage behind each private zone (object storage or Google Shared Drives) is decided per zone (U-075, U-073).
+
+## D-036: Configuration scope includes gender grouping and future dimensions (amends D-020)
+
+status: proposed | refs: R-004, F-023, F-068, review RF-L2
+Recommendation: configuration scope dimensions are site, academic year, grade or year group, class or section, and gender grouping (PRD 16.2), with room to add a dimension without migrating values. Only site is used in Milestone 1.
+
+## D-037: Money records carry a legal entity as well as a site (amends D-023 and D-029)
+
+status: proposed | refs: F-038, F-039, F-041, F-044, U-032, U-051, platform guardrails, review RF-L2
+Recommendation: a legal entity is its own record (Iman Academy, Iman Academy Trust, or another the owner names under U-032). Funds, payment intents, payment events, receipts, receipt templates and sender identities reference a legal entity, not only a site. A site has a default entity for display, never for money. This keeps the guardrail against commingling enforceable whatever FUN1 and GOV4 decide. Nothing of it is built in Milestone 1.
+D-037 refs amended 2026-09-23 (re-review note 5): also governs F-040, F-046 and F-087.
+
+## D-038: Scheduled publishing runs through the workflow service (amends D-019)
+
+status: proposed | refs: R-046, R-085, R-052, review RF-L7
+Constraints: Payload's scheduled publish writes the published state itself as a jobs-queue task (VERIFIED), which would bypass "only the workflow service publishes".
+Recommendation: do not enable Payload's `schedulePublish`. The workflow service queues its own job for the scheduled time with the jobs queue's `waitUntil` (VERIFIED, Payload 3.85 jobs documentation) and, at run time, checks the transition against the definition in force before publishing. A failed or refused run stays visible (R-052).
+
+## D-039: Analytics collector goes to the owner, with no legal conclusion (supersedes D-031)
+
+status: proposed | refs: R-028, R-094, F-034, U-022, U-013, review RF-L13
+Options: 1. first-party event tables inside the application and its one database, with a small reporting view. Trade-off: no new service or database, respects D-003; fewer ready-made reports. 2. a self-hosted analytics service beside the application. Trade-off: better reports; a second deployable and probably a second database, which the platform guardrails allow only by a decision record and the owner's approval.
+Recommendation: 1, unless the owner prefers the reports of 2 and approves the extra service. Either way no event carries a personal field (R-028). Whether consent or a banner is needed is for the owner's adviser (U-013); D-031's statement that none is needed is withdrawn.
+
+## D-040: Database roles make the audit log append-only in fact (amends D-016 and D-021)
+
+status: proposed | refs: R-087, AC-037, review RF-L14
+Recommendation: three database roles. An owner role owns every table and is used only by the migration release step; the application role (used by web and worker) is not the owner and holds INSERT and SELECT only on audit_event and the other ledgers; a read-only role serves reporting. A table owner is not bound by revoked grants, so the application never runs as the owner. eng-data writes the grants into the baseline migration.
+
+## D-041: Unpublishing fails safe when a cache purge fails (amends D-028)
+
+status: proposed | refs: R-046, R-047, R-052, review RF-L15
+Recommendation: an unpublish or a consent withdrawal first marks the item unavailable in the database, so the application stops serving it at once; cache revalidation and any proxy purge run as a job with retries, and a purge still failing after its retries alerts the publishing role and the administrator. Student images are served through a URL the application can revoke, so a withdrawn image stops at the origin even while a purge is pending.
+
+## Evidence for the VERIFIED capability claims (review RF-L7)
+
+Retrieved 2026-09-23 through each project's documentation index, at the versions named:
+- Payload 3.85.0 (github.com/payloadcms/payload, tag v3.85.0): `docs/configuration/localization.mdx` (locales with `rtl`); `docs/plugins/multi-tenant.mdx` (tenants collection with a domain field, host-based rewrites); `docs/authentication/custom-strategies.mdx` and `docs/authentication/api-keys.mdx` (custom strategies, `disableLocalStrategy`); `tools/claude-plugin/skills/payload/reference/COLLECTIONS.md` (drafts with `autosave` and `schedulePublish`); `docs/jobs-queue/schedules.mdx` and `docs/jobs-queue/queues.mdx` (queued jobs, `waitUntil`, schedules, `autoRun`); `templates/website/README.md` (scheduled publish uses the jobs queue).
+- Better Auth 1.6.23 (github.com/better-auth/better-auth, v1.6.23): `docs/content/docs/authentication/google.mdx` (Google provider with the `hd` hosted-domain check); `docs/content/docs/basic-usage.mdx` (the `twoFactor` plugin); `docs/content/docs/plugins/email-otp.mdx` (email one-time codes).
+Claims these pages do not cover are assumptions: A-040 (the bridge), A-042 (the multi-tenant plugin's own access rules alongside `can()`), A-043 (backup codes and administrator reset of a second factor).

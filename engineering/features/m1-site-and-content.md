@@ -21,7 +21,7 @@ source: PRD 8; D-009; ux/current-site-audit.md; ux/tokens-proposed.md (proposed,
 4 trigger: any page render | ASSUMED
 5 workflow: tokens approved by the owner, components built, used by every template | ASSUMED
 6 expected result: AC-009, AC-010, AC-011 | ASSUMED
-7 dependencies: needs U-006 (soft for tokens, blocking for the navigation component), owner approval of tokens-proposed.md (blocking, open as U-025), F-002 (blocking)
+7 dependencies: needs U-006 (soft for tokens, blocking for the navigation component), U-025 (blocking, open: owner approval of tokens-proposed.md), F-002 (blocking)
   domains touched: dependency: touched, component and icon libraries (Font Awesome Pro licence, U-019) | data: none | delivery: none | observability: none | rollout: none
 8 business rules: R-067, R-068, R-023, R-008 | ASSUMED
 9 acceptance criteria: AC-009, AC-010, AC-011
@@ -159,7 +159,7 @@ refs: R-074, AC-018, U-013
 ```
 
 ```
-F-015 | name: Testimonials with consent state | state: Proposed | hold: none
+F-015 | name: Testimonials with consent state | state: Proposed | hold: Needs Decision (U-095)
 class: MVP or Version 1 | critical: yes | journey step: J1.2, J3.2
 source: PRD 9.1; audit (a testimonials page exists)
 1 user: prospective parents; content staff | ASSUMED
@@ -168,15 +168,15 @@ source: PRD 9.1; audit (a testimonials page exists)
 4 trigger: staff publish a testimonial | ASSUMED
 5 workflow: record the quote and the consent state, then publish | ASSUMED
 6 expected result: AC-019 | ASSUMED
-7 dependencies: needs F-010 (blocking), F-024 (blocking)
+7 dependencies: needs F-010 (blocking), F-024 (blocking), U-095 (blocking, open: publication rule)
   domains touched: data: touched, consent state | delivery: none | dependency: none | observability: none | rollout: none
-8 business rules: R-075 | ASSUMED
-9 acceptance criteria: AC-019
+8 business rules: R-075 | UNKNOWN (U-095)
+9 acceptance criteria: AC-019 (applies only if U-095 decides to block)
 10 MVP status: Version 1: a never-event class (consent) and existing content | ASSUMED
 11 future status: not deferred
 12 risk: publication without consent (critical) | ASSUMED
-13 uncertainty: how consent for migrated testimonials is recorded (part of U-083)
-refs: R-075, AC-019, U-083
+13 uncertainty: U-095, whether a testimonial without recorded consent may be published, and how consent for migrated testimonials is recorded
+refs: R-075, AC-019, U-095
 ```
 
 ```

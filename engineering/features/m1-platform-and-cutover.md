@@ -180,8 +180,8 @@ refs: R-088, AC-038, AC-039, U-007, U-015
 ```
 
 ```
-F-029 | name: Site search | state: Deferred | hold: Needs Decision (U-022)
-class: Required after MVP (recommended; the owner decides) | critical: no | journey step: none
+F-029 | name: Site search | state: Needs Decision | hold: Needs Decision (U-022)
+class: Unknown or requires decision (recommended: after cutover; the owner decides) | critical: no | journey step: none
 source: PRD 24.1; audit 5.5 (no search on the site today)
 1 user: visitors | ASSUMED
 2 problem: none today: the current site has no search | ASSUMED
@@ -189,7 +189,7 @@ source: PRD 24.1; audit 5.5 (no search on the site today)
 4 trigger: a visitor searches | ASSUMED
 5 workflow: query, results of published public content only | ASSUMED
 6 expected result: AC-040 | ASSUMED
-7 dependencies: needs F-010, F-012 (blocking)
+7 dependencies: needs F-010 (blocking), F-012 (blocking)
   domains touched: data: touched, a search index | delivery: none | dependency: none at first (PRD 24.1: PostgreSQL full-text) | observability: none | rollout: none
   deferral type: temporarily deferred | revisit trigger: the owner's answer to U-022, or after cutover | structural: no | instruction to eng-architect: do not build yet
 8 business rules: R-089 | ASSUMED
@@ -253,7 +253,7 @@ source: PRD 28.1; .claude/rules/wordpress-migration.md
 4 trigger: each migration run; the final run after the content freeze | ASSUMED
 5 workflow: export, map each item to its content type by disposition, import, reconcile counts, review | ASSUMED
 6 expected result: AC-043, AC-044 | ASSUMED
-7 dependencies: needs U-001 (blocking, open), F-005 (blocking), F-010 to F-018 and F-020 (blocking: target types), F-031 (soft)
+7 dependencies: needs U-001 (blocking, open), F-005 (blocking), F-010 (blocking), F-011 (blocking), F-012 (blocking), F-013 (blocking), F-014 (blocking), F-015 (blocking), F-016 (blocking), F-017 (blocking), F-018 (blocking), F-020 (blocking) (the target content types), F-031 (soft)
   domains touched: data: touched, bulk import; the export holds personal data and stays outside the repository (rule) | delivery: none | dependency: touched, possibly an export or parsing library | observability: none | rollout: none
 8 business rules: R-092, R-041 | ASSUMED
 9 acceptance criteria: AC-043, AC-044
@@ -286,8 +286,8 @@ refs: R-093, R-007, AC-045, U-010
 ```
 
 ```
-F-034 | name: Privacy-conscious analytics | state: Deferred | hold: Needs Decision (U-022)
-class: Required after MVP (recommended at cutover; the owner decides) | critical: no | journey step: none
+F-034 | name: Privacy-conscious analytics | state: Needs Decision | hold: Needs Decision (U-022)
+class: Unknown or requires decision (recommended: at cutover, so R-022 has field data; the owner decides) | critical: no | journey step: none
 source: PRD 4.1, PRD 24.3, PRD 32; audit section 6 (no analytics on the site today)
 1 user: the owner; content staff | ASSUMED
 2 problem: nothing is measured today, so no conversion baseline exists before Milestone 2 | ASSUMED

@@ -147,7 +147,7 @@ source: PRD 22, PRD 31 (Milestone 0 proof of concept), PRD 34
 4 trigger: Milestone 0 | ASSUMED
 5 workflow: shortlist, sandbox test of signed webhooks and duplicates, decision record | ASSUMED
 6 expected result: AC-008 | ASSUMED
-7 dependencies: needs U-026 (blocking, open), U-027 (blocking, open), U-028 (soft), U-051 FUN1 legal entity (blocking: which merchant account), F-002 (soft)
+7 dependencies: needs U-026 (blocking, open), U-027 (blocking, open), U-028 (soft), U-032 FUN1 legal entity (blocking: which merchant account), F-002 (soft)
   domains touched: dependency: touched, a payment provider | data: touched later | delivery: touched later (webhook endpoint) | observability: none yet | rollout: none
   deferral type: temporarily deferred for build; the selection itself runs in Milestone 0 | revisit trigger: owner answers PAY1 and PAY2 | structural: no | instruction to eng-architect: do not build the adapter yet
 8 business rules: R-066 | ASSUMED

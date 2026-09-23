@@ -1,15 +1,15 @@
 schema: 1
-version: 1
+version: 2
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-23T09:35Z
-status: proposed
-based-on: PROJECT_SCOPE scope.md@1 (proposed, D-011), requirements/cross-cutting.md@1, requirements/m0-m1.md@1, features.md@1, reports/audit-2026-09-23.md, ux/charter.md
+status: proposed (version 2, 2026-09-23: corrections after the independent review, reports/review-2026-09-23.md)
+based-on: PROJECT_SCOPE scope.md@2 (proposed, D-011), requirements/cross-cutting.md@1, requirements/m0-m1.md@1, features.md@1, reports/audit-2026-09-23.md, ux/charter.md
 writer: eng-architect
 
 # Architecture: Iman Academy Digital Platform
 
-Decisions are D-014 to D-032 in `decisions-architecture.md`, all proposed. This document states each fact once and points to the decision that governs it. No machine-readable source exists yet; until code exists this document is the source. Nothing here is DECIDED until the owner approves this version and the D- ids.
+Decisions are D-014 to D-041 in `decisions-architecture.md`, all proposed; D-034 to D-041 amend earlier records after the independent review. This document states each fact once and points to the decision that governs it. No machine-readable source exists yet; until code exists this document is the source. Nothing here is DECIDED until the owner approves this version and the D- ids.
 
 ## 1. Scope of this design
 
@@ -97,7 +97,7 @@ source-of-truth: this section, until the Payload collection and migration files 
 | audit_event | audit | PostgreSQL, INSERT and SELECT only | none editable | UNKNOWN (U-013) | R-087 |
 | outbox | notify | PostgreSQL | idempotency key per message | purged after delivery plus a period eng-data sets | R-086 |
 
-Personal data in Milestone 1: staff identities, enquiry submissions, people profiles, testimonial contributors, and images of students. Each table that holds it is listed in section 9.
+Personal data in Milestone 1: staff identities, enquiry submissions, people profiles, testimonial contributors, and images of students. Each table that holds it is marked personal in the data classes of the eng-data migration plan; section 9 gives the classes.
 
 ## 6. API contracts
 
@@ -105,7 +105,7 @@ source-of-truth: this section. Frozen at: not frozen, single instance.
 
 | Interface | Consumer | Auth | Pagination and limit | Rate limit | Error model | Version policy | Serves |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Public pages (HTML) | visitors, crawlers | none | listings 12 per page default, 100 maximum | at the proxy | HTML error pages; 404 and 410 per disposition | URLs are the contract (R-044) | R-069 to R-080 |
+| Public pages (HTML) | visitors, crawlers | none | listings 12 per page default, 100 maximum (design defaults) | at the proxy | HTML error pages; 404 and 410 per disposition | URLs are the contract (R-044) | R-069 to R-080 |
 | Form submission endpoint | visitors | none, bot check | N/A | per source address, configured | field errors in the form's schema shape | versioned by form definition | R-088 |
 | Payload admin and REST or local API | staff | session with MFA where required | Payload default page 10, maximum 100 | per account on sign-in | Payload error shape | internal, not public | R-081 to R-087 |
 | Health endpoint | the uptime monitor | none, no data returned | N/A | yes | status only | stable | R-020 |
@@ -154,7 +154,7 @@ No public data API is offered in Milestone 1. The Payload REST and GraphQL endpo
 Data classes: public (published content, public media); internal (drafts, configuration, workflow comments); personal (staff identities, enquiry submissions, testimonial contributors, profiles, images of students); secret (OAuth client secret, database credentials, storage keys, email provider key, session signing keys). Sensitive admissions, medical and money classes arrive in Milestones 2 and 3 and each gets its compartment (D-018).
 Trust boundaries and entry points: the public site and form endpoint (untrusted input: validation with Zod on the server, bot check, rate limits); the admin panel and API (authenticated, MFA for privileged roles); file uploads (type and size allow-list, content-type sniffing, image re-encoding, never executable, stored outside the web root); the WordPress export (untrusted content: no HTML carried except through the sanitising import, R-092); later, webhooks (signature check, D-029).
 Authentication and authorisation: D-017 and D-018. Every check runs on the server through `can()`; the admin interface hides what the policy denies, but hiding is never the control (R-042). Sessions are checked against the account's status on every request (AC-027).
-Secrets: in each host's environment store; injected at runtime; never in the repository, the image, logs, errors or client bundles (R-040); rotated on staff departure and yearly, by the owner or the administrator (an A3 step).
+Secrets: in each host's environment store; injected at runtime; never in the repository, the image, logs, errors or client bundles (R-040); rotated on staff departure and on a schedule (yearly is a design default), by the owner or the administrator (an A3 step).
 Personal-data handling: collected only through the listed forms; used only for the stated purpose; retention and deletion periods UNKNOWN until U-013; providers receiving personal data are the email provider (addresses) and, if chosen, the proxy and bot check (IP addresses). Cross-border transfer: UNKNOWN (R-011, U-013).
 Audit logging: D-021. Logged: sign-in and failures, MFA enrolment and reset, role and permission changes, configuration changes, workflow transitions, publish and unpublish, redirect changes, exports, account suspension. Readable by the system administrator and roles granted `audit.read`.
 Headers and transport: TLS everywhere with HSTS; a Content Security Policy with nonces for scripts; X-Content-Type-Options, frame-ancestors none (except where a payment page later needs otherwise), Referrer-Policy strict-origin-when-cross-origin, a minimal Permissions-Policy. Today's site sends only `upgrade-insecure-requests` (audit section 6); the new site must pass a header scan (R-027).
@@ -166,7 +166,9 @@ Abuse cases:
 - A reviewer approves their own draft into publication: separation of duties in configuration (AC-028).
 - A malicious upload (script disguised as an image): allow-list, re-encoding, separate storage origin.
 - Stored script in rich text or imported WordPress HTML: rich text stored as structured data, rendered by components, never as raw HTML (AC-014, AC-044).
-- A departed staff member keeps access: suspension checked per request (AC-027); OAuth access follows Workspace account removal.
+- A departed staff member keeps access: offboarding suspends the platform account, which ends every session on the next request (AC-027). Removing the Workspace account alone stops new Google sign-ins but not a session already open (D-034).
+- A password sign-in skips the second factor: Payload's own local login is disabled, so the only sign-in path is the one that enforces MFA (D-034, R-306, AC-187).
+- Session theft: HttpOnly, Secure, SameSite cookies, origin checks on state changes, idle and absolute timeouts (D-034).
 - An open redirect through the redirect table: targets limited to the site's own paths or an allow-list of hosts.
 - Enumeration of hidden people profiles or drafts: the same `can()` check on every read path, including sitemap and search (AC-018, AC-040).
 Critical components (T3 scrutiny): identity, access, workflow, audit, forms, redirects, and the import.
@@ -175,10 +177,11 @@ Critical components (T3 scrutiny): identity, access, workflow, audit, forms, red
 
 | Integration or workflow | Timeout | Retry and key | Partial-failure behaviour | Degraded mode |
 | --- | --- | --- | --- | --- |
+| Unpublish or consent withdrawal, then cache purge | 5 s transaction, purge job 30 s | purge retried 5 times (design default) | the item is unavailable at the origin first; a failing purge alerts the publisher and administrator (D-041) | the application refuses to serve the item even while a cached copy may exist at the proxy |
 | Workflow transition and publish | 5 s database transaction | none automatic; user retries | transition, version change and audit event commit together or not at all (R-026) | public site serves the last published version |
-| Scheduled publish job | 60 s per job | 3 attempts with backoff, key = item and scheduled time | job failed stays visible to publishers (R-052) | content remains in its previous state |
+| Scheduled publish job | 60 s per job | 3 attempts with backoff (design default), key = item and scheduled time | job failed stays visible to publishers (R-052) | content remains in its previous state |
 | Enquiry submission | 5 s | none for the visitor; the outbox retries email | stored first; email later (R-054) | visitor sees a confirmation once stored; staff see it in the queue |
-| Email send | 10 s | outbox, 5 attempts, backoff, dead-letter | message remains queued | queue view shows undelivered |
+| Email send | 10 s | outbox, 5 attempts with backoff (design default), dead-letter | message remains queued | queue view shows undelivered |
 | Media upload | 30 s | client retry with checksum | no reference saved until the bytes are stored | editing continues without the image |
 | Import run | per batch | re-runnable, idempotent by WordPress id | a batch commits whole or not at all | the previous import remains |
 | Deployment | set by eng-devsecops | none | migration expand then contract, so the previous image still runs | roll back to the previous image (R-053) |
@@ -270,12 +273,21 @@ Schema migration: Payload's migration system only, expand then contract, reviewe
 | F-055, F-079 | architecturally important | transaction and SMS messages | outbox and channel interface | D-025 |
 | F-074 | architecturally important | retention deletion | audit events without sensitive values; deletion jobs later | D-021 |
 | F-075 | architecturally important | PWA | no personal data cached in the client; authenticated routes never cached | D-028 |
-| F-016, F-072 | architecturally important | consent records | consent reference on file references | D-022 |
+| F-072 | architecturally important | consent records (F-016 galleries is built in Version 1 with the consent reference; it is not a deferral) | consent reference on file references | D-022 |
+| F-040, F-041, F-046, F-087 | architecturally important | donations, receipts, checkout, donor records | Money type, payments boundary, legal entity on money records, receipt templates per entity | D-029, D-037 |
+| F-045, F-051 | architecturally important | products and paid downloads | publication records can link to a product; a private zone for paid files | D-035 |
+| F-042 | Needs Decision (U-053), not a structural deferral | payment evidence uploads, only if bank transfers stay | the private-money zone is available if the owner keeps them | D-035 |
+| F-058, F-071 | architecturally important | child records, enrolment | one identity table and household relationships; the enrolment transition as a workflow state | D-017, D-019 |
+| F-069 | architecturally important | parent status view | external status mapping in workflow definitions | D-019 |
+| F-068 | architecturally important | capacity by grade, class and gender grouping | configuration scope dimensions include gender grouping | D-036 |
+| F-060 | architecturally important | document categories and end dates | category and terminal date on file references | D-035 |
+| F-084 | architecturally important | personal data requests | every personal field classed, so it can be found, exported or erased | D-040 with the eng-data classes |
+| F-080 | architecturally important | student accounts (only if the owner scopes a portal, U-069) | one identity table; nothing student-specific is built, and PRD 4.2 keeps operational portals in the operations application | D-017 |
 | F-029, F-081 | temporarily deferred | search | PostgreSQL full-text when needed | none needed |
 
 ## 17. Decisions, deviations and unresolved
 
-Decisions this design rests on: D-014 structure; D-015 modules; D-016 collections and ledgers; D-017 identity; D-018 authorisation; D-019 workflow; D-020 configuration; D-021 audit; D-022 files; D-023 sites; D-024 Arabic; D-025 notifications; D-026 jobs; D-027 delivery; D-028 rendering; D-029 money; D-030 forms; D-031 analytics; D-032 testing technology.
+Decisions this design rests on: D-014 structure; D-015 modules; D-016 collections and ledgers; D-017 identity; D-018 authorisation; D-019 workflow; D-020 configuration; D-021 audit; D-022 files; D-023 sites; D-024 Arabic; D-025 notifications; D-026 jobs; D-027 delivery; D-028 rendering; D-029 money; D-030 forms; D-031 analytics (superseded by D-039); D-032 testing technology; D-034 sign-in hardening; D-035 file zones and categories; D-036 configuration dimensions; D-037 legal entity; D-038 scheduled publishing through workflow; D-039 analytics collector; D-040 database roles; D-041 fail-safe unpublishing.
 
 Approved deviations: none yet.
 
@@ -291,4 +303,6 @@ Unresolved:
 | U-013 | data-protection obligations | production of forms and retention values | the owner's adviser |
 | U-014 | current volume | the load target | non-blocking; measurable |
 
-Open assumptions: A-040 (the identity bridge, proved in slice S1), A-041 (form definitions).
+Open assumptions: A-040 (the identity bridge, proved in slice S1), A-041 (form definitions), A-042 (the multi-tenant plugin under can(), slice S1), A-043 (backup codes and second-factor reset, slice S1).
+
+Structural coverage: the rows of section 16 cover 31 of 31 features marked structural in features.md (29 before the review, plus F-084 and F-087 added by it).
