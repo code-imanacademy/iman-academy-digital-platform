@@ -17,7 +17,7 @@ last_commit: "2026-09-23 43d1771"
 
 ## Linked from
 
-- none
+- [[files/tools/ci/README.md.md|tools/ci/README.md]] (link, line 10)
 
 ## Changes
 

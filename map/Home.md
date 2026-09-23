@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `43d1771` (committed content only; map-only commits are not counted). 96 files, 365 connections, 954 ids, 0 packages, 8 commits.
+Built from commit `ecca010` (committed content only; map-only commits are not counted). 96 files, 370 connections, 954 ids, 0 packages, 9 commits.
 
 Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view (filter `path:map`).
 
@@ -16,7 +16,7 @@ Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view 
 | [[areas/UX\|UX]] | 26 | 58 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 36 | 250 |
-| [[areas/Tools\|Tools]] | 11 | 23 |
+| [[areas/Tools\|Tools]] | 11 | 28 |
 | [[areas/Harness\|Harness]] | 7 | 21 |
 | [[areas/Other\|Other]] | 2 | 1 |
 
@@ -71,6 +71,7 @@ graph LR
 
 ## Recent changes
 
+- 2026-09-23 [[changes/2026-09|ecca010]] docs: link each git hook from the READMEs so the map connects them (2 files)
 - 2026-09-23 [[changes/2026-09|43d1771]] chore: mark the git hooks executable so macOS and Linux clones run them (5 files)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (22 files)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (17 files)
@@ -84,11 +85,6 @@ graph LR
 
 Files with no connection in or out. Each is either self-contained or missing a link.
 
-- [[files/.githooks/post-commit.md|.githooks/post-commit]]
-- [[files/.githooks/post-merge.md|.githooks/post-merge]]
-- [[files/.githooks/post-rewrite.md|.githooks/post-rewrite]]
-- [[files/.githooks/pre-push.md|.githooks/pre-push]]
-- [[files/.githooks/update-map.md|.githooks/update-map]]
 - [[files/.gitignore.md|.gitignore]]
 - [[files/Iman_Academy_Digital_Platform_PRD_v0.2.docx.md|Iman_Academy_Digital_Platform_PRD_v0.2.docx]]
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]]
