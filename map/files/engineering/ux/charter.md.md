@@ -20,17 +20,11 @@ last_commit: "2026-09-23 9e5d77f"
 - [[files/engineering/ux/current-site-audit.md.md|engineering/ux/current-site-audit.md]] (mention, line 8)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 8)
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 42)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 8)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 8)
 
 ## Linked from
 
 - none
-
-## Spec ids
-
-Defines: [[ids/U-001|U-001]], [[ids/U-002|U-002]], [[ids/U-003|U-003]], [[ids/U-004|U-004]], [[ids/U-005|U-005]], [[ids/U-006|U-006]]
-
-Mentions: [[ids/GP-001|GP-001]], [[ids/WF-001|WF-001]]
 
 ## Changes
 

@@ -36,10 +36,6 @@ last_commit: "2026-09-23 9e2fcc2"
 
 - none
 
-## Spec ids
-
-Mentions: [[ids/D-042|D-042]], [[ids/D-044|D-044]], [[ids/D-045|D-045]], [[ids/D-050|D-050]], [[ids/D-051|D-051]], [[ids/D-052|D-052]], [[ids/DP-053|DP-053]], [[ids/MG-006|MG-006]]
-
 ## Changes
 
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+51 -0)

@@ -1,0 +1,48 @@
+---
+screen: "SCR-056"
+surface: "Staff CMS"
+route: "/admin/migration"
+milestone: "M1"
+status: "proposed"
+tags: [screen, surface/staff-cms, milestone/m1]
+---
+# Migration import report
+
+A screen of the [[surfaces/Staff CMS|Staff CMS]], route `/admin/migration`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: System administrator, Content reviewer.
+
+## Workflows through this screen
+
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.1: Inventory and dispositions are loaded and reviewed
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.2: Content is imported and counts are reconciled
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.4: Content is accepted against the baseline templates, then the owner switches DNS
+
+## Replaces on the current site
+
+- nothing (a new screen)
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-005, F-032, F-036.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-005, F-032, F-036)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-005, F-032, F-036)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-005, F-032, F-036)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-005, F-032, F-036)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-005, F-032, F-036)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-005, F-032, F-036)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-005, F-032, F-036)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-005, F-032)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-005, F-036)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-032, F-036)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-005, F-036)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-032)
+- [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-005)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (F-036)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (F-036)
+- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-032)

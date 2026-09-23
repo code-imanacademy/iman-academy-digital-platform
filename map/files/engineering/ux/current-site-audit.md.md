@@ -39,18 +39,12 @@ last_commit: "2026-09-23 9e5d77f"
 - [[files/engineering/ux/baseline/support-768.png.md|engineering/ux/baseline/support-768.png]] (mention, line 259)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 169)
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 113)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 14)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 14)
 
 ## Linked from
 
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 8)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 10)
-
-## Spec ids
-
-Defines: [[ids/GP-001|GP-001]], [[ids/GP-002|GP-002]], [[ids/GP-003|GP-003]]
-
-Mentions: [[ids/WF-001|WF-001]]
 
 ## Changes
 

@@ -4,9 +4,9 @@ group: "Tools"
 tags: [area/tools, ext/md]
 bytes: 2770
 lines: 36
-commits: 2
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 ecca010"
+last_commit: "2026-09-23 bfa44f1"
 ---
 # README.md
 
@@ -26,11 +26,8 @@ last_commit: "2026-09-23 ecca010"
 
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 38)
 
-## Spec ids
-
-Mentions: [[ids/D-004|D-004]], [[ids/D-042|D-042]], [[ids/D-043|D-043]], [[ids/DP-031|DP-031]], [[ids/DP-052|DP-052]]
-
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (+1 -1)
 - 2026-09-23 [[changes/2026-09|ecca010]] docs: link each git hook from the READMEs so the map connects them (+2 -2)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+35 -0)

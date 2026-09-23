@@ -12,20 +12,18 @@ last_commit: "2026-09-23 faf9643"
 
 `engineering/features/m4-later.md` in **Engineering records**. [Open the file](../../../../engineering/features/m4-later.md).
 
+## Screens and workflows
+
+Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Site search results (no workflow yet) (SCR-024)|Site search results (no workflow yet)]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Checkout (SCR-036)|Checkout]], [[screens/Trust donation outcome (SCR-044)|Trust donation outcome]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Payment exceptions (SCR-060)|Payment exceptions]], [[screens/Enrolment transition (SCR-074)|Enrolment transition]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Family sign-in and registration (SCR-077)|Family sign-in and registration]], [[screens/Household profile and guardians (SCR-079)|Household profile and guardians]], [[screens/Guardian invitation (SCR-080)|Guardian invitation]], [[screens/Application fee payment (SCR-086)|Application fee payment]], [[screens/Enrolled family home (no workflow yet) (SCR-091)|Enrolled family home (no workflow yet)]], [[screens/Notification preferences (no workflow yet) (SCR-092)|Notification preferences (no workflow yet)]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+
 ## Links to
 
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 7)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 7)
 - [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 7)
 
 ## Linked from
 
 - [[files/engineering/features.md.md|engineering/features.md]] (link, line 95)
-
-## Spec ids
-
-Defines: [[ids/F-078|F-078]], [[ids/F-079|F-079]], [[ids/F-080|F-080]], [[ids/F-081|F-081]], [[ids/F-082|F-082]]
-
-Mentions: [[ids/ADM9|ADM9]], [[ids/D-006|D-006]], [[ids/F-021|F-021]], [[ids/F-026|F-026]], [[ids/F-029|F-029]], [[ids/F-033|F-033]], [[ids/F-038|F-038]], [[ids/F-056|F-056]], [[ids/F-057|F-057]], [[ids/F-071|F-071]], [[ids/PAY2|PAY2]], [[ids/R-007|R-007]], [[ids/R-026|R-026]], [[ids/R-089|R-089]], [[ids/U-027|U-027]], [[ids/U-069|U-069]]
 
 ## Changes
 

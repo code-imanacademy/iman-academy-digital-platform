@@ -1,0 +1,45 @@
+---
+screen: "SCR-001"
+surface: "Public site"
+route: "/"
+milestone: "M1"
+status: "DECIDED"
+tags: [screen, surface/public-site, milestone/m1]
+---
+# Home
+
+A screen of the [[surfaces/Public site|Public site]], route `/`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Public visitor, Prospective parent.
+
+## Workflows through this screen
+
+- [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], step J1.1: Arrives from search or a link, including an old WordPress address that redirects
+- [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], step J2.4: Publisher publishes now or on a schedule, and the page appears on the site
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.4: Content is accepted against the baseline templates, then the owner switches DNS
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.5: Post-cutover checks: old addresses redirect, nothing indexed returns 404
+
+## Replaces on the current site
+
+- `/`
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-008, F-009, F-010, F-011, F-012.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-008, F-009, F-010, F-011, F-012)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-008, F-009, F-010, F-011, F-012)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-008, F-009, F-010, F-011, F-012)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-008, F-009, F-010, F-011, F-012)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-008, F-009, F-010, F-011, F-012)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-008, F-009, F-010)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-008, F-009, F-010)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-008, F-009)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-008, F-009)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-009)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)

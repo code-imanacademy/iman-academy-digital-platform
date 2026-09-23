@@ -15,7 +15,7 @@ last_commit: "2026-09-23 1d89716"
 ## Links to
 
 - [[files/.claude/rules/untrusted-content.md.md|.claude/rules/untrusted-content.md]] (mention, line 13)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 3)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 3)
 
 ## Linked from
 
@@ -27,10 +27,6 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 12)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (mention, line 80)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 56)
-
-## Spec ids
-
-Mentions: [[ids/W1|W1]]
 
 ## Changes
 

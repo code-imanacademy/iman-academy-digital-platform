@@ -15,7 +15,7 @@ last_commit: "2026-09-23 9e2fcc2"
 ## Links to
 
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 123)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 8)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 8)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 38)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 121)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 35)
@@ -27,10 +27,6 @@ last_commit: "2026-09-23 9e2fcc2"
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 82)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 33)
-
-## Spec ids
-
-Mentions: [[ids/D-043|D-043]]
 
 ## Changes
 

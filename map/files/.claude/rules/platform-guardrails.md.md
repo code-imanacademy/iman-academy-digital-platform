@@ -14,7 +14,7 @@ last_commit: "2026-09-23 1d89716"
 
 ## Links to
 
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 3)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 3)
 
 ## Linked from
 
@@ -28,10 +28,6 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (mention, line 141)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (mention, line 41)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 26)
-
-## Spec ids
-
-Mentions: [[ids/FUN1|FUN1]], [[ids/GOV4|GOV4]]
 
 ## Changes
 

@@ -1,0 +1,55 @@
+---
+screen: "SCR-049"
+surface: "Staff CMS"
+route: "/admin/collections/[collection]/[id]"
+milestone: "M1"
+status: "DECIDED"
+tags: [screen, surface/staff-cms, milestone/m1]
+---
+# Content editor
+
+A screen of the [[surfaces/Staff CMS|Staff CMS]], route `/admin/collections/[collection]/[id]`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Content contributor, Content reviewer, Content publisher, Trust content editor.
+
+## Workflows through this screen
+
+- [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], step J2.2: Drafts content from blocks and media, then submits it for review
+- [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], step J2.3: Reviewer compares versions, then returns with comments or approves
+- [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], step J2.4: Publisher publishes now or on a schedule, and the page appears on the site
+- [[workflows/Trust staff publish Trust content and campaigns (J-TRUST)|J-TRUST Trust staff publish Trust content and campaigns]], step J-TRUST.2: Drafts a Trust page or a Trust fund or campaign
+- [[workflows/Trust staff publish Trust content and campaigns (J-TRUST)|J-TRUST Trust staff publish Trust content and campaigns]], step J-TRUST.3: Review and approval under the Trust site's workflow
+- [[workflows/Student image consent is recorded and honoured (J-CONSENT)|J-CONSENT Student image consent is recorded and honoured]], step J-CONSENT.2: Galleries and testimonials publish only cleared items
+
+## Replaces on the current site
+
+- nothing (a new screen)
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-010, F-019, F-024, F-025, F-030, F-015, F-016.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-010, F-019, F-024, F-025, F-030, F-015, F-016)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-010, F-019, F-024, F-025, F-030, F-015, F-016)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010, F-019, F-024, F-025, F-030, F-015, F-016)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-010, F-019, F-024, F-025, F-030, F-015, F-016)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-019, F-024, F-025, F-030, F-015, F-016)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010, F-019, F-024, F-025, F-016)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-019, F-024, F-025)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-019, F-024, F-016)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010, F-024, F-025)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-019, F-030, F-015)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-024, F-016)
+- [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-015, F-016)
+- [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-024, F-016)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-016)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-016)
+- [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-025)
+- [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-024)
+- [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-016)

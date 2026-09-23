@@ -1,0 +1,70 @@
+---
+screen: "SCR-002"
+surface: "Public site"
+route: "/[...slug]"
+milestone: "M1"
+status: "DECIDED"
+tags: [screen, surface/public-site, milestone/m1]
+---
+# Standard content page
+
+A screen of the [[surfaces/Public site|Public site]], route `/[...slug]`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Public visitor, Prospective parent.
+
+## Workflows through this screen
+
+- [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], step J1.1: Arrives from search or a link, including an old WordPress address that redirects
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.4: Content is accepted against the baseline templates, then the owner switches DNS
+
+## Replaces on the current site
+
+- `/extra-curricular-activities/`
+- `/education-philosophy/`
+- `/strategies-initiatives/`
+- `/enrolment-policies-procedures/`
+- `/our-journey/`
+- `/message-from-the-head-of-school/`
+- `/mothers-for-iman-academy/`
+- `/our-edu-culture/`
+- `/key/`
+- `/google-certified-educators/`
+- `/digital-learning-initiative/`
+- `/the-imanian-leaders-league-till/`
+- `/learning/`
+- `/beyond-learning/`
+- `/early-learning-centre/`
+- `/dap-unit-lower-primary/`
+- `/girls-section/`
+- `/sdg-action/`
+- `/extra-curricular-activities-2/`
+- `/boys-section/`
+- `/about-iman-academy/`
+- `/our-curriculum-2/`
+- `/en/explore/our-founding/`
+- `/en/explore/our-identity/`
+- `/en/explore/our-learners/`
+- `/en/explore/our-curriculum/`
+- `/en/explore/our-alumni/`
+- `/en/support-us/fee-concession-policy/`
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-010, F-019, F-030.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-010, F-019, F-030)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-010, F-019, F-030)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010, F-019, F-030)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-010, F-019, F-030)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-019, F-030)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-019)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-019, F-030)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010, F-019)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-019)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)

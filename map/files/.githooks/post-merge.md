@@ -17,7 +17,7 @@ last_commit: "2026-09-23 43d1771"
 
 ## Linked from
 
-- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (link, line 24)
+- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (link, line 26)
 
 ## Changes
 
