@@ -2,12 +2,12 @@
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-23T10:11Z
-version: 2 (2026-09-23T10:35Z: hook tests, unquoted secrets, one branch per push; re-review of the delivery specs)
+version: 3 (2026-09-23T14:37Z: links to the hook files)
 ---
 
 # Local CI
 
-Decision D-043. Until the GitHub Organization plan and a central VPS exist, each developer's PC runs the checks a CI server would run. The `pre-push` hook in `.githooks/` runs `tools/ci/local-ci.mjs`, and git refuses the push when a stage fails. When a central VPS exists, the same script moves there, as in the owner's other projects.
+Decision D-043. Until the GitHub Organization plan and a central VPS exist, each developer's PC runs the checks a CI server would run. The [pre-push](../../.githooks/pre-push) hook runs [local-ci.mjs](local-ci.mjs), and git refuses the push when a stage fails. When a central VPS exists, the same script moves there, as in the owner's other projects.
 
 ## Setup, once per clone
 
