@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `9e2fcc2` (committed content only; map-only commits are not counted). 96 files, 365 connections, 954 ids, 0 packages, 7 commits.
+Built from commit `43d1771` (committed content only; map-only commits are not counted). 96 files, 365 connections, 954 ids, 0 packages, 8 commits.
 
 Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view (filter `path:map`).
 
@@ -71,6 +71,7 @@ graph LR
 
 ## Recent changes
 
+- 2026-09-23 [[changes/2026-09|43d1771]] chore: mark the git hooks executable so macOS and Linux clones run them (5 files)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (22 files)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (17 files)
 - 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (932 files)
