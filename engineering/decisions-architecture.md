@@ -2,7 +2,7 @@ schema: 1
 version: 1
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
-created: 2026-09-23T09:20Z
+created: 2026-09-23T08:15Z (no later than: first committed in 9e5d77f; the exact creation time was not recorded, corrected 2026-09-23)
 status: ledger (part of the DECISION_LOG, split by area: architecture decision records; append-only)
 
 # Architecture decisions
