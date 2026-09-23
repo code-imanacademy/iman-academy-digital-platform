@@ -1,0 +1,19 @@
+# Per-machine Claude Code settings (the guard hook path is specific to the owner's workstation).
+.claude/settings.local.json
+
+# Secrets and local environment.
+.env
+.env.*
+!.env.example
+
+# Dependencies, builds and tooling output.
+node_modules/
+.next/
+dist/
+coverage/
+*.log
+
+# Office lock files and OS clutter.
+~$*
+.DS_Store
+Thumbs.db

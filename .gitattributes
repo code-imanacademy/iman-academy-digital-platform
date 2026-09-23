@@ -1,0 +1,6 @@
+# Keep LF everywhere: the harness copies are tracked by content hash, so a CRLF checkout would make every copy look hand-edited.
+* text=auto eol=lf
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
