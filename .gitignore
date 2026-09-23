@@ -20,6 +20,10 @@ coverage/
 .obsidian/*
 !.obsidian/app.json
 !.obsidian/graph.json
+!.obsidian/daily-notes.json
+# Obsidian puts new notes, daily notes, canvases and attachments here (app.json, daily-notes.json):
+# personal scratch space that never reaches git, so a stray click in Obsidian never blocks a sync.
+notes-local/
 # The map canvases are generated in every clone but not committed: Obsidian re-saves a canvas in
 # its own node order whenever it opens one, which would leave the tree dirty.
 map/*.canvas
