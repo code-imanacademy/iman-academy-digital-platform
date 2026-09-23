@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T07:17Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T07:17Z | Version: 2 (2026-09-23: builds from committed content; the map is committed)
 // Project map generator. Builds an Obsidian-style map of every file in the repository,
 // the connections between files, the spec ids they define and mention, and the git history
 // of each file. Output goes to the generated folder named in config.json (default map/).
-// Zero dependencies: Node 20+ and git.
+// It reads the files of the HEAD commit, never the working tree, and it leaves out commits that
+// touch only the map itself. So every developer who builds at the same commit gets byte-identical
+// output, and committing the map does not change the map. Zero dependencies: Node 20+ and git.
 //
 // Usage: node tools/project-map/build.mjs [--root <dir>] [--quiet] [--json]
 //   --root   repository root (default: the git top level of the current directory)
@@ -72,34 +74,62 @@ function relFromNote(notePath, target) {
 // ---------- inputs ----------
 
 export function loadConfig(root) {
+  try { return JSON.parse(git(root, ['show', 'HEAD:tools/project-map/config.json'])); } catch { /* not committed yet */ }
   const own = path.join(path.dirname(fileURLToPath(import.meta.url)), 'config.json');
   const inRoot = path.join(root, 'tools/project-map/config.json');
   const file = fs.existsSync(inRoot) ? inRoot : own;
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+// The paths the map itself owns: its output folder and the Obsidian settings.
+export function isMapPath(p, config) {
+  return p === config.outDir || p.startsWith(`${config.outDir}/`) || p.startsWith('.obsidian/');
+}
+
+// Reads blobs by sha in one git process. Returns sha -> Buffer.
+function readBlobs(root, shas) {
+  const out = new Map();
+  if (!shas.length) return out;
+  const buf = execFileSync('git', ['cat-file', '--batch'], { cwd: root, input: shas.join('\n') + '\n', maxBuffer: 1024 * 1024 * 1024 });
+  let i = 0;
+  while (i < buf.length) {
+    const nl = buf.indexOf(10, i);
+    const [sha, type, size] = buf.slice(i, nl).toString('utf8').split(' ');
+    const n = Number(size);
+    if (type === 'missing' || Number.isNaN(n)) { i = nl + 1; continue; }
+    out.set(sha, buf.slice(nl + 1, nl + 1 + n));
+    i = nl + 1 + n + 1;
+  }
+  return out;
+}
+
+// Lists the files of the HEAD commit, with their blob sha and size.
 export function listFiles(root, config) {
-  const tracked = git(root, ['ls-files', '-z']).split('\0').filter(Boolean);
-  const untracked = git(root, ['ls-files', '-z', '--others', '--exclude-standard']).split('\0').filter(Boolean);
+  let out = '';
+  try { out = git(root, ['ls-tree', '-r', '-z', '--long', 'HEAD']); } catch { return { files: [], blobs: new Map(), untracked: new Set(), generatedHarness: 0 }; }
+  const blobs = new Map();
+  for (const entry of out.split('\0').filter(Boolean)) {
+    const tab = entry.indexOf('\t');
+    const [, type, sha, size] = entry.slice(0, tab).trim().split(/\s+/);
+    if (type !== 'blob') continue;
+    blobs.set(entry.slice(tab + 1), { sha, size: Number(size) });
+  }
   const excludes = config.exclude.map(globToRegExp);
   let generated = new Set();
-  if (config.excludeGeneratedHarness) {
-    const linkFile = path.join(root, config.excludeGeneratedHarness);
-    if (fs.existsSync(linkFile)) {
-      generated = new Set(Object.keys(JSON.parse(fs.readFileSync(linkFile, 'utf8')).files ?? {}));
-      generated.add(config.excludeGeneratedHarness);
-    }
+  if (config.excludeGeneratedHarness && blobs.has(config.excludeGeneratedHarness)) {
+    const link = readBlobs(root, [blobs.get(config.excludeGeneratedHarness).sha]).get(blobs.get(config.excludeGeneratedHarness).sha);
+    generated = new Set(Object.keys(JSON.parse(link.toString('utf8')).files ?? {}));
+    generated.add(config.excludeGeneratedHarness);
   }
-  const untrackedSet = new Set(untracked);
-  const all = [...new Set([...tracked, ...untracked])]
-    .filter((p) => fs.existsSync(path.join(root, p)))
+  const files = [...blobs.keys()]
+    .filter((p) => !isMapPath(p, config))
     .filter((p) => !excludes.some((re) => re.test(p)))
     .filter((p) => !generated.has(p))
     .sort();
-  return { files: all, untracked: untrackedSet, generatedHarness: generated.size };
+  return { files, blobs, untracked: new Set(), generatedHarness: generated.size };
 }
 
-export function readHistory(root) {
+export function readHistory(root, config) {
   let out = '';
   try {
     out = git(root, ['log', '--reverse', '-M', '--numstat', '--format=%x1e%H%x1f%h%x1f%aI%x1f%an%x1f%s']);
@@ -114,6 +144,8 @@ export function readHistory(root) {
       if (!m) continue;
       files.push({ path: renameTarget(m[3]), from: renameSource(m[3]), added: m[1], deleted: m[2] });
     }
+    // A commit that touches only the map is the map recording itself; leave it out, or every map commit would change the map.
+    if (config && files.length && files.every((x) => isMapPath(x.path, config))) continue;
     commits.push({ sha, short, date, author, subject, files });
   }
   return commits;
@@ -133,7 +165,7 @@ function renameSource(s) {
 
 // ---------- analysis ----------
 
-export function analyse(root, config, files, history) {
+export function analyse(root, config, files, history, blobs = new Map()) {
   const fileSet = new Set(files);
   const byBase = new Map();
   for (const f of files) {
@@ -153,17 +185,19 @@ export function analyse(root, config, files, history) {
   const packages = new Map();                           // package name -> Set(files)
   const broken = [];                                    // { from, target, line }
 
+  const textShas = files.filter((f) => TEXT_EXT.has(extOf(f)) && (blobs.get(f)?.size ?? Infinity) <= config.maxTextBytes).map((f) => blobs.get(f).sha);
+  const contents = readBlobs(root, [...new Set(textShas)]);
+  const readText = (f) => (contents.get(blobs.get(f).sha) ?? Buffer.alloc(0)).toString('utf8');
   for (const f of files) {
-    const full = path.join(root, f);
-    const stat = fs.statSync(full);
+    const stat = { size: blobs.get(f)?.size ?? 0 };
     const ext = extOf(f);
     const group = groups.find((g) => g.res.some((re) => re.test(f))) ?? groups[groups.length - 1];
     const node = { path: f, ext, bytes: stat.size, lines: null, group: group.name, tag: group.tag, text: TEXT_EXT.has(ext) };
     nodes.set(f, node);
     if (!node.text || stat.size > config.maxTextBytes) continue;
-    if (skip.some((re) => re.test(f))) { node.lines = fs.readFileSync(full, 'utf8').split(/\r?\n/).length; continue; }
+    if (skip.some((re) => re.test(f))) { node.lines = readText(f).split(/\r?\n/).length; continue; }
     const isMarkdown = ext === 'md' || ext === 'mdx';
-    const content = fs.readFileSync(full, 'utf8');
+    const content = readText(f);
     const lines = content.split(/\r?\n/);
     node.lines = lines.length;
     // One edge per target file, keeping the strongest kind of connection found.
@@ -412,7 +446,7 @@ function renderHome(config, graph, meta, outgoing, incoming, byGroup) {
   const lines = [
     '---', 'tags: [home]', '---',
     '# Project map', '',
-    `Built from \`${meta.head || 'no commits'}\`. ${nodes.size} files, ${edges.length} connections, ${ids.size} ids, ${packages.size} packages, ${meta.history.length} commits.` +
+    `Built from commit \`${meta.head || 'no commits'}\` (committed content only; map-only commits are not counted). ${nodes.size} files, ${edges.length} connections, ${ids.size} ids, ${packages.size} packages, ${meta.history.length} commits.` +
       (meta.untracked.size ? ` ${[...meta.untracked].filter((u) => nodes.has(u)).length} files not yet committed.` : ''),
     '',
     'Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view (filter `path:map`).', '',
@@ -529,11 +563,11 @@ export function bootstrapObsidian(root, config) {
 
 export function build(root, opts = {}) {
   const config = loadConfig(root);
-  const { files, untracked, generatedHarness } = listFiles(root, config);
-  const history = readHistory(root);
-  let head = '';
-  try { head = git(root, ['rev-parse', '--short', 'HEAD']).trim(); } catch { /* no commits yet */ }
-  const graph = analyse(root, config, files, history);
+  const { files, blobs, untracked, generatedHarness } = listFiles(root, config);
+  const history = readHistory(root, config);
+  // The last commit with content, so a map-only commit on top does not change the label.
+  const head = history.length ? history[history.length - 1].short : '';
+  const graph = analyse(root, config, files, history, blobs);
   const meta = { history, untracked, head, generatedHarness };
   const out = render(root, config, graph, meta);
   if (!opts.dryRun) {
