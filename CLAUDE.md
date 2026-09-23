@@ -32,6 +32,7 @@ This folder carries the workspace harness from `D:\01-claude\.claude`, packaged 
 
 - **Agents** in `.claude/agents/`: `researcher`, `prompt-writer`, `reviewer`, `verifier` and `debugger`.
 - **Skills** in `.claude/skills/`: the seventeen engineering skills (`eng` plus sixteen `eng-*` specialists), and `ask-owner`, `dispatch`, `verify-claim`, `commit` and `workspace-check`.
+- **Project skill** `sync-dev` in `.claude/skills/sync-dev/`: converges the two developer branches, `dev-ahmed` (Ahmed Azim) and `dev-azim` (the owner), and pushes both. It never touches `main`. This one belongs to the project, is not a generated copy, and is edited here.
 - **Guard hook**, wired in `.claude/settings.local.json`. It blocks recursive deletes, destructive git commands, reading secret files whole and credentials typed into commands.
 - **Rules** in `.claude/rules/`: `wordpress-migration.md` and `platform-guardrails.md` belong to this project. `orchestration.md` and `untrusted-content.md` are copies of the workspace rules, kept here so collaborators who clone this repository outside `D:\01-claude` get them too.
 
