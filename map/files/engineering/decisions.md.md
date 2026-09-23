@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 26473
-lines: 218
-commits: 4
+bytes: 27483
+lines: 223
+commits: 5
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-09-23 7d77e2e"
 ---
 # decisions.md
 
@@ -50,6 +50,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (+5 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+20 -0)
 - 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (+7 -0)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+19 -0)

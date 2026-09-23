@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `667fe42` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 97 files, 381 connections between files, 12 commits.
+Built from commit `7d77e2e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 97 files, 382 connections between files, 13 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -144,10 +144,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Engineering records\|Engineering records]] | 36 | 250 |
 | [[areas/Tools\|Tools]] | 11 | 30 |
 | [[areas/Harness\|Harness]] | 7 | 23 |
-| [[areas/Other\|Other]] | 2 | 1 |
+| [[areas/Other\|Other]] | 2 | 2 |
 
 ## Recent changes
 
+- 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (5 files)
 - 2026-09-23 [[changes/2026-09|667fe42]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
 - 2026-09-23 [[changes/2026-09|4c1d837]] chore: send Obsidian's new notes to an ignored notes-local folder (3 files)
 - 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (13 files)
@@ -165,7 +166,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 Files with no connection in or out. Each is either self-contained or missing a link.
 
-- [[files/.gitignore.md|.gitignore]]
 - [[files/Iman_Academy_Digital_Platform_PRD_v0.2.docx.md|Iman_Academy_Digital_Platform_PRD_v0.2.docx]]
 
 ## Broken references
