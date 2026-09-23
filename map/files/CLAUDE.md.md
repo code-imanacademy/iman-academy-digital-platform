@@ -26,7 +26,7 @@ last_commit: "2026-09-23 9699ebb"
 ## Linked from
 
 - [[files/.claude/rules/untrusted-content.md.md|.claude/rules/untrusted-content.md]] (mention, line 7)
-- [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 119)
+- [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 123)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 12)
 - [[files/engineering/ux/current-site-audit.md.md|engineering/ux/current-site-audit.md]] (mention, line 228)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 98)

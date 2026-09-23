@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7fbd018` (committed content only; map-only commits are not counted). 79 files, 204 connections, 824 ids, 0 packages, 4 commits.
+Built from commit `851b917` (committed content only; map-only commits are not counted). 80 files, 210 connections, 825 ids, 0 packages, 5 commits.
 
 Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view (filter `path:map`).
 
@@ -15,9 +15,9 @@ Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view 
 | [[areas/Tests\|Tests]] | 1 | 0 |
 | [[areas/UX\|UX]] | 26 | 58 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 25 | 112 |
-| [[areas/Tools\|Tools]] | 7 | 12 |
-| [[areas/Harness\|Harness]] | 7 | 17 |
+| [[areas/Engineering records\|Engineering records]] | 25 | 114 |
+| [[areas/Tools\|Tools]] | 8 | 13 |
+| [[areas/Harness\|Harness]] | 7 | 20 |
 | [[areas/Other\|Other]] | 2 | 1 |
 
 ## How the areas connect
@@ -29,17 +29,17 @@ graph LR
   UX["UX (26)"]
   Migration["Migration (5)"]
   Engineeringrecords["Engineering records (25)"]
-  Tools["Tools (7)"]
+  Tools["Tools (8)"]
   Harness["Harness (7)"]
   Other["Other (2)"]
-  Engineeringrecords -->|13| Harness
+  Engineeringrecords -->|14| Harness
   Engineeringrecords -->|5| Migration
   Engineeringrecords -->|54| Specification
   Engineeringrecords -->|1| Tests
-  Engineeringrecords -->|3| Tools
+  Engineeringrecords -->|4| Tools
   Engineeringrecords -->|2| UX
   Harness -->|8| Specification
-  Harness -->|2| Tools
+  Harness -->|5| Tools
   Other -->|1| Tools
   Tools -->|1| Engineeringrecords
   Tools -->|1| Harness
@@ -54,7 +54,7 @@ graph LR
 - A: 43
 - AC: 190
 - C: 5
-- D: 41
+- D: 42
 - F: 87
 - GP: 3
 - R: 285
@@ -65,6 +65,7 @@ graph LR
 
 ## Recent changes
 
+- 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (932 files)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (25 files)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (62 files)
 - 2026-09-23 [[changes/2026-09|9699ebb]] feat: add the sync-dev skill for the dev-ahmed and dev-azim branches (2 files)
@@ -74,11 +75,11 @@ graph LR
 
 Files with no connection in or out. Each is either self-contained or missing a link.
 
-- [[files/.gitattributes.md|.gitattributes]]
-- [[files/.githooks/post-checkout.md|.githooks/post-checkout]]
 - [[files/.githooks/post-commit.md|.githooks/post-commit]]
 - [[files/.githooks/post-merge.md|.githooks/post-merge]]
 - [[files/.githooks/post-rewrite.md|.githooks/post-rewrite]]
+- [[files/.githooks/update-map.md|.githooks/update-map]]
+- [[files/.gitignore.md|.gitignore]]
 - [[files/Iman_Academy_Digital_Platform_PRD_v0.2.docx.md|Iman_Academy_Digital_Platform_PRD_v0.2.docx]]
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]]
 

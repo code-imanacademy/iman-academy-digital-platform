@@ -683,7 +683,7 @@
   {
    "id": "group-tools",
    "type": "group",
-   "label": "Tools (7)",
+   "label": "Tools (8)",
    "x": 5060,
    "y": 0,
    "width": 1020,
@@ -693,7 +693,7 @@
   {
    "id": "f69",
    "type": "file",
-   "file": ".githooks/post-checkout",
+   "file": ".githooks/post-commit",
    "x": 5100,
    "y": 60,
    "width": 300,
@@ -703,7 +703,7 @@
   {
    "id": "f70",
    "type": "file",
-   "file": ".githooks/post-commit",
+   "file": ".githooks/post-merge",
    "x": 5420,
    "y": 60,
    "width": 300,
@@ -713,7 +713,7 @@
   {
    "id": "f71",
    "type": "file",
-   "file": ".githooks/post-merge",
+   "file": ".githooks/post-rewrite",
    "x": 5740,
    "y": 60,
    "width": 300,
@@ -723,7 +723,7 @@
   {
    "id": "f72",
    "type": "file",
-   "file": ".githooks/post-rewrite",
+   "file": ".githooks/update-map",
    "x": 5100,
    "y": 140,
    "width": 300,
@@ -761,6 +761,16 @@
    "color": "#475569"
   },
   {
+   "id": "f76",
+   "type": "file",
+   "file": "tools/project-map/setup.mjs",
+   "x": 5420,
+   "y": 220,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
    "id": "group-harness",
    "type": "group",
    "label": "Harness (7)",
@@ -771,7 +781,7 @@
    "color": "#a16207"
   },
   {
-   "id": "f77",
+   "id": "f78",
    "type": "file",
    "file": ".claude/rules/orchestration.md",
    "x": 6240,
@@ -781,7 +791,7 @@
    "color": "#a16207"
   },
   {
-   "id": "f78",
+   "id": "f79",
    "type": "file",
    "file": ".claude/rules/platform-guardrails.md",
    "x": 6560,
@@ -791,7 +801,7 @@
    "color": "#a16207"
   },
   {
-   "id": "f79",
+   "id": "f80",
    "type": "file",
    "file": ".claude/rules/project-map.md",
    "x": 6880,
@@ -801,7 +811,7 @@
    "color": "#a16207"
   },
   {
-   "id": "f80",
+   "id": "f81",
    "type": "file",
    "file": ".claude/rules/untrusted-content.md",
    "x": 6240,
@@ -811,7 +821,7 @@
    "color": "#a16207"
   },
   {
-   "id": "f81",
+   "id": "f82",
    "type": "file",
    "file": ".claude/rules/wordpress-migration.md",
    "x": 6560,
@@ -821,7 +831,7 @@
    "color": "#a16207"
   },
   {
-   "id": "f82",
+   "id": "f83",
    "type": "file",
    "file": ".claude/skills/sync-dev/SKILL.md",
    "x": 6880,
@@ -831,7 +841,7 @@
    "color": "#a16207"
   },
   {
-   "id": "f83",
+   "id": "f84",
    "type": "file",
    "file": "CLAUDE.md",
    "x": 6240,
@@ -851,7 +861,7 @@
    "color": "#6b7280"
   },
   {
-   "id": "f85",
+   "id": "f86",
    "type": "file",
    "file": ".gitattributes",
    "x": 7380,
@@ -861,7 +871,7 @@
    "color": "#6b7280"
   },
   {
-   "id": "f86",
+   "id": "f87",
    "type": "file",
    "file": ".gitignore",
    "x": 7700,
@@ -873,49 +883,49 @@
  ],
  "edges": [
   {
-   "id": "e32",
+   "id": "e37",
    "fromNode": "f46",
    "fromSide": "right",
    "toNode": "f48",
    "toSide": "left"
   },
   {
-   "id": "e33",
+   "id": "e38",
    "fromNode": "f46",
    "fromSide": "right",
    "toNode": "f50",
    "toSide": "left"
   },
   {
-   "id": "e34",
+   "id": "e39",
    "fromNode": "f46",
    "fromSide": "right",
    "toNode": "f49",
    "toSide": "left"
   },
   {
-   "id": "e35",
+   "id": "e40",
    "fromNode": "f46",
    "fromSide": "right",
    "toNode": "f51",
    "toSide": "left"
   },
   {
-   "id": "e36",
+   "id": "e41",
    "fromNode": "f46",
    "fromSide": "right",
    "toNode": "f52",
    "toSide": "left"
   },
   {
-   "id": "e37",
+   "id": "e42",
    "fromNode": "f46",
    "fromSide": "right",
    "toNode": "f53",
    "toSide": "left"
   },
   {
-   "id": "e38",
+   "id": "e43",
    "fromNode": "f46",
    "fromSide": "right",
    "toNode": "f47",

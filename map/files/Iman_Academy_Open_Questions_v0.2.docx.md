@@ -35,7 +35,7 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (cites, line 7)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (cites, line 12)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 148)
-- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (cites, line 38)
+- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (cites, line 40)
 
 ## Changes
 

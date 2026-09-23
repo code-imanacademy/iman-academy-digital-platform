@@ -35,7 +35,7 @@ last_commit: "2026-09-23 7fbd018"
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (mention, line 34)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 20)
-- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 50)
+- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 52)
 
 ## Spec ids
 

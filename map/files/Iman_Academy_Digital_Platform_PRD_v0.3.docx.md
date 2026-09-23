@@ -18,7 +18,7 @@ last_commit: "2026-09-23 1d89716"
 ## Linked from
 
 - [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (cites, line 3)
-- [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (cites, line 10)
+- [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (cites, line 11)
 - [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (cites, line 3)
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (cites, line 8)
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 11)
@@ -50,7 +50,7 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/ux/current-site-audit.md.md|engineering/ux/current-site-audit.md]] (cites, line 14)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (cites, line 45)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 144)
-- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (cites, line 51)
+- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (cites, line 53)
 
 ## Changes
 

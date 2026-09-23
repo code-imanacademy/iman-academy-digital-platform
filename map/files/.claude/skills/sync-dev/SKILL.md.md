@@ -2,11 +2,11 @@
 path: ".claude/skills/sync-dev/SKILL.md"
 group: "Harness"
 tags: [area/harness, ext/md]
-bytes: 8848
-lines: 135
-commits: 1
+bytes: 9586
+lines: 139
+commits: 2
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9699ebb"
+last_commit: "2026-09-23 851b917"
 ---
 # SKILL.md
 
@@ -14,13 +14,17 @@ last_commit: "2026-09-23 9699ebb"
 
 ## Links to
 
-- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 119)
+- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 123)
 - [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 8)
+- [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 121)
+- [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 35)
 
 ## Linked from
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 197)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 82)
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (+4 -0)
 - 2026-09-23 [[changes/2026-09|9699ebb]] feat: add the sync-dev skill for the dev-ahmed and dev-azim branches (+134 -0)
