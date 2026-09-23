@@ -196,3 +196,55 @@ Retrieved 2026-09-23 through each project's documentation index, at the versions
 - Payload 3.85.0 (github.com/payloadcms/payload, tag v3.85.0): `docs/configuration/localization.mdx` (locales with `rtl`); `docs/plugins/multi-tenant.mdx` (tenants collection with a domain field, host-based rewrites); `docs/authentication/custom-strategies.mdx` and `docs/authentication/api-keys.mdx` (custom strategies, `disableLocalStrategy`); `tools/claude-plugin/skills/payload/reference/COLLECTIONS.md` (drafts with `autosave` and `schedulePublish`); `docs/jobs-queue/schedules.mdx` and `docs/jobs-queue/queues.mdx` (queued jobs, `waitUntil`, schedules, `autoRun`); `templates/website/README.md` (scheduled publish uses the jobs queue).
 - Better Auth 1.6.23 (github.com/better-auth/better-auth, v1.6.23): `docs/content/docs/authentication/google.mdx` (Google provider with the `hd` hosted-domain check); `docs/content/docs/basic-usage.mdx` (the `twoFactor` plugin); `docs/content/docs/plugins/email-otp.mdx` (email one-time codes).
 Claims these pages do not cover are assumptions: A-040 (the bridge), A-042 (the multi-tenant plugin's own access rules alongside `can()`), A-043 (backup codes and administrator reset of a second factor).
+
+
+## Revisions after the review of the delivery specs (2026-09-23)
+
+The L2 reviews of the delivery specs (reports/review-delivery-2026-09-23.md) found design gaps in the records above. Each revision amends the record it names; the original stays as written.
+
+## D-045: Four database roles: a backup role joins the three of D-040 (amends D-040)
+
+status: DECIDED | owner's words: "yes to the fourth backup role" | 2026-09-23 | refs: D-040, R-063, AC-005, review RF-A1, RF-B1, RF-B16
+Requirement: a backup must restore everything, sign-in included (R-063, AC-005), while reporting never reads secrets.
+Decision: four roles. The owner role owns every table and runs only the migration release step and restores. The application role (web, worker) is not the owner, holds INSERT and SELECT only on the ledgers, and reads secret columns only through the identity module. The backup role holds SELECT on every table, secret columns included, is used only by the backup process, and holds no write privilege. The read-only role serves reporting only and is denied every secret-class column; the baseline migration revokes those columns from it explicitly, and a grant test proves both. Default privileges are set per role so a new table gets the same split.
+Reversibility: reversible before production.
+
+## D-046: Emergency sign-out ends sessions in the database, audited; secrets are not rotated to do it (amends D-034)
+
+status: proposed | refs: D-034, R-043, R-299, AC-027, AC-188, A-043, review RF-A8
+Requirement: in an incident, every session of one account, or of all accounts, ends at once (R-043, R-299), without breaking second factors and without bypassing the audit log.
+Recommendation: the identity module offers two audited administrator actions, "end sessions of this account" and "end all sessions", which delete the session rows through the application, so the next request of each is refused (AC-027). Rotating the sign-in secret is not an emergency sign-out, because it may also invalidate encrypted second-factor secrets (INFERRED, to be proved in slice S1 with A-043). A direct database edit is never the fallback. If the application itself is down, the owner stops the web and worker containers, which ends all access, and the sessions are deleted through the application when it returns.
+
+## D-047: Fail-safe unpublishing in a two-process topology, and revocable student images (amends D-028 and D-041)
+
+status: proposed | refs: D-026, D-028, D-041, R-046, R-047, review RF-A9, RF-B13
+Recommendation:
+- The page cache belongs to web. Unpublishing marks the item unavailable in the database and, in the same request, revalidates the affected paths inside web; a web process that serves a cached page for an unavailable item checks a small in-database availability list on each cached response for content with a consent or withdrawal flag. The worker only retries revalidation that failed, through an authenticated internal endpoint on web that is not reachable from outside the host network; its shared secret is a configuration key (environments.md).
+- Student images live in their own zone, `public-consent`, served only through an application route that checks the consent state on every request and sets a short cache lifetime; no CDN or proxy caches them beyond that lifetime. Object versioning is off in that zone, so a withdrawn image is deleted, not kept as an old version. Images imported from WordPress whose consent is not recorded go to that zone unpublished (D-050).
+
+## D-048: Content Security Policy that keeps public pages static (amends architecture section 9 and D-028)
+
+status: proposed | refs: D-028, R-022, R-027, R-050, review RF-A10
+Recommendation: public pages use a hash-based policy (hashes of the few inline scripts the framework emits, strict script sources, no inline event handlers), which keeps them static and cacheable. A per-request nonce is used only on the dynamic, authenticated routes (the admin panel and sign-in). The exact mechanism for the framework version in use is verified in slice S1 (A-044); until then this is a design constraint, not a verified capability.
+
+## D-049: No personal values in the audit log; protected history tables (amends D-016, D-021, D-040)
+
+status: proposed | refs: D-016, D-021, D-040, F-084, R-048, R-087, review RF-B6, RF-B15, RF-B22
+Recommendation: an audit event stores the actor id, the action, the subject type and id, and for each changed field its name and whether it changed, never the before and after values of a personal or sensitive field; values are stored only for fields classed none (configuration values, workflow states, redirect targets). No IP address is stored in the audit log. The configuration history (config_value versions), workflow events and the outbox are insert-only for the application role, the same database protection as audit_event, so R-048 rests on history that cannot be edited.
+
+## D-050: The WordPress import runs through the workflow, and the inventory is stored (amends D-038; adds to the data model)
+
+status: proposed | refs: D-038, R-044, R-046, R-064, F-032, F-005, review RF-B3, RF-B4, RF-B12, RF-B14
+Recommendation:
+- Every imported item lands as a draft and is published only through the workflow service. A re-run that finds a changed source for an item already published creates a new draft version routed to review; it never changes published content directly.
+- The idempotency key of an imported row is the site, the source system, the source type, the WordPress id and a sub-key for rows split out of one page (the row's position within that page), so one page can yield several people, testimonials or events.
+- The migration inventory (every URL with its disposition and approval reference, and every form) is stored in the database as its own table, owned by the cms module, so the 404 alert (TS-015) can tell a kept URL from a retired one at run time. Forms are inventoried like pages.
+
+Claims these revisions rely on and do not verify: A-044 (the CSP mechanism for public static pages in the framework version in use, slice S1).
+
+## D-052: The outbox is two insert-only tables (amends D-025 and D-049)
+
+status: DECIDED | owner's words: "Decision 2: accepted." | 2026-09-23 | refs: D-025, D-049, MG-008, R-DA-5 (migration-plan.md), review RB-5
+Requirement: D-049 makes the outbox insert-only for the application role, so delivery history cannot be edited.
+Decision: the outbox is two tables. `outbox_message` holds each message once (written when it is queued, never updated). `outbox_attempt` holds one row per delivery attempt with its outcome. The sender reads the latest attempt of a message to decide whether to retry. The application role holds INSERT and SELECT on both, and nothing else. This confirms migration-plan.md MG-008 as written.
+Reversibility: reversible before production.

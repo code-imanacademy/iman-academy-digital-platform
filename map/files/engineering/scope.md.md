@@ -23,24 +23,25 @@ last_commit: "2026-09-23 faf9643"
 
 ## Linked from
 
-- [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 7)
-- [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 7)
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 8)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 8)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 10)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 115)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 12)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 12)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (mention, line 41)
-- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 7)
-- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 16)
-- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 7)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 8)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 20)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (mention, line 157)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (mention, line 12)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (mention, line 12)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (mention, line 34)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 20)
-- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 7)
-- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 7)
+- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
+- [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 28)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 52)
 
 ## Spec ids

@@ -1,6 +1,6 @@
 # Project map
 
-Author: M Azim Abdul Majeed. Assisted-by: Claude Code. Created: 2026-09-23T07:16Z. Version: 2 (2026-09-23: the map is committed and kept live on every branch).
+Author: M Azim Abdul Majeed. Assisted-by: Claude Code. Created: 2026-09-23T07:16Z. Version: 3 (2026-09-23T14:37Z: links to each hook, so the hooks are connected on the map).
 
 The project map is an Obsidian-style map of this repository. It shows every file, how the files connect, which spec ids each file defines or mentions, and the git history of each file. It is a core requirement of the project (owner, 23 September 2026), kept from day one.
 
@@ -21,7 +21,7 @@ Needs Node 20 or later and git. It has no package dependencies.
 
 ## Keeping it current
 
-After every commit, merge and rebase, the hooks in `.githooks/` rebuild the map from the new commit and, when it changed, add a separate commit "chore(map): update the project map". That commit is pushed with the rest, so every branch carries a current map. The map leaves these map-only commits out of its own history, so the update stops after one extra commit.
+After every commit, merge and rebase, the hooks in `.githooks/` ([post-commit](../../.githooks/post-commit), [post-merge](../../.githooks/post-merge) and [post-rewrite](../../.githooks/post-rewrite), each calling [update-map](../../.githooks/update-map)) rebuild the map from the new commit and, when it changed, add a separate commit "chore(map): update the project map". That commit is pushed with the rest, so every branch carries a current map. The map leaves these map-only commits out of its own history, so the update stops after one extra commit.
 
 - Run `node tools/project-map/setup.mjs` once per clone. Git cannot switch hooks on by itself. It sets `core.hooksPath` to `.githooks` and turns on the `merge=ours` driver that `.gitattributes` names for `map/`. The sync-dev skill runs it for whoever syncs.
 - Merging two branches never conflicts on `map/`: the merge keeps one side and the post-merge hook rebuilds and commits the map of the merged result.
