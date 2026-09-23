@@ -24,6 +24,7 @@ last_commit: "2026-09-23 9e5d77f"
 ## Linked from
 
 - [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (mention, line 12)
+- [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 26)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 53)
 
 ## Changes

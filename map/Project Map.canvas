@@ -73,18 +73,38 @@
   {
    "id": "group-tests",
    "type": "group",
-   "label": "Tests (1)",
+   "label": "Tests (3)",
    "x": 1140,
    "y": 0,
-   "width": 380,
+   "width": 1020,
    "height": 160,
    "color": "#7c3aed"
   },
   {
    "id": "f8",
    "type": "file",
-   "file": "tools/project-map/build.test.mjs",
+   "file": "tools/ci/local-ci.test.mjs",
    "x": 1180,
+   "y": 60,
+   "width": 300,
+   "height": 60,
+   "color": "#7c3aed"
+  },
+  {
+   "id": "f9",
+   "type": "file",
+   "file": "tools/project-map/build.test.mjs",
+   "x": 1500,
+   "y": 60,
+   "width": 300,
+   "height": 60,
+   "color": "#7c3aed"
+  },
+  {
+   "id": "f10",
+   "type": "file",
+   "file": "tools/project-map/hooks.test.mjs",
+   "x": 1820,
    "y": 60,
    "width": 300,
    "height": 60,
@@ -94,36 +114,16 @@
    "id": "group-ux",
    "type": "group",
    "label": "UX (26)",
-   "x": 1640,
+   "x": 2280,
    "y": 0,
    "width": 1020,
    "height": 800,
    "color": "#db2777"
   },
   {
-   "id": "f10",
-   "type": "file",
-   "file": "engineering/ux/baseline/admissions-1440.png",
-   "x": 1680,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#db2777"
-  },
-  {
-   "id": "f11",
-   "type": "file",
-   "file": "engineering/ux/baseline/admissions-390.png",
-   "x": 2000,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#db2777"
-  },
-  {
    "id": "f12",
    "type": "file",
-   "file": "engineering/ux/baseline/admissions-768.png",
+   "file": "engineering/ux/baseline/admissions-1440.png",
    "x": 2320,
    "y": 60,
    "width": 300,
@@ -133,9 +133,9 @@
   {
    "id": "f13",
    "type": "file",
-   "file": "engineering/ux/baseline/ATTRIBUTION.md",
-   "x": 1680,
-   "y": 140,
+   "file": "engineering/ux/baseline/admissions-390.png",
+   "x": 2640,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -143,9 +143,9 @@
   {
    "id": "f14",
    "type": "file",
-   "file": "engineering/ux/baseline/contact-1440.png",
-   "x": 2000,
-   "y": 140,
+   "file": "engineering/ux/baseline/admissions-768.png",
+   "x": 2960,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -153,7 +153,7 @@
   {
    "id": "f15",
    "type": "file",
-   "file": "engineering/ux/baseline/contact-390.png",
+   "file": "engineering/ux/baseline/ATTRIBUTION.md",
    "x": 2320,
    "y": 140,
    "width": 300,
@@ -163,9 +163,9 @@
   {
    "id": "f16",
    "type": "file",
-   "file": "engineering/ux/baseline/contact-768.png",
-   "x": 1680,
-   "y": 220,
+   "file": "engineering/ux/baseline/contact-1440.png",
+   "x": 2640,
+   "y": 140,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -173,9 +173,9 @@
   {
    "id": "f17",
    "type": "file",
-   "file": "engineering/ux/baseline/gallery-1440.png",
-   "x": 2000,
-   "y": 220,
+   "file": "engineering/ux/baseline/contact-390.png",
+   "x": 2960,
+   "y": 140,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -183,7 +183,7 @@
   {
    "id": "f18",
    "type": "file",
-   "file": "engineering/ux/baseline/gallery-390.png",
+   "file": "engineering/ux/baseline/contact-768.png",
    "x": 2320,
    "y": 220,
    "width": 300,
@@ -193,9 +193,9 @@
   {
    "id": "f19",
    "type": "file",
-   "file": "engineering/ux/baseline/gallery-768.png",
-   "x": 1680,
-   "y": 300,
+   "file": "engineering/ux/baseline/gallery-1440.png",
+   "x": 2640,
+   "y": 220,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -203,9 +203,9 @@
   {
    "id": "f20",
    "type": "file",
-   "file": "engineering/ux/baseline/home-1440.png",
-   "x": 2000,
-   "y": 300,
+   "file": "engineering/ux/baseline/gallery-390.png",
+   "x": 2960,
+   "y": 220,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -213,7 +213,7 @@
   {
    "id": "f21",
    "type": "file",
-   "file": "engineering/ux/baseline/home-390-nav-open.png",
+   "file": "engineering/ux/baseline/gallery-768.png",
    "x": 2320,
    "y": 300,
    "width": 300,
@@ -223,9 +223,9 @@
   {
    "id": "f22",
    "type": "file",
-   "file": "engineering/ux/baseline/home-390.png",
-   "x": 1680,
-   "y": 380,
+   "file": "engineering/ux/baseline/home-1440.png",
+   "x": 2640,
+   "y": 300,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -233,9 +233,9 @@
   {
    "id": "f23",
    "type": "file",
-   "file": "engineering/ux/baseline/home-768.png",
-   "x": 2000,
-   "y": 380,
+   "file": "engineering/ux/baseline/home-390-nav-open.png",
+   "x": 2960,
+   "y": 300,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -243,7 +243,7 @@
   {
    "id": "f24",
    "type": "file",
-   "file": "engineering/ux/baseline/news-post-1440.png",
+   "file": "engineering/ux/baseline/home-390.png",
    "x": 2320,
    "y": 380,
    "width": 300,
@@ -253,9 +253,9 @@
   {
    "id": "f25",
    "type": "file",
-   "file": "engineering/ux/baseline/news-post-390.png",
-   "x": 1680,
-   "y": 460,
+   "file": "engineering/ux/baseline/home-768.png",
+   "x": 2640,
+   "y": 380,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -263,9 +263,9 @@
   {
    "id": "f26",
    "type": "file",
-   "file": "engineering/ux/baseline/news-post-768.png",
-   "x": 2000,
-   "y": 460,
+   "file": "engineering/ux/baseline/news-post-1440.png",
+   "x": 2960,
+   "y": 380,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -273,7 +273,7 @@
   {
    "id": "f27",
    "type": "file",
-   "file": "engineering/ux/baseline/programme-1440.png",
+   "file": "engineering/ux/baseline/news-post-390.png",
    "x": 2320,
    "y": 460,
    "width": 300,
@@ -283,9 +283,9 @@
   {
    "id": "f28",
    "type": "file",
-   "file": "engineering/ux/baseline/programme-390.png",
-   "x": 1680,
-   "y": 540,
+   "file": "engineering/ux/baseline/news-post-768.png",
+   "x": 2640,
+   "y": 460,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -293,9 +293,9 @@
   {
    "id": "f29",
    "type": "file",
-   "file": "engineering/ux/baseline/programme-768.png",
-   "x": 2000,
-   "y": 540,
+   "file": "engineering/ux/baseline/programme-1440.png",
+   "x": 2960,
+   "y": 460,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -303,7 +303,7 @@
   {
    "id": "f30",
    "type": "file",
-   "file": "engineering/ux/baseline/support-1440.png",
+   "file": "engineering/ux/baseline/programme-390.png",
    "x": 2320,
    "y": 540,
    "width": 300,
@@ -313,9 +313,9 @@
   {
    "id": "f31",
    "type": "file",
-   "file": "engineering/ux/baseline/support-390.png",
-   "x": 1680,
-   "y": 620,
+   "file": "engineering/ux/baseline/programme-768.png",
+   "x": 2640,
+   "y": 540,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -323,9 +323,9 @@
   {
    "id": "f32",
    "type": "file",
-   "file": "engineering/ux/baseline/support-768.png",
-   "x": 2000,
-   "y": 620,
+   "file": "engineering/ux/baseline/support-1440.png",
+   "x": 2960,
+   "y": 540,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -333,7 +333,7 @@
   {
    "id": "f33",
    "type": "file",
-   "file": "engineering/ux/charter.md",
+   "file": "engineering/ux/baseline/support-390.png",
    "x": 2320,
    "y": 620,
    "width": 300,
@@ -343,9 +343,9 @@
   {
    "id": "f34",
    "type": "file",
-   "file": "engineering/ux/current-site-audit.md",
-   "x": 1680,
-   "y": 700,
+   "file": "engineering/ux/baseline/support-768.png",
+   "x": 2640,
+   "y": 620,
    "width": 300,
    "height": 60,
    "color": "#db2777"
@@ -353,8 +353,28 @@
   {
    "id": "f35",
    "type": "file",
+   "file": "engineering/ux/charter.md",
+   "x": 2960,
+   "y": 620,
+   "width": 300,
+   "height": 60,
+   "color": "#db2777"
+  },
+  {
+   "id": "f36",
+   "type": "file",
+   "file": "engineering/ux/current-site-audit.md",
+   "x": 2320,
+   "y": 700,
+   "width": 300,
+   "height": 60,
+   "color": "#db2777"
+  },
+  {
+   "id": "f37",
+   "type": "file",
    "file": "engineering/ux/tokens-proposed.md",
-   "x": 2000,
+   "x": 2640,
    "y": 700,
    "width": 300,
    "height": 60,
@@ -364,36 +384,16 @@
    "id": "group-migration",
    "type": "group",
    "label": "Migration (5)",
-   "x": 2780,
+   "x": 3420,
    "y": 0,
    "width": 1020,
    "height": 240,
    "color": "#0891b2"
   },
   {
-   "id": "f37",
-   "type": "file",
-   "file": "engineering/migration/ATTRIBUTION.md",
-   "x": 2820,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#0891b2"
-  },
-  {
-   "id": "f38",
-   "type": "file",
-   "file": "engineering/migration/downloads-and-forms.csv",
-   "x": 3140,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#0891b2"
-  },
-  {
    "id": "f39",
    "type": "file",
-   "file": "engineering/migration/media-inventory.csv",
+   "file": "engineering/migration/ATTRIBUTION.md",
    "x": 3460,
    "y": 60,
    "width": 300,
@@ -403,9 +403,9 @@
   {
    "id": "f40",
    "type": "file",
-   "file": "engineering/migration/redirects-observed.csv",
-   "x": 2820,
-   "y": 140,
+   "file": "engineering/migration/downloads-and-forms.csv",
+   "x": 3780,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#0891b2"
@@ -413,8 +413,28 @@
   {
    "id": "f41",
    "type": "file",
+   "file": "engineering/migration/media-inventory.csv",
+   "x": 4100,
+   "y": 60,
+   "width": 300,
+   "height": 60,
+   "color": "#0891b2"
+  },
+  {
+   "id": "f42",
+   "type": "file",
+   "file": "engineering/migration/redirects-observed.csv",
+   "x": 3460,
+   "y": 140,
+   "width": 300,
+   "height": 60,
+   "color": "#0891b2"
+  },
+  {
+   "id": "f43",
+   "type": "file",
    "file": "engineering/migration/url-inventory.csv",
-   "x": 3140,
+   "x": 3780,
    "y": 140,
    "width": 300,
    "height": 60,
@@ -423,37 +443,17 @@
   {
    "id": "group-engineering",
    "type": "group",
-   "label": "Engineering records (34)",
-   "x": 3920,
+   "label": "Engineering records (36)",
+   "x": 4560,
    "y": 0,
    "width": 1020,
    "height": 1040,
    "color": "#2563eb"
   },
   {
-   "id": "f43",
-   "type": "file",
-   "file": "engineering/analytics.md",
-   "x": 3960,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#2563eb"
-  },
-  {
-   "id": "f44",
-   "type": "file",
-   "file": "engineering/architecture.md",
-   "x": 4280,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#2563eb"
-  },
-  {
    "id": "f45",
    "type": "file",
-   "file": "engineering/decisions-architecture.md",
+   "file": "engineering/analytics.md",
    "x": 4600,
    "y": 60,
    "width": 300,
@@ -463,9 +463,9 @@
   {
    "id": "f46",
    "type": "file",
-   "file": "engineering/decisions.md",
-   "x": 3960,
-   "y": 140,
+   "file": "engineering/architecture.md",
+   "x": 4920,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -473,9 +473,9 @@
   {
    "id": "f47",
    "type": "file",
-   "file": "engineering/dependencies.md",
-   "x": 4280,
-   "y": 140,
+   "file": "engineering/decisions-architecture.md",
+   "x": 5240,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -483,7 +483,7 @@
   {
    "id": "f48",
    "type": "file",
-   "file": "engineering/environments.md",
+   "file": "engineering/decisions.md",
    "x": 4600,
    "y": 140,
    "width": 300,
@@ -493,9 +493,9 @@
   {
    "id": "f49",
    "type": "file",
-   "file": "engineering/features.md",
-   "x": 3960,
-   "y": 220,
+   "file": "engineering/dependencies.md",
+   "x": 4920,
+   "y": 140,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -503,9 +503,9 @@
   {
    "id": "f50",
    "type": "file",
-   "file": "engineering/features/cross-cutting.md",
-   "x": 4280,
-   "y": 220,
+   "file": "engineering/environments.md",
+   "x": 5240,
+   "y": 140,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -513,7 +513,7 @@
   {
    "id": "f51",
    "type": "file",
-   "file": "engineering/features/m0-foundations.md",
+   "file": "engineering/features.md",
    "x": 4600,
    "y": 220,
    "width": 300,
@@ -523,9 +523,9 @@
   {
    "id": "f52",
    "type": "file",
-   "file": "engineering/features/m1-platform-and-cutover.md",
-   "x": 3960,
-   "y": 300,
+   "file": "engineering/features/cross-cutting.md",
+   "x": 4920,
+   "y": 220,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -533,9 +533,9 @@
   {
    "id": "f53",
    "type": "file",
-   "file": "engineering/features/m1-site-and-content.md",
-   "x": 4280,
-   "y": 300,
+   "file": "engineering/features/m0-foundations.md",
+   "x": 5240,
+   "y": 220,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -543,7 +543,7 @@
   {
    "id": "f54",
    "type": "file",
-   "file": "engineering/features/m2.md",
+   "file": "engineering/features/m1-platform-and-cutover.md",
    "x": 4600,
    "y": 300,
    "width": 300,
@@ -553,9 +553,9 @@
   {
    "id": "f55",
    "type": "file",
-   "file": "engineering/features/m3.md",
-   "x": 3960,
-   "y": 380,
+   "file": "engineering/features/m1-site-and-content.md",
+   "x": 4920,
+   "y": 300,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -563,9 +563,9 @@
   {
    "id": "f56",
    "type": "file",
-   "file": "engineering/features/m4-later.md",
-   "x": 4280,
-   "y": 380,
+   "file": "engineering/features/m2.md",
+   "x": 5240,
+   "y": 300,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -573,7 +573,7 @@
   {
    "id": "f57",
    "type": "file",
-   "file": "engineering/flags.md",
+   "file": "engineering/features/m3.md",
    "x": 4600,
    "y": 380,
    "width": 300,
@@ -583,9 +583,9 @@
   {
    "id": "f58",
    "type": "file",
-   "file": "engineering/infrastructure.md",
-   "x": 3960,
-   "y": 460,
+   "file": "engineering/features/m4-later.md",
+   "x": 4920,
+   "y": 380,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -593,9 +593,9 @@
   {
    "id": "f59",
    "type": "file",
-   "file": "engineering/migration-plan.md",
-   "x": 4280,
-   "y": 460,
+   "file": "engineering/flags.md",
+   "x": 5240,
+   "y": 380,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -603,7 +603,7 @@
   {
    "id": "f60",
    "type": "file",
-   "file": "engineering/open-questions/m0-m1.md",
+   "file": "engineering/infrastructure.md",
    "x": 4600,
    "y": 460,
    "width": 300,
@@ -613,9 +613,9 @@
   {
    "id": "f61",
    "type": "file",
-   "file": "engineering/open-questions/m2.md",
-   "x": 3960,
-   "y": 540,
+   "file": "engineering/migration-plan.md",
+   "x": 4920,
+   "y": 460,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -623,9 +623,9 @@
   {
    "id": "f62",
    "type": "file",
-   "file": "engineering/open-questions/m3.md",
-   "x": 4280,
-   "y": 540,
+   "file": "engineering/open-questions/m0-m1.md",
+   "x": 5240,
+   "y": 460,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -633,7 +633,7 @@
   {
    "id": "f63",
    "type": "file",
-   "file": "engineering/release-runbook.md",
+   "file": "engineering/open-questions/m2.md",
    "x": 4600,
    "y": 540,
    "width": 300,
@@ -643,9 +643,9 @@
   {
    "id": "f64",
    "type": "file",
-   "file": "engineering/reports/audit-2026-09-23.md",
-   "x": 3960,
-   "y": 620,
+   "file": "engineering/open-questions/m3.md",
+   "x": 4920,
+   "y": 540,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -653,9 +653,9 @@
   {
    "id": "f65",
    "type": "file",
-   "file": "engineering/reports/drafting-findings-2026-09-23.md",
-   "x": 4280,
-   "y": 620,
+   "file": "engineering/release-runbook.md",
+   "x": 5240,
+   "y": 540,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -663,7 +663,7 @@
   {
    "id": "f66",
    "type": "file",
-   "file": "engineering/reports/review-2026-09-23-2.md",
+   "file": "engineering/reports/audit-2026-09-23.md",
    "x": 4600,
    "y": 620,
    "width": 300,
@@ -673,9 +673,9 @@
   {
    "id": "f67",
    "type": "file",
-   "file": "engineering/reports/review-2026-09-23.md",
-   "x": 3960,
-   "y": 700,
+   "file": "engineering/reports/drafting-findings-2026-09-23.md",
+   "x": 4920,
+   "y": 620,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -683,9 +683,9 @@
   {
    "id": "f68",
    "type": "file",
-   "file": "engineering/requirements/cross-cutting.md",
-   "x": 4280,
-   "y": 700,
+   "file": "engineering/reports/review-2026-09-23-2.md",
+   "x": 5240,
+   "y": 620,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -693,7 +693,7 @@
   {
    "id": "f69",
    "type": "file",
-   "file": "engineering/requirements/m0-m1.md",
+   "file": "engineering/reports/review-2026-09-23.md",
    "x": 4600,
    "y": 700,
    "width": 300,
@@ -703,9 +703,9 @@
   {
    "id": "f70",
    "type": "file",
-   "file": "engineering/requirements/m2-acceptance.md",
-   "x": 3960,
-   "y": 780,
+   "file": "engineering/reports/review-delivery-2026-09-23-2.md",
+   "x": 4920,
+   "y": 700,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -713,9 +713,9 @@
   {
    "id": "f71",
    "type": "file",
-   "file": "engineering/requirements/m2-requirements.md",
-   "x": 4280,
-   "y": 780,
+   "file": "engineering/reports/review-delivery-2026-09-23.md",
+   "x": 5240,
+   "y": 700,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -723,7 +723,7 @@
   {
    "id": "f72",
    "type": "file",
-   "file": "engineering/requirements/m3-acceptance.md",
+   "file": "engineering/requirements/cross-cutting.md",
    "x": 4600,
    "y": 780,
    "width": 300,
@@ -733,9 +733,9 @@
   {
    "id": "f73",
    "type": "file",
-   "file": "engineering/requirements/m3-requirements.md",
-   "x": 3960,
-   "y": 860,
+   "file": "engineering/requirements/m0-m1.md",
+   "x": 4920,
+   "y": 780,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -743,9 +743,9 @@
   {
    "id": "f74",
    "type": "file",
-   "file": "engineering/scope.md",
-   "x": 4280,
-   "y": 860,
+   "file": "engineering/requirements/m2-acceptance.md",
+   "x": 5240,
+   "y": 780,
    "width": 300,
    "height": 60,
    "color": "#2563eb"
@@ -753,7 +753,7 @@
   {
    "id": "f75",
    "type": "file",
-   "file": "engineering/telemetry.md",
+   "file": "engineering/requirements/m2-requirements.md",
    "x": 4600,
    "y": 860,
    "width": 300,
@@ -763,8 +763,48 @@
   {
    "id": "f76",
    "type": "file",
+   "file": "engineering/requirements/m3-acceptance.md",
+   "x": 4920,
+   "y": 860,
+   "width": 300,
+   "height": 60,
+   "color": "#2563eb"
+  },
+  {
+   "id": "f77",
+   "type": "file",
+   "file": "engineering/requirements/m3-requirements.md",
+   "x": 5240,
+   "y": 860,
+   "width": 300,
+   "height": 60,
+   "color": "#2563eb"
+  },
+  {
+   "id": "f78",
+   "type": "file",
+   "file": "engineering/scope.md",
+   "x": 4600,
+   "y": 940,
+   "width": 300,
+   "height": 60,
+   "color": "#2563eb"
+  },
+  {
+   "id": "f79",
+   "type": "file",
+   "file": "engineering/telemetry.md",
+   "x": 4920,
+   "y": 940,
+   "width": 300,
+   "height": 60,
+   "color": "#2563eb"
+  },
+  {
+   "id": "f80",
+   "type": "file",
    "file": "engineering/test-strategy.md",
-   "x": 3960,
+   "x": 5240,
    "y": 940,
    "width": 300,
    "height": 60,
@@ -773,59 +813,19 @@
   {
    "id": "group-tools",
    "type": "group",
-   "label": "Tools (8)",
-   "x": 5060,
+   "label": "Tools (11)",
+   "x": 5700,
    "y": 0,
    "width": 1020,
-   "height": 320,
-   "color": "#475569"
-  },
-  {
-   "id": "f78",
-   "type": "file",
-   "file": ".githooks/post-commit",
-   "x": 5100,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#475569"
-  },
-  {
-   "id": "f79",
-   "type": "file",
-   "file": ".githooks/post-merge",
-   "x": 5420,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#475569"
-  },
-  {
-   "id": "f80",
-   "type": "file",
-   "file": ".githooks/post-rewrite",
-   "x": 5740,
-   "y": 60,
-   "width": 300,
-   "height": 60,
-   "color": "#475569"
-  },
-  {
-   "id": "f81",
-   "type": "file",
-   "file": ".githooks/update-map",
-   "x": 5100,
-   "y": 140,
-   "width": 300,
-   "height": 60,
+   "height": 400,
    "color": "#475569"
   },
   {
    "id": "f82",
    "type": "file",
-   "file": "tools/project-map/build.mjs",
-   "x": 5420,
-   "y": 140,
+   "file": ".githooks/post-commit",
+   "x": 5740,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#475569"
@@ -833,9 +833,9 @@
   {
    "id": "f83",
    "type": "file",
-   "file": "tools/project-map/config.json",
-   "x": 5740,
-   "y": 140,
+   "file": ".githooks/post-merge",
+   "x": 6060,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#475569"
@@ -843,9 +843,9 @@
   {
    "id": "f84",
    "type": "file",
-   "file": "tools/project-map/README.md",
-   "x": 5100,
-   "y": 220,
+   "file": ".githooks/post-rewrite",
+   "x": 6380,
+   "y": 60,
    "width": 300,
    "height": 60,
    "color": "#475569"
@@ -853,9 +853,79 @@
   {
    "id": "f85",
    "type": "file",
-   "file": "tools/project-map/setup.mjs",
-   "x": 5420,
+   "file": ".githooks/pre-push",
+   "x": 5740,
+   "y": 140,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
+   "id": "f86",
+   "type": "file",
+   "file": ".githooks/update-map",
+   "x": 6060,
+   "y": 140,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
+   "id": "f87",
+   "type": "file",
+   "file": "tools/ci/local-ci.mjs",
+   "x": 6380,
+   "y": 140,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
+   "id": "f88",
+   "type": "file",
+   "file": "tools/ci/README.md",
+   "x": 5740,
    "y": 220,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
+   "id": "f89",
+   "type": "file",
+   "file": "tools/project-map/build.mjs",
+   "x": 6060,
+   "y": 220,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
+   "id": "f90",
+   "type": "file",
+   "file": "tools/project-map/config.json",
+   "x": 6380,
+   "y": 220,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
+   "id": "f91",
+   "type": "file",
+   "file": "tools/project-map/README.md",
+   "x": 5740,
+   "y": 300,
+   "width": 300,
+   "height": 60,
+   "color": "#475569"
+  },
+  {
+   "id": "f92",
+   "type": "file",
+   "file": "tools/project-map/setup.mjs",
+   "x": 6060,
+   "y": 300,
    "width": 300,
    "height": 60,
    "color": "#475569"
@@ -864,66 +934,46 @@
    "id": "group-harness",
    "type": "group",
    "label": "Harness (7)",
-   "x": 6200,
+   "x": 6840,
    "y": 0,
    "width": 1020,
    "height": 320,
    "color": "#a16207"
   },
   {
-   "id": "f87",
+   "id": "f94",
    "type": "file",
    "file": ".claude/rules/orchestration.md",
-   "x": 6240,
+   "x": 6880,
    "y": 60,
    "width": 300,
    "height": 60,
    "color": "#a16207"
   },
   {
-   "id": "f88",
+   "id": "f95",
    "type": "file",
    "file": ".claude/rules/platform-guardrails.md",
-   "x": 6560,
+   "x": 7200,
    "y": 60,
    "width": 300,
    "height": 60,
    "color": "#a16207"
   },
   {
-   "id": "f89",
+   "id": "f96",
    "type": "file",
    "file": ".claude/rules/project-map.md",
-   "x": 6880,
+   "x": 7520,
    "y": 60,
    "width": 300,
    "height": 60,
    "color": "#a16207"
   },
   {
-   "id": "f90",
+   "id": "f97",
    "type": "file",
    "file": ".claude/rules/untrusted-content.md",
-   "x": 6240,
-   "y": 140,
-   "width": 300,
-   "height": 60,
-   "color": "#a16207"
-  },
-  {
-   "id": "f91",
-   "type": "file",
-   "file": ".claude/rules/wordpress-migration.md",
-   "x": 6560,
-   "y": 140,
-   "width": 300,
-   "height": 60,
-   "color": "#a16207"
-  },
-  {
-   "id": "f92",
-   "type": "file",
-   "file": ".claude/skills/sync-dev/SKILL.md",
    "x": 6880,
    "y": 140,
    "width": 300,
@@ -931,10 +981,30 @@
    "color": "#a16207"
   },
   {
-   "id": "f93",
+   "id": "f98",
+   "type": "file",
+   "file": ".claude/rules/wordpress-migration.md",
+   "x": 7200,
+   "y": 140,
+   "width": 300,
+   "height": 60,
+   "color": "#a16207"
+  },
+  {
+   "id": "f99",
+   "type": "file",
+   "file": ".claude/skills/sync-dev/SKILL.md",
+   "x": 7520,
+   "y": 140,
+   "width": 300,
+   "height": 60,
+   "color": "#a16207"
+  },
+  {
+   "id": "f100",
    "type": "file",
    "file": "CLAUDE.md",
-   "x": 6240,
+   "x": 6880,
    "y": 220,
    "width": 300,
    "height": 60,
@@ -944,27 +1014,27 @@
    "id": "group-other",
    "type": "group",
    "label": "Other (2)",
-   "x": 7340,
+   "x": 7980,
    "y": 0,
    "width": 700,
    "height": 160,
    "color": "#6b7280"
   },
   {
-   "id": "f95",
+   "id": "f102",
    "type": "file",
    "file": ".gitattributes",
-   "x": 7380,
+   "x": 8020,
    "y": 60,
    "width": 300,
    "height": 60,
    "color": "#6b7280"
   },
   {
-   "id": "f96",
+   "id": "f103",
    "type": "file",
    "file": ".gitignore",
-   "x": 7700,
+   "x": 8340,
    "y": 60,
    "width": 300,
    "height": 60,
@@ -973,52 +1043,73 @@
  ],
  "edges": [
   {
-   "id": "e55",
-   "fromNode": "f49",
-   "fromSide": "right",
-   "toNode": "f51",
-   "toSide": "left"
-  },
-  {
-   "id": "e56",
-   "fromNode": "f49",
+   "id": "e67",
+   "fromNode": "f51",
    "fromSide": "right",
    "toNode": "f53",
    "toSide": "left"
   },
   {
-   "id": "e57",
-   "fromNode": "f49",
-   "fromSide": "right",
-   "toNode": "f52",
-   "toSide": "left"
-  },
-  {
-   "id": "e58",
-   "fromNode": "f49",
-   "fromSide": "right",
-   "toNode": "f54",
-   "toSide": "left"
-  },
-  {
-   "id": "e59",
-   "fromNode": "f49",
+   "id": "e68",
+   "fromNode": "f51",
    "fromSide": "right",
    "toNode": "f55",
    "toSide": "left"
   },
   {
-   "id": "e60",
-   "fromNode": "f49",
+   "id": "e69",
+   "fromNode": "f51",
+   "fromSide": "right",
+   "toNode": "f54",
+   "toSide": "left"
+  },
+  {
+   "id": "e70",
+   "fromNode": "f51",
    "fromSide": "right",
    "toNode": "f56",
    "toSide": "left"
   },
   {
-   "id": "e61",
-   "fromNode": "f49",
+   "id": "e71",
+   "fromNode": "f51",
    "fromSide": "right",
-   "toNode": "f50",
+   "toNode": "f57",
+   "toSide": "left"
+  },
+  {
+   "id": "e72",
+   "fromNode": "f51",
+   "fromSide": "right",
+   "toNode": "f58",
+   "toSide": "left"
+  },
+  {
+   "id": "e73",
+   "fromNode": "f51",
+   "fromSide": "right",
+   "toNode": "f52",
+   "toSide": "left"
+  },
+  {
+   "id": "e189",
+   "fromNode": "f70",
+   "fromSide": "right",
+   "toNode": "f71",
+   "toSide": "left"
+  },
+  {
+   "id": "e344",
+   "fromNode": "f8",
+   "fromSide": "right",
+   "toNode": "f87",
+   "toSide": "left"
+  },
+  {
+   "id": "e360",
+   "fromNode": "f10",
+   "fromSide": "right",
+   "toNode": "f87",
    "toSide": "left"
   }
  ]

@@ -24,9 +24,9 @@ last_commit: "2026-09-23 7fbd018"
 
 ## Linked from
 
-- [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 7)
-- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 120)
-- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 7)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 8)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 133)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (mention, line 68)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 28)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 16)

@@ -25,7 +25,8 @@ last_commit: "2026-09-23 851b917"
 ## Linked from
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 68)
-- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 29)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 45)
 
 ## Spec ids
 

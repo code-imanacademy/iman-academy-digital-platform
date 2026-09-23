@@ -22,6 +22,13 @@ last_commit: "2026-09-23 851b917"
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 35)
 - [[files/.gitattributes.md|.gitattributes]] (mention, line 7)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 196)
+- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 54)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 67)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 95)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 229)
+- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 84)
+- [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 15)
+- [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 4)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 12)
 
 ## Changes
