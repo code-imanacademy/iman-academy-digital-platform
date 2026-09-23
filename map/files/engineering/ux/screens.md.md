@@ -1,0 +1,33 @@
+---
+path: "engineering/ux/screens.md"
+group: "UX"
+tags: [area/ux, ext/md]
+bytes: 37747
+lines: 396
+commits: 1
+first_commit: 2026-09-23
+last_commit: "2026-09-23 bfa44f1"
+---
+# screens.md
+
+`engineering/ux/screens.md` in **UX**. [Open the file](../../../../engineering/ux/screens.md).
+
+## Links to
+
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 7)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 7)
+- [[files/engineering/features.md.md|engineering/features.md]] (mention, line 7)
+- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 375)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 7)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (mention, line 7)
+- [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 12)
+
+## Linked from
+
+- [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (mention, line 7)
+- [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 10)
+- [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (link, line 7)
+
+## Changes
+
+- 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (+395 -0)

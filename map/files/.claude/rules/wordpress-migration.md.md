@@ -15,21 +15,18 @@ last_commit: "2026-09-23 1d89716"
 ## Links to
 
 - [[files/.claude/rules/untrusted-content.md.md|.claude/rules/untrusted-content.md]] (mention, line 13)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 3)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 3)
 
 ## Linked from
 
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 27)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 101)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 228)
-- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 7)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 65)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 12)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (mention, line 80)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 56)
-
-## Spec ids
-
-Mentions: [[ids/W1|W1]]
 
 ## Changes
 

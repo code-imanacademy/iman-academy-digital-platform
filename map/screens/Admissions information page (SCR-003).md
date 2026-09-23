@@ -1,0 +1,46 @@
+---
+screen: "SCR-003"
+surface: "Public site"
+route: "/en/explore/admissions-page"
+milestone: "M1"
+status: "DECIDED"
+tags: [screen, surface/public-site, milestone/m1]
+---
+# Admissions information page
+
+A screen of the [[surfaces/Public site|Public site]], route `/en/explore/admissions-page`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Prospective parent.
+
+## Workflows through this screen
+
+- [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], step J1.3: Reads admissions steps and documents
+
+## Replaces on the current site
+
+- `/en/explore/admissions-page/`
+- `/admissions/`
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-010, F-018, F-028.
+
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-018, F-028)
+- [[files/engineering/features.md.md|engineering/features.md]] (F-010, F-018, F-028)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-010, F-018, F-028)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010, F-018, F-028)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-010, F-018, F-028)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-018, F-028)
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (F-018, F-028)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010, F-028)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-018, F-028)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010, F-028)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-028)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-028)
+- [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-028)
+- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-028)

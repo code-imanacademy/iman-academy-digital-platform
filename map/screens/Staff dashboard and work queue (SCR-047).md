@@ -1,0 +1,52 @@
+---
+screen: "SCR-047"
+surface: "Staff CMS"
+route: "/admin"
+milestone: "M1"
+status: "proposed"
+tags: [screen, surface/staff-cms, milestone/m1]
+---
+# Staff dashboard and work queue
+
+A screen of the [[surfaces/Staff CMS|Staff CMS]], route `/admin`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Content contributor, Content reviewer, Content publisher, Fundraising staff, Shop manager.
+
+## Workflows through this screen
+
+- [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], step J1.4: Submits the enquiry and gets a confirmation, and staff receive it
+- [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], step J2.2: Drafts content from blocks and media, then submits it for review
+- [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], step J2.3: Reviewer compares versions, then returns with comments or approves
+- [[workflows/Trust staff publish Trust content and campaigns (J-TRUST)|J-TRUST Trust staff publish Trust content and campaigns]], step J-TRUST.1: Trust editor signs in and works only in the Trust site
+- [[workflows/Fundraising staff publish a fund or campaign (J-CAMPAIGN)|J-CAMPAIGN Fundraising staff publish a fund or campaign]], step J-CAMPAIGN.3: The money-content approval runs
+- [[workflows/Shop manager fulfils an order (J-FULFIL)|J-FULFIL Shop manager fulfils an order]], step J-FULFIL.1: A paid order appears in the orders list and the work queue
+
+## Replaces on the current site
+
+- nothing (a new screen)
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-026, F-024, F-033.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-026, F-024, F-033)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-026, F-024, F-033)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-026, F-024, F-033)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-026, F-024, F-033)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-026, F-024, F-033)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-026, F-024, F-033)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-026, F-024)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-024, F-033)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-026, F-024)
+- [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-026, F-033)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-026, F-033)
+- [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-026, F-024)
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (F-033)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-026)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-024)
+- [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-026)
+- [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-024)

@@ -1,0 +1,47 @@
+---
+screen: "SCR-007"
+surface: "Public site"
+route: "/en/support-us"
+milestone: "M1"
+status: "DECIDED"
+tags: [screen, surface/public-site, milestone/m1]
+---
+# Support Us landing
+
+A screen of the [[surfaces/Public site|Public site]], route `/en/support-us`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Public visitor, Donor.
+
+## Workflows through this screen
+
+- [[workflows/Donor gives to a fund or campaign (J-DON)|J-DON Donor gives to a fund or campaign]], step J-DON.1: Chooses a fund or campaign
+
+## Replaces on the current site
+
+- `/en/support-us/`
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-009, F-010, F-039.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-009, F-010, F-039)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-009, F-010, F-039)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-009, F-010, F-039)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-039)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-009, F-010)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-009, F-010)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-009, F-010)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-009, F-010)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-039)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-009)
+- [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-039)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-009)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-009)
+- [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-039)
+- [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-039)
+- [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-039)

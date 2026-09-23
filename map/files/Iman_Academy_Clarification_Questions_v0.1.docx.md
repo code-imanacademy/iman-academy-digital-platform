@@ -35,7 +35,7 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (cites, line 42)
 - [[files/engineering/ux/current-site-audit.md.md|engineering/ux/current-site-audit.md]] (cites, line 113)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (cites, line 49)
-- [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 152)
+- [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 165)
 
 ## Changes
 

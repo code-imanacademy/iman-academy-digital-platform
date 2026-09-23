@@ -2,23 +2,31 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 21610
-lines: 198
-commits: 3
+bytes: 26473
+lines: 218
+commits: 4
 first_commit: 2026-09-23
-last_commit: "2026-09-23 851b917"
+last_commit: "2026-09-23 9e2fcc2"
 ---
 # decisions.md
 
 `engineering/decisions.md` in **Engineering records**. [Open the file](../../../engineering/decisions.md).
 
+## Screens and workflows
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Gallery index (SCR-017)|Gallery index]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Donation form (SCR-028)|Donation form]], [[screens/Bank transfer pledge (SCR-030)|Bank transfer pledge]], [[screens/Trust home (SCR-040)|Trust home]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Donation detail (SCR-059)|Donation detail]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Household profile and guardians (SCR-079)|Household profile and guardians]], [[screens/Guardian invitation (SCR-080)|Guardian invitation]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+
 ## Links to
 
 - [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 146)
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 197)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 202)
 - [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 163)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 217)
+- [[files/engineering/ux/baseline/gallery-1440.png.md|engineering/ux/baseline/gallery-1440.png]] (mention, line 216)
+- [[files/engineering/ux/baseline/home-1440.png.md|engineering/ux/baseline/home-1440.png]] (mention, line 216)
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 21)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 21)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 21)
 - [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 12)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 99)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
@@ -26,20 +34,23 @@ last_commit: "2026-09-23 851b917"
 
 ## Linked from
 
-- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 7)
-- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 7)
-- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 7)
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 8)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 8)
+- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 8)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 8)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 36)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 16)
-
-## Spec ids
-
-Defines: [[ids/A-001|A-001]], [[ids/A-002|A-002]], [[ids/A-003|A-003]], [[ids/A-004|A-004]], [[ids/A-005|A-005]], [[ids/A-006|A-006]], [[ids/A-007|A-007]], [[ids/A-008|A-008]], [[ids/A-009|A-009]], [[ids/A-040|A-040]], [[ids/A-041|A-041]], [[ids/A-042|A-042]], [[ids/A-043|A-043]], [[ids/C-001|C-001]], [[ids/C-002|C-002]], [[ids/C-003|C-003]], [[ids/C-004|C-004]], [[ids/C-005|C-005]], [[ids/D-001|D-001]], [[ids/D-002|D-002]], [[ids/D-003|D-003]], [[ids/D-004|D-004]], [[ids/D-005|D-005]], [[ids/D-006|D-006]], [[ids/D-007|D-007]], [[ids/D-008|D-008]], [[ids/D-009|D-009]], [[ids/D-010|D-010]], [[ids/D-011|D-011]], [[ids/D-012|D-012]], [[ids/D-013|D-013]], [[ids/D-033|D-033]], [[ids/D-042|D-042]]
-
-Mentions: [[ids/AC-026|AC-026]], [[ids/AC-027|AC-027]], [[ids/ADM1|ADM1]], [[ids/ADM12|ADM12]], [[ids/D-017|D-017]], [[ids/D-018|D-018]], [[ids/D-023|D-023]], [[ids/D-030|D-030]], [[ids/D-034|D-034]], [[ids/F-001|F-001]], [[ids/F-005|F-005]], [[ids/F-009|F-009]], [[ids/F-019|F-019]], [[ids/F-021|F-021]], [[ids/F-022|F-022]], [[ids/F-024|F-024]], [[ids/F-028|F-028]], [[ids/F-031|F-031]], [[ids/F-036|F-036]], [[ids/F-042|F-042]], [[ids/F-057|F-057]], [[ids/FUN1|FUN1]], [[ids/GOV1|GOV1]], [[ids/GP-001|GP-001]], [[ids/PAY1|PAY1]], [[ids/R-081|R-081]], [[ids/R-091|R-091]], [[ids/R-298|R-298]], [[ids/SHOP1|SHOP1]], [[ids/U-003|U-003]], [[ids/U-004|U-004]], [[ids/U-005|U-005]], [[ids/U-006|U-006]], [[ids/U-053|U-053]], [[ids/U-079|U-079]], [[ids/U-085|U-085]], [[ids/W1|W1]], [[ids/W4|W4]], [[ids/W5|W5]], [[ids/WF-001|WF-001]]
+- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
+- [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 7)
+- [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 41)
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+20 -0)
 - 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (+7 -0)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+19 -0)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+171 -0)

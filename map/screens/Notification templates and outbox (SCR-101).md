@@ -1,0 +1,48 @@
+---
+screen: "SCR-101"
+surface: "Administration"
+route: "/admin/notifications"
+milestone: "M1"
+status: "proposed"
+tags: [screen, surface/administration, milestone/m1]
+---
+# Notification templates and outbox
+
+A screen of the [[surfaces/Administration|Administration]], route `/admin/notifications`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: System administrator.
+
+## Workflows through this screen
+
+- [[workflows/Administrator changes a configuration value (J-CONFIG)|J-CONFIG Administrator changes a configuration value]], step J-CONFIG.3: Edits the value, a workflow definition, a site setting or a template, with an effective date and scope
+- [[workflows/Person asks to see, correct, export or delete their data (J-DATAREQ)|J-DATAREQ Person asks to see, correct, export or delete their data]], step J-DATAREQ.5: The person receives the response
+
+## Replaces on the current site
+
+- nothing (a new screen)
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-026, F-055.
+
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-026, F-055)
+- [[files/engineering/features.md.md|engineering/features.md]] (F-026, F-055)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-026, F-055)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-026, F-055)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-026, F-055)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-026)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-026)
+- [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-026)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-026)
+- [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-055)
+- [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-026)
+- [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-055)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-026)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-026)
+- [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-055)
+- [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-055)
+- [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-026)

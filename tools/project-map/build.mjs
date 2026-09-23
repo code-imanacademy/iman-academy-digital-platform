@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T07:17Z | Version: 2 (2026-09-23: builds from committed content; the map is committed)
-// Project map generator. Builds an Obsidian-style map of every file in the repository,
-// the connections between files, the spec ids they define and mention, and the git history
-// of each file. Output goes to the generated folder named in config.json (default map/).
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T07:17Z | Version: 3 (2026-09-23T15:55Z: organised by screens and workflows; the spec-id notes are dropped)
+// Project map generator. Builds an Obsidian-style map of the platform organised by its screens
+// and workflows, read from the screen inventory (config.screensFile). Every workflow links the
+// screens its steps pass through; every screen links the workflows that use it, the files that
+// specify it and, once the application exists, the route file that builds it. Underneath, every
+// file keeps a note with its connections and git history. Output goes to config.outDir (map/).
 // It reads the files of the HEAD commit, never the working tree, and it leaves out commits that
 // touch only the map itself. So every developer who builds at the same commit gets byte-identical
 // output, and committing the map does not change the map. Zero dependencies: Node 20+ and git.
@@ -27,6 +29,8 @@ const KIND_RANK = { import: 0, link: 1, wikilink: 2, mention: 3, cites: 4 };
 const CODE_EXT = new Set(['ts', 'tsx', 'js', 'jsx', 'mjs', 'cjs']);
 const RESOLVE_EXT = ['', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json', '.md',
   '/index.ts', '/index.tsx', '/index.js', '/index.mjs'];
+const FEATURE_RE = /\bF-\d{3}\b/g;
+const SCREEN_RE = /\bSCR-\d{3}\b/g;
 
 // ---------- small helpers ----------
 
@@ -66,7 +70,12 @@ function extOf(p) {
 
 function noteName(p) { return `${p}.md`; }              // map/files/<path>.md keeps every note unique
 function fileLink(p, label) { return `[[files/${noteName(p)}|${label ?? path.posix.basename(p)}]]`; }
-function idLink(id) { return `[[ids/${id}|${id}]]`; }
+function safeName(s) { return s.replace(/[\\/:*?"<>|#^[\]]/g, '-').replace(/\s+/g, ' ').trim(); }
+function screenNote(s) { return `screens/${safeName(`${s.name} (${s.id})`)}`; }
+function workflowNote(w) { return `workflows/${safeName(`${w.name} (${w.id})`)}`; }
+function surfaceNote(name) { return `surfaces/${safeName(name)}`; }
+function screenLink(s) { return `[[${screenNote(s)}|${s.name}]]`; }
+function workflowLink(w) { return `[[${workflowNote(w)}|${w.id} ${w.name}]]`; }
 function relFromNote(notePath, target) {
   return path.posix.relative(path.posix.dirname(notePath), target).split(' ').join('%20');
 }
@@ -163,6 +172,59 @@ function renameSource(s) {
   return s.split(' => ')[0];
 }
 
+// ---------- the screen inventory ----------
+
+// Parses the screen inventory (engineering/ux/screens.md). The format is a contract with that file:
+// a "## Screens" table whose rows start with SCR-nnn, and under "## Workflows" one "### <id> <name>"
+// heading per workflow, a "key: value | key: value" line, and a step table whose rows start with
+// the workflow id. Anything else in the file is prose and is ignored.
+export function parseScreens(text) {
+  const screens = new Map();
+  const workflows = [];
+  const list = (c) => (!c || c === '-' ? [] : c.split(',').map((x) => x.trim()).filter(Boolean));
+  let section = '';
+  let wf = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    const h3 = /^###\s+(\S+)\s+(.+)$/.exec(line);
+    if (h3) {
+      wf = section === 'workflows' ? { id: h3[1], name: h3[2].trim(), meta: {}, steps: [] } : null;
+      if (wf) workflows.push(wf);
+      continue;
+    }
+    const h2 = /^##\s+(.+)$/.exec(line);
+    if (h2) { section = h2[1].trim().toLowerCase(); wf = null; continue; }
+    if (!line.startsWith('|')) {
+      if (wf && !wf.steps.length && /^[a-z][a-z -]*:\s/i.test(line)) {
+        for (const part of line.split('|')) {
+          const i = part.indexOf(':');
+          if (i > 0) wf.meta[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).trim();
+        }
+      }
+      continue;
+    }
+    const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+    if (section === 'screens' && /^SCR-\d{3}$/.test(cells[0])) {
+      const [id, name, surface, route, milestone, users, features, replaces, status] = cells;
+      screens.set(id, { id, name, surface, route, milestone, users: list(users), features: list(features), replaces: list(replaces), status });
+    } else if (wf && cells[0].startsWith(wf.id)) {
+      const [id, what, scr, features] = cells;
+      wf.steps.push({ id, what, screens: list(scr), features: list(features) });
+    }
+  }
+  return { screens, workflows };
+}
+
+// The route a Next.js App Router page file serves: the segments after "app/", without route
+// groups "(x)" and parallel slots "@x". apps/web/src/app/(site)/donate/page.tsx serves /donate.
+export function routeOfPage(p) {
+  const parts = p.split('/');
+  const at = parts.lastIndexOf('app');
+  if (at < 0) return null;
+  const segs = parts.slice(at + 1, -1).filter((s) => !/^\(.*\)$/.test(s) && !s.startsWith('@'));
+  return '/' + segs.join('/');
+}
+
 // ---------- analysis ----------
 
 export function analyse(root, config, files, history, blobs = new Map()) {
@@ -174,25 +236,31 @@ export function analyse(root, config, files, history, blobs = new Map()) {
   }
   const groups = config.groups.map((g) => ({ ...g, res: g.match.map(globToRegExp) }));
   const skip = (config.skipContent ?? []).map(globToRegExp);
-  const idRe = new RegExp(`\\b(?:${config.idPrefixes.join('|')})-\\d{3,}\\b`, 'g');
-  const extRe = config.externalIdPattern ? new RegExp(config.externalIdPattern, 'g') : null;
+  const pageRes = (config.pageFiles ?? []).map(globToRegExp);
   const aliases = (config.sourceAliases ?? []).filter((a) => fileSet.has(a.file))
     .map((a) => ({ re: new RegExp(a.pattern), file: a.file }));
 
   const nodes = new Map();
   const edges = [];                                     // { from, to, kind }
-  const ids = new Map();                                // id -> { external, occurrences: [{file,line,defines}] }
   const packages = new Map();                           // package name -> Set(files)
   const broken = [];                                    // { from, target, line }
+  const mentions = new Map();                           // file -> { features, screens, workflows } (Sets)
 
   const textShas = files.filter((f) => TEXT_EXT.has(extOf(f)) && (blobs.get(f)?.size ?? Infinity) <= config.maxTextBytes).map((f) => blobs.get(f).sha);
   const contents = readBlobs(root, [...new Set(textShas)]);
-  const readText = (f) => (contents.get(blobs.get(f).sha) ?? Buffer.alloc(0)).toString('utf8');
+  const readText = (f) => (contents.get(blobs.get(f)?.sha) ?? Buffer.alloc(0)).toString('utf8');
+
+  const inventory = config.screensFile && fileSet.has(config.screensFile)
+    ? parseScreens(readText(config.screensFile)) : { screens: new Map(), workflows: [] };
+  const wfIds = inventory.workflows.map((w) => w.id).sort((a, b) => b.length - a.length);
+  const workflowRe = wfIds.length ? new RegExp(`(?<![A-Za-z0-9-])(${wfIds.map(escapeRe).join('|')})(?![A-Za-z0-9-])`, 'g') : null;
+
   for (const f of files) {
     const stat = { size: blobs.get(f)?.size ?? 0 };
     const ext = extOf(f);
     const group = groups.find((g) => g.res.some((re) => re.test(f))) ?? groups[groups.length - 1];
     const node = { path: f, ext, bytes: stat.size, lines: null, group: group.name, tag: group.tag, text: TEXT_EXT.has(ext) };
+    if (pageRes.some((re) => re.test(f))) node.route = routeOfPage(f);
     nodes.set(f, node);
     if (!node.text || stat.size > config.maxTextBytes) continue;
     if (skip.some((re) => re.test(f))) { node.lines = readText(f).split(/\r?\n/).length; continue; }
@@ -200,6 +268,7 @@ export function analyse(root, config, files, history, blobs = new Map()) {
     const content = readText(f);
     const lines = content.split(/\r?\n/);
     node.lines = lines.length;
+    const found = { features: new Set(), screens: new Set(), workflows: new Set() };
     // One edge per target file, keeping the strongest kind of connection found.
     const seen = new Map();
     const add = (to, kind, lineNo) => {
@@ -250,7 +319,7 @@ export function analyse(root, config, files, history, blobs = new Map()) {
       }
       // Paths written out in prose or backticks, relative to the repository root.
       for (const m of text.matchAll(/[A-Za-z0-9_.@-]+(?:\/[A-Za-z0-9_.@-]+)*\.[A-Za-z0-9]{1,10}/g)) {
-        let t = m[0].replace(/^\.\//, '');
+        const t = m[0].replace(/^\.\//, '');
         if (fileSet.has(t)) { add(t, 'mention', lineNo); continue; }
         if (!t.includes('/')) {
           const b = byBase.get(t);
@@ -259,11 +328,12 @@ export function analyse(root, config, files, history, blobs = new Map()) {
       }
       // Source aliases such as "PRD" pointing at the current specification document.
       for (const a of aliases) if (a.re.test(text)) add(a.file, 'cites', lineNo);
-      // Spec ids.
-      const defines = /^\s*(?:#{1,6}\s+|[-*]\s+|\|\s*)?\**`?((?:[A-Z]{1,3})-\d{3,})`?\**\s*(?:[|:.\-–]|$|\s)/.exec(text);
-      for (const m of text.matchAll(idRe)) recordId(ids, m[0], f, lineNo, defines?.[1] === m[0], false);
-      if (extRe) for (const m of text.matchAll(extRe)) recordId(ids, m[0], f, lineNo, false, true);
+      // What the file says about the platform: features, screens and workflows it names.
+      for (const m of text.matchAll(FEATURE_RE)) found.features.add(m[0]);
+      for (const m of text.matchAll(SCREEN_RE)) found.screens.add(m[0]);
+      if (workflowRe) for (const m of text.matchAll(workflowRe)) found.workflows.add(m[1]);
     });
+    mentions.set(f, found);
   }
 
   // History per file.
@@ -279,12 +349,41 @@ export function analyse(root, config, files, history, blobs = new Map()) {
     }
   }
 
-  return { nodes, edges, ids, packages, broken, fileHistory };
+  return { nodes, edges, packages, broken, fileHistory, mentions, ...relate(inventory, nodes, mentions, config) };
 }
 
-function recordId(ids, id, file, line, defines, external) {
-  if (!ids.has(id)) ids.set(id, { external, occurrences: [] });
-  ids.get(id).occurrences.push({ file, line, defines });
+// Joins the inventory to the files: which files specify each screen and workflow, and which
+// page files build each screen.
+function relate(inventory, nodes, mentions, config) {
+  const { screens, workflows } = inventory;
+  const screenFiles = new Map([...screens.keys()].map((id) => [id, []]));   // id -> [{ file, via }]
+  const screenCode = new Map([...screens.keys()].map((id) => [id, []]));    // id -> [file]
+  const workflowFiles = new Map(workflows.map((w) => [w.id, []]));          // id -> [file]
+  const screenWorkflows = new Map([...screens.keys()].map((id) => [id, []])); // id -> [{ workflow, step }]
+  const missing = [];                                                        // step cites a screen not in the table
+  for (const w of workflows) for (const s of w.steps) for (const id of s.screens) {
+    if (screenWorkflows.has(id)) screenWorkflows.get(id).push({ workflow: w, step: s });
+    else missing.push({ workflow: w.id, step: s.id, screen: id });
+  }
+  for (const [f, m] of mentions) {
+    if (f === config.screensFile) continue;           // the inventory itself names everything
+    for (const [id, s] of screens) {
+      const direct = m.screens.has(id);
+      const via = s.features.filter((x) => m.features.has(x));
+      if (direct || via.length) screenFiles.get(id).push({ file: f, direct, via });
+    }
+    for (const w of workflows) if (m.workflows.has(w.id)) workflowFiles.get(w.id).push(f);
+  }
+  const routes = new Map();
+  for (const s of screens.values()) {
+    const r = (s.route ?? '').replace(/^trust:/, '');
+    if (!routes.has(r)) routes.set(r, []);
+    routes.get(r).push(s.id);
+  }
+  for (const n of nodes.values()) if (n.route != null) for (const id of routes.get(n.route) ?? []) screenCode.get(id).push(n.path);
+  const byStrength = (a, b) => (b.direct - a.direct) || (b.via.length - a.via.length) || a.file.localeCompare(b.file);
+  for (const list of screenFiles.values()) list.sort(byStrength);
+  return { screens, workflows, screenFiles, screenCode, workflowFiles, screenWorkflows, missing };
 }
 
 function resolveRelative(from, target, fileSet) {
@@ -297,20 +396,82 @@ function resolveRelative(from, target, fileSet) {
 // ---------- rendering ----------
 
 export function render(root, config, graph, meta) {
-  const { nodes, edges, ids, packages, broken, fileHistory } = graph;
+  const { nodes, edges, packages, fileHistory, screens, workflows, screenFiles, screenCode, workflowFiles, screenWorkflows } = graph;
   const out = new Map();                                // relative path inside outDir -> content
   const outgoing = groupBy(edges, (e) => e.from);
   const incoming = groupBy(edges, (e) => e.to);
-  const idsByFile = new Map();
-  for (const [id, rec] of ids) for (const o of rec.occurrences) {
-    if (!idsByFile.has(o.file)) idsByFile.set(o.file, new Map());
-    const m = idsByFile.get(o.file);
-    m.set(id, (m.get(id) ?? false) || o.defines);
-  }
   const pkgsByFile = new Map();
   for (const [pkg, fs_] of packages) for (const f of fs_) {
     if (!pkgsByFile.has(f)) pkgsByFile.set(f, []);
     pkgsByFile.get(f).push(pkg);
+  }
+  // The reverse view for file notes: which screens and workflows each file concerns.
+  const fileScreens = new Map();
+  const fileWorkflows = new Map();
+  const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+  for (const [id, list] of screenFiles) for (const x of list) push(fileScreens, x.file, screens.get(id));
+  for (const [id, list] of screenCode) for (const f of list) push(fileScreens, f, screens.get(id));
+  for (const w of workflows) for (const f of workflowFiles.get(w.id)) push(fileWorkflows, f, w);
+  const surfaceTag = (name) => (config.surfaces ?? []).find((s) => s.name === name)?.tag ?? safeName(name).toLowerCase().replace(/ /g, '-');
+
+  // One note per screen.
+  for (const s of screens.values()) {
+    const uses = screenWorkflows.get(s.id);
+    const specs = screenFiles.get(s.id);
+    const code = screenCode.get(s.id);
+    const body = [
+      '---', `screen: "${s.id}"`, `surface: "${s.surface}"`, `route: "${s.route}"`, `milestone: "${s.milestone}"`, `status: "${s.status}"`,
+      `tags: [screen, surface/${surfaceTag(s.surface)}, milestone/${(s.milestone || 'none').toLowerCase()}]`, '---',
+      `# ${s.name}`, '',
+      `A screen of the [[${surfaceNote(s.surface)}|${s.surface}]], route \`${s.route}\`, ${s.milestone}, ${s.status}. Defined in ${fileLink(config.screensFile, 'the screen inventory')}.`, '',
+      `Users: ${s.users.length ? s.users.join(', ') : 'not stated'}.`, '',
+      '## Workflows through this screen', '',
+      ...(uses.length ? uniqLines(uses.map(({ workflow: w, step }) => `- ${workflowLink(w)}, step ${step.id}: ${step.what}`)) : ['- none yet']),
+      '', '## Replaces on the current site', '',
+      ...(s.replaces.length ? s.replaces.map((r) => `- \`${r}\``) : ['- nothing (a new screen)']),
+      '', '## Built in', '',
+      ...(code.length ? code.map((f) => `- ${fileLink(f, f)}`) : ['- no route file yet']),
+      '', '## Specified in', '',
+      `Features: ${s.features.length ? s.features.join(', ') : 'none listed'}.`, '',
+      ...(specs.length ? specs.map((x) => `- ${fileLink(x.file, x.file)}${x.direct ? ' (names this screen)' : ''}${x.via.length ? ` (${x.via.join(', ')})` : ''}`) : ['- no file names this screen or its features']),
+      '',
+    ];
+    out.set(`${screenNote(s)}.md`, body.join('\n'));
+  }
+
+  // One note per workflow.
+  for (const w of workflows) {
+    const stepScreens = uniqLines(w.steps.flatMap((st) => st.screens)).filter((id) => screens.has(id));
+    const mid = (x) => x.replace(/[^A-Za-z0-9]/g, '_');
+    const body = [
+      '---', `workflow: "${w.id}"`, ...Object.entries(w.meta).map(([k, v]) => `${k.replace(/\s+/g, '_')}: "${v.replace(/"/g, "'")}"`),
+      `tags: [workflow, milestone/${(w.meta.milestone || 'none').toLowerCase()}]`, '---',
+      `# ${w.id} ${w.name}`, '',
+      Object.entries(w.meta).map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)}: ${v}.`).join(' '), '',
+      '## Steps', '',
+      ...w.steps.map((st, i) => `${i + 1}. **${st.id}** ${st.what}. Screens: ${st.screens.length ? st.screens.map((id) => (screens.has(id) ? screenLink(screens.get(id)) : `${id} (not in the inventory)`)).join(', ') : 'none'}.`),
+      '', '```mermaid', 'graph LR',
+      ...w.steps.map((st) => `  ${mid(st.id)}["${st.id}"]`),
+      ...w.steps.slice(1).map((st, i) => `  ${mid(w.steps[i].id)} --> ${mid(st.id)}`),
+      ...stepScreens.map((id) => `  ${mid(id)}(["${screens.get(id).name.replace(/"/g, "'")}"])`),
+      ...w.steps.flatMap((st) => st.screens.filter((id) => screens.has(id)).map((id) => `  ${mid(st.id)} -.-> ${mid(id)}`)),
+      '```', '',
+      '## Specified in', '',
+      ...(workflowFiles.get(w.id).length ? workflowFiles.get(w.id).map((f) => `- ${fileLink(f, f)}`) : ['- only the screen inventory']),
+      '',
+    ];
+    out.set(`${workflowNote(w)}.md`, body.join('\n'));
+  }
+
+  // One note per surface.
+  const bySurface = groupBy([...screens.values()], (s) => s.surface);
+  for (const [surface, list] of bySurface) {
+    out.set(`${surfaceNote(surface)}.md`, [
+      '---', `tags: [surface, surface/${surfaceTag(surface)}]`, '---', `# ${surface}`, '', `${list.length} screens.`, '',
+      '| Screen | Route | Milestone | Workflows | Status |', '| --- | --- | --- | --- | --- |',
+      ...list.map((s) => `| ${screenLink(s).replace('|', '\\|')} | \`${s.route}\` | ${s.milestone} | ${uniqLines(screenWorkflows.get(s.id).map((u) => u.workflow.id)).join(', ') || 'none'} | ${s.status} |`),
+      '',
+    ].join('\n'));
   }
 
   // One note per file.
@@ -322,7 +483,7 @@ export function render(root, config, graph, meta) {
       '---',
       `path: "${p}"`,
       `group: "${n.group}"`,
-      `tags: [area/${n.tag}, ext/${n.ext || 'none'}${meta.untracked.has(p) ? ', state/uncommitted' : ''}]`,
+      `tags: [area/${n.tag}, ext/${n.ext || 'none'}]`,
       `bytes: ${n.bytes}`,
       n.lines != null ? `lines: ${n.lines}` : null,
       `commits: ${hist.length}`,
@@ -333,10 +494,16 @@ export function render(root, config, graph, meta) {
     const body = [
       `# ${path.posix.basename(p)}`,
       '',
-      `\`${p}\` in **${n.group}**. [Open the file](${relFromNote(`${config.outDir}/${notePath}`, p)})` +
-        (meta.untracked.has(p) ? '. Not yet committed.' : '.'),
+      `\`${p}\` in **${n.group}**. [Open the file](${relFromNote(`${config.outDir}/${notePath}`, p)}).`,
       '',
     ];
+    const fsc = uniqLines((fileScreens.get(p) ?? []).map(screenLink));
+    const fwf = uniqLines((fileWorkflows.get(p) ?? []).map(workflowLink));
+    if (fsc.length || fwf.length) {
+      body.push('## Screens and workflows', '');
+      if (fwf.length) body.push(`Workflows: ${fwf.join(', ')}`, '');
+      if (fsc.length) body.push(`Screens: ${fsc.join(', ')}`, '');
+    }
     const outs = (outgoing.get(p) ?? []).sort(byTo);
     body.push('## Links to', '');
     if (outs.length) for (const e of outs) body.push(`- ${fileLink(e.to, e.to)} (${e.kind}, line ${e.line})`);
@@ -345,14 +512,6 @@ export function render(root, config, graph, meta) {
     body.push('', '## Linked from', '');
     if (ins.length) for (const e of ins) body.push(`- ${fileLink(e.from, e.from)} (${e.kind}, line ${e.line})`);
     else body.push('- none');
-    const fileIds = idsByFile.get(p);
-    if (fileIds?.size) {
-      const defined = [...fileIds].filter(([, d]) => d).map(([id]) => id).sort(idSort);
-      const mentioned = [...fileIds].filter(([, d]) => !d).map(([id]) => id).sort(idSort);
-      body.push('', '## Spec ids', '');
-      if (defined.length) body.push(`Defines: ${defined.map(idLink).join(', ')}`, '');
-      if (mentioned.length) body.push(`Mentions: ${mentioned.map(idLink).join(', ')}`);
-    }
     const pk = pkgsByFile.get(p);
     if (pk?.length) body.push('', '## Packages imported', '', ...pk.sort().map((x) => `- [[packages/${pkgNote(x)}|${x}]]`));
     body.push('', '## Changes', '');
@@ -363,24 +522,6 @@ export function render(root, config, graph, meta) {
       if (hist.length > config.recentChangesPerFile) body.push(`- and ${hist.length - config.recentChangesPerFile} earlier changes`);
     } else body.push('- no commits yet');
     out.set(notePath, [...fm, ...body, ''].join('\n'));
-  }
-
-  // One note per spec id.
-  for (const [id, rec] of ids) {
-    const defs = rec.occurrences.filter((o) => o.defines);
-    const refs = rec.occurrences.filter((o) => !o.defines);
-    const body = [
-      '---', `id: "${id}"`, `tags: [id/${id.replace(/-?\d+$/, '')}${rec.external ? ', id/external' : ''}]`,
-      `defined_in: ${defs.length}`, `mentioned_in: ${new Set(refs.map((r) => r.file)).size}`, '---',
-      `# ${id}`, '',
-      rec.external ? 'An id from the specification documents (Open Questions).' : 'A record id from the engineering state.',
-      '', '## Defined in', '',
-      ...(defs.length ? uniqLines(defs.map((o) => `- ${fileLink(o.file, o.file)} line ${o.line}`)) : ['- not found as a definition']),
-      '', '## Mentioned in', '',
-      ...(refs.length ? uniqLines(refs.map((o) => `- ${fileLink(o.file, o.file)} line ${o.line}`)) : ['- none']),
-      '',
-    ];
-    out.set(`ids/${id}.md`, body.join('\n'));
   }
 
   // One note per external package.
@@ -406,7 +547,7 @@ export function render(root, config, graph, meta) {
     out.set(`changes/${month}.md`, lines.join('\n'));
   }
 
-  // One index note per group.
+  // One index note per file area.
   const byGroup = groupBy([...nodes.values()], (n) => n.group);
   for (const g of config.groups) {
     const members = (byGroup.get(g.name) ?? []).sort((a, b) => a.path.localeCompare(b.path));
@@ -417,53 +558,68 @@ export function render(root, config, graph, meta) {
     ].join('\n'));
   }
 
-  out.set('Home.md', renderHome(config, graph, meta, outgoing, incoming, byGroup));
-  out.set('Project Map.canvas', renderCanvas(config, graph, byGroup));
+  out.set('Home.md', renderHome(config, graph, meta, outgoing, incoming, byGroup, bySurface));
+  out.set('Project Map.canvas', renderScreenCanvas(config, graph, bySurface));
+  out.set('Files.canvas', renderFileCanvas(config, graph, byGroup));
   out.set('README.md', [
     '# map/ is generated', '',
-    'Everything in this folder is written by `node tools/project-map/build.mjs` and is not committed.',
-    'Do not edit it by hand: the next build replaces it. Start at [[Home]].', '',
+    'Everything in this folder is written by `node tools/project-map/build.mjs` from the committed content, and the git hooks commit it after every commit and merge.',
+    'Do not edit it by hand: the next build replaces it. Start at [[Home]]. Screens and workflows come from the screen inventory named in `tools/project-map/config.json`.', '',
   ].join('\n'));
   return out;
 }
 
-function renderHome(config, graph, meta, outgoing, incoming, byGroup) {
-  const { nodes, edges, ids, packages, broken } = graph;
-  const idCounts = new Map();
-  for (const [id, rec] of ids) {
-    const p = rec.external ? 'external' : id.replace(/-\d+$/, '');
-    idCounts.set(p, (idCounts.get(p) ?? 0) + 1);
-  }
-  const areaEdges = new Map();
-  for (const e of edges) {
-    const a = nodes.get(e.from).group, b = nodes.get(e.to).group;
-    if (a === b) continue;
-    const k = `${a}|${b}`;
-    areaEdges.set(k, (areaEdges.get(k) ?? 0) + 1);
-  }
+function renderHome(config, graph, meta, outgoing, incoming, byGroup, bySurface) {
+  const { nodes, edges, broken, screens, workflows, screenWorkflows, missing } = graph;
   const mermaidId = (g) => g.replace(/[^A-Za-z0-9]/g, '');
   const orphans = [...nodes.keys()].filter((p) => !(outgoing.get(p)?.length) && !(incoming.get(p)?.length));
+  const surfaces = [...bySurface.keys()].sort((a, b) => surfaceOrder(config, a) - surfaceOrder(config, b));
+  const crossing = new Map();                           // workflow id|surface -> screens
+  for (const w of workflows) for (const st of w.steps) for (const id of st.screens) {
+    const s = screens.get(id);
+    if (!s) continue;
+    const k = `${w.id}|${s.surface}`;
+    if (!crossing.has(k)) crossing.set(k, new Set());
+    crossing.get(k).add(id);
+  }
+  const noWorkflow = [...screens.values()].filter((s) => !screenWorkflows.get(s.id).length);
   const lines = [
     '---', 'tags: [home]', '---',
     '# Project map', '',
-    `Built from commit \`${meta.head || 'no commits'}\` (committed content only; map-only commits are not counted). ${nodes.size} files, ${edges.length} connections, ${ids.size} ids, ${packages.size} packages, ${meta.history.length} commits.` +
-      (meta.untracked.size ? ` ${[...meta.untracked].filter((u) => nodes.has(u)).length} files not yet committed.` : ''),
+    `Built from commit \`${meta.head || 'no commits'}\` (committed content only; map-only commits are not counted). ${workflows.length} workflows, ${screens.size} screens on ${bySurface.size} surfaces, ${nodes.size} files, ${edges.length} connections between files, ${meta.history.length} commits.`,
     '',
-    'Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view (filter `path:map`).', '',
-    '## Areas', '',
+    screens.size
+      ? `Screens and workflows come from ${fileLink(config.screensFile, config.screensFile)}. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.`
+      : `No screen inventory yet: the map reads screens and workflows from \`${config.screensFile}\`. Open the [[Files.canvas|file canvas]] meanwhile.`,
+    '',
+    '## Workflows', '',
+    '| Workflow | Milestone | Actor | Steps | Screens | Critical | Status |', '| --- | --- | --- | --- | --- | --- | --- |',
+    ...workflows.map((w) => `| ${workflowLink(w).replace('|', '\\|')} | ${w.meta.milestone ?? ''} | ${w.meta.actor ?? ''} | ${w.steps.length} | ${uniqLines(w.steps.flatMap((s) => s.screens)).length} | ${w.meta.critical ?? ''} | ${w.meta.status ?? ''} |`),
+    ...(workflows.length ? [] : ['| none yet | | | | | | |']),
+    '', '## How the workflows cross the surfaces', '', '```mermaid', 'graph LR',
+    ...workflows.map((w) => `  ${mermaidId(w.id)}["${w.id}"]`),
+    ...surfaces.map((s) => `  ${mermaidId(s)}[("${s} (${bySurface.get(s).length})")]`),
+    ...[...crossing].map(([k, set]) => { const [w, s] = k.split('|'); return `  ${mermaidId(w)} -->|${set.size}| ${mermaidId(s)}`; }),
+    '```', '',
+    '## Screens by surface', '',
+    ...surfaces.flatMap((s) => [
+      `### [[${surfaceNote(s)}|${s}]] (${bySurface.get(s).length})`, '',
+      ...['M1', 'M2', 'M3', 'M4'].map((m) => {
+        const list = bySurface.get(s).filter((x) => x.milestone === m);
+        return list.length ? `- ${m}: ${list.map(screenLink).join(', ')}` : null;
+      }).filter(Boolean), '',
+    ]),
+    ...(screens.size ? [] : ['- none yet', '']),
+    '## Gaps in the inventory', '',
+    ...(noWorkflow.length ? [`Screens no workflow passes through: ${noWorkflow.map(screenLink).join(', ')}.`, ''] : ['Every screen is on at least one workflow.', '']),
+    ...(missing.length ? ['Workflow steps that name a screen the inventory does not define:', '', ...missing.map((m) => `- ${m.step}: ${m.screen}`), ''] : []),
+    '## Files', '',
     '| Area | Files | Connections out |', '| --- | --- | --- |',
     ...config.groups.filter((g) => byGroup.get(g.name)?.length).map((g) => {
       const members = byGroup.get(g.name);
       const outCount = members.reduce((s, n) => s + (outgoing.get(n.path)?.length ?? 0), 0);
       return `| [[areas/${g.name}\\|${g.name}]] | ${members.length} | ${outCount} |`;
     }),
-    '', '## How the areas connect', '', '```mermaid', 'graph LR',
-    ...config.groups.filter((g) => byGroup.get(g.name)?.length).map((g) => `  ${mermaidId(g.name)}["${g.name} (${byGroup.get(g.name).length})"]`),
-    ...[...areaEdges].sort().map(([k, n]) => { const [a, b] = k.split('|'); return `  ${mermaidId(a)} -->|${n}| ${mermaidId(b)}`; }),
-    '```', '',
-    '## Spec ids', '',
-    ...([...idCounts].sort().map(([p, n]) => `- ${p}: ${n}`)),
-    ...(idCounts.size ? [] : ['- none yet']),
     '', '## Recent changes', '',
     ...[...meta.history].reverse().slice(0, 20).map((c) => `- ${c.date.slice(0, 10)} [[changes/${c.date.slice(0, 7)}|${c.short}]] ${c.subject} (${c.files.length} files)`),
     ...(meta.history.length ? [] : ['- no commits yet']),
@@ -476,7 +632,55 @@ function renderHome(config, graph, meta, outgoing, incoming, byGroup) {
   return lines.join('\n');
 }
 
-function renderCanvas(config, graph, byGroup) {
+function surfaceOrder(config, name) {
+  const i = (config.surfaces ?? []).findIndex((s) => s.name === name);
+  return i < 0 ? 99 : i;
+}
+
+// Workflows on the left; one group per surface to the right, holding its screens; an arrow from
+// each workflow to every screen its steps pass through.
+function renderScreenCanvas(config, graph, bySurface) {
+  const { workflows, screens } = graph;
+  const outDir = config.outDir;
+  const W = 280, H = 60, GAP = 20, PAD = 40, COLS = 2;
+  const nodes = [], edges = [], ids = new Map();
+  const wfH = workflows.length * (H + GAP) - GAP + 2 * PAD + 20;
+  if (workflows.length) {
+    nodes.push({ id: 'group-workflows', type: 'group', label: `Workflows (${workflows.length})`, x: 0, y: 0, width: W + 2 * PAD, height: wfH, color: '#0f766e' });
+    workflows.forEach((w, i) => {
+      const id = `w${i}`;
+      ids.set(w.id, id);
+      nodes.push({ id, type: 'file', file: `${outDir}/${workflowNote(w)}.md`, x: PAD, y: PAD + 20 + i * (H + GAP), width: W, height: H, color: '#0f766e' });
+    });
+  }
+  let x = W + 2 * PAD + 240;
+  const surfaces = [...bySurface.keys()].sort((a, b) => surfaceOrder(config, a) - surfaceOrder(config, b));
+  for (const s of surfaces) {
+    const list = bySurface.get(s);
+    const color = (config.surfaces ?? []).find((c) => c.name === s)?.color ?? '#6b7280';
+    const cols = Math.min(COLS, list.length);
+    const rows = Math.ceil(list.length / cols);
+    const gw = cols * W + (cols - 1) * GAP + 2 * PAD;
+    const gh = rows * H + (rows - 1) * GAP + 2 * PAD + 20;
+    nodes.push({ id: `group-${safeName(s).replace(/ /g, '-')}`, type: 'group', label: `${s} (${list.length})`, x, y: 0, width: gw, height: gh, color });
+    list.forEach((sc, i) => {
+      const id = `s${nodes.length}`;
+      ids.set(sc.id, id);
+      nodes.push({ id, type: 'file', file: `${outDir}/${screenNote(sc)}.md`, x: x + PAD + (i % cols) * (W + GAP), y: PAD + 20 + Math.floor(i / cols) * (H + GAP), width: W, height: H, color });
+    });
+    x += gw + 120;
+  }
+  for (const w of workflows) {
+    for (const sid of uniqLines(w.steps.flatMap((st) => st.screens))) {
+      if (!screens.has(sid)) continue;
+      edges.push({ id: `e-${w.id}-${sid}`, fromNode: ids.get(w.id), fromSide: 'right', toNode: ids.get(sid), toSide: 'left' });
+    }
+  }
+  return JSON.stringify({ nodes, edges }, null, 1);
+}
+
+// The repository's files grouped by area, with their explicit links and imports.
+function renderFileCanvas(config, graph, byGroup) {
   const { edges } = graph;
   const W = 300, H = 60, GAP = 20, COLS = 3, PAD = 40;
   const nodes = [], canvasEdges = [], nodeIds = new Map();
@@ -513,7 +717,6 @@ function groupBy(list, key) {
 }
 function byTo(a, b) { return a.to.localeCompare(b.to) || a.kind.localeCompare(b.kind); }
 function byFrom(a, b) { return a.from.localeCompare(b.from) || a.kind.localeCompare(b.kind); }
-function idSort(a, b) { return a.localeCompare(b, 'en', { numeric: true }); }
 function uniqLines(ls) { return [...new Set(ls)]; }
 function pkgNote(pkg) { return pkg.replace('/', '__'); }
 
@@ -536,6 +739,22 @@ export function writeOutput(root, config, files) {
   }
 }
 
+// The default graph view: screens, workflows and surfaces, coloured by surface.
+export function defaultGraphSettings(config) {
+  const hex = (c) => parseInt(c.replace('#', ''), 16);
+  const o = config.outDir;
+  return {
+    search: `path:${o}/screens OR path:${o}/workflows OR path:${o}/surfaces`,
+    showTags: false, showAttachments: false, hideUnresolved: true, showOrphans: true,
+    colorGroups: [
+      { query: `path:${o}/workflows`, color: { a: 1, rgb: hex('#0f766e') } },
+      ...(config.surfaces ?? []).map((s) => ({ query: `tag:#surface/${s.tag}`, color: { a: 1, rgb: hex(s.color) } })),
+      ...config.groups.map((g) => ({ query: `tag:#area/${g.tag}`, color: { a: 1, rgb: hex(g.color) } })),
+      { query: `path:${o}/changes`, color: { a: 1, rgb: hex('#94a3b8') } },
+    ],
+  };
+}
+
 // Obsidian settings are bootstrapped once and never overwritten, because Obsidian rewrites them itself.
 export function bootstrapObsidian(root, config) {
   const dir = path.join(root, '.obsidian');
@@ -545,18 +764,7 @@ export function bootstrapObsidian(root, config) {
     fs.writeFileSync(app, JSON.stringify({ userIgnoreFilters: ['node_modules/', 'engineering/work/', '.next/', 'dist/', 'coverage/'], showUnsupportedFiles: true }, null, 2));
   }
   const graphFile = path.join(dir, 'graph.json');
-  if (!fs.existsSync(graphFile)) {
-    const hex = (c) => parseInt(c.replace('#', ''), 16);
-    fs.writeFileSync(graphFile, JSON.stringify({
-      search: `path:${config.outDir}/`,
-      showTags: false, showAttachments: false, hideUnresolved: true, showOrphans: true,
-      colorGroups: [
-        ...config.groups.map((g) => ({ query: `tag:#area/${g.tag}`, color: { a: 1, rgb: hex(g.color) } })),
-        { query: `path:${config.outDir}/ids`, color: { a: 1, rgb: hex('#f59e0b') } },
-        { query: `path:${config.outDir}/changes`, color: { a: 1, rgb: hex('#94a3b8') } },
-      ],
-    }, null, 2));
-  }
+  if (!fs.existsSync(graphFile)) fs.writeFileSync(graphFile, JSON.stringify(defaultGraphSettings(config), null, 2));
 }
 
 // ---------- main ----------
@@ -586,11 +794,13 @@ if (isMain) {
     const { graph, meta, out, config } = build(root, { dryRun: args.includes('--json') });
     if (args.includes('--json')) {
       process.stdout.write(JSON.stringify({
-        files: [...graph.nodes.values()].map(({ path: p, group, bytes, lines }) => ({ path: p, group, bytes, lines })),
-        edges: graph.edges, ids: Object.fromEntries(graph.ids), broken: graph.broken,
+        screens: [...graph.screens.values()],
+        workflows: graph.workflows,
+        files: [...graph.nodes.values()].map(({ path: p, group, bytes, lines, route }) => ({ path: p, group, bytes, lines, route })),
+        edges: graph.edges, broken: graph.broken,
       }, null, 2));
     } else {
-      const summary = `project-map: ${graph.nodes.size} files, ${graph.edges.length} connections, ${graph.ids.size} ids, ${meta.history.length} commits, ${graph.broken.length} broken references -> ${config.outDir}/ (${out.size} notes)`;
+      const summary = `project-map: ${graph.workflows.length} workflows, ${graph.screens.size} screens, ${graph.nodes.size} files, ${graph.edges.length} connections, ${meta.history.length} commits, ${graph.broken.length} broken references -> ${config.outDir}/ (${out.size} notes)`;
       console.log(summary);
       if (!args.includes('--quiet') && meta.generatedHarness) console.log(`  excluded ${meta.generatedHarness} generated harness files listed in ${config.excludeGeneratedHarness}`);
     }

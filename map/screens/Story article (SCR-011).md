@@ -1,0 +1,65 @@
+---
+screen: "SCR-011"
+surface: "Public site"
+route: "/en/news-and-stories/stories/[slug]"
+milestone: "M1"
+status: "DECIDED"
+tags: [screen, surface/public-site, milestone/m1]
+---
+# Story article
+
+A screen of the [[surfaces/Public site|Public site]], route `/en/news-and-stories/stories/[slug]`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Public visitor, Prospective parent.
+
+## Workflows through this screen
+
+- [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], step J1.1: Arrives from search or a link, including an old WordPress address that redirects
+- [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], step J1.2: Reads programmes and stories
+
+## Replaces on the current site
+
+- `/your-world-2019-2020-waters-of-the-world-global-winners/`
+- `/strategies-used-in-inclusive-learning/`
+- `/developmentally-appropriate-practices/`
+- `/islamic-pedagogy-in-practice/`
+- `/e-learning/`
+- `/igcse-2020-achievement/`
+- `/senior-graduation-ceremony-2021/`
+- `/celebrating-excellence-iman-academys-pearson-ial-june-2024-results/`
+- `/launching-iman-academys-scrabble-scroll/`
+- `/imanian-preschool-graduation-day-celebrating-milestones-and-memories/`
+- `/celebrating-excellence-iman-academys-pearson-ial-june-2024-results-2/`
+- `/celebrating-excellence-iman-academys-pearson-ial-june-2024-results-3/`
+- `/preschool-steam-sports-camp-2025/`
+- `/14-year-old-imanian-enters-a-motorsport-2025-2/`
+- `/queens-of-character-performance-day-2025-2-2/`
+- `/imanian-goodsports-day-2025-2-2-2/`
+- `/iman-almuni-fraternity-hosts-first-alumni-social/`
+- `/imanian-bucket-percussion-2025/`
+- `/iman-academy-to-host-5d-training-in-srilanka-2025-2/`
+- `/my-journey-of-discipline-and-mercy/`
+- `/leading-with-purposemy-leaderrise-2025-experience/`
+- `/my-book-my-story-the-imanian-young-authour-challenge-a-team-effort-in-nurturing-young-authours/`
+- `/locally-global/`
+- `/the-imanian-leaders-league-2026/`
+- `/imanian-young-authour-challenge/`
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-012, F-019, F-030.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-012, F-019, F-030)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-012, F-019, F-030)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-012, F-019, F-030)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-012, F-019, F-030)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-012, F-019, F-030)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-019, F-030)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-019)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-019)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-019)

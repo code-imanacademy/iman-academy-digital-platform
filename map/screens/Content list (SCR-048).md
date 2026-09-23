@@ -1,0 +1,55 @@
+---
+screen: "SCR-048"
+surface: "Staff CMS"
+route: "/admin/collections/[collection]"
+milestone: "M1"
+status: "proposed"
+tags: [screen, surface/staff-cms, milestone/m1]
+---
+# Content list
+
+A screen of the [[surfaces/Staff CMS|Staff CMS]], route `/admin/collections/[collection]`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Content contributor, Content reviewer, Content publisher, Trust content editor.
+
+## Workflows through this screen
+
+- [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], step J2.2: Drafts content from blocks and media, then submits it for review
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.2: Content is imported and counts are reconciled
+- [[workflows/Trust staff publish Trust content and campaigns (J-TRUST)|J-TRUST Trust staff publish Trust content and campaigns]], step J-TRUST.2: Drafts a Trust page or a Trust fund or campaign
+
+## Replaces on the current site
+
+- nothing (a new screen)
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-011, F-012, F-015, F-016, F-018, F-037)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-018, F-037)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010, F-017, F-037)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-013, F-016, F-018)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-016, F-037)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010, F-037)
+- [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-015, F-016)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010, F-016)
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (F-018)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-016)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (F-037)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-015)
+- [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-037)
+- [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-016)
+- [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-037)
+- [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-037)
+- [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-016)
+- [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-016)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)

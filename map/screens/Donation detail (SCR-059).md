@@ -1,0 +1,46 @@
+---
+screen: "SCR-059"
+surface: "Staff CMS"
+route: "/admin/collections/donations/[id]"
+milestone: "M2"
+status: "proposed"
+tags: [screen, surface/staff-cms, milestone/m2]
+---
+# Donation detail
+
+A screen of the [[surfaces/Staff CMS|Staff CMS]], route `/admin/collections/donations/[id]`, M2, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Fundraising staff, Finance staff.
+
+## Workflows through this screen
+
+- [[workflows/Donor gives to a fund or campaign (J-DON)|J-DON Donor gives to a fund or campaign]], step J-DON.5: Receives the acknowledgement and receipt after confirmed payment
+- [[workflows/Trust staff publish Trust content and campaigns (J-TRUST)|J-TRUST Trust staff publish Trust content and campaigns]], step J-TRUST.6: The receipt is issued from the Trust's legal entity and template
+- [[workflows/Finance staff reconcile donations and payments (J-RECON)|J-RECON Finance staff reconcile donations and payments]], step J-RECON.2: Investigates a pending, failed, mismatched or rejected-webhook item, which is resolved only by gateway verification
+- [[workflows/Finance staff reconcile donations and payments (J-RECON)|J-RECON Finance staff reconcile donations and payments]], step J-RECON.3: Verifies bank-transfer evidence, if the owner keeps bank transfers
+- [[workflows/Finance staff reconcile donations and payments (J-RECON)|J-RECON Finance staff reconcile donations and payments]], step J-RECON.4: Reissues a receipt where needed, with history kept
+
+## Replaces on the current site
+
+- nothing (a new screen)
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-041, F-042, F-049.
+
+- [[files/engineering/features.md.md|engineering/features.md]] (F-041, F-042, F-049)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-041, F-042, F-049)
+- [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-041, F-042, F-049)
+- [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-041, F-042, F-049)
+- [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-041, F-042, F-049)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-041, F-042, F-049)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-041, F-042)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-041, F-042)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-042)
+- [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-049)
+- [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-041)
+- [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-042)
