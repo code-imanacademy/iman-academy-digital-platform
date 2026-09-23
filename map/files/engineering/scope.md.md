@@ -2,11 +2,11 @@
 path: "engineering/scope.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 24741
+bytes: 24849
 lines: 247
-commits: 2
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-09-23 faf9643"
 ---
 # scope.md
 
@@ -23,18 +23,24 @@ last_commit: "2026-09-23 7fbd018"
 
 ## Linked from
 
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 7)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 7)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 10)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 115)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 12)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 12)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (mention, line 41)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 7)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 16)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 7)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (mention, line 157)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (mention, line 12)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (mention, line 12)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (mention, line 34)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 20)
+- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 7)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 7)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 52)
 
 ## Spec ids
@@ -45,5 +51,6 @@ Mentions: [[ids/A-004|A-004]], [[ids/A-005|A-005]], [[ids/A-009|A-009]], [[ids/A
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+32 -24)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+238 -0)

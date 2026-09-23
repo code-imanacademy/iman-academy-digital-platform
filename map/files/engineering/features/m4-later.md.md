@@ -2,11 +2,11 @@
 path: "engineering/features/m4-later.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 5140
+bytes: 5248
 lines: 71
-commits: 2
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-09-23 faf9643"
 ---
 # m4-later.md
 
@@ -29,5 +29,6 @@ Mentions: [[ids/ADM9|ADM9]], [[ids/D-006|D-006]], [[ids/F-021|F-021]], [[ids/F-0
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+5 -5)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+70 -0)

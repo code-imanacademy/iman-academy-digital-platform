@@ -18,6 +18,7 @@ last_commit: "2026-09-23 9e5d77f"
 
 ## Linked from
 
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 332)
 - [[files/engineering/migration/ATTRIBUTION.md.md|engineering/migration/ATTRIBUTION.md]] (mention, line 11)
 
 ## Changes

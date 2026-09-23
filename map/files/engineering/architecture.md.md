@@ -2,11 +2,11 @@
 path: "engineering/architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 30470
+bytes: 30578
 lines: 309
-commits: 2
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-09-23 faf9643"
 ---
 # architecture.md
 
@@ -21,10 +21,19 @@ last_commit: "2026-09-23 7fbd018"
 
 ## Linked from
 
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 7)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 10)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 7)
+- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 7)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 7)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 7)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 7)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 7)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 20)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 100)
+- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 7)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 7)
 
 ## Spec ids
 
@@ -34,5 +43,6 @@ Mentions: [[ids/A-004|A-004]], [[ids/A-005|A-005]], [[ids/A-006|A-006]], [[ids/A
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+27 -13)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+294 -0)

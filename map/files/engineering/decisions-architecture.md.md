@@ -2,11 +2,11 @@
 path: "engineering/decisions-architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 23670
+bytes: 23778
 lines: 199
-commits: 2
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-09-23 faf9643"
 ---
 # decisions-architecture.md
 
@@ -20,8 +20,17 @@ last_commit: "2026-09-23 7fbd018"
 
 ## Linked from
 
+- [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 7)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 12)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 7)
+- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 7)
+- [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 7)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 7)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 7)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 7)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 25)
+- [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 7)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 7)
 
 ## Spec ids
 
@@ -31,5 +40,6 @@ Mentions: [[ids/A-040|A-040]], [[ids/A-041|A-041]], [[ids/A-042|A-042]], [[ids/A
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+62 -1)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+137 -0)

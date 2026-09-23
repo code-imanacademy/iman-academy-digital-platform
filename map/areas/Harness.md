@@ -9,6 +9,6 @@ tags: [area/harness, area-index]
 - [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (1 out, 10 in)
 - [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (4 out, 0 in)
 - [[files/.claude/rules/untrusted-content.md.md|.claude/rules/untrusted-content.md]] (1 out, 2 in)
-- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (2 out, 6 in)
-- [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (4 out, 2 in)
+- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (2 out, 7 in)
+- [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (4 out, 4 in)
 - [[files/CLAUDE.md.md|CLAUDE.md]] (8 out, 5 in)

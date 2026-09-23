@@ -19,6 +19,7 @@ last_commit: "2026-09-23 851b917"
 ## Linked from
 
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 24)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 7)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 24)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 15)
 

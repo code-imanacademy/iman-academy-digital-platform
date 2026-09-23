@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `851b917` (committed content only; map-only commits are not counted). 80 files, 210 connections, 825 ids, 0 packages, 5 commits.
+Built from commit `faf9643` (committed content only; map-only commits are not counted). 89 files, 279 connections, 938 ids, 0 packages, 6 commits.
 
 Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view (filter `path:map`).
 
@@ -15,7 +15,7 @@ Open the [[Project Map.canvas|mind map canvas]], or use the Obsidian graph view 
 | [[areas/Tests\|Tests]] | 1 | 0 |
 | [[areas/UX\|UX]] | 26 | 58 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 25 | 114 |
+| [[areas/Engineering records\|Engineering records]] | 34 | 183 |
 | [[areas/Tools\|Tools]] | 8 | 13 |
 | [[areas/Harness\|Harness]] | 7 | 20 |
 | [[areas/Other\|Other]] | 2 | 1 |
@@ -28,16 +28,16 @@ graph LR
   Tests["Tests (1)"]
   UX["UX (26)"]
   Migration["Migration (5)"]
-  Engineeringrecords["Engineering records (25)"]
+  Engineeringrecords["Engineering records (34)"]
   Tools["Tools (8)"]
   Harness["Harness (7)"]
   Other["Other (2)"]
-  Engineeringrecords -->|14| Harness
-  Engineeringrecords -->|5| Migration
-  Engineeringrecords -->|54| Specification
-  Engineeringrecords -->|1| Tests
-  Engineeringrecords -->|4| Tools
-  Engineeringrecords -->|2| UX
+  Engineeringrecords -->|17| Harness
+  Engineeringrecords -->|9| Migration
+  Engineeringrecords -->|57| Specification
+  Engineeringrecords -->|2| Tests
+  Engineeringrecords -->|5| Tools
+  Engineeringrecords -->|3| UX
   Harness -->|8| Specification
   Harness -->|5| Tools
   Other -->|1| Tools
@@ -55,16 +55,21 @@ graph LR
 - AC: 190
 - C: 5
 - D: 42
+- DP: 71
 - F: 87
+- FL: 4
 - GP: 3
+- MG: 18
 - R: 285
 - RF: 24
+- TS: 20
 - U: 100
 - WF: 1
 - external: 45
 
 ## Recent changes
 
+- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (17 files)
 - 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (932 files)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (25 files)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (62 files)
