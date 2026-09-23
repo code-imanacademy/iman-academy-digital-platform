@@ -21,7 +21,7 @@ This one command turns on every hook in `.githooks/`: the map hooks (D-042) and 
 
 | Stage | What it checks | Fails when |
 | --- | --- | --- |
-| map-tests | `node --test` over `tools/project-map/build.test.mjs` (7), `tools/project-map/hooks.test.mjs` (6: the D-042 hooks H1 to H5 and the freshness check) and `tools/ci/local-ci.test.mjs` (3) | any of the 16 tests fails |
+| map-tests | `node --test` over `tools/project-map/build.test.mjs` (8), `tools/project-map/hooks.test.mjs` (6: the D-042 hooks H1 to H5 and the freshness check) and `tools/ci/local-ci.test.mjs` (3) | any of the 17 tests fails |
 | map-fresh | the map rebuilt from the commit being pushed equals the committed `map/` | a commit was made with the hooks off (fix: `sh .githooks/update-map`), or the push also sends a branch that is not checked out (fix: check out each branch and push it from there, as sync-dev does) |
 | secrets | the added lines of every commit being pushed, `map/` excluded. Uses gitleaks when it is installed, otherwise built-in patterns: private keys, cloud and GitHub tokens, connection strings with a password, and secret-named keys assigned a value, quoted or unquoted (`.env`, shell and YAML lines; an unquoted value counts when it mixes letters and digits and is not a placeholder). The built-in set recognises fewer shapes than gitleaks, so installing gitleaks (DPX-8) is recommended | a possible secret is found. Only the file and the kind are printed, never the value |
 | application | `pnpm run ci:local` (lint, type check and tests against the local database) | the script fails, or `package.json` exists without a `ci:local` script. It is skipped until the application exists (Milestone 0) |

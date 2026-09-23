@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T10:06Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T10:06Z | Version: 2 (2026-09-23T16:04Z: the map canvases are not committed, so the freshness check skips them)
 // Local CI (decision D-043). Until a GitHub Organization plan and a central VPS exist, the checks a
 // CI would run are run on each developer's PC before every push. The pre-push hook runs this script
 // and git refuses the push when it fails. Zero dependencies: Node 24 (DP-052) and git; pnpm once the application exists (DP-031).
@@ -68,9 +68,10 @@ async function stageMapFresh(root, ctx) {
   }
   const { build } = await import(new URL('../project-map/build.mjs', import.meta.url).href);
   const { out, config } = build(root, { dryRun: true });
-  const committed = new Set(git(root, ['ls-tree', '-r', '--name-only', 'HEAD', '--', config.outDir]).split('\n').filter(Boolean));
+  const committed = new Set(git(root, ['ls-tree', '-r', '--name-only', 'HEAD', '--', config.outDir]).split('\n').filter((p) => p && !p.endsWith('.canvas')));
   const stale = [];
   for (const [rel, content] of out) {
+    if (rel.endsWith('.canvas')) continue;                 // generated locally, not committed (.gitignore)
     const p = `${config.outDir}/${rel}`;
     if (!committed.has(p)) { stale.push(`missing ${p}`); continue; }
     committed.delete(p);

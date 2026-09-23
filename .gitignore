@@ -13,10 +13,16 @@ dist/
 coverage/
 *.log
 
-# The project map (map/) and the Obsidian settings (.obsidian/) are committed. Only per-person Obsidian state is ignored.
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/cache
+# The project map (map/) is committed, and so are the two shared Obsidian settings (D-042):
+# app.json (what the vault shows) and graph.json (the graph view). Everything else Obsidian writes
+# to .obsidian/ is per-person state (open tabs, theme, plugins) and is ignored, so opening the vault
+# never leaves the working tree dirty and never blocks sync-dev.
+.obsidian/*
+!.obsidian/app.json
+!.obsidian/graph.json
+# The map canvases are generated in every clone but not committed: Obsidian re-saves a canvas in
+# its own node order whenever it opens one, which would leave the tree dirty.
+map/*.canvas
 
 # Engineering working files: run ledger, crawl scratch, large evidence (state-model section 22).
 engineering/work/

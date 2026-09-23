@@ -1,10 +1,54 @@
 {
-  "search": "path:map/",
+  "collapse-filter": true,
+  "search": "path:map/screens OR path:map/workflows OR path:map/surfaces",
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": true,
   "showOrphans": true,
+  "collapse-color-groups": true,
   "colorGroups": [
+    {
+      "query": "path:map/workflows",
+      "color": {
+        "a": 1,
+        "rgb": 1013358
+      }
+    },
+    {
+      "query": "tag:#surface/public-site",
+      "color": {
+        "a": 1,
+        "rgb": 1483594
+      }
+    },
+    {
+      "query": "tag:#surface/trust-site",
+      "color": {
+        "a": 1,
+        "rgb": 561586
+      }
+    },
+    {
+      "query": "tag:#surface/family-portal",
+      "color": {
+        "a": 1,
+        "rgb": 14362487
+      }
+    },
+    {
+      "query": "tag:#surface/staff-cms",
+      "color": {
+        "a": 1,
+        "rgb": 2450411
+      }
+    },
+    {
+      "query": "tag:#surface/administration",
+      "color": {
+        "a": 1,
+        "rgb": 11817737
+      }
+    },
     {
       "query": "tag:#area/specification",
       "color": {
@@ -76,18 +120,23 @@
       }
     },
     {
-      "query": "path:map/ids",
-      "color": {
-        "a": 1,
-        "rgb": 16096779
-      }
-    },
-    {
       "query": "path:map/changes",
       "color": {
         "a": 1,
         "rgb": 9741240
       }
     }
-  ]
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.0078125,
+  "close": true
 }
