@@ -18,7 +18,7 @@ last_commit: "2026-09-24 a148fab"
 
 ## Linked from
 
-- none
+- [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 9)
 
 ## Packages imported
 

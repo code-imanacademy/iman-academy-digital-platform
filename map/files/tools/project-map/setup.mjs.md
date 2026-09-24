@@ -27,7 +27,7 @@ last_commit: "2026-09-23 bfa44f1"
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 95)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 229)
 - [[files/README.md.md|README.md]] (mention, line 19)
-- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 85)
+- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 112)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 15)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 4)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 14)

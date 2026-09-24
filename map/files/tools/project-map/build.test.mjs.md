@@ -22,7 +22,7 @@ last_commit: "2026-09-23 bfa44f1"
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 37)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 24)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
-- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 59)
+- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 86)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 24)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 56)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 17)

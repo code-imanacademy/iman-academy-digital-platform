@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `5a9c93e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 591 connections between files, 26 commits.
+Built from commit `1487b4e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 186 files, 597 connections between files, 27 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,15 +141,16 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 14 | 29 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 36 | 299 |
+| [[areas/Engineering records\|Engineering records]] | 36 | 300 |
 | [[areas/Application\|Application]] | 65 | 102 |
-| [[areas/Tools\|Tools]] | 11 | 32 |
+| [[areas/Tools\|Tools]] | 12 | 37 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 1 | 1 |
 | [[areas/Other\|Other]] | 13 | 33 |
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|1487b4e]] fix(ci): the secret scan skips code and templates, and honours a reviewed allow-list (D-061) (5 files)
 - 2026-09-24 [[changes/2026-09|5a9c93e]] chore: track the project map's note on .env.example (1 files)
 - 2026-09-24 [[changes/2026-09|7271043]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
 - 2026-09-24 [[changes/2026-09|c163ea7]] docs: record D-062, Azim's PC reads the development database without sign-in data (2 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (13 files)
 - 2026-09-23 [[changes/2026-09|ecca010]] docs: link each git hook from the READMEs so the map connects them (2 files)
 - 2026-09-23 [[changes/2026-09|43d1771]] chore: mark the git hooks executable so macOS and Linux clones run them (5 files)
-- 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (22 files)
 
 ## Unlinked files
 
