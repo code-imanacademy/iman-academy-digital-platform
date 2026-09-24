@@ -1,6 +1,6 @@
 # Project map
 
-Author: M Azim Abdul Majeed. Assisted-by: Claude Code. Created: 2026-09-23T07:16Z. Version: 4 (2026-09-23T16:00Z: organised by screens and workflows; the spec-id notes are dropped).
+Author: M Azim Abdul Majeed. Assisted-by: Claude Code. Created: 2026-09-23T07:16Z. Version: 5 (2026-09-23: graph.json is ignored, D-052).
 
 The project map is an Obsidian-style map of the platform, organised by its screens and workflows. Each workflow shows its steps and the screens they pass through. Each screen shows its surface, route and milestone, the workflows that use it, the current-site pages it replaces, the files that specify it and, once the application exists, the route file that builds it. Underneath, every file keeps a note with its connections and its git history. The map is a core requirement of the project (owner, 23 September 2026), kept from day one.
 
@@ -76,4 +76,4 @@ One connection is kept per pair of files, the strongest kind found. The file can
 
 ## Safety
 
-The build deletes and rewrites `map/` only when the folder carries its marker file `map/.generated-by-project-map`. It refuses to touch a `map/` folder it did not write. The two canvases in `map/` are generated in every clone (by the hooks and by `setup.mjs`) but not committed, because Obsidian re-saves a canvas in its own node order whenever it opens one, which would leave the tree dirty. It creates `.obsidian/app.json` and `.obsidian/graph.json` only when they do not exist, and never overwrites them. Both are committed; a change to them made in Obsidian is committed like any other change. Every other file Obsidian writes to `.obsidian/` is per-person state and is ignored.
+The build deletes and rewrites `map/` only when the folder carries its marker file `map/.generated-by-project-map`. It refuses to touch a `map/` folder it did not write. The two canvases in `map/` are generated in every clone (by the hooks and by `setup.mjs`) but not committed, because Obsidian re-saves a canvas in its own node order whenever it opens one, which would leave the tree dirty. It creates `.obsidian/app.json` and `.obsidian/graph.json` only when they do not exist, and never overwrites them. `app.json` is committed, and a change to it made in Obsidian is committed like any other change. `graph.json` is ignored (D-052), because Obsidian rewrites its zoom and panel state whenever the graph is used; each clone gets the default graph view from the build, and a change to the default is made in `defaultGraphSettings` in `build.mjs`. Every other file Obsidian writes to `.obsidian/` is per-person state and is ignored.

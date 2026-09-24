@@ -2,11 +2,11 @@
 path: "tools/project-map/README.md"
 group: "Tools"
 tags: [area/tools, ext/md]
-bytes: 7682
+bytes: 7890
 lines: 80
-commits: 4
+commits: 5
 first_commit: 2026-09-23
-last_commit: "2026-09-23 bfa44f1"
+last_commit: "2026-09-23 7d77e2e"
 ---
 # README.md
 
@@ -38,6 +38,7 @@ Workflows: [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospec
 
 ## Changes
 
+- 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (+2 -2)
 - 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (+28 -14)
 - 2026-09-23 [[changes/2026-09|ecca010]] docs: link each git hook from the READMEs so the map connects them (+2 -2)
 - 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (+12 -10)
