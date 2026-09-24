@@ -38,7 +38,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 157)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 247)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 242)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 337)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 8)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)

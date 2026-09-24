@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `c163ea7` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 589 connections between files, 21 commits.
+Built from commit `7271043` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 591 connections between files, 25 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 14 | 29 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 36 | 297 |
+| [[areas/Engineering records\|Engineering records]] | 36 | 299 |
 | [[areas/Application\|Application]] | 65 | 102 |
 | [[areas/Tools\|Tools]] | 11 | 32 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,9 +150,13 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|7271043]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
 - 2026-09-24 [[changes/2026-09|c163ea7]] docs: record D-062, Azim's PC reads the development database without sign-in data (2 files)
 - 2026-09-24 [[changes/2026-09|e9602cb]] docs: point README at the public page route (1 files)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (41 files)
+- 2026-09-24 [[changes/2026-09|8fce869]] Merge remote-tracking branch 'origin/dev-azim' into dev-azim (0 files)
+- 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (2 files)
+- 2026-09-24 [[changes/2026-09|23cf3e4]] chore(harness): refresh the workspace skill copies (18 files)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (30 files)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (45 files)
 - 2026-09-24 [[changes/2026-09|c5f1f08]] docs: percent-encode the Next.js route links in README.md for the project map (1 files)
@@ -166,10 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-23 [[changes/2026-09|43d1771]] chore: mark the git hooks executable so macOS and Linux clones run them (5 files)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (22 files)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (17 files)
-- 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (932 files)
-- 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (25 files)
-- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (62 files)
-- 2026-09-23 [[changes/2026-09|9699ebb]] feat: add the sync-dev skill for the dev-ahmed and dev-azim branches (2 files)
 
 ## Unlinked files
 
