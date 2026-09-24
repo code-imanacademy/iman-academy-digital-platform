@@ -29,11 +29,11 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 33)
 - [[files/README.md.md|README.md]] (link, line 33)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (import, line 6)
-- [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 9)
+- [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 13)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (import, line 4)
 - [[files/src/modules/identity/client.ts.md|src/modules/identity/client.ts]] (mention, line 2)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 9)
-- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 8)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 9)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (import, line 10)
 
 ## Packages imported

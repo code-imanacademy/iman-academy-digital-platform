@@ -1,0 +1,36 @@
+---
+path: "src/collections/Roles.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 3774
+lines: 112
+commits: 1
+first_commit: 2026-09-24
+last_commit: "2026-09-24 fda6846"
+---
+# Roles.ts
+
+`src/collections/Roles.ts` in **Application**. [Open the file](../../../../src/collections/Roles.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]]
+
+## Links to
+
+- [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 8)
+- [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (import, line 9)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 10)
+
+## Linked from
+
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 11)
+
+## Packages imported
+
+- [[packages/payload|payload]]
+
+## Changes
+
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+111 -0)

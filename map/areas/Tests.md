@@ -3,10 +3,12 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-9 files.
+11 files.
 
+- [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (1 out, 1 in)
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]] (0 out, 0 in)
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (1 out, 0 in)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (5 out, 2 in)
 - [[files/tests/int/global-setup.ts.md|tests/int/global-setup.ts]] (0 out, 2 in)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (6 out, 2 in)
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (1 out, 2 in)

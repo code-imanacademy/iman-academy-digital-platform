@@ -1,0 +1,37 @@
+---
+path: "src/modules/access/payload-access.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 1098
+lines: 29
+commits: 1
+first_commit: 2026-09-24
+last_commit: "2026-09-24 fda6846"
+---
+# payload-access.ts
+
+`src/modules/access/payload-access.ts` in **Application**. [Open the file](../../../../../src/modules/access/payload-access.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]]
+
+## Links to
+
+- [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (import, line 7)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 6)
+
+## Linked from
+
+- [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (import, line 8)
+- [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 8)
+- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 7)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 17)
+
+## Packages imported
+
+- [[packages/payload|payload]]
+
+## Changes
+
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+28 -0)

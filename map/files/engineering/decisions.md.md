@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 38248
-lines: 279
-commits: 7
+bytes: 41395
+lines: 299
+commits: 8
 first_commit: 2026-09-23
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-24 fda6846"
 ---
 # decisions.md
 
@@ -35,9 +35,11 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 21)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (mention, line 226)
 - [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 12)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 297)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 272)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 267)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 266)
+- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 282)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 99)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 196)
@@ -60,6 +62,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+20 -0)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+40 -0)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+16 -0)
 - 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (+5 -0)

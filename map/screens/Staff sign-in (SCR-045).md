@@ -59,4 +59,5 @@ Features: F-021.
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]] (F-021)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (F-021)
 - [[files/src/proxy.ts.md|src/proxy.ts]] (F-021)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-021)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (F-021)

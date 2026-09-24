@@ -45,4 +45,7 @@ Features: F-024, F-027.
 - [[files/engineering/features/cross-cutting.md.md|engineering/features/cross-cutting.md]] (F-027)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-024)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-027)
+- [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (F-027)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (F-027)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (F-027)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-027)

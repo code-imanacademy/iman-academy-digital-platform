@@ -1,14 +1,14 @@
 ---
 screen: "SCR-099"
 surface: "Administration"
-route: "/admin/audit"
+route: "/admin/collections/audit-events"
 milestone: "M1"
 status: "proposed"
 tags: [screen, surface/administration, milestone/m1]
 ---
 # Audit log
 
-A screen of the [[surfaces/Administration|Administration]], route `/admin/audit`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+A screen of the [[surfaces/Administration|Administration]], route `/admin/collections/audit-events`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
 
 Users: System administrator.
 
@@ -44,4 +44,7 @@ Features: F-027.
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-027)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-027)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-027)
+- [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (F-027)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (F-027)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (F-027)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-027)

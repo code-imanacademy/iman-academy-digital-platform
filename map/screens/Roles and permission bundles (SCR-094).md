@@ -1,14 +1,14 @@
 ---
 screen: "SCR-094"
 surface: "Administration"
-route: "/admin/access/roles"
+route: "/admin/collections/roles"
 milestone: "M1"
 status: "DECIDED"
 tags: [screen, surface/administration, milestone/m1]
 ---
 # Roles and permission bundles
 
-A screen of the [[surfaces/Administration|Administration]], route `/admin/access/roles`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+A screen of the [[surfaces/Administration|Administration]], route `/admin/collections/roles`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
 
 Users: System administrator.
 
@@ -44,6 +44,17 @@ Features: F-022.
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-022)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-022)
 - [[files/README.md.md|README.md]] (F-022)
+- [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (F-022)
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (F-022)
+- [[files/src/migrations/20260924_082217_roles_sites_audit.ts.md|src/migrations/20260924_082217_roles_sites_audit.ts]] (F-022)
+- [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (F-022)
+- [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (F-022)
+- [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (F-022)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (F-022)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (F-022)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (F-022)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (F-022)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (F-022)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-022)
+- [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]] (F-022)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-022)
+- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (F-022)

@@ -2,11 +2,11 @@
 path: "engineering/ux/screens.md"
 group: "UX"
 tags: [area/ux, ext/md]
-bytes: 37894
+bytes: 37937
 lines: 396
-commits: 2
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-24 fda6846"
 ---
 # screens.md
 
@@ -30,5 +30,6 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+4 -4)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+3 -3)
 - 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (+395 -0)

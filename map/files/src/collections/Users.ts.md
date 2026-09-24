@@ -2,11 +2,11 @@
 path: "src/collections/Users.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6293
-lines: 174
-commits: 2
+bytes: 8711
+lines: 239
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-24 fda6846"
 ---
 # Users.ts
 
@@ -18,13 +18,19 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Links to
 
-- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 20)
+- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 15)
+- [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 17)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 18)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 16)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 19)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 27)
 
 ## Linked from
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 33)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 3)
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (mention, line 167)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 10)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 13)
 
 ## Packages imported
 
@@ -32,5 +38,6 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+124 -59)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+166 -8)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+15 -0)

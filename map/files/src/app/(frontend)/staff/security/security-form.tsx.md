@@ -19,7 +19,7 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Linked from
 
-- [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 11)
+- [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 15)
 
 ## Packages imported
 
