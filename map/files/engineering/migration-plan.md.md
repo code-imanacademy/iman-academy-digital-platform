@@ -42,6 +42,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 8)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
+- [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (mention, line 113)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 14)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 14)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)

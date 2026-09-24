@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `8fce869` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 97 files, 386 connections between files, 16 commits.
+Built from commit `5cd8b4a` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 98 files, 390 connections between files, 17 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,13 +141,14 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 3 | 8 |
 | [[areas/UX\|UX]] | 27 | 65 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 36 | 254 |
+| [[areas/Engineering records\|Engineering records]] | 37 | 258 |
 | [[areas/Tools\|Tools]] | 11 | 30 |
 | [[areas/Harness\|Harness]] | 7 | 23 |
 | [[areas/Other\|Other]] | 2 | 2 |
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (3 files)
 - 2026-09-24 [[changes/2026-09|8fce869]] Merge remote-tracking branch 'origin/dev-azim' into dev-azim (0 files)
 - 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (2 files)
 - 2026-09-24 [[changes/2026-09|23cf3e4]] chore(harness): refresh the workspace skill copies (18 files)

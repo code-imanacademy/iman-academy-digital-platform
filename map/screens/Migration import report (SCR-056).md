@@ -40,6 +40,7 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-005, F-032, F-036)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-005, F-032)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-032, F-036)
+- [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (F-005, F-032)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-005, F-036)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-032)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-005)

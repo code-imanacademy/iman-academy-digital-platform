@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 34799
-lines: 248
-commits: 6
+bytes: 38832
+lines: 262
+commits: 7
 first_commit: 2026-09-23
-last_commit: "2026-09-24 6c654d5"
+last_commit: "2026-09-24 5cd8b4a"
 ---
 # decisions.md
 
@@ -54,6 +54,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (+14 -0)
 - 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (+25 -0)
 - 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (+5 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+20 -0)
