@@ -121,23 +121,26 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  email: string;
+  name: string;
+  /**
+   * The only way this person can sign in. Changing it ends their sessions.
+   */
+  signInMethod: 'password' | 'google';
+  /**
+   * Suspending ends every session at once (AC-027).
+   */
+  status: 'active' | 'suspended';
+  /**
+   * May create and change staff accounts. Interim until roles (F-022).
+   */
+  systemAdministrator?: boolean | null;
+  /**
+   * The sign-in account (Better Auth).
+   */
+  authUserId?: string | null;
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
   collection: 'users';
 }
 /**
@@ -214,22 +217,14 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  email?: T;
+  name?: T;
+  signInMethod?: T;
+  status?: T;
+  systemAdministrator?: T;
+  authUserId?: T;
   updatedAt?: T;
   createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -236,3 +236,43 @@ refs: DPX-1, DPX-2, DPX-4, DP-001 to DP-008, DP-011, DP-014, DP-015, DP-022, DP-
 DECIDED | source: this session, same account as D-053, choice "Docker postgres:17 (Recommended)" | certainty: high | may be changed by: the owner | 2026-09-24T06:31Z
 Each developer PC runs the local database from docker-compose.yml: the official postgres:17 image pinned by digest (sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232, pulled 2026-09-24), published on 127.0.0.1 only, with a local-only password. A native PostgreSQL installation (version 18 on the dev-ahmed PC) is not used by the project. This accepts DP-053 for local development only. Its use on staging and production still goes through DPX-5.
 refs: DP-053, DPX-5, D-043, environments.md (E0)
+
+### D-056 | decision | DECIDED | The proposed colours and type are approved (answers U-025)
+DECIDED | source: this session, the owner's account azim@goodness.exchange: "go with the recommendation", answering the recommendation "approve engineering/ux/tokens-proposed.md; only the accent green and two greys change" | certainty: high | may be changed by: the owner | 2026-09-24T07:30Z
+engineering/ux/tokens-proposed.md is the Academy token set for F-008. The purple and violet stay exactly as today. The darker accent green and the two greys replace the current values where those fail the contrast target (R-023).
+refs: U-025, F-008, R-023, D-009, ux/tokens-proposed.md
+
+### D-057 | decision | DECIDED | The menu keeps the four sections and adds a visible Admissions call to action (answers U-006, closes C-003)
+DECIDED | source: this session, same account, "go with the recommendation" | certainty: high | may be changed by: the owner | 2026-09-24T07:30Z
+The main menu keeps today's four sections (Explore, Student Life, News and Stories, Support Us) and their tabbed mobile menu, with one visible top-level "Admissions" call to action beside the menu. The nine-item menu of PRD 7.2 is not adopted. This settles conflict C-003 in favour of the current structure.
+refs: U-006, C-003, F-009, D-009
+
+### D-058 | decision | DECIDED | The platform may use Google APIs under the Academy Workspace for staff sign-in (answers U-073 for Milestone 1)
+DECIDED | source: this session, same account, "go with the recommendation" (PRD v1.0 4.1: "Yes, for staff Google sign-in now") | certainty: high | may be changed by: the owner | 2026-09-24T07:30Z
+Staff with Academy Google Workspace accounts sign in with Google (F-021, D-017, D-034), limited to the Academy's hosted domain. Only sign-in scopes are requested. Other Google uses that U-073 covers (Shared Drives for F-061, Calendar for F-065, applicant Google sign-in for F-056) stay open until their milestone.
+refs: U-073, F-021, D-017, D-034
+
+### D-059 | decision | DECIDED | Icons are Lucide, Font Awesome Pro is replaced, the open Qur'anic face stands in (answers U-019 in part, DPX-3)
+DECIDED | source: this session, same account, "go with the recommendation" (DPX-3's recommendation) | certainty: high | may be changed by: the owner | 2026-09-24T07:30Z
+Font Awesome Pro (DP-048) is not used. Lucide (DP-049, ISC) replaces it. The "Hughs" display font (DP-043) is not shipped unless a licence is shown. Until the owner confirms the Uthmani font's licence (DP-044), the open Amiri Quran face (DP-045, OFL-1.1) is used for verbatim Qur'anic text, and a qualified reviewer checks its fidelity before F-019 is published. Still open in U-019: whether the Academy holds the Uthmani and Hughs licences.
+refs: U-019, DPX-3, DP-043, DP-044, DP-045, DP-048, DP-049, F-008, F-019
+
+### D-060 | decision | DECIDED | The Milestone 1 runtime packages and the provenance shortfall are accepted (DPX-4, DPX-2)
+DECIDED | source: this session, same account, "go with the recommendation" | certainty: high | may be changed by: the owner | 2026-09-24T07:30Z
+DPX-2 is accepted for Milestone 1, with a review before Milestone 2: unattested packages are relied on through exact pins, integrity hashes, the 7-day cooldown and the publisher check. DPX-4 is accepted: DP-009, DP-010 (conditional on A-041), DP-013, DP-016, DP-017, DP-018, DP-020, DP-021, DP-023, DP-041, DP-046, DP-047 and DP-049, each pinned at add time to the newest release at least 7 days old. DP-045 is accepted under D-059. Not accepted here: DP-012 sharp (DPX-7), DP-019 clsx (over the unmaintained limit; a few lines of project code replace it), the images and binaries (DPX-5, DPX-6, DPX-8) and the test packages DP-025 to DP-027.
+refs: DPX-2, DPX-4, D-054, dependencies.md
+
+### A-040 | assumption | closed (proved) | The Better Auth to Payload bridge works for the admin panel
+PROVED | source: tests/int/identity.int.test.ts (17 tests, service level) and an HTTP run against the production build on 2026-09-24 (24 steps: set-password link, sign-in, enrolment, challenge, sign-out, refusals) | certainty: high for password sign-in; Google sign-in not yet run live, because no OAuth client exists | 2026-09-24T09:10Z
+A Payload custom strategy (src/modules/identity/payload-strategy.ts) accepts a Better Auth session for the admin panel and the REST API, refuses it until the second factor is enrolled and passed on that session, and refuses it on the request after suspension. Payload's local strategy is disabled, and its login and forgot-password endpoints answer 403. Finding: Better Auth 1.7.5 asks for the second factor only on password, username and phone sign-in (plugins/two-factor/index.mjs), so the bridge requires a `secondFactorAt` mark on the session instead, set only after a correct authenticator or backup code. That makes Google sign-in step up, and fails closed on any path that skips the challenge. Finding: when an authenticator is confirmed at enrolment, Better Auth replaces the session but returns the old token; the mark is set on the new session.
+refs: D-017, D-034, F-021, AC-026, AC-027, AC-187, R-306
+
+### A-043 | assumption | partly proved | Better Auth supports backup codes and an administrator reset of a second factor
+PARTLY PROVED | source: tests/int/identity.int.test.ts | certainty: high | 2026-09-24T09:10Z
+Backup codes: supported (10 codes of 10 characters, each usable once, tested). Administrator reset: not offered by Better Auth, so it is a small platform action, resetSecondFactor in src/modules/identity/accounts.ts, which removes the second factor and ends the sessions (tested). Its second-administrator approval and audit event (AC-186) are built with the audit log in slice S2 (F-027). Self-service removal of a second factor and "trust this device" are refused (D-034).
+refs: D-034, R-298, AC-186, F-021, F-027
+
+### A-045 | assumption | open | Until roles exist, one "system administrator" flag guards staff account management
+ASSUMED | source: design, the security review of F-021 on 2026-09-24 (finding RV-3: with Payload's default access, any signed-in staff member could create accounts, change another account's email or reverse a suspension) | accepted by: the orchestrator, reversible (replaced by F-022) | revisit: F-022 | 2026-09-24T11:00Z
+The users collection carries a `systemAdministrator` checkbox. Only a flagged account creates, lists and changes staff accounts. Everyone else reads and edits only their own name. The first administrator is created with `pnpm staff:create <email> "<name>" password --admin`. The last active system administrator can be neither demoted nor suspended (re-review note, 2026-09-24). F-022 replaces the flag with the system administrator role and `can()` (D-018), and removes the field by migration.
+refs: F-021, F-022, D-018, R-042, AC-025, AC-027

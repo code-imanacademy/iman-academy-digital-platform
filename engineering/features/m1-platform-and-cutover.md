@@ -12,7 +12,7 @@ writer: eng-scope (INTENDED facet)
 Continues `m1-site-and-content.md`. Several of these features are the foundation that Milestones 2 and 3 build on. Their structural lines name what Milestone 1 must not preclude. The full list of structural deferrals is in scope.md section 9.
 
 ```
-F-021 | name: Staff accounts and sign-in | state: Proposed | hold: Needs Decision (U-073 for Google sign-in only)
+F-021 | name: Staff accounts and sign-in | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 1) | hold: none (U-073 answered by D-058)
 class: MVP or Version 1 | critical: yes | journey step: J2.1
 source: PRD 5.1, PRD 10.1; Clarification C1: "staff already have academy-managed Google Workspace accounts. But this should not be restricted to only those staff"; C7: "Yes." (MFA)
 1 user: all staff; the system administrator | DECIDED (C1, C7)
@@ -30,6 +30,7 @@ source: PRD 5.1, PRD 10.1; Clarification C1: "staff already have academy-managed
 12 risk: account takeover of a publisher or administrator (critical) | ASSUMED
 13 uncertainty: U-073, A-006
 refs: R-081, R-043, AC-025, AC-026, AC-027, U-073, A-006
+built: src/modules/identity/auth.ts, src/modules/identity/policy.ts, src/modules/identity/payload-strategy.ts, src/modules/identity/accounts.ts, src/collections/Users.ts, the staff screens under src/app/(frontend)/staff/, tests/int/identity.int.test.ts (A-040 proved, A-043 partly). Security review 2026-09-24: findings RV-1 (Google linking into password accounts), RV-2 (open redirect), RV-3 (account management open to all staff, interim A-045), RV-4 (no step-up lockout), RV-5 (step-up loop), RV-6 (email sync order), RV-7 (SITE_URL_MAIN default) and RV-8 (email codes) fixed with tests. Not yet: account lockout after repeated wrong passwords (RV-10, beyond the rate limit; MFA still gates access), and one database transaction across the staff record and the identity user at creation (RV-9). Not yet: the second-administrator approval of a second-factor reset and its audit event (AC-186, slice S2 with F-027); the idle timeout and per-role session lengths as configuration (F-023); roles, so every staff account is treated as privileged until F-022 (A-006, the safe side); a live Google sign-in, which needs an OAuth client under the Academy Workspace.
 ```
 
 ```

@@ -35,7 +35,7 @@ The index of every feature, and the ordered DEPENDENCY_GRAPH (feature to feature
 | F-018 | Documents and downloads library | M1 | MVP or Version 1 | Proposed | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-019 | Arabic and right-to-left content | M1 | MVP or Version 1 | Proposed | none | no | n/a | dependency | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-020 | Media library | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, delivery, dependency | [m1-site-and-content.md](features/m1-site-and-content.md) |
-| F-021 | Staff accounts and sign-in | M1 | MVP or Version 1 | Proposed | Needs Decision (U-073 for Google sign-in only) | yes | n/a | data, delivery, dependency, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
+| F-021 | Staff accounts and sign-in | M1 | MVP or Version 1 | Implemented (2026-09-24, awaiting verification) | Needs Decision (U-073 for Google sign-in only) | yes | n/a | data, delivery, dependency, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-022 | Roles, permissions and data compartments | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-023 | Configuration service | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, rollout | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-024 | Editorial workflow | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |

@@ -2,14 +2,14 @@
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-24T07:00Z
-version: 2 (2026-09-24T07:20Z: links to the scaffold files for the project map)
+version: 4 (2026-09-24T11:40Z: dev:local, --admin, the test database)
 ---
 
 # Iman Academy Digital Platform
 
 The institution-owned replacement for the iman.academy WordPress site: one modular monolith built with Next.js, Payload CMS and PostgreSQL. The requirements are in `Iman_Academy_Digital_Platform_PRD_v1.0.docx`. Scope, decisions and the architecture are in `engineering/`, indexed by [features.md](engineering/features.md). Project conventions are in [CLAUDE.md](CLAUDE.md).
 
-This is the F-002 scaffold (Milestone 0). It has the admin panel with a staff users collection ([payload.config.ts](src/payload.config.ts), with the REST routes in [route.ts](src/app/%28payload%29/api/%5B...slug%5D/route.ts)), a placeholder home page ([page.tsx](src/app/%28frontend%29/page.tsx)) and the local CI. Features arrive slice by slice, starting with S1 ([scope.md](engineering/scope.md)).
+This is the F-002 scaffold (Milestone 0) with staff sign-in (F-021). It has the admin panel with a staff users collection ([payload.config.ts](src/payload.config.ts), with the REST routes in [route.ts](src/app/%28payload%29/api/%5B...slug%5D/route.ts)), a placeholder home page ([page.tsx](src/app/%28frontend%29/page.tsx)) and the local CI. Features arrive slice by slice, starting with S1 ([scope.md](engineering/scope.md)).
 
 ## Local development
 
@@ -17,15 +17,28 @@ You need Node.js 24 or later, pnpm 10.30.3 (`corepack enable` picks it up from `
 
 ```sh
 node tools/project-map/setup.mjs   # once per clone: git hooks, the project map and the local CI
-cp .env.example .env               # then set DATABASE_PORT, DB_APP_PASSWORD and PAYLOAD_SECRET
+cp .env.example .env               # then set DATABASE_PORT, DB_APP_PASSWORD, PAYLOAD_SECRET and AUTH_SECRET
 pnpm install --frozen-lockfile
 pnpm db:up                         # PostgreSQL 17 in Docker, on 127.0.0.1 only (D-055)
-pnpm dev                           # http://localhost:3000, admin at /admin
+pnpm identity:migrate              # the sign-in tables, in their own schema "identity"
+pnpm dev                           # http://localhost:3000, staff sign-in at /staff/sign-in
 ```
 
-If port 5432 is already in use (for example by a native PostgreSQL), set `DATABASE_PORT=5433` in `.env`. docker-compose.yml and the application both read it. On a fresh database, `/admin` asks you to create the first user. Use a local, synthetic account and never real staff or family data (R-041).
+After the first time, `pnpm dev:local` does the database, sign-in tables and dev server in one step.
 
-The admin login is Payload's own local login for now. Slice S1 replaces it with Better Auth, MFA and Google sign-in (D-017, D-034).
+If port 5432 is already in use (for example by a native PostgreSQL), set `DATABASE_PORT=5433` in `.env`. docker-compose.yml and the application both read it.
+
+## Staff sign-in
+
+Staff sign in at `/staff/sign-in` through Better Auth ([auth.ts](src/modules/identity/auth.ts)), never through Payload's own login, which is switched off (D-034). Every staff account needs a second factor from an authenticator app before it reaches `/admin` (A-006: until roles arrive with F-022, every account counts as privileged). Google sign-in for Academy Workspace accounts turns on when the three `GOOGLE_*` keys are set (D-058).
+
+Create the first administrator from the command line, because nobody can sign in yet:
+
+```sh
+pnpm staff:create admin@example.test "Local Admin" password --admin
+```
+
+With no email provider yet (U-009), the set-password link is printed to the console in local development. Open it, choose a password, sign in, and enrol the authenticator the screen shows. Use local, synthetic accounts only, never real staff or family data (R-041).
 
 ## Checks
 
@@ -36,7 +49,7 @@ Configuration: [next.config.ts](next.config.ts), [postcss.config.mjs](postcss.co
 | `pnpm lint` | ESLint with typescript-eslint |
 | `pnpm typecheck` | `tsc --noEmit`, strict |
 | `pnpm format:check` | Prettier over `src/`, `tests/` and the root config files |
-| `pnpm test` | Vitest: unit tests beside their module, integration tests in `tests/int/` against the local database |
+| `pnpm test` | Vitest: unit tests beside their module, integration tests in `tests/int/` against a separate local database, `<DATABASE_NAME>_test`, created on first run so your development data is never touched |
 | `pnpm run ci:local` | all four. The pre-push hook runs it through `tools/ci/local-ci.mjs` ([README](tools/ci/README.md)), so the database must be up (`pnpm db:up`) before you push |
 
 ## Database changes

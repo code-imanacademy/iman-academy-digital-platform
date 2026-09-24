@@ -8,10 +8,10 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Users } from './collections/Users'
-import { databaseConnectionString, parseEnv } from './modules/system/env'
+import { databaseConnectionString, getEnv } from './modules/system/env'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-const env = parseEnv(process.env)
+const env = getEnv()
 
 export default buildConfig({
   admin: {
@@ -35,8 +35,8 @@ export default buildConfig({
       connectionString: databaseConnectionString(env),
     },
     migrationDir: path.resolve(dirname, 'migrations'),
-    // Schema push is for local development only; every other environment applies migrations.
-    push: env.IADP_ENV === 'local',
+    // Schema push is for local development and tests only; every other environment migrates.
+    push: env.IADP_ENV === 'local' || env.IADP_ENV === 'test',
   }),
   telemetry: false,
 })

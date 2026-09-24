@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 3 (2026-09-24T10:40Z: SITE_URL_MAIN rule, RV-7)
 // Unit tests for the environment validation (F-002; R-040: no secret value in an error).
 import { describe, expect, it } from 'vitest'
 
@@ -12,6 +12,7 @@ const local = {
   DATABASE_USER: 'iadp',
   DB_APP_PASSWORD: 'change-me-local-only',
   PAYLOAD_SECRET: 'change-me-local-only',
+  AUTH_SECRET: 'change-me-local-only',
 }
 
 describe('parseEnv', () => {
@@ -40,10 +41,27 @@ describe('parseEnv', () => {
       parseEnv({
         ...local,
         IADP_ENV: 'production',
+        SITE_URL_MAIN: 'https://iman.academy',
         DB_APP_PASSWORD: strong,
         PAYLOAD_SECRET: strong,
+        AUTH_SECRET: strong,
       }),
     ).not.toThrow()
+  })
+
+  it('requires SITE_URL_MAIN outside local development and tests', () => {
+    const strong = 'x'.repeat(40)
+    const staging = {
+      ...local,
+      IADP_ENV: 'staging',
+      DB_APP_PASSWORD: strong,
+      PAYLOAD_SECRET: strong,
+      AUTH_SECRET: strong,
+    }
+    expect(() => parseEnv(staging)).toThrow(/SITE_URL_MAIN/)
+    expect(
+      parseEnv({ ...staging, SITE_URL_MAIN: 'https://staging.example.test' }).SITE_URL_MAIN,
+    ).toBe('https://staging.example.test')
   })
 
   it('never puts a secret value in the error message', () => {
@@ -56,6 +74,16 @@ describe('parseEnv', () => {
     }
     expect(message).toMatch(/Invalid environment/)
     expect(message).not.toContain(secret)
+  })
+})
+
+describe('Google sign-in keys', () => {
+  it('are all optional together', () => {
+    expect(parseEnv(local).GOOGLE_CLIENT_ID).toBeUndefined()
+  })
+
+  it('refuses a partial set', () => {
+    expect(() => parseEnv({ ...local, GOOGLE_CLIENT_ID: 'id' })).toThrow(/GOOGLE_CLIENT_ID/)
   })
 })
 

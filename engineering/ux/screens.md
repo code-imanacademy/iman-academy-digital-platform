@@ -1,5 +1,5 @@
 schema: 1
-version: 1
+version: 2 (2026-09-24: SCR-045 and SCR-046 routes follow the built staff sign-in, F-021; /staff/security and /staff/sign-out are steps of SCR-045)
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-23T16:00Z
@@ -61,8 +61,8 @@ Routes follow the Next.js App Router. The public site resolves every CMS address
 | SCR-042 | Trust fund or campaign page | Trust site | trust:/give/[slug] | M2 | Trust supporter, Donor | F-044, F-039 | - | proposed |
 | SCR-043 | Trust donation form | Trust site | trust:/donate | M2 | Donor | F-044, F-040 | - | proposed |
 | SCR-044 | Trust donation outcome | Trust site | trust:/donate/result | M2 | Donor | F-044, F-041, F-038 | - | proposed |
-| SCR-045 | Staff sign-in | Staff CMS | /admin/login | M1 | Content contributor, Content reviewer, Content publisher, System administrator | F-021 | - | DECIDED |
-| SCR-046 | Account recovery | Staff CMS | /admin/forgot | M1 | Content contributor, Content reviewer, Content publisher | F-021 | - | proposed |
+| SCR-045 | Staff sign-in | Staff CMS | /staff/sign-in | M1 | Content contributor, Content reviewer, Content publisher, System administrator | F-021 | - | DECIDED |
+| SCR-046 | Account recovery | Staff CMS | /staff/reset-password | M1 | Content contributor, Content reviewer, Content publisher | F-021 | - | proposed |
 | SCR-047 | Staff dashboard and work queue | Staff CMS | /admin | M1 | Content contributor, Content reviewer, Content publisher, Fundraising staff, Shop manager | F-026, F-024, F-033 | - | proposed |
 | SCR-048 | Content list | Staff CMS | /admin/collections/[collection] | M1 | Content contributor, Content reviewer, Content publisher, Trust content editor | F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037 | - | proposed |
 | SCR-049 | Content editor | Staff CMS | /admin/collections/[collection]/[id] | M1 | Content contributor, Content reviewer, Content publisher, Trust content editor | F-010, F-019, F-024, F-025, F-030, F-015, F-016 | - | DECIDED |
