@@ -9,7 +9,7 @@ version: 5 (2026-09-24T16:45Z: pages, the editorial workflow and the design toke
 
 The institution-owned replacement for the iman.academy WordPress site: one modular monolith built with Next.js, Payload CMS and PostgreSQL. The requirements are in `Iman_Academy_Digital_Platform_PRD_v1.0.docx`. Scope, decisions and the architecture are in `engineering/`, indexed by [features.md](engineering/features.md). Project conventions are in [CLAUDE.md](CLAUDE.md).
 
-This is the F-002 scaffold (Milestone 0) with staff sign-in (F-021). It has the admin panel with a staff users collection ([payload.config.ts](src/payload.config.ts), with the REST routes in [route.ts](src/app/%28payload%29/api/%5B...slug%5D/route.ts)), a placeholder home page ([page.tsx](src/app/%28frontend%29/page.tsx)) and the local CI. Features arrive slice by slice, starting with S1 ([scope.md](engineering/scope.md)).
+This is the F-002 scaffold (Milestone 0) with staff sign-in (F-021). It has the admin panel with a staff users collection ([payload.config.ts](src/payload.config.ts), with the REST routes in [route.ts](src/app/%28payload%29/api/%5B...slug%5D/route.ts)), the public pages ([page.tsx](src/app/%28frontend%29/%5B%5B...slug%5D%5D/page.tsx)) and the local CI. Features arrive slice by slice, starting with S1 ([scope.md](engineering/scope.md)).
 
 ## Local development
 
