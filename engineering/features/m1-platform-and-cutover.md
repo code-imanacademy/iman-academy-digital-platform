@@ -34,7 +34,7 @@ built: src/modules/identity/auth.ts, src/modules/identity/policy.ts, src/modules
 ```
 
 ```
-F-022 | name: Roles, permissions and data compartments | state: Proposed | hold: none
+F-022 | name: Roles, permissions and data compartments | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 2) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.1 to J2.4
 source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 1 user: the system administrator; every staff user | ASSUMED
@@ -52,6 +52,7 @@ source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 12 risk: a content role reading children's data later (critical) | ASSUMED
 13 uncertainty: none open for Milestone 1
 refs: R-082, R-042, AC-028, AC-029
+built: the permission vocabulary src/modules/access/permissions.ts, can() in src/modules/access/policy.ts, src/collections/Roles.ts, src/collections/Sites.ts, role assignments on src/collections/Users.ts, defaults src/modules/access/defaults.ts (A-005 roles, D-023 sites), tests src/modules/access/policy.test.ts and tests/int/access.int.test.ts. The second factor now follows privileged roles (A-006). AC-029 holds for the data that exists (audit log, roles, other accounts); admissions, fundraising and shop codes do not exist, so no role can hold them. AC-028 (reviewer cannot publish the same draft) belongs to the workflow, F-024. Security review 2026-09-24: C1 (personal values in the audit log, now recorded only as changed, D-049), C2 (the last-administrator rule raced by bulk or concurrent updates, now a database constraint trigger checked inside the transaction, A-046), W1, W2, W4 and N1 fixed with tests; W3 recorded under A-046. Not yet: denied-access signal (eng-telemetry); the multi-tenant plugin (A-042, with F-010).
 ```
 
 ```
@@ -139,7 +140,7 @@ refs: R-086, AC-036, U-007, U-009
 ```
 
 ```
-F-027 | name: Audit log | state: Proposed | hold: none
+F-027 | name: Audit log | state: In progress (core built 2026-09-24 with F-022: append-only events in the same transaction, database trigger against UPDATE and DELETE, read by audit.read only, refusals logged, AC-037 tested; not yet: sign-in and failed sign-in events, configuration, workflow and redirect events as those features arrive) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: required by R-030 and R-048
 source: PRD 26.1, PRD 30
 1 user: the owner; administrators; later auditors | ASSUMED

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:30Z | Version: 2 (2026-09-24T10:45Z: tests for review fixes RV-1 to RV-8)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:30Z | Version: 3 (2026-09-24T12:30Z: staff hold a privileged role by default; account-management tests moved to access.int.test.ts, F-022)
 // Integration tests of staff sign-in against the local database (F-021). Proves assumption A-040
 // (the Better Auth to Payload bridge) and the backup-code half of A-043, and covers AC-025,
 // AC-026, AC-027 and AC-187 at the service level. Every account here is synthetic (R-041).
@@ -64,11 +64,30 @@ function cookieFrom(response: Response, previous = ''): Headers {
   return new Headers({ cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; ') })
 }
 
-async function createStaff(signInMethod: 'password' | 'google' = 'password') {
+/**
+ * A synthetic staff account. By default it holds the publisher role, which is privileged (A-006),
+ * so the second-factor rules apply to it.
+ */
+async function createStaff(
+  signInMethod: 'password' | 'google' = 'password',
+  roleKey = 'publisher',
+) {
   const email = `staff-${randomUUID()}@example.test`
+  const role = await payload.find({
+    collection: 'roles',
+    where: { key: { equals: roleKey } },
+    limit: 1,
+    overrideAccess: true,
+  })
   const user = await payload.create({
     collection: 'users',
-    data: { email, name: 'Synthetic Staff', signInMethod, status: 'active' },
+    data: {
+      email,
+      name: 'Synthetic Staff',
+      signInMethod,
+      status: 'active',
+      roles: [{ role: role.docs[0]!.id }],
+    },
     overrideAccess: true,
   })
   return { email, user }
@@ -132,6 +151,13 @@ describe('staff accounts (AC-025)', () => {
 })
 
 describe('second factor (AC-026, R-306)', () => {
+  it('a contributor, who is not privileged, needs no second factor (A-006)', async () => {
+    const { email } = await createStaff('password', 'content-contributor')
+    await setPasswordFromLink(email)
+    const headers = cookieFrom(await signIn(email))
+    expect((await payloadUser(headers))?.email).toBe(email)
+  })
+
   it('a signed-in user with no second factor gets no admin access until they enrol', async () => {
     const { email } = await createStaff()
     await setPasswordFromLink(email)
@@ -293,140 +319,6 @@ describe('one sign-in method per account (review RV-1, D-034)', () => {
     const accounts = await ctx.internalAdapter.findAccounts(user.authUserId!)
     expect(accounts.some((a) => a.providerId === 'credential')).toBe(false)
     expect(await auth.api.getSession({ headers })).toBeNull()
-  })
-})
-
-describe('account management is for system administrators (review RV-3)', () => {
-  async function asUser(doc: { id: number | string }) {
-    const found = await payload.findByID({ collection: 'users', id: doc.id, overrideAccess: true })
-    return { ...found, collection: 'users' as const }
-  }
-
-  it('an ordinary staff member cannot reverse another account’s suspension', async () => {
-    const { user: actor } = await createStaff()
-    const { user: other } = await createStaff()
-    await payload.update({
-      collection: 'users',
-      id: other.id,
-      data: { status: 'suspended' },
-      overrideAccess: true,
-    })
-    await expect(
-      payload.update({
-        collection: 'users',
-        id: other.id,
-        data: { status: 'active' },
-        overrideAccess: false,
-        user: await asUser(actor),
-      }),
-    ).rejects.toThrow()
-    const after = await payload.findByID({
-      collection: 'users',
-      id: other.id,
-      overrideAccess: true,
-    })
-    expect(after.status).toBe('suspended')
-  })
-
-  it('an ordinary staff member cannot create accounts or read other accounts', async () => {
-    const { user: actor } = await createStaff()
-    const { user: other } = await createStaff()
-    const me = await asUser(actor)
-    await expect(
-      payload.create({
-        collection: 'users',
-        data: {
-          email: `x-${randomUUID()}@example.test`,
-          name: 'X',
-          signInMethod: 'password',
-          status: 'active',
-        },
-        overrideAccess: false,
-        user: me,
-      }),
-    ).rejects.toThrow()
-    await expect(
-      payload.findByID({ collection: 'users', id: other.id, overrideAccess: false, user: me }),
-    ).rejects.toThrow()
-  })
-
-  it('on their own account a staff member changes only their name', async () => {
-    const { user: actor, email } = await createStaff()
-    const updated = await payload.update({
-      collection: 'users',
-      id: actor.id,
-      data: {
-        name: 'New Name',
-        email: `taken-${randomUUID()}@example.test`,
-        status: 'suspended',
-        systemAdministrator: true,
-      },
-      overrideAccess: false,
-      user: await asUser(actor),
-    })
-    expect(updated.name).toBe('New Name')
-    expect(updated.email).toBe(email)
-    expect(updated.status).toBe('active')
-    expect(updated.systemAdministrator).toBe(false)
-  })
-
-  it('the last active system administrator cannot be demoted or suspended', async () => {
-    // Test database only (tests/int/global-setup.ts): no other administrator may exist here.
-    await payload.db.pool.query('UPDATE users SET system_administrator = false')
-    const { user: only } = await createStaff()
-    await payload.update({
-      collection: 'users',
-      id: only.id,
-      data: { systemAdministrator: true },
-      overrideAccess: true,
-    })
-    await expect(
-      payload.update({
-        collection: 'users',
-        id: only.id,
-        data: { systemAdministrator: false },
-        overrideAccess: true,
-      }),
-    ).rejects.toThrow(/At least one active system administrator/)
-    await expect(
-      payload.update({
-        collection: 'users',
-        id: only.id,
-        data: { status: 'suspended' },
-        overrideAccess: true,
-      }),
-    ).rejects.toThrow(/At least one active system administrator/)
-  })
-
-  it('a system administrator creates accounts and changes their email on both sides', async () => {
-    const { user: admin } = await createStaff()
-    await payload.update({
-      collection: 'users',
-      id: admin.id,
-      data: { systemAdministrator: true },
-      overrideAccess: true,
-    })
-    const created = await payload.create({
-      collection: 'users',
-      data: {
-        email: `new-${randomUUID()}@example.test`,
-        name: 'New',
-        signInMethod: 'password',
-        status: 'active',
-      },
-      overrideAccess: false,
-      user: await asUser(admin),
-    })
-    const email = `moved-${randomUUID()}@example.test`
-    await payload.update({
-      collection: 'users',
-      id: created.id,
-      data: { email },
-      overrideAccess: false,
-      user: await asUser(admin),
-    })
-    const ctx = await auth.$context
-    expect((await ctx.internalAdapter.findUserById(created.authUserId!))?.email).toBe(email)
   })
 })
 

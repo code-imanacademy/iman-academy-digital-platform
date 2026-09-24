@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 3 (2026-09-24T13:45Z: administration guard)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
@@ -7,7 +7,13 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { AuditEvents } from './collections/AuditEvents'
+import { Roles } from './collections/Roles'
+import { Sites } from './collections/Sites'
 import { Users } from './collections/Users'
+import { ensureAccessDefaults } from './modules/access/defaults'
+import { installAdministrationGuard } from './modules/access/protection'
+import { installAuditProtection } from './modules/audit/audit'
 import { databaseConnectionString, getEnv } from './modules/system/env'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -20,7 +26,14 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users],
+  collections: [Users, Roles, Sites, AuditEvents],
+  // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
+  // rule that one active system administrator always remains (F-022).
+  onInit: async (payload) => {
+    await installAuditProtection(payload)
+    await ensureAccessDefaults(payload)
+    await installAdministrationGuard(payload)
+  },
   editor: lexicalEditor(),
   graphQL: {
     disable: true,

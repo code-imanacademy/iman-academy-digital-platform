@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:05Z | Version: 2 (2026-09-24T10:30Z: review fixes RV-1, RV-2, RV-5)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:05Z | Version: 3 (2026-09-24T12:25Z: the second factor follows privileged roles, F-022, A-006)
 // The session policy of the identity module (F-021, D-017, D-034): whether a signed-in Better Auth
 // session may act as a staff user. Pure, so every rule is tested without a database. It fails
 // closed: anything it cannot prove (no staff record, a suspended account, a missing second factor,
@@ -8,6 +8,8 @@ export type StaffStatus = 'active' | 'suspended'
 
 export interface StaffAccount {
   status: StaffStatus
+  /** Holds a privileged role (src/modules/access/policy.ts isPrivileged). Unknown counts as yes. */
+  privileged?: boolean
 }
 
 export interface AuthUser {
@@ -41,11 +43,11 @@ export const PRIVILEGED_SESSION_MAX_AGE_MS = 12 * 60 * 60 * 1000
 
 /**
  * Whether this staff account needs a second factor. A-006 makes administrators, publishers and
- * anyone who can grant roles or change configuration privileged. Roles do not exist until F-022,
- * so until then every staff account is treated as privileged: the safe side of A-006.
+ * anyone who can grant roles or change configuration privileged; contributors and reviewers are
+ * not. When the answer is not known, the second factor is required.
  */
-export function requiresSecondFactor(_staff: StaffAccount): boolean {
-  return true
+export function requiresSecondFactor(staff: StaffAccount): boolean {
+  return staff.privileged !== false
 }
 
 export function evaluateSession(input: {

@@ -29,7 +29,8 @@
     "test": "vitest run",
     "ci:local": "pnpm run lint && pnpm run typecheck && pnpm run format:check && pnpm run test",
     "identity:migrate": "payload run src/scripts/identity-migrate.ts",
-    "staff:create": "payload run src/scripts/create-staff-account.ts"
+    "staff:create": "payload run src/scripts/create-staff-account.ts",
+    "staff:grant": "payload run src/scripts/grant-role.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.89.0",

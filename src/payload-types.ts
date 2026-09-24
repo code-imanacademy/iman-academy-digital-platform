@@ -68,6 +68,9 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
+    roles: Role;
+    sites: Site;
+    'audit-events': AuditEvent;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,6 +79,9 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    roles: RolesSelect<false> | RolesSelect<true>;
+    sites: SitesSelect<false> | SitesSelect<true>;
+    'audit-events': AuditEventsSelect<false> | AuditEventsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -132,9 +138,18 @@ export interface User {
    */
   status: 'active' | 'suspended';
   /**
-   * May create and change staff accounts. Interim until roles (F-022).
+   * What this person may do. A role without a site applies to every site; with a site, only there.
    */
-  systemAdministrator?: boolean | null;
+  roles?:
+    | {
+        role: number | Role;
+        /**
+         * Leave empty for every site.
+         */
+        site?: (number | null) | Site;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * The sign-in account (Better Auth).
    */
@@ -142,6 +157,96 @@ export interface User {
   updatedAt: string;
   createdAt: string;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles".
+ */
+export interface Role {
+  id: number;
+  /**
+   * Short fixed identifier, such as "publisher".
+   */
+  key: string;
+  name: string;
+  description?: string | null;
+  permissions?:
+    | (
+        | 'identity.users.manage'
+        | 'identity.second-factor.reset'
+        | 'access.roles.manage'
+        | 'access.sites.manage'
+        | 'audit.read'
+        | 'config.manage'
+        | 'cms.content.create'
+        | 'cms.content.edit'
+        | 'cms.content.review'
+        | 'cms.content.publish'
+        | 'cms.navigation.manage'
+        | 'cms.media.manage'
+      )[]
+    | null;
+  /**
+   * A locked role keeps its key and permissions and cannot be deleted.
+   */
+  locked?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sites".
+ */
+export interface Site {
+  id: number;
+  /**
+   * Fixed identifier used by the code, such as "main".
+   */
+  key: string;
+  name: string;
+  /**
+   * The public host name, such as iman.academy. Set per environment.
+   */
+  domain?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Append-only. Entries cannot be edited or deleted by anyone.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-events".
+ */
+export interface AuditEvent {
+  id: number;
+  occurredAt: string;
+  actor?: (number | null) | User;
+  /**
+   * staff:<account id> or system. No personal data is stored here (D-049).
+   */
+  actorLabel: string;
+  action: string;
+  subjectType: string;
+  subjectId?: string | null;
+  site?: (number | null) | Site;
+  before?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  after?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -166,10 +271,23 @@ export interface PayloadKv {
  */
 export interface PayloadLockedDocument {
   id: number;
-  document?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
+  document?:
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null)
+    | ({
+        relationTo: 'roles';
+        value: number | Role;
+      } | null)
+    | ({
+        relationTo: 'sites';
+        value: number | Site;
+      } | null)
+    | ({
+        relationTo: 'audit-events';
+        value: number | AuditEvent;
+      } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
@@ -221,10 +339,55 @@ export interface UsersSelect<T extends boolean = true> {
   name?: T;
   signInMethod?: T;
   status?: T;
-  systemAdministrator?: T;
+  roles?:
+    | T
+    | {
+        role?: T;
+        site?: T;
+        id?: T;
+      };
   authUserId?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles_select".
+ */
+export interface RolesSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  description?: T;
+  permissions?: T;
+  locked?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sites_select".
+ */
+export interface SitesSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  domain?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-events_select".
+ */
+export interface AuditEventsSelect<T extends boolean = true> {
+  occurredAt?: T;
+  actor?: T;
+  actorLabel?: T;
+  action?: T;
+  subjectType?: T;
+  subjectId?: T;
+  site?: T;
+  before?: T;
+  after?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

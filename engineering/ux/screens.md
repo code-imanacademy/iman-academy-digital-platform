@@ -1,5 +1,5 @@
 schema: 1
-version: 2 (2026-09-24: SCR-045 and SCR-046 routes follow the built staff sign-in, F-021; /staff/security and /staff/sign-out are steps of SCR-045)
+version: 3 (2026-09-24: SCR-045 and SCR-046 follow the built staff sign-in, F-021; SCR-094, SCR-099 and SCR-100 follow the built admin collections, F-022)
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-23T16:00Z
@@ -110,13 +110,13 @@ Routes follow the Next.js App Router. The public site resolves every CMS address
 | SCR-091 | Enrolled family home (no workflow yet) | Family portal | /portal/family | M4 | Applicant parent or guardian, Additional guardian | F-080 | - | proposed |
 | SCR-092 | Notification preferences (no workflow yet) | Family portal | /portal/notifications | M4 | Applicant parent or guardian | F-079 | - | proposed |
 | SCR-093 | Staff accounts | Administration | /admin/collections/users | M1 | System administrator | F-021, F-022 | - | proposed |
-| SCR-094 | Roles and permission bundles | Administration | /admin/access/roles | M1 | System administrator | F-022 | - | DECIDED |
+| SCR-094 | Roles and permission bundles | Administration | /admin/collections/roles | M1 | System administrator | F-022 | - | DECIDED |
 | SCR-095 | MFA reset approvals | Administration | /admin/access/mfa-resets | M1 | System administrator | F-021, F-027 | - | proposed |
 | SCR-096 | Configuration | Administration | /admin/configuration | M1 | System administrator | F-023, F-033 | - | DECIDED |
 | SCR-097 | Pending configuration approvals | Administration | /admin/configuration/pending | M1 | System administrator | F-023, F-027 | - | proposed |
 | SCR-098 | Workflow definitions | Administration | /admin/configuration/workflows | M1 | System administrator | F-024, F-023 | - | proposed |
-| SCR-099 | Audit log | Administration | /admin/audit | M1 | System administrator | F-027 | - | proposed |
-| SCR-100 | Sites | Administration | /admin/sites | M1 | System administrator | F-037 | - | proposed |
+| SCR-099 | Audit log | Administration | /admin/collections/audit-events | M1 | System administrator | F-027 | - | proposed |
+| SCR-100 | Sites | Administration | /admin/collections/sites | M1 | System administrator | F-037 | - | proposed |
 | SCR-101 | Notification templates and outbox | Administration | /admin/notifications | M1 | System administrator | F-026, F-055 | - | proposed |
 | SCR-102 | Personal data requests | Administration | /admin/privacy/requests | M1 | Privacy request handler, System administrator | F-084 | - | proposed |
 | SCR-103 | Legal entities and receipt templates | Administration | /admin/fundraising/entities | M2 | System administrator, Finance staff | F-039, F-041, F-044 | - | proposed |

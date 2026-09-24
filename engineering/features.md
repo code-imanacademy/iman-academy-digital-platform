@@ -36,12 +36,12 @@ The index of every feature, and the ordered DEPENDENCY_GRAPH (feature to feature
 | F-019 | Arabic and right-to-left content | M1 | MVP or Version 1 | Proposed | none | no | n/a | dependency | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-020 | Media library | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, delivery, dependency | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-021 | Staff accounts and sign-in | M1 | MVP or Version 1 | Implemented (2026-09-24, awaiting verification) | Needs Decision (U-073 for Google sign-in only) | yes | n/a | data, delivery, dependency, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
-| F-022 | Roles, permissions and data compartments | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
+| F-022 | Roles, permissions and data compartments | M1 | MVP or Version 1 | Implemented (2026-09-24, awaiting verification) | none | yes | n/a | data, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-023 | Configuration service | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, rollout | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-024 | Editorial workflow | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-025 | Scheduled publishing and unpublishing | M1 | MVP or Version 1 | Proposed | none | no | n/a | data, delivery, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-026 | Workflow notifications and work queues | M1 | MVP or Version 1 | Proposed | Needs Decision (U-009 for the email provider) | no | n/a | data, delivery, dependency, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
-| F-027 | Audit log | M1 | MVP or Version 1 | Proposed | none | yes | n/a | data, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
+| F-027 | Audit log | M1 | MVP or Version 1 | In progress (core built 2026-09-24) | none | yes | n/a | data, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-028 | Enquiry and contact forms | M1 | MVP or Version 1 | Proposed | Needs Decision (U-007, U-015) | yes | n/a | data, dependency, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-029 | Site search | M1 | Unknown or requires decision (recommended: after cutover; the owner decides) | Needs Decision | Needs Decision (U-022) | no | no | data | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |
 | F-030 | SEO: metadata, sitemap and structured data | M1 | MVP or Version 1 | Proposed | none | yes | n/a | delivery, observability | [m1-platform-and-cutover.md](features/m1-platform-and-cutover.md) |

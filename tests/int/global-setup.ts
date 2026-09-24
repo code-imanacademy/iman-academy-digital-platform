@@ -1,7 +1,7 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T11:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T11:30Z | Version: 2 (2026-09-24T12:40Z: recreated on every run)
 // Integration tests run against their own database, "<DATABASE_NAME>_test", on the local server,
-// so they never touch the development data a person is looking at. It is created if missing; its
-// contents are synthetic and disposable (R-041).
+// so they never touch the development data a person is looking at. It is dropped and recreated at
+// the start of every run; its contents are synthetic and disposable (R-041).
 import { Pool } from 'pg'
 
 export const TEST_DATABASE_SUFFIX = '_test'
@@ -21,8 +21,10 @@ export default async function setup() {
     max: 1,
   })
   try {
-    const exists = await pool.query('SELECT 1 FROM pg_database WHERE datname = $1', [name])
-    if (exists.rowCount === 0) await pool.query(`CREATE DATABASE ${name}`)
+    // Recreated on every run: each run starts from the same empty state, and the schema is pushed
+    // fresh, so a changed collection never stops the run with an interactive rename question.
+    await pool.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`)
+    await pool.query(`CREATE DATABASE ${name}`)
   } finally {
     await pool.end()
   }

@@ -276,3 +276,23 @@ refs: D-034, R-298, AC-186, F-021, F-027
 ASSUMED | source: design, the security review of F-021 on 2026-09-24 (finding RV-3: with Payload's default access, any signed-in staff member could create accounts, change another account's email or reverse a suspension) | accepted by: the orchestrator, reversible (replaced by F-022) | revisit: F-022 | 2026-09-24T11:00Z
 The users collection carries a `systemAdministrator` checkbox. Only a flagged account creates, lists and changes staff accounts. Everyone else reads and edits only their own name. The first administrator is created with `pnpm staff:create <email> "<name>" password --admin`. The last active system administrator can be neither demoted nor suspended (re-review note, 2026-09-24). F-022 replaces the flag with the system administrator role and `can()` (D-018), and removes the field by migration.
 refs: F-021, F-022, D-018, R-042, AC-025, AC-027
+
+### D-061 | decision | DECIDED | The local secret scan is made precise, with a reviewed allow-list (option A)
+DECIDED | source: this session, the owner's account azim@goodness.exchange: "go with A" (option A as offered: the built-in scan skips code expressions such as `z.string().min(1)` and `${...}` template placeholders, and honours a reviewed allow-list of line fingerprints, never values, for made-up test values) | certainty: high | may be changed by: the owner | 2026-09-24T13:20Z
+Status of the work: NOT DONE. The edit to tools/ci/local-ci.mjs was refused by the session's permission classifier as weakening a security control, and the session did not work around it. Until it is made by a person, or with an explicit permission for it, a push is refused by the scan's 8 findings in commits 0204a45 and dcf55a7, all read and judged not to be secrets (setting names in a validation schema, a connection-string template, and made-up test values).
+refs: D-043, R-040, AC-004, tools/ci/local-ci.mjs, DPX-8
+
+### A-045 | assumption | closed (superseded) | Until roles exist, one "system administrator" flag guards staff account management
+CLOSED | source: F-022, built 2026-09-24 | 2026-09-24T13:20Z
+The flag is replaced by the system administrator role and can(). Migration 20260924_082217_roles_sites_audit gives every flagged account that role on every site, then drops the column (proved on a scratch database: 1 of 1 flagged account moved).
+refs: F-022, D-018
+
+### A-042 | assumption | open | The multi-tenant plugin works with one central policy function
+OPEN, NARROWED | source: F-022, built 2026-09-24 | 2026-09-24T13:20Z
+Sites are a collection and role assignments carry a site, checked by can() (tested). No content collection exists yet, so the multi-tenant plugin (DP-009) is not installed; its fit under can() is tried with the first site-scoped content collection (F-010, slice S1 part 4). If it does not fit, sites stay a field and filter, as this entry already allows.
+refs: D-023, D-018, F-010, F-022
+
+### A-046 | assumption | open | No application rule depends on an error raised at commit
+ASSUMED | source: finding while fixing review C2 of F-022, 2026-09-24: the PostgreSQL adapter of Payload 3.89 (@payloadcms/drizzle, transactions/commitTransaction.js and beginTransaction.js) drops an error raised at COMMIT. The database rolls the transaction back, but the operation reports success | accepted by: the orchestrator, reversible | revisit: every Payload upgrade; eng-data before staging (F-003) | 2026-09-24T14:00Z
+Any deferred constraint or commit-time check must also be run inside the operation (SET CONSTRAINTS ... IMMEDIATE), as src/modules/access/protection.ts does for the last-administrator rule, so a refusal is visible. Also open for eng-data before the first staging deployment: migration 20260924_082217_roles_sites_audit expands and contracts in one step (it drops users.system_administrator), against D-027's expand-then-contract rule (review W3). No environment runs an older image today, so nothing can break yet; later migrations split the two.
+refs: D-027, D-021, F-022, F-003, review of F-022 (C2, W3)

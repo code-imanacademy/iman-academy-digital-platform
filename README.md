@@ -35,8 +35,10 @@ Staff sign in at `/staff/sign-in` through Better Auth ([auth.ts](src/modules/ide
 Create the first administrator from the command line, because nobody can sign in yet:
 
 ```sh
-pnpm staff:create admin@example.test "Local Admin" password --admin
+pnpm staff:create admin@example.test "Local Admin" password admin
 ```
+
+To give an existing account a role from the command line: `pnpm staff:grant <email> <role-key> [site-key]`, for example `pnpm staff:grant someone@example.test publisher main`. Role keys: `system-administrator`, `content-contributor`, `content-reviewer`, `publisher`, `trust-content-editor`. Site keys: `main`, `trust`. In normal use, an administrator assigns roles on the account in the admin panel. A second factor is required for administrators and publishers (privileged roles, A-006), not for contributors or reviewers.
 
 With no email provider yet (U-009), the set-password link is printed to the console in local development. Open it, choose a password, sign in, and enrol the authenticator the screen shows. Use local, synthetic accounts only, never real staff or family data (R-041).
 
