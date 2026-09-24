@@ -13,7 +13,7 @@ AS-BUILT facts about the export only, gathered read-only. No disposition is assi
 
 ## 1. COVERAGE
 
-- purpose: input for F-032 (the import) and F-005 (the migration inventory), after U-001 was answered by the owner's export. Boundary set by the owner's decision D-056 (content and images only).
+- purpose: input for F-032 (the import) and F-005 (the migration inventory), after U-001 was answered by the owner's export. Boundary set by the owner's decision D-066 (content and images only).
 - mode: TARGETED. depth: AREA. tier: T3 (the export holds personal data). method: static, Python standard library, read-only, run on the owner's PC.
 - sources: `u270646228_D54XF.iman-academy.20260924042903.sql.gz` (12,023,754 bytes) and `u270646228.iman-academy.20260924042903.tar.gz` (4,449,931,651 bytes), in `D:\IMAN ACADEMY\WordPress export 2026-09-24\` (moved out of the repository on 2026-09-24). The whole-account archive `u270646228.20260924042903.tar.gz` in the same folder holds other domains and account files and was deliberately not used beyond a folder listing.
 
@@ -34,7 +34,7 @@ AS-BUILT facts about the export only, gathered read-only. No disposition is assi
 2. The page text sits inside two page builders, not in plain page bodies. 69 of 100 published pages and posts are built with Cornerstone (Themeco Pro theme, 1,452 `_cornerstone_data` records), 29 with Avada Fusion shortcodes, 2 with the standard editor. F-032 needs a reader for both builders, or the pages are rebuilt by hand from the live site.
 3. Only 3 plugins are active: Contact Form 7, UpdraftPlus and Yoast SEO. The slider, gallery, events, All in One SEO and Wordfence tables are leftovers of inactive plugins.
 4. Found only in the export: 9 events (The Events Calendar, 2019 to 2022, plugin inactive, not in the crawl), 7 draft pages and 7 draft posts, and 894 original upload files that no attachment references.
-5. Images for D-056: 863 attachments, all but 1 with the original file present; 216 files in the NextGEN folders; 325 in `uploads/revslider`. Alt text exists on 58 of 863 attachments.
+5. Images for D-066: 863 attachments, all but 1 with the original file present; 216 files in the NextGEN folders; 325 in `uploads/revslider`. Alt text exists on 58 of 863 attachments.
 
 ## 5. CONTENT INVENTORY (AS-BUILT)
 
@@ -72,7 +72,7 @@ Site settings: permalinks `/%postname%/`, front page is page 309, theme `pro` wi
 | Original upload files no attachment references | 894 of 1,756: 540 in dated folders, 325 in `revslider`, 29 in plugin folders; 853 of the 894 are images |
 | NextGEN folders | 216 files: 141 in `wp-content/gallery`, 75 in `wp-content/gallery-old` |
 
-The 26 font files registered as attachments are interface assets, not content (D-056).
+The 26 font files registered as attachments are interface assets, not content (D-066).
 
 ## 9. TECHNICAL CONSTRAINTS (OBSERVED)
 
@@ -84,13 +84,13 @@ The 26 font files registered as attachments are interface assets, not content (D
 
 - 12.1 Nine events (2019 to 2022) with 5 venues and 2 organisers exist only in the database. The events plugin is inactive, so their pages are most likely not served today (INFERRED: the plugin is inactive and the crawl found no event URL). They need a disposition (U-101). The organiser records may hold contact details and were not read.
 - 12.2 894 original upload files are referenced by no attachment. Most look like leftovers of deleted media and inactive plugins (INFERRED from folder names). Whether to import them needs a decision (U-102).
-- 12.3 The 81 builder and theme records, the 44 media-folder labels and the leftover plugin tables are not content and are not imported (D-056).
+- 12.3 The 81 builder and theme records, the 44 media-folder labels and the leftover plugin tables are not content and are not imported (D-066).
 
 ## 14. EXPOSURE FINDINGS (by location, no values)
 
 | Location | Type | Note |
 | --- | --- | --- |
-| dump, tables `wp_users`, `wp_usermeta` | 5 accounts with password hashes, and their settings | never leaves the owner's PC in raw form (D-058) |
+| dump, tables `wp_users`, `wp_usermeta` | 5 accounts with password hashes, and their settings | never leaves the owner's PC in raw form (D-068) |
 | site archive, `public_html/wp-config.php` | database credentials of the live site | not opened; excluded from anything shared |
 | dump, `wp_options` | 974 settings, some of which may hold plugin keys | only 15 named structural options were read |
 | dump, `wp_postmeta` of the contact form and the event organisers | mail settings and possibly contact details | not read; excluded from the import package |
@@ -108,6 +108,6 @@ OBSERVED: every count above, from the scripts in section 19. INFERRED: 12.1 (eve
 ## 20. OPEN ITEMS AND HANDOFF
 
 - U-101 and U-102, in `open-questions/m0-m1.md`.
-- NEXT: eng-data builds the cleaned import package (D-058); eng-scope takes 9.1 into F-032 and the events into the inventory; the owner answers U-101 and U-102.
+- NEXT: eng-data builds the cleaned import package (D-068); eng-scope takes 9.1 into F-032 and the events into the inventory; the owner answers U-101 and U-102.
 
-refs: U-001, D-056, D-058, F-005, F-032, reports/audit-2026-09-23.md, migration-plan.md
+refs: U-001, D-066, D-068, F-005, F-032, reports/audit-2026-09-23.md, migration-plan.md
