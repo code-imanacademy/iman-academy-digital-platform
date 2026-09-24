@@ -20,7 +20,7 @@ last_commit: "2026-09-23 bfa44f1"
 
 - [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (mention, line 9)
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 121)
-- [[files/.gitignore.md|.gitignore]] (mention, line 18)
+- [[files/.gitignore.md|.gitignore]] (mention, line 24)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 99)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 83)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 29)

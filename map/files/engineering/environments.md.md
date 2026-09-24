@@ -31,7 +31,7 @@ Screens: [[screens/Media library (SCR-052)|Media library]]
 ## Linked from
 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 222)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 221)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 226)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 66)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 13)

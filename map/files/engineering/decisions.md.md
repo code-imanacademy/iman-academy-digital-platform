@@ -2,9 +2,9 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 33789
-lines: 243
-commits: 5
+bytes: 34799
+lines: 248
+commits: 6
 first_commit: 2026-09-23
 last_commit: "2026-09-24 6c654d5"
 ---
@@ -19,13 +19,13 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 ## Links to
 
 - [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 146)
-- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 236)
+- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 241)
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 197)
-- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 221)
+- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 226)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 202)
-- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 237)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 242)
 - [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 163)
-- [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 241)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 246)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 217)
 - [[files/engineering/ux/baseline/gallery-1440.png.md|engineering/ux/baseline/gallery-1440.png]] (mention, line 216)
 - [[files/engineering/ux/baseline/home-1440.png.md|engineering/ux/baseline/home-1440.png]] (mention, line 216)
@@ -55,6 +55,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 ## Changes
 
 - 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (+25 -0)
+- 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (+5 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+20 -0)
 - 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (+7 -0)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+19 -0)
