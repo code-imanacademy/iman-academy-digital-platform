@@ -18,7 +18,7 @@ last_commit: "2026-09-24 a148fab"
 
 ## Linked from
 
-- [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 14)
+- [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 49)
 
 ## Changes
