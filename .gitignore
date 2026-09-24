@@ -42,3 +42,7 @@ Thumbs.db
 # Application (F-002): Next.js and TypeScript byproducts, and the local Docker database volume.
 next-env.d.ts
 *.tsbuildinfo
+
+# Per-machine Docker Compose additions, such as publishing the local database on the home network
+# for another developer PC (D-062). Never shared: each PC decides its own exposure.
+docker-compose.override.yml

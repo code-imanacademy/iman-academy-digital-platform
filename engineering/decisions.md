@@ -306,3 +306,9 @@ refs: D-023, D-018, DP-009, F-010, F-022
 ASSUMED | source: engineering/ux/tokens-proposed.md section 6 left the choice open; eng-develop chose continuity (D-009) | accepted by: the orchestrator, reversible (one CSS block) | revisit: the owner's review of the first templates | 2026-09-24T16:40Z
 The Tailwind breakpoints are 480, 768, 980 and 1200px, as on iman.academy today, instead of Tailwind's 640, 768, 1024 and 1280, so layouts change at the same widths as now.
 refs: F-008, D-009, D-056, src/app/(frontend)/globals.css
+
+### D-062 | decision | DECIDED | Azim's PC may read the dev-ahmed PC's development database, read-only, without sign-in data
+DECIDED | source: this session, the owner's account azim@goodness.exchange, choosing "Project DB, read-only, no sign-in data" after asking to open PostgreSQL to 192.168.1.199 | certainty: high | may be changed by: the owner | 2026-09-24T18:15Z
+On the dev-ahmed PC (192.168.1.200) only, the Docker development database (D-055) is also published on the home-network address, through a per-machine docker-compose.override.yml that git ignores; the shared docker-compose.yml stays on 127.0.0.1. A role iadp_sync, read-only by default, may connect to the iadp database and read the public schema's tables (29 of 29 at creation, and new ones by default privileges), never the identity schema (password hashes, sessions, second-factor secrets). A Windows firewall rule on the Private profile limits the port to 192.168.1.199. This amends D-055 for that PC. The data is synthetic (R-041).
+Status: role created (no password yet); override file written; NOT DONE: restarting the database container on the new address (refused by the session's permission classifier as exposing a local service), the password (the owner sets it interactively) and the firewall rule (needs an administrator).
+refs: D-055, D-043, R-041, environments.md (E0)
