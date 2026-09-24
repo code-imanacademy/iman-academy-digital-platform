@@ -30,6 +30,7 @@ Users: System administrator, Content reviewer.
 
 Features: F-005, F-032, F-036.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-005, F-032, F-036)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-005, F-032, F-036)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-005, F-032, F-036)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-005, F-032, F-036)
@@ -38,7 +39,6 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-005, F-032, F-036)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-005, F-032, F-036)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-005, F-032)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-005, F-036)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-032, F-036)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-005, F-036)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-032)

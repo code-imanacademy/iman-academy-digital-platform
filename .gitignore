@@ -5,6 +5,12 @@
 .env
 .env.*
 !.env.example
+# Google OAuth client downloads, and WordPress exports or dumps (kept outside the repository).
+client_secret_*.json
+*.sql
+*.sql.gz
+*.tar.gz
+*.wpress
 
 # Dependencies, builds and tooling output.
 node_modules/
