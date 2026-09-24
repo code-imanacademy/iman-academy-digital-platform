@@ -2,11 +2,11 @@
 path: "README.md"
 group: "Other"
 tags: [area/other, ext/md]
-bytes: 3267
+bytes: 3279
 lines: 45
-commits: 2
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-24 7a7180f"
+last_commit: "2026-09-24 c5f1f08"
 ---
 # README.md
 
@@ -25,7 +25,8 @@ last_commit: "2026-09-24 7a7180f"
 - [[files/package.json.md|package.json]] (mention, line 16)
 - [[files/postcss.config.mjs.md|postcss.config.mjs]] (link, line 32)
 - [[files/prettier.config.mjs.md|prettier.config.mjs]] (link, line 32)
-- [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]] (mention, line 12)
+- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]] (link, line 12)
+- [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]] (link, line 12)
 - [[files/src/migrations/20260924_063629_initial.json.md|src/migrations/20260924_063629_initial.json]] (link, line 44)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (link, line 12)
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (link, line 32)
@@ -40,5 +41,6 @@ last_commit: "2026-09-24 7a7180f"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|c5f1f08]] docs: percent-encode the Next.js route links in README.md for the project map (+1 -1)
 - 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (+6 -4)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+42 -0)

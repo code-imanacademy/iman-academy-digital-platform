@@ -15,6 +15,6 @@ tags: [area/other, area-index]
 - [[files/pnpm-lock.yaml.md|pnpm-lock.yaml]] (0 out, 1 in)
 - [[files/postcss.config.mjs.md|postcss.config.mjs]] (0 out, 1 in)
 - [[files/prettier.config.mjs.md|prettier.config.mjs]] (0 out, 1 in)
-- [[files/README.md.md|README.md]] (19 out, 0 in)
+- [[files/README.md.md|README.md]] (20 out, 0 in)
 - [[files/tsconfig.json.md|tsconfig.json]] (1 out, 0 in)
 - [[files/vitest.config.mts.md|vitest.config.mts]] (0 out, 1 in)

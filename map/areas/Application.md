@@ -7,7 +7,7 @@ tags: [area/application, area-index]
 
 - [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (1 out, 3 in)
 - [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]] (1 out, 0 in)
-- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]] (0 out, 0 in)
+- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]] (0 out, 1 in)
 - [[files/src/app/(payload)/admin/[[...segments]]/not-found.tsx.md|src/app/(payload)/admin/[[...segments]]/not-found.tsx]] (1 out, 0 in)
 - [[files/src/app/(payload)/admin/[[...segments]]/page.tsx.md|src/app/(payload)/admin/[[...segments]]/page.tsx]] (1 out, 0 in)
 - [[files/src/app/(payload)/admin/importMap.js.md|src/app/(payload)/admin/importMap.js]] (0 out, 3 in)

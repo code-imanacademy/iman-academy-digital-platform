@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7a7180f` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 127 files, 440 connections between files, 15 commits.
+Built from commit `c5f1f08` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 127 files, 441 connections between files, 16 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -146,10 +146,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tools\|Tools]] | 11 | 32 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 1 | 1 |
-| [[areas/Other\|Other]] | 13 | 26 |
+| [[areas/Other\|Other]] | 13 | 27 |
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|c5f1f08]] docs: percent-encode the Next.js route links in README.md for the project map (1 files)
 - 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (2 files)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (39 files)
 - 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (5 files)
@@ -171,11 +172,9 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 Files with no connection in or out. Each is either self-contained or missing a link.
 
 - [[files/Iman_Academy_Digital_Platform_PRD_v0.2.docx.md|Iman_Academy_Digital_Platform_PRD_v0.2.docx]]
-- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]]
 
 ## Broken references
 
 Relative links or imports that point at a file that does not exist.
 
-- [[files/README.md.md|README.md]] line 12: `src/app/(payload`
-- [[files/README.md.md|README.md]] line 12: `src/app/(frontend`
+- none

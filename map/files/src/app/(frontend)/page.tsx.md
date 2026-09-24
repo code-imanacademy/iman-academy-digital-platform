@@ -22,7 +22,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Trust home (SCR-040)|Trust h
 
 ## Linked from
 
-- none
+- [[files/README.md.md|README.md]] (link, line 12)
 
 ## Changes
 
