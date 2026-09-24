@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T10:06Z | Version: 2 (2026-09-23T16:04Z: the map canvases are not committed, so the freshness check skips them)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T10:06Z | Version: 3 (2026-09-24T19:00Z: the secret scan skips code calls and ${} templates, and honours the reviewed allow-list, D-061)
 // Local CI (decision D-043). Until a GitHub Organization plan and a central VPS exist, the checks a
 // CI would run are run on each developer's PC before every push. The pre-push hook runs this script
 // and git refuses the push when it fails. Zero dependencies: Node 24 (DP-052) and git; pnpm once the application exists (DP-031).
@@ -10,6 +10,7 @@
 //   node tools/ci/local-ci.mjs --pre-push   run from .githooks/pre-push (reads git's ref lines on stdin)
 
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,17 +27,43 @@ export const SECRET_PATTERNS = [
   { name: 'Google API key', re: /\bAIza[0-9A-Za-z_-]{35}\b/ },
   { name: 'Slack token', re: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/ },
   { name: 'Stripe secret key', re: /\b(?:sk|rk)_live_[A-Za-z0-9]{20,}\b/ },
-  { name: 'connection string with a password', re: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s:@/]+:[^\s@/]{6,}@/i },
+  // A ${...} placeholder in place of the password is a code template, not a password (D-061).
+  { name: 'connection string with a password', re: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s:@/]+:(?!\$\{)[^\s@/]{6,}@/i },
   { name: 'assigned secret value (quoted)', re: /\b(?:password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret)\b\s*[:=]\s*["'][^"'\s]{12,}["']/i },
   // Unquoted KEY=value or key: value, as in .env files, shell exports and YAML. The value must mix
   // letters and digits and not be a placeholder, so prose such as "auth_secret: the sign-in secret" passes.
-  { name: 'assigned secret value (unquoted)', re: /^\s*(?:export\s+)?[A-Za-z0-9_.-]*(?:password|passwd|secret|api[_-]?key|token)[A-Za-z0-9_.-]*\s*[:=]\s*(?!["'<$%{])(?=\S*\d)(?=\S*[A-Za-z])\S{12,}\s*$/i },
+  // A value that is a code call, such as the schema rule "PAYLOAD_SECRET: z.string().min(1)," is not
+  // a secret either (D-061).
+  { name: 'assigned secret value (unquoted)', re: /^\s*(?:export\s+)?[A-Za-z0-9_.-]*(?:password|passwd|secret|api[_-]?key|token)[A-Za-z0-9_.-]*\s*[:=]\s*(?!["'<$%{])(?![A-Za-z_$][\w$.]*\()(?=\S*\d)(?=\S*[A-Za-z])\S{12,}\s*$/i },
 ];
+
+// The reviewed allow-list (D-061): lines a person has read and judged not to be secrets, such as
+// made-up values in tests. It holds a fingerprint of the file path and the line, never the line,
+// then the path and the reason. A changed line gets a new fingerprint and is scanned again.
+export const ALLOWLIST_FILE = 'tools/ci/secret-allowlist.txt';
+
+export function fingerprint(file, line) {
+  return createHash('sha256').update(`${file}\n${line.trim()}`).digest('hex').slice(0, 24);
+}
+
+export function readAllowlist(root) {
+  const p = path.join(root, ALLOWLIST_FILE);
+  if (!fs.existsSync(p)) return new Set();
+  return new Set(
+    fs
+      .readFileSync(p, 'utf8')
+      .split(/\r?\n/)
+      .map((l) => l.trim().split(/\s+/)[0])
+      .filter((w) => /^[0-9a-f]{24}$/.test(w)),
+  );
+}
 
 export function scanText(text, file) {
   const hits = [];
   text.split(/\r?\n/).forEach((line, i) => {
-    for (const p of SECRET_PATTERNS) if (p.re.test(line)) hits.push({ file, line: i + 1, pattern: p.name });
+    for (const p of SECRET_PATTERNS) {
+      if (p.re.test(line)) hits.push({ file, line: i + 1, pattern: p.name, fingerprint: fingerprint(file, line) });
+    }
   });
   return hits;
 }
@@ -89,6 +116,7 @@ async function stageMapFresh(root, ctx) {
 function stageSecrets(root, ctx) {
   const ranges = ctx.ranges.length ? ctx.ranges : [{ from: null, to: 'HEAD' }];
   const hits = [];
+  const allowed = readAllowlist(root);
   let commits = 0;
   const hasGitleaks = spawnSync('gitleaks', ['version'], { encoding: 'utf8' }).status === 0;
   for (const { from, to } of ranges) {
@@ -106,13 +134,17 @@ function stageSecrets(root, ctx) {
       let file = '';
       for (const line of diff.split('\n')) {
         if (line.startsWith('+++ b/')) { file = line.slice(6); continue; }
-        if (line.startsWith('+') && !line.startsWith('+++')) hits.push(...scanText(line.slice(1), `${file} (commit ${sha.slice(0, 7)})`).map((h) => ({ ...h, line: '?' })));
+        if (line.startsWith('+') && !line.startsWith('+++')) {
+          for (const h of scanText(line.slice(1), file)) {
+            if (!allowed.has(h.fingerprint)) hits.push({ ...h, file: `${file} (commit ${sha.slice(0, 7)})`, line: '?' });
+          }
+        }
       }
     }
   }
   const tool = hasGitleaks ? 'gitleaks' : 'built-in patterns';
   if (!hits.length) return { ok: true, detail: `${commits} commits scanned with ${tool}, nothing found` };
-  return { ok: false, detail: `${hits.length} possible secret(s) (${tool}): ${hits.slice(0, 5).map((h) => `${h.file} [${h.pattern}]`).join('; ')}. Values are not printed. Remove the secret from the commit before pushing` };
+  return { ok: false, detail: `${hits.length} possible secret(s) (${tool}): ${hits.slice(0, 5).map((h) => `${h.file} [${h.pattern}]${h.fingerprint ? ` fingerprint ${h.fingerprint}` : ''}`).join('; ')}. Values are not printed. Remove the secret from the commit before pushing, or, if a person has read the line and it is not a secret, add its fingerprint with the reason to ${ALLOWLIST_FILE} (D-061)` };
 }
 
 function stageApplication(root) {

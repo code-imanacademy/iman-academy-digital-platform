@@ -13,8 +13,8 @@ writer: eng-dependency
 ```
 DEPENDENCY_INVENTORY
 schema: 1 | version: 2 | status: proposed, anchor 0b4182c, 2026-09-23
-lockfile root: none yet (F-002 creates package.json and pnpm-lock.yaml at the repository root)
-transitive packages: UNKNOWN until the first lockfile exists
+lockfile root: pnpm-lock.yaml at the repository root (created by F-002 on 2026-09-24, pnpm 10.30.3)
+transitive packages: 655 entries with an integrity hash in pnpm-lock.yaml at F-002, all from registry.npmjs.org (no git, tarball or URL source)
 ```
 
 This is the pre-Develop touch point: every component the architecture names, and the options the open questions name, recorded as a proposed DP- entry before any code uses it. Nothing is installed, and no manifest or lockfile exists. Each entry is `proposed`; none is accepted. Acceptance of a new runtime dependency, a base image or a binary that runs in the build, the backup or the CI needs an owner D- naming its DP- ids.
@@ -39,6 +39,22 @@ Two re-checkable sources, both read on 2026-09-23. Only public package and repos
 - **Repositories (tools, images, actions, services):** `gh api repos/<owner>/<repo>/license` (the licence GitHub detects on the default branch), plus the licence file itself where GitHub reports NOASSERTION. The latest release was read with `gh api repos/<owner>/<repo>/releases/latest`. The Licence source column names the repository and the release tag, for example `gh restic/restic@v0.19.1`. The licence is read from the default branch on the date shown, not from the tagged release; F-002 re-reads it at the pinned version.
 
 A licence that could not be read from an official source is UNKNOWN, and the entry is marked blocking. No entry here asserts licence compliance: the owner has named no licence rule (DPX-1).
+
+## Accepted by D-054 (2026-09-24)
+
+D-054 accepted DPX-1 and the F-002 core set. Pins as installed: DP-001 next 16.3.5, DP-002 react 19.3.0, DP-003 react-dom 19.3.0, DP-004 typescript 5.9.3, DP-005 payload 3.89.0, DP-006 @payloadcms/next 3.89.0, DP-007 @payloadcms/db-postgres 3.89.0, DP-008 @payloadcms/richtext-lexical 3.89.0, DP-011 graphql 16.14.2, DP-014 tailwindcss 4.3.3, DP-015 @tailwindcss/postcss 4.3.3, DP-022 zod 4.6.5, DP-024 vitest 5.0.1, DP-028 eslint 10.10.0, DP-030 prettier 3.9.8, DP-031 pnpm 10.30.3 (not 12.5.1: Payload's template declares pnpm ^9, ^10 or ^11). DP-053 (postgres:17 by digest) is accepted for local development only (D-055). The status column of the tables below is left as written; this section is the current state for these ids.
+
+| DP- id and key | Purpose and need | Scope | Licence as published | Licence source | Maintenance and provenance | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| DP-072 npm:@types/node, npm:@types/react, npm:@types/react-dom | type definitions without which DP-004 cannot check Node and React code | development | MIT | npm @types/node@24.13.5, @types/react@19.3.0, @types/react-dom@19.3.0 | DefinitelyTyped, released 2026-09-15 and 2026-09-09 | accepted (D-054) |
+| DP-074 npm:pg, npm:@types/pg | direct use of the PostgreSQL client that DP-007 already brings, at the same version, for Better Auth's connection pool in its own schema (F-021) | production (pg), development (@types/pg) | MIT | npm pg@8.20.0, @types/pg@8.20.0 | the version already in the lockfile under DP-007; no new component | accepted (D-054 transitive, made direct 2026-09-24) |
+| DP-073 npm:typescript-eslint | the TypeScript parser and rules without which DP-028 cannot lint TypeScript | development | MIT | npm typescript-eslint@8.70.0 | released 2026-09-07; peer typescript <6.1.0, which is why DP-004 is 5.9.3 | accepted (D-054) |
+
+DP-041 @fontsource/nunito-sans is pinned at 5.3.0 (OFL-1.1) and DP-049 lucide-react at 1.47.0 (ISC), both accepted by D-060 and added 2026-09-24 for F-008. DP-013 better-auth is pinned at 1.7.5 (released 2026-09-14, accepted by D-060, added 2026-09-24 for F-021).
+
+Install scripts: none allowed (`pnpm.onlyBuiltDependencies` is empty). pnpm skipped the scripts of esbuild 0.18.20, 0.25.12 and 0.28.2; the build and the tests pass without them.
+
+Advisories at F-002 (`pnpm audit --prod`, 2026-09-24): 5 of 5 are low or moderate, none high or critical, so none blocks under the T3 rule. dompurify 3.4.8 (GHSA-55q2-fjhq-7xh7 moderate, GHSA-cmwh-pvxp-8882 moderate, GHSA-c2j3-45gr-mqc4 low, GHSA-vxr8-fq34-vvx9 low), reached only through Payload's admin code editor (@payloadcms/ui, monaco-editor); esbuild 0.18.20 (GHSA-67mh-4wv8-2f99 moderate), a development server issue that the production build does not run. Revisit at the next Payload upgrade.
 
 ## Policy
 

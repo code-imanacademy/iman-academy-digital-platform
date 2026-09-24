@@ -5,6 +5,8 @@
 .env
 .env.*
 !.env.example
+# The project map's note about .env.example is a generated note, not an environment file.
+!map/files/.env.example.md
 # Google OAuth client downloads, and WordPress exports or dumps (kept outside the repository).
 client_secret_*.json
 *.sql
@@ -44,3 +46,11 @@ engineering/work/
 ~$*
 .DS_Store
 Thumbs.db
+
+# Application (F-002): Next.js and TypeScript byproducts, and the local Docker database volume.
+next-env.d.ts
+*.tsbuildinfo
+
+# Per-machine Docker Compose additions, such as publishing the local database on the home network
+# for another developer PC (D-062). Never shared: each PC decides its own exposure.
+docker-compose.override.yml

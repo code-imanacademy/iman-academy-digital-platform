@@ -46,3 +46,4 @@ Features: F-044, F-037, F-009.
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-009)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-009)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (F-009)

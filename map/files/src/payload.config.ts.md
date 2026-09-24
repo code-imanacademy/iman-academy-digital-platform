@@ -1,0 +1,54 @@
+---
+path: "src/payload.config.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 2537
+lines: 61
+commits: 4
+first_commit: 2026-09-24
+last_commit: "2026-09-24 a148fab"
+---
+# payload.config.ts
+
+`src/payload.config.ts` in **Application**. [Open the file](../../../src/payload.config.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+
+## Links to
+
+- [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (import, line 10)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 11)
+- [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 12)
+- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 13)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 14)
+- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 15)
+- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 16)
+- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 17)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 18)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 19)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 21)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 20)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 49)
+
+## Linked from
+
+- [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
+- [[files/README.md.md|README.md]] (link, line 12)
+- [[files/tsconfig.json.md|tsconfig.json]] (mention, line 22)
+
+## Packages imported
+
+- [[packages/@payloadcms__db-postgres|@payloadcms/db-postgres]]
+- [[packages/@payloadcms__richtext-lexical|@payloadcms/richtext-lexical]]
+- [[packages/path|path]]
+- [[packages/payload|payload]]
+- [[packages/url|url]]
+
+## Changes
+
+- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+8 -3)
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+15 -2)
+- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+4 -4)
+- 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+42 -0)

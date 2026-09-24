@@ -1,0 +1,34 @@
+---
+path: "src/modules/identity/migrate.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 1142
+lines: 25
+commits: 1
+first_commit: 2026-09-24
+last_commit: "2026-09-24 dcf55a7"
+---
+# migrate.ts
+
+`src/modules/identity/migrate.ts` in **Application**. [Open the file](../../../../../src/modules/identity/migrate.ts).
+
+## Links to
+
+- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 9)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 8)
+
+## Linked from
+
+- [[files/src/scripts/identity-migrate.ts.md|src/scripts/identity-migrate.ts]] (import, line 3)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (import, line 15)
+- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (import, line 20)
+- [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (import, line 14)
+
+## Packages imported
+
+- [[packages/better-auth|better-auth]]
+- [[packages/pg|pg]]
+
+## Changes
+
+- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+24 -0)

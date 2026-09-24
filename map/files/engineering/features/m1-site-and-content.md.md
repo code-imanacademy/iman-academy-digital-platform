@@ -2,11 +2,11 @@
 path: "engineering/features/m1-site-and-content.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 16784
-lines: 286
-commits: 2
+bytes: 18620
+lines: 288
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-09-24 a148fab"
 ---
 # m1-site-and-content.md
 
@@ -20,10 +20,15 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Links to
 
-- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 248)
+- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 250)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 12)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 24)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 12)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 33)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (mention, line 76)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (mention, line 33)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (mention, line 76)
+- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (mention, line 76)
 
 ## Linked from
 
@@ -32,5 +37,6 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+4 -2)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+7 -7)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+285 -0)

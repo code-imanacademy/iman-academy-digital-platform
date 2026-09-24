@@ -1,0 +1,78 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:15Z | Version: 2 (2026-09-24T10:30Z: sign-in method held on the identity, RV-1)
+// Staff account operations on the identity side (F-021, D-034, D-046). Called by the users
+// collection's hooks and by the administrator scripts, never from the browser.
+import { getAuth } from './auth'
+import { providerForSignInMethod, type SignInMethod } from './policy'
+
+/** Creates the Better Auth user behind a new staff account. Returns its id. */
+export async function provisionAuthUser(input: {
+  email: string
+  name: string
+  signInMethod: SignInMethod
+}): Promise<string> {
+  const ctx = await getAuth().$context
+  const email = input.email.trim().toLowerCase()
+  if (await ctx.internalAdapter.findUserByEmail(email, { includeAccounts: false })) {
+    throw new Error('A sign-in account with this email address already exists.')
+  }
+  const user = await ctx.internalAdapter.createUser(
+    {
+      email,
+      name: input.name,
+      // The address is the one an administrator entered for a member of staff (AC-025).
+      emailVerified: true,
+      signInMethod: input.signInMethod,
+    },
+    { method: 'admin' },
+  )
+  return user.id
+}
+
+export async function updateAuthUserEmail(authUserId: string, email: string): Promise<void> {
+  const ctx = await getAuth().$context
+  await ctx.internalAdapter.updateUser(authUserId, { email: email.trim().toLowerCase() })
+}
+
+/**
+ * Changes how a person signs in. Their sign-in accounts of the other method are removed and their
+ * sessions end, so the old method stops working at once (D-034: one sign-in path per account).
+ */
+export async function setSignInMethod(authUserId: string, method: SignInMethod): Promise<void> {
+  const ctx = await getAuth().$context
+  await ctx.internalAdapter.updateUser(authUserId, { signInMethod: method })
+  const keep = providerForSignInMethod(method)
+  for (const account of await ctx.internalAdapter.findAccounts(authUserId)) {
+    if (account.providerId !== keep) await ctx.internalAdapter.deleteAccount(account.id)
+  }
+  await ctx.internalAdapter.deleteUserSessions(authUserId)
+}
+
+/** Sends the single-use, expiring link with which a new or locked-out person sets a password. */
+export async function sendSetPasswordLink(email: string): Promise<void> {
+  const auth = getAuth()
+  const ctx = await auth.$context
+  await auth.api.requestPasswordReset({
+    body: { email, redirectTo: `${ctx.baseURL.replace(/\/api\/auth$/, '')}/staff/reset-password` },
+  })
+}
+
+/** Ends every session of one account at once (D-046). The next request of each is refused. */
+export async function endAllSessions(authUserId: string): Promise<void> {
+  const ctx = await getAuth().$context
+  await ctx.internalAdapter.deleteUserSessions(authUserId)
+}
+
+/**
+ * Removes a person's second factor so they can enrol again, and ends their sessions (D-034).
+ * Only a system administrator may call this. The second administrator's approval for privileged
+ * accounts and the audit event (AC-186) arrive with the audit log in slice S2 (F-027).
+ */
+export async function resetSecondFactor(authUserId: string): Promise<void> {
+  const ctx = await getAuth().$context
+  await ctx.adapter.deleteMany({
+    model: 'twoFactor',
+    where: [{ field: 'userId', value: authUserId }],
+  })
+  await ctx.internalAdapter.updateUser(authUserId, { twoFactorEnabled: false })
+  await ctx.internalAdapter.deleteUserSessions(authUserId)
+}

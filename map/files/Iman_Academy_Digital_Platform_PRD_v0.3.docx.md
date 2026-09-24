@@ -17,7 +17,7 @@ last_commit: "2026-09-23 1d89716"
 
 ## Linked from
 
-- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 11)
+- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 12)
 
 ## Changes
 

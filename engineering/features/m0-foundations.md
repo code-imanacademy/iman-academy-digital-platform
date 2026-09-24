@@ -33,7 +33,7 @@ refs: R-009, R-060, AC-001, D-010, A-002
 ```
 
 ```
-F-002 | name: Repository, local development and continuous integration | state: Proposed | hold: none
+F-002 | name: Repository, local development and continuous integration | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; local CI under D-043, the GitHub Actions part of AC-002 waits for DS-4) | hold: none
 class: MVP or Version 1 (platform) | critical: yes | journey step: prerequisite of every journey
 source: PRD 27.1, PRD 27.2, PRD 31 (Milestone 0); D-004
 1 user: developers (the owner, Ahmed Azim) | ASSUMED (owner-documented)
@@ -50,7 +50,7 @@ source: PRD 27.1, PRD 27.2, PRD 31 (Milestone 0); D-004
 11 future status: not deferred
 12 risk: a secret committed early is hard to remove from history (critical) | ASSUMED
 13 uncertainty: none open
-refs: R-061, R-040, R-041, AC-002, AC-004, D-004
+refs: R-061, R-040, R-041, AC-002, AC-004, D-004, D-053, D-054, D-055; built in package.json, docker-compose.yml, src/payload.config.ts, src/modules/system/env.ts, tests/int/payload.int.test.ts (2026-09-24)
 ```
 
 ```

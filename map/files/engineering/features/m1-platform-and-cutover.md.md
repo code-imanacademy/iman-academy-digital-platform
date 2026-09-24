@@ -2,11 +2,11 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 25299
-lines: 373
-commits: 2
+bytes: 28962
+lines: 376
+commits: 5
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-09-24 a148fab"
 ---
 # m1-platform-and-cutover.md
 
@@ -20,12 +20,31 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Links to
 
-- [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 38)
-- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 228)
+- [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 39)
+- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 231)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 12)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 12)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 17)
-- [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 313)
+- [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 316)
+- [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (mention, line 55)
+- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (mention, line 55)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (mention, line 33)
+- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 98)
+- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (mention, line 98)
+- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (mention, line 55)
+- [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (mention, line 55)
+- [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (mention, line 55)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (mention, line 55)
+- [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 33)
+- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (mention, line 33)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 33)
+- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 33)
+- [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (mention, line 98)
+- [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (mention, line 98)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (mention, line 98)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (mention, line 55)
+- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 33)
+- [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (mention, line 98)
 
 ## Linked from
 
@@ -33,5 +52,8 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+2 -1)
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+3 -2)
+- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+2 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+6 -6)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+372 -0)

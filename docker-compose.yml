@@ -1,0 +1,25 @@
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:45Z | Version: 1
+# Local development database only (E0, D-043, D-055). Staging and production are defined in F-003.
+# The image is the official postgres:17, pinned by digest (DP-053). The port is published on
+# 127.0.0.1 only, so the database never answers from another machine.
+# Values come from .env (copy .env.example). The password there is a local, synthetic one.
+services:
+  db:
+    image: postgres:17@sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-iadp}
+      POSTGRES_USER: ${DATABASE_USER:-iadp}
+      POSTGRES_PASSWORD: ${DB_APP_PASSWORD:?set DB_APP_PASSWORD in .env}
+    ports:
+      - '127.0.0.1:${DATABASE_PORT:-5432}:5432'
+    volumes:
+      - iadp-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  iadp-pgdata:

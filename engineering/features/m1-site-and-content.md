@@ -12,7 +12,7 @@ writer: eng-scope (INTENDED facet)
 Version 1 is Milestone 1: the public website and CMS that let WordPress be retired (PRD 31). Primary journey J1: a prospective parent discovers the Academy and sends an enquiry. J2: staff publish content through the configured workflow. J3: cutover with no lost URL. The journeys are in scope.md section 13. Records are compact: attributes 1 to 13 on one line each.
 
 ```
-F-008 | name: Design system: tokens and Academy components | state: Proposed | hold: Needs Decision (U-006 for the navigation contract only)
+F-008 | name: Design system: tokens and Academy components | state: In progress (tokens and the S1 components built 2026-09-24; U-006, U-019, U-025 answered by D-056, D-057, D-059) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.1 to J1.4 (every public page)
 source: PRD 8; D-009; ux/current-site-audit.md; ux/tokens-proposed.md (proposed, not approved)
 1 user: visitors, parents, content staff | ASSUMED
@@ -30,6 +30,7 @@ source: PRD 8; D-009; ux/current-site-audit.md; ux/tokens-proposed.md (proposed,
 12 risk: an adjusted accent colour changes the brand feel; the owner signs off (U-025) | ASSUMED
 13 uncertainty: U-006, U-019, U-025
 refs: R-067, R-068, R-023, AC-009, AC-010, AC-011, U-006, U-019, U-025
+built: tokens in src/app/(frontend)/globals.css (D-056; breakpoints A-047), Nunito Sans (DP-041) and Lucide (DP-049), components src/components/site/ (header with the Admissions call to action of D-057, footer, hero, text, call to action, quote, statistics), tests src/components/site/site.test.tsx (one h1, AC-010; contrast of every token pair used, AC-011 in part). Not yet: the rest of the R-067 component list (with S3), the four-section menu (F-009), the automated accessibility scan and owner review against the baseline screenshots (AC-009, AC-011; Playwright and axe, DP-025 and DP-026, not yet accepted).
 ```
 
 ```
@@ -54,7 +55,7 @@ refs: R-069, AC-012, AC-013, U-006
 ```
 
 ```
-F-010 | name: Pages built from structured blocks | state: Proposed | hold: none
+F-010 | name: Pages built from structured blocks | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 4) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.2, J2.1
 source: PRD 8, PRD 9.1, PRD 28.1 step 6
 1 user: content staff; visitors | ASSUMED
@@ -72,6 +73,7 @@ source: PRD 8, PRD 9.1, PRD 28.1 step 6
 12 risk: a block library too small forces awkward pages; too large brings back free layout | ASSUMED
 13 uncertainty: none open
 refs: R-070, AC-014
+built: src/collections/Pages.ts, the approved blocks src/modules/cms/blocks.ts (text, call to action, quote, statistics; rich text limited to structure), public rendering src/app/(frontend)/[[...slug]]/page.tsx, site by host src/modules/cms/site.ts. AC-014 tested (blocks, no code, JSON, HTML, CSS or style field; links are site paths or https). Security review 2026-09-24: Payload's rich-text link check accepted javascript: links, which the default renderer outputs; links now follow the same rule as call-to-action links (site paths or https), checked when the workflow publishes (Payload saves drafts without validation) and again at render, where an unsafe stored link becomes "#". The re-review found the same hole through Lexical's autolink node, whose url Payload renders whatever its link type says: automatic links are off and every autolink address is checked at render. Two simultaneous creations could share an address: a unique database index on (site, slug) now refuses the second. All tested. Not yet: media and images (F-020), SEO extras and redirects (F-030, F-031), draft preview.
 ```
 
 ```

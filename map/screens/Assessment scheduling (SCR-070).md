@@ -29,6 +29,7 @@ Users: Admissions assessor.
 
 Features: F-065.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-065)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-065)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-065)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-065)

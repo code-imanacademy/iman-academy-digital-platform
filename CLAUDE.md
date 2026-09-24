@@ -2,13 +2,14 @@
 
 This project rebuilds iman.academy. Today it is a WordPress site on Hostinger shared WordPress hosting. It becomes an institution-owned custom platform: a public website, a staff CMS with approval workflows, fundraising, a small shop, the trust.iman.academy surface and, later, digital admissions and enrolment. The product owner is Azim.
 
-The folder holds only the specification so far. No code, repository or environment exists yet. Milestone 0 creates them.
+The application scaffold (F-002: Next.js, Payload CMS and PostgreSQL) is at the repository root from 24 September 2026. The specification and engineering records remain in the root and in `engineering/`.
 
 ## Sources of truth, in order
 
 | File | Status |
 | --- | --- |
-| `Iman_Academy_Digital_Platform_PRD_v0.3.docx` | Current PRD (9 August 2026). Wins over every other file here. |
+| `Iman_Academy_Digital_Platform_PRD_v1.0.docx` | Current PRD (23 September 2026, approved in D-053). Wins over every other file here. |
+| `Iman_Academy_Digital_Platform_PRD_v0.3.docx` | The previous PRD (9 August 2026), superseded by v1.0. |
 | `Iman_Academy_Open_Questions_v0.2.docx` | Open decisions (W1-W6, PAY1-6, FUN1-7, SHOP1-9, GOV1-5, ADM1-12) and the empty decision log D-001 onwards. |
 | `Iman_Academy_Clarification_Questions_v0.1.docx` | The owner's earlier answers. v0.2 of the PRD absorbed them. |
 | `Iman_Academy_Digital_Platform_PRD_v0.1.docx`, `_v0.2.docx` | Superseded. Read them only to trace how a decision changed. |

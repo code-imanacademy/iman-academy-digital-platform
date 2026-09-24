@@ -1,14 +1,14 @@
 ---
 screen: "SCR-100"
 surface: "Administration"
-route: "/admin/sites"
+route: "/admin/collections/sites"
 milestone: "M1"
 status: "proposed"
 tags: [screen, surface/administration, milestone/m1]
 ---
 # Sites
 
-A screen of the [[surfaces/Administration|Administration]], route `/admin/sites`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+A screen of the [[surfaces/Administration|Administration]], route `/admin/collections/sites`, M1, proposed. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
 
 Users: System administrator.
 

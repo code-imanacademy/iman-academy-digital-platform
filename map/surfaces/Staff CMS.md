@@ -7,8 +7,8 @@ tags: [surface, surface/staff-cms]
 
 | Screen | Route | Milestone | Workflows | Status |
 | --- | --- | --- | --- | --- |
-| [[screens/Staff sign-in (SCR-045)\|Staff sign-in]] | `/admin/login` | M1 | J2, J-TRUST, J-CONFIG, J-STAFFACCESS, J-RECOVER | DECIDED |
-| [[screens/Account recovery (SCR-046)\|Account recovery]] | `/admin/forgot` | M1 | J2, J-RECOVER | proposed |
+| [[screens/Staff sign-in (SCR-045)\|Staff sign-in]] | `/staff/sign-in` | M1 | J2, J-TRUST, J-CONFIG, J-STAFFACCESS, J-RECOVER | DECIDED |
+| [[screens/Account recovery (SCR-046)\|Account recovery]] | `/staff/reset-password` | M1 | J2, J-RECOVER | proposed |
 | [[screens/Staff dashboard and work queue (SCR-047)\|Staff dashboard and work queue]] | `/admin` | M1 | J1, J2, J-TRUST, J-CAMPAIGN, J-FULFIL | proposed |
 | [[screens/Content list (SCR-048)\|Content list]] | `/admin/collections/[collection]` | M1 | J2, J3, J-TRUST | proposed |
 | [[screens/Content editor (SCR-049)\|Content editor]] | `/admin/collections/[collection]/[id]` | M1 | J2, J-TRUST, J-CONSENT | DECIDED |

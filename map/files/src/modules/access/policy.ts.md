@@ -1,0 +1,38 @@
+---
+path: "src/modules/access/policy.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 4019
+lines: 96
+commits: 1
+first_commit: 2026-09-24
+last_commit: "2026-09-24 fda6846"
+---
+# policy.ts
+
+`src/modules/access/policy.ts` in **Application**. [Open the file](../../../../../src/modules/access/policy.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]]
+
+## Links to
+
+- [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (import, line 7)
+
+## Linked from
+
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
+- [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 12)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 9)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 18)
+- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 8)
+- [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 6)
+- [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (import, line 5)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 8)
+- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 11)
+- [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (import, line 7)
+
+## Changes
+
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+95 -0)

@@ -12,7 +12,7 @@ writer: eng-scope (INTENDED facet)
 Continues `m1-site-and-content.md`. Several of these features are the foundation that Milestones 2 and 3 build on. Their structural lines name what Milestone 1 must not preclude. The full list of structural deferrals is in scope.md section 9.
 
 ```
-F-021 | name: Staff accounts and sign-in | state: Proposed | hold: Needs Decision (U-073 for Google sign-in only)
+F-021 | name: Staff accounts and sign-in | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 1) | hold: none (U-073 answered by D-058)
 class: MVP or Version 1 | critical: yes | journey step: J2.1
 source: PRD 5.1, PRD 10.1; Clarification C1: "staff already have academy-managed Google Workspace accounts. But this should not be restricted to only those staff"; C7: "Yes." (MFA)
 1 user: all staff; the system administrator | DECIDED (C1, C7)
@@ -30,10 +30,11 @@ source: PRD 5.1, PRD 10.1; Clarification C1: "staff already have academy-managed
 12 risk: account takeover of a publisher or administrator (critical) | ASSUMED
 13 uncertainty: U-073, A-006
 refs: R-081, R-043, AC-025, AC-026, AC-027, U-073, A-006
+built: src/modules/identity/auth.ts, src/modules/identity/policy.ts, src/modules/identity/payload-strategy.ts, src/modules/identity/accounts.ts, src/collections/Users.ts, the staff screens under src/app/(frontend)/staff/, tests/int/identity.int.test.ts (A-040 proved, A-043 partly). Security review 2026-09-24: findings RV-1 (Google linking into password accounts), RV-2 (open redirect), RV-3 (account management open to all staff, interim A-045), RV-4 (no step-up lockout), RV-5 (step-up loop), RV-6 (email sync order), RV-7 (SITE_URL_MAIN default) and RV-8 (email codes) fixed with tests. Not yet: account lockout after repeated wrong passwords (RV-10, beyond the rate limit; MFA still gates access), and one database transaction across the staff record and the identity user at creation (RV-9). Not yet: the second-administrator approval of a second-factor reset and its audit event (AC-186, slice S2 with F-027); the idle timeout and per-role session lengths as configuration (F-023); roles, so every staff account is treated as privileged until F-022 (A-006, the safe side); a live Google sign-in, which needs an OAuth client under the Academy Workspace.
 ```
 
 ```
-F-022 | name: Roles, permissions and data compartments | state: Proposed | hold: none
+F-022 | name: Roles, permissions and data compartments | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 2) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.1 to J2.4
 source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 1 user: the system administrator; every staff user | ASSUMED
@@ -51,6 +52,7 @@ source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 12 risk: a content role reading children's data later (critical) | ASSUMED
 13 uncertainty: none open for Milestone 1
 refs: R-082, R-042, AC-028, AC-029
+built: the permission vocabulary src/modules/access/permissions.ts, can() in src/modules/access/policy.ts, src/collections/Roles.ts, src/collections/Sites.ts, role assignments on src/collections/Users.ts, defaults src/modules/access/defaults.ts (A-005 roles, D-023 sites), tests src/modules/access/policy.test.ts and tests/int/access.int.test.ts. The second factor now follows privileged roles (A-006). AC-029 holds for the data that exists (audit log, roles, other accounts); admissions, fundraising and shop codes do not exist, so no role can hold them. AC-028 (reviewer cannot publish the same draft) belongs to the workflow, F-024. Security review 2026-09-24: C1 (personal values in the audit log, now recorded only as changed, D-049), C2 (the last-administrator rule raced by bulk or concurrent updates, now a database constraint trigger checked inside the transaction, A-046), W1, W2, W4 and N1 fixed with tests; W3 recorded under A-046. Not yet: denied-access signal (eng-telemetry); the multi-tenant plugin (A-042, with F-010).
 ```
 
 ```
@@ -75,7 +77,7 @@ refs: R-083, AC-030, AC-031
 ```
 
 ```
-F-024 | name: Editorial workflow | state: Proposed | hold: none
+F-024 | name: Editorial workflow | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 3) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.2, J2.3
 source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customizable process will sufficiently address any given scenario. Process and event driven algorithm, not individual driven."
 1 user: contributors, reviewers, publishers | DECIDED (B3)
@@ -93,6 +95,7 @@ source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customiz
 12 risk: unapproved content published (critical, R-046) | ASSUMED
 13 uncertainty: A-004 default states
 refs: R-084, R-046, AC-032, AC-033, AC-034, A-004
+built: engine src/modules/workflow/engine.ts (pure, tested), service src/modules/workflow/service.ts (the only code that publishes), definitions as data src/collections/Workflows.ts (default A-004), append-only history src/collections/WorkflowEvents.ts, the admin workflow panel in place of Publish, tests src/modules/workflow/engine.test.ts and tests/int/workflow.int.test.ts. AC-028, AC-032, AC-033 (history and comment; the author's queue arrives with F-026) and AC-034 (definitions change without a deployment; items in a removed state are flagged, a list screen for them arrives with F-026) tested. Security review 2026-09-24: the workflow history was readable across sites (now limited to the sites a person covers), steps and edits of one page could race (now serialised by a per-page lock), and a workflow could require zero reviews (now at least one); fixed with tests. Not yet: Scheduled (F-025), queues and notifications (F-026), version compare in the review screen.
 ```
 
 ```
@@ -138,7 +141,7 @@ refs: R-086, AC-036, U-007, U-009
 ```
 
 ```
-F-027 | name: Audit log | state: Proposed | hold: none
+F-027 | name: Audit log | state: In progress (core built 2026-09-24 with F-022: append-only events in the same transaction, database trigger against UPDATE and DELETE, read by audit.read only, refusals logged, AC-037 tested; not yet: sign-in and failed sign-in events, configuration, workflow and redirect events as those features arrive) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: required by R-030 and R-048
 source: PRD 26.1, PRD 30
 1 user: the owner; administrators; later auditors | ASSUMED

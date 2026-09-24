@@ -3,7 +3,7 @@ version: 2
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-23T08:15Z (no later than: first committed in 9e5d77f; the exact creation time was not recorded, corrected 2026-09-23)
-status: proposed (version 2, 2026-09-23: corrections after the independent review, reports/review-2026-09-23.md)
+status: approved (D-053, 2026-09-24; version 2 was corrected after the independent review, reports/review-2026-09-23.md)
 revised: 2026-09-23T10:35Z (text only: section 10 restore rehearsal moved to the restore target of D-044; the delivery-spec revisions D-045 to D-050 amend records named in the introduction)
 based-on: PROJECT_SCOPE scope.md@2 (proposed, D-011), requirements/cross-cutting.md@1, requirements/m0-m1.md@1, features.md@1, reports/audit-2026-09-23.md, ux/charter.md
 writer: eng-architect

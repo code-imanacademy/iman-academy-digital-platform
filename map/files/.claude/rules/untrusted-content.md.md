@@ -19,7 +19,7 @@ last_commit: "2026-09-23 1d89716"
 ## Linked from
 
 - [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 13)
-- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 37)
+- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 38)
 
 ## Changes
 
