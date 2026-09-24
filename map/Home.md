@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `e9602cb` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 589 connections between files, 20 commits.
+Built from commit `c163ea7` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 589 connections between files, 21 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|c163ea7]] docs: record D-062, Azim's PC reads the development database without sign-in data (2 files)
 - 2026-09-24 [[changes/2026-09|e9602cb]] docs: point README at the public page route (1 files)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (41 files)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (30 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (25 files)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (62 files)
 - 2026-09-23 [[changes/2026-09|9699ebb]] feat: add the sync-dev skill for the dev-ahmed and dev-azim branches (2 files)
-- 2026-09-23 [[changes/2026-09|1d89716]] chore: initial import of the Iman Academy Digital Platform specification and Claude Code harness (134 files)
 
 ## Unlinked files
 
