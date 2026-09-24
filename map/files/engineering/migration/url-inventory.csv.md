@@ -19,7 +19,7 @@ last_commit: "2026-09-23 9e5d77f"
 ## Linked from
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 163)
-- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 248)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 250)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 50)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 327)
 - [[files/engineering/migration/ATTRIBUTION.md.md|engineering/migration/ATTRIBUTION.md]] (mention, line 12)
