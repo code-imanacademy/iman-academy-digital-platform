@@ -20,7 +20,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (5 out, 1 in)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (2 out, 1 in)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (10 out, 6 in)
-- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (17 out, 7 in)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (17 out, 9 in)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (15 out, 11 in)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (4 out, 0 in)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (4 out, 0 in)
