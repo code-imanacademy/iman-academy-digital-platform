@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `4c1d837` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 97 files, 381 connections between files, 11 commits.
+Built from commit `23cf3e4` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 97 files, 381 connections between files, 12 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -148,6 +148,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|23cf3e4]] chore(harness): refresh the workspace skill copies (18 files)
 - 2026-09-23 [[changes/2026-09|4c1d837]] chore: send Obsidian's new notes to an ignored notes-local folder (3 files)
 - 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (13 files)
 - 2026-09-23 [[changes/2026-09|ecca010]] docs: link each git hook from the READMEs so the map connects them (2 files)
