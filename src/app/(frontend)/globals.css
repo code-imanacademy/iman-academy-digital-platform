@@ -1,4 +1,129 @@
-/* Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 1 */
-/* Tailwind CSS 4 entry. The Academy tokens (engineering/ux/tokens-proposed.md) are added as a
-   @theme block once the owner approves them (U-025, F-008). */
+/* Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 2 (2026-09-24T15:20Z: Academy design tokens, F-008, D-056) */
+/* The Academy design tokens (engineering/ux/tokens-proposed.md, approved in D-056). Components use
+   these names only, never raw colours, sizes or spacing (AC-009). Breakpoints follow today's site
+   (480, 768, 980, 1200px) for design continuity (D-009), a default recorded for the owner. */
 @import 'tailwindcss';
+@import '@fontsource/nunito-sans/400.css';
+@import '@fontsource/nunito-sans/600.css';
+@import '@fontsource/nunito-sans/700.css';
+@import '@fontsource/nunito-sans/800.css';
+
+@theme {
+  --color-*: initial;
+  --color-primary: #470a69;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #7c1da9;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #0e8a0d;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #a71000;
+  --color-destructive-foreground: #ffffff;
+  --color-background: #ffffff;
+  --color-foreground: #333333;
+  --color-muted: #f5f3f7;
+  --color-muted-foreground: #5c5c5c;
+  --color-border: #d8d3de;
+  --color-ring: #470a69;
+  --color-surface-dark: #340766;
+  --color-surface-dark-foreground: #ffffff;
+  --color-transparent: transparent;
+
+  --font-sans: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.15;
+  --text-h1: 2rem;
+  --text-h1--line-height: 1.2;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.25;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
+  --text-h4: 1.0625rem;
+  --text-h4--line-height: 1.35;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+  --text-button: 1rem;
+  --text-button--line-height: 1;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.1);
+  --shadow-offset: 10px 10px 0 0 rgba(0, 0, 0, 0.13);
+
+  --container-max: 1600px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 980px;
+  --breakpoint-xl: 1200px;
+}
+
+@layer base {
+  html {
+    color: var(--color-foreground);
+    background: var(--color-background);
+    font-family: var(--font-sans);
+    font-size: 100%;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Rich text from the CMS: structure only, styled here by element (R-070). */
+.academy-prose h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 2rem 0 0.75rem;
+}
+.academy-prose h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+}
+.academy-prose h4 {
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+}
+.academy-prose p,
+.academy-prose ul,
+.academy-prose ol,
+.academy-prose blockquote {
+  margin: 0 0 1rem;
+}
+.academy-prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.academy-prose ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.academy-prose a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+.academy-prose blockquote {
+  border-left: 4px solid var(--color-secondary);
+  padding-left: 1rem;
+  color: var(--color-muted-foreground);
+}
+.academy-prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}

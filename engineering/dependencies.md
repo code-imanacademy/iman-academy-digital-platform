@@ -50,7 +50,7 @@ D-054 accepted DPX-1 and the F-002 core set. Pins as installed: DP-001 next 16.3
 | DP-074 npm:pg, npm:@types/pg | direct use of the PostgreSQL client that DP-007 already brings, at the same version, for Better Auth's connection pool in its own schema (F-021) | production (pg), development (@types/pg) | MIT | npm pg@8.20.0, @types/pg@8.20.0 | the version already in the lockfile under DP-007; no new component | accepted (D-054 transitive, made direct 2026-09-24) |
 | DP-073 npm:typescript-eslint | the TypeScript parser and rules without which DP-028 cannot lint TypeScript | development | MIT | npm typescript-eslint@8.70.0 | released 2026-09-07; peer typescript <6.1.0, which is why DP-004 is 5.9.3 | accepted (D-054) |
 
-DP-013 better-auth is pinned at 1.7.5 (released 2026-09-14, accepted by D-060, added 2026-09-24 for F-021).
+DP-041 @fontsource/nunito-sans is pinned at 5.3.0 (OFL-1.1) and DP-049 lucide-react at 1.47.0 (ISC), both accepted by D-060 and added 2026-09-24 for F-008. DP-013 better-auth is pinned at 1.7.5 (released 2026-09-14, accepted by D-060, added 2026-09-24 for F-021).
 
 Install scripts: none allowed (`pnpm.onlyBuiltDependencies` is empty). pnpm skipped the scripts of esbuild 0.18.20, 0.25.12 and 0.28.2; the build and the tests pass without them.
 

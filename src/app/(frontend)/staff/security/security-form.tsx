@@ -112,16 +112,16 @@ export function SecurityForm({
       <ol className="flex list-decimal flex-col gap-3 pl-5">
         <li>
           In your authenticator app, add an account by entering this setup key:
-          <code className="mt-1 block break-all rounded bg-gray-100 p-2 font-mono text-sm">
+          <code className="mt-1 block break-all rounded-sm bg-muted p-2 font-mono text-small">
             {enrolment.secret}
           </code>
-          <a className="text-sm text-purple-800 underline" href={enrolment.uri}>
+          <a className="text-small text-secondary underline" href={enrolment.uri}>
             Or open it in the app on this device
           </a>
         </li>
         <li>
           Keep these backup codes somewhere safe. Each works once if you lose your phone.
-          <ul className="mt-1 grid grid-cols-2 gap-1 rounded bg-gray-100 p-2 font-mono text-sm">
+          <ul className="mt-1 grid grid-cols-2 gap-1 rounded-sm bg-muted p-2 font-mono text-small">
             {enrolment.backupCodes.map((code) => (
               <li key={code}>{code}</li>
             ))}

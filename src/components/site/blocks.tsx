@@ -1,0 +1,122 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 2 (2026-09-24T17:10Z: links sanitised at render, review finding 1)
+// The Academy components that render page blocks (F-008, F-010). They use design tokens only
+// (AC-009). Headings inside blocks start at h2, because the hero heading is the page's one h1
+// (R-068, AC-010). Rich text is rendered from its structured form, never as HTML (R-070).
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
+import { ArrowRight } from 'lucide-react'
+
+import { isSafeHref, sanitizeRichText } from '../../modules/cms/blocks'
+import { Section } from './SiteChrome'
+
+export type PageBlock =
+  | { blockType: 'richText'; id?: string | null; content: unknown }
+  | {
+      blockType: 'callToAction'
+      id?: string | null
+      heading: string
+      text?: string | null
+      label: string
+      href: string
+    }
+  | { blockType: 'quote'; id?: string | null; quote: string; attribution?: string | null }
+  | {
+      blockType: 'statistics'
+      id?: string | null
+      heading?: string | null
+      items: Array<{ id?: string | null; value: string; label: string }>
+    }
+
+export function Hero({ heading, intro }: { heading: string; intro?: string | null }) {
+  return (
+    <div className="bg-muted">
+      <div className="mx-auto max-w-(--container-max) px-[5vw] py-14">
+        <h1 className="max-w-4xl text-display font-extrabold text-primary">{heading}</h1>
+        {intro && <p className="mt-4 max-w-3xl text-h4 text-muted-foreground">{intro}</p>}
+      </div>
+    </div>
+  )
+}
+
+function CallToAction({
+  heading,
+  text,
+  label,
+  href,
+}: Extract<PageBlock, { blockType: 'callToAction' }>) {
+  return (
+    <Section>
+      <div className="flex flex-col gap-4 rounded-lg bg-secondary p-8 text-secondary-foreground shadow-card md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 className="text-h2 font-bold">{heading}</h2>
+          {text && <p className="mt-2 max-w-2xl">{text}</p>}
+        </div>
+        <a
+          href={isSafeHref(href) ? href : '#'}
+          className="inline-flex items-center gap-2 self-start rounded-full bg-background px-6 py-3 text-button font-bold text-primary md:self-auto"
+        >
+          {label}
+          <ArrowRight aria-hidden="true" size={18} />
+        </a>
+      </div>
+    </Section>
+  )
+}
+
+function Quote({ quote, attribution }: Extract<PageBlock, { blockType: 'quote' }>) {
+  return (
+    <Section muted>
+      <figure className="mx-auto max-w-3xl">
+        <blockquote className="text-h3 font-semibold text-primary">“{quote}”</blockquote>
+        {attribution && (
+          <figcaption className="mt-3 text-muted-foreground">{attribution}</figcaption>
+        )}
+      </figure>
+    </Section>
+  )
+}
+
+function Statistics({ heading, items }: Extract<PageBlock, { blockType: 'statistics' }>) {
+  return (
+    <Section>
+      {heading && <h2 className="mb-6 text-h2 font-bold text-primary">{heading}</h2>}
+      <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, i) => (
+          <div key={item.id ?? i} className="rounded-lg border border-border p-6">
+            <dd className="text-display font-extrabold text-secondary">{item.value}</dd>
+            <dt className="mt-1 text-muted-foreground">{item.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  )
+}
+
+export function Blocks({ blocks }: { blocks: PageBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, i) => {
+        const key = block.id ?? `${block.blockType}-${i}`
+        switch (block.blockType) {
+          case 'richText':
+            return (
+              <Section key={key}>
+                <RichText
+                  data={sanitizeRichText(block.content) as SerializedEditorState}
+                  className="academy-prose max-w-3xl"
+                />
+              </Section>
+            )
+          case 'callToAction':
+            return <CallToAction key={key} {...block} />
+          case 'quote':
+            return <Quote key={key} {...block} />
+          case 'statistics':
+            return <Statistics key={key} {...block} />
+          default:
+            return null
+        }
+      })}
+    </>
+  )
+}

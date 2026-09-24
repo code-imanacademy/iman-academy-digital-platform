@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 3 (2026-09-24T10:30Z: SITE_URL_MAIN required outside local and test, RV-7)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 4 (2026-09-24T17:45Z: an empty value counts as unset)
 // Environment values, validated once at start-up (architecture section 3, the system module).
 // Names follow engineering/environments.md sections 4 and 5. Secrets are read here and nowhere
 // else, and a validation error names the key, never its value (R-040).
@@ -63,7 +63,9 @@ const schema = z
 export type Env = z.infer<typeof schema>
 
 export function parseEnv(source: Record<string, string | undefined>): Env {
-  const result = schema.safeParse(source)
+  // KEY= in a .env file means "not set", as in the commented examples of .env.example.
+  const cleaned = Object.fromEntries(Object.entries(source).filter(([, v]) => v !== ''))
+  const result = schema.safeParse(cleaned)
   if (!result.success) {
     // Only key names and rule messages are reported, so a value can never reach a log.
     const problems = result.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)

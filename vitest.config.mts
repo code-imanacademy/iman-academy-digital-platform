@@ -18,7 +18,7 @@ export default defineConfig({
     environment: 'node',
     // The integration tests share one local database, so test files run one at a time.
     fileParallelism: false,
-    include: ['src/**/*.test.ts', 'tests/int/**/*.int.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}', 'tests/int/**/*.int.test.ts'],
     // Integration tests use their own database (tests/int/global-setup.ts), never the development one.
     globalSetup: ['tests/int/global-setup.ts'],
     setupFiles: ['tests/int/test-env.ts'],

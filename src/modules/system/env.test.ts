@@ -82,6 +82,10 @@ describe('Google sign-in keys', () => {
     expect(parseEnv(local).GOOGLE_CLIENT_ID).toBeUndefined()
   })
 
+  it('treats an empty value as unset', () => {
+    expect(parseEnv({ ...local, GOOGLE_CLIENT_ID: '' }).GOOGLE_CLIENT_ID).toBeUndefined()
+  })
+
   it('refuses a partial set', () => {
     expect(() => parseEnv({ ...local, GOOGLE_CLIENT_ID: 'id' })).toThrow(/GOOGLE_CLIENT_ID/)
   })

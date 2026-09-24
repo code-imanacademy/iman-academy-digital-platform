@@ -2,6 +2,8 @@ import * as migration_20260924_063629_initial from './20260924_063629_initial';
 import * as migration_20260924_070555_staff_sign_in from './20260924_070555_staff_sign_in';
 import * as migration_20260924_072200_system_administrator_flag from './20260924_072200_system_administrator_flag';
 import * as migration_20260924_082217_roles_sites_audit from './20260924_082217_roles_sites_audit';
+import * as migration_20260924_104605_pages_workflows from './20260924_104605_pages_workflows';
+import * as migration_20260924_111533_page_address_unique from './20260924_111533_page_address_unique';
 
 export const migrations = [
   {
@@ -22,6 +24,16 @@ export const migrations = [
   {
     up: migration_20260924_082217_roles_sites_audit.up,
     down: migration_20260924_082217_roles_sites_audit.down,
-    name: '20260924_082217_roles_sites_audit'
+    name: '20260924_082217_roles_sites_audit',
+  },
+  {
+    up: migration_20260924_104605_pages_workflows.up,
+    down: migration_20260924_104605_pages_workflows.down,
+    name: '20260924_104605_pages_workflows',
+  },
+  {
+    up: migration_20260924_111533_page_address_unique.up,
+    down: migration_20260924_111533_page_address_unique.down,
+    name: '20260924_111533_page_address_unique'
   },
 ];

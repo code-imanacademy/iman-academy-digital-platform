@@ -2,7 +2,7 @@
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-24T07:00Z
-version: 4 (2026-09-24T11:40Z: dev:local, --admin, the test database)
+version: 5 (2026-09-24T16:45Z: pages, the editorial workflow and the design tokens, slice S1)
 ---
 
 # Iman Academy Digital Platform
@@ -41,6 +41,12 @@ pnpm staff:create admin@example.test "Local Admin" password admin
 To give an existing account a role from the command line: `pnpm staff:grant <email> <role-key> [site-key]`, for example `pnpm staff:grant someone@example.test publisher main`. Role keys: `system-administrator`, `content-contributor`, `content-reviewer`, `publisher`, `trust-content-editor`. Site keys: `main`, `trust`. In normal use, an administrator assigns roles on the account in the admin panel. A second factor is required for administrators and publishers (privileged roles, A-006), not for contributors or reviewers.
 
 With no email provider yet (U-009), the set-password link is printed to the console in local development. Open it, choose a password, sign in, and enrol the authenticator the screen shows. Use local, synthetic accounts only, never real staff or family data (R-041).
+
+## Pages and the editorial workflow
+
+Pages are built in the admin panel from the approved Academy blocks (text, call to action, quote, statistics) and belong to a site. A page goes Draft, In review, Approved, Published through the workflow panel on its edit screen, which stands where Payload's Publish button was: a contributor submits, a reviewer approves or returns it with a comment, a publisher publishes. Only the workflow publishes (R-046). How many reviews are needed, and whether a reviewer may also publish, are settings of the workflow in the admin panel (Workflows), not code.
+
+To see the public site with content in local development, `pnpm demo:home` publishes a placeholder home page through the real workflow, using three synthetic demo accounts. The public site is at http://localhost:3000/.
 
 ## Checks
 

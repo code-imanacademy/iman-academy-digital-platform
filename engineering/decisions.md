@@ -296,3 +296,13 @@ refs: D-023, D-018, F-010, F-022
 ASSUMED | source: finding while fixing review C2 of F-022, 2026-09-24: the PostgreSQL adapter of Payload 3.89 (@payloadcms/drizzle, transactions/commitTransaction.js and beginTransaction.js) drops an error raised at COMMIT. The database rolls the transaction back, but the operation reports success | accepted by: the orchestrator, reversible | revisit: every Payload upgrade; eng-data before staging (F-003) | 2026-09-24T14:00Z
 Any deferred constraint or commit-time check must also be run inside the operation (SET CONSTRAINTS ... IMMEDIATE), as src/modules/access/protection.ts does for the last-administrator rule, so a refusal is visible. Also open for eng-data before the first staging deployment: migration 20260924_082217_roles_sites_audit expands and contracts in one step (it drops users.system_administrator), against D-027's expand-then-contract rule (review W3). No environment runs an older image today, so nothing can break yet; later migrations split the two.
 refs: D-027, D-021, F-022, F-003, review of F-022 (C2, W3)
+
+### A-042 | assumption | closed (not needed) | The multi-tenant plugin works with one central policy function
+CLOSED | source: F-010 and F-024, built 2026-09-24 | 2026-09-24T16:40Z
+Sites are a field on each page and every access rule narrows by it through can() and sitesFor() (tested: a Trust content editor works on Trust pages only). The multi-tenant plugin (DP-009) is not installed: it would add a second access layer for no requirement the site field does not already meet, which is the outcome this assumption allowed.
+refs: D-023, D-018, DP-009, F-010, F-022
+
+### A-047 | assumption | open | Breakpoints follow today's site
+ASSUMED | source: engineering/ux/tokens-proposed.md section 6 left the choice open; eng-develop chose continuity (D-009) | accepted by: the orchestrator, reversible (one CSS block) | revisit: the owner's review of the first templates | 2026-09-24T16:40Z
+The Tailwind breakpoints are 480, 768, 980 and 1200px, as on iman.academy today, instead of Tailwind's 640, 768, 1024 and 1280, so layouts change at the same widths as now.
+refs: F-008, D-009, D-056, src/app/(frontend)/globals.css

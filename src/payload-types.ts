@@ -67,9 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    pages: Page;
     users: User;
     roles: Role;
     sites: Site;
+    workflows: Workflow;
+    'workflow-events': WorkflowEvent;
     'audit-events': AuditEvent;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -78,9 +81,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    pages: PagesSelect<false> | PagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
     sites: SitesSelect<false> | SitesSelect<true>;
+    workflows: WorkflowsSelect<false> | WorkflowsSelect<true>;
+    'workflow-events': WorkflowEventsSelect<false> | WorkflowEventsSelect<true>;
     'audit-events': AuditEventsSelect<false> | AuditEventsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -120,6 +126,106 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * The address after the site name, such as "admissions" or "about/our-story". "home" is the home page.
+   */
+  slug: string;
+  site: number | Site;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  hero: {
+    /**
+     * The one main heading of the page.
+     */
+    heading: string;
+    intro?: string | null;
+  };
+  layout?:
+    | (
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            label: string;
+            href: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'callToAction';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            items: {
+              value: string;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statistics';
+          }
+      )[]
+    | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sites".
+ */
+export interface Site {
+  id: number;
+  /**
+   * Fixed identifier used by the code, such as "main".
+   */
+  key: string;
+  name: string;
+  /**
+   * The public host name, such as iman.academy. Set per environment.
+   */
+  domain?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -194,22 +300,81 @@ export interface Role {
   createdAt: string;
 }
 /**
+ * How content moves from draft to published. Changes apply to the next step taken.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sites".
+ * via the `definition` "workflows".
  */
-export interface Site {
+export interface Workflow {
   id: number;
-  /**
-   * Fixed identifier used by the code, such as "main".
-   */
   key: string;
   name: string;
   /**
-   * The public host name, such as iman.academy. Set per environment.
+   * How many different reviewers must approve before publication.
    */
-  domain?: string | null;
+  requiredApprovals: number;
+  /**
+   * When on, someone who approved an item cannot also publish it.
+   */
+  separateReviewerAndPublisher?: boolean | null;
+  states: {
+    key: string;
+    label: string;
+    phase: 'draft' | 'review' | 'approved' | 'published' | 'archived';
+    id?: string | null;
+  }[];
+  transitions: {
+    key: string;
+    label: string;
+    /**
+     * State keys this step starts from.
+     */
+    from: string[];
+    /**
+     * The state key it leads to.
+     */
+    to: string;
+    permission:
+      | 'identity.users.manage'
+      | 'identity.second-factor.reset'
+      | 'access.roles.manage'
+      | 'access.sites.manage'
+      | 'audit.read'
+      | 'config.manage'
+      | 'cms.content.create'
+      | 'cms.content.edit'
+      | 'cms.content.review'
+      | 'cms.content.publish'
+      | 'cms.navigation.manage'
+      | 'cms.media.manage';
+    /**
+     * Counts as a review towards the required approvals.
+     */
+    approval?: boolean | null;
+    requiresComment?: boolean | null;
+    id?: string | null;
+  }[];
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Append-only history of workflow steps.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflow-events".
+ */
+export interface WorkflowEvent {
+  id: number;
+  occurredAt: string;
+  collectionSlug: string;
+  documentId: string;
+  site?: (number | null) | Site;
+  workflow: string;
+  transition: string;
+  from: string;
+  to: string;
+  actor?: (number | null) | User;
+  comment?: string | null;
 }
 /**
  * Append-only. Entries cannot be edited or deleted by anyone.
@@ -273,6 +438,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -283,6 +452,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sites';
         value: number | Site;
+      } | null)
+    | ({
+        relationTo: 'workflows';
+        value: number | Workflow;
+      } | null)
+    | ({
+        relationTo: 'workflow-events';
+        value: number | WorkflowEvent;
       } | null)
     | ({
         relationTo: 'audit-events';
@@ -332,6 +509,74 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  site?: T;
+  workflowState?: T;
+  hero?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  layout?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        callToAction?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              label?: T;
+              href?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        statistics?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -373,6 +618,54 @@ export interface SitesSelect<T extends boolean = true> {
   domain?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflows_select".
+ */
+export interface WorkflowsSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  requiredApprovals?: T;
+  separateReviewerAndPublisher?: T;
+  states?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        phase?: T;
+        id?: T;
+      };
+  transitions?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        from?: T;
+        to?: T;
+        permission?: T;
+        approval?: T;
+        requiresComment?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workflow-events_select".
+ */
+export interface WorkflowEventsSelect<T extends boolean = true> {
+  occurredAt?: T;
+  collectionSlug?: T;
+  documentId?: T;
+  site?: T;
+  workflow?: T;
+  transition?: T;
+  from?: T;
+  to?: T;
+  actor?: T;
+  comment?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -77,7 +77,7 @@ refs: R-083, AC-030, AC-031
 ```
 
 ```
-F-024 | name: Editorial workflow | state: Proposed | hold: none
+F-024 | name: Editorial workflow | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 3) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.2, J2.3
 source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customizable process will sufficiently address any given scenario. Process and event driven algorithm, not individual driven."
 1 user: contributors, reviewers, publishers | DECIDED (B3)
@@ -95,6 +95,7 @@ source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customiz
 12 risk: unapproved content published (critical, R-046) | ASSUMED
 13 uncertainty: A-004 default states
 refs: R-084, R-046, AC-032, AC-033, AC-034, A-004
+built: engine src/modules/workflow/engine.ts (pure, tested), service src/modules/workflow/service.ts (the only code that publishes), definitions as data src/collections/Workflows.ts (default A-004), append-only history src/collections/WorkflowEvents.ts, the admin workflow panel in place of Publish, tests src/modules/workflow/engine.test.ts and tests/int/workflow.int.test.ts. AC-028, AC-032, AC-033 (history and comment; the author's queue arrives with F-026) and AC-034 (definitions change without a deployment; items in a removed state are flagged, a list screen for them arrives with F-026) tested. Security review 2026-09-24: the workflow history was readable across sites (now limited to the sites a person covers), steps and edits of one page could race (now serialised by a per-page lock), and a workflow could require zero reviews (now at least one); fixed with tests. Not yet: Scheduled (F-025), queues and notifications (F-026), version compare in the review screen.
 ```
 
 ```

@@ -1,19 +1,23 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 3 (2026-09-24T13:45Z: administration guard)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 4 (2026-09-24T15:15Z: pages, workflows and their history, F-010, F-024)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, createLocalReq } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { AuditEvents } from './collections/AuditEvents'
+import { Pages } from './collections/Pages'
 import { Roles } from './collections/Roles'
 import { Sites } from './collections/Sites'
 import { Users } from './collections/Users'
+import { WorkflowEvents } from './collections/WorkflowEvents'
+import { Workflows } from './collections/Workflows'
 import { ensureAccessDefaults } from './modules/access/defaults'
 import { installAdministrationGuard } from './modules/access/protection'
 import { installAuditProtection } from './modules/audit/audit'
+import { ensureWorkflowDefaults } from './modules/workflow/service'
 import { databaseConnectionString, getEnv } from './modules/system/env'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -26,13 +30,14 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Roles, Sites, AuditEvents],
+  collections: [Pages, Users, Roles, Sites, Workflows, WorkflowEvents, AuditEvents],
   // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
   // rule that one active system administrator always remains (F-022).
   onInit: async (payload) => {
     await installAuditProtection(payload)
     await ensureAccessDefaults(payload)
     await installAdministrationGuard(payload)
+    await ensureWorkflowDefaults(await createLocalReq({}, payload))
   },
   editor: lexicalEditor(),
   graphQL: {

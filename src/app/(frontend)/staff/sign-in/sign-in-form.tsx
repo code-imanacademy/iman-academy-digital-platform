@@ -118,8 +118,8 @@ export function SignInForm({
           Sign in
         </Button>
       </form>
-      <p className="text-sm text-gray-700">
-        <a className="text-purple-800 underline" href="/staff/reset-password">
+      <p className="text-small text-muted-foreground">
+        <a className="text-secondary underline" href="/staff/reset-password">
           Forgotten your password?
         </a>{' '}
         Lost your second factor? Ask a system administrator.

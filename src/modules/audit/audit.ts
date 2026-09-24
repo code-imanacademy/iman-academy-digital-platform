@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 3 (2026-09-24T14:20Z: actor label without personal data, D-049)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 4 (2026-09-24T15:00Z: the workflow history is append-only too, D-049)
 // The audit module (F-027 core, D-021): append-only events, written only here, in the same
 // transaction as the change they record (the caller passes its req). Sensitive values are never
 // stored, only that they changed. The database refuses UPDATE and DELETE on the table, so not even
@@ -72,9 +72,13 @@ export function changedFields(
   return Object.keys(a).length ? { before: b, after: a } : null
 }
 
+/** Tables that only ever gain rows (D-021, D-049): the audit log and the workflow history. */
+export const APPEND_ONLY_TABLES = ['audit_events', 'workflow_events'] as const
+
 /**
- * Makes the audit table append-only in the database: any UPDATE or DELETE raises an error. Run at
- * start-up; idempotent. Until the database roles of D-045 exist, this trigger is the protection.
+ * Makes the append-only tables append-only in the database: any UPDATE or DELETE raises an error.
+ * Run at start-up; idempotent. Until the database roles of D-045 exist, these triggers are the
+ * protection.
  */
 export async function installAuditProtection(payload: Payload): Promise<void> {
   const pool = (payload.db as unknown as { pool?: { query: (sql: string) => Promise<unknown> } })
@@ -83,11 +87,15 @@ export async function installAuditProtection(payload: Payload): Promise<void> {
   await pool.query(`
     CREATE OR REPLACE FUNCTION iadp_audit_events_append_only() RETURNS trigger AS $$
     BEGIN
-      RAISE EXCEPTION 'audit events are append-only (D-021)';
+      RAISE EXCEPTION '% is append-only (D-021, D-049)', TG_TABLE_NAME;
     END;
     $$ LANGUAGE plpgsql;
-    DROP TRIGGER IF EXISTS audit_events_append_only ON audit_events;
-    CREATE TRIGGER audit_events_append_only BEFORE UPDATE OR DELETE ON audit_events
-      FOR EACH ROW EXECUTE FUNCTION iadp_audit_events_append_only();
   `)
+  for (const table of APPEND_ONLY_TABLES) {
+    await pool.query(`
+      DROP TRIGGER IF EXISTS ${table}_append_only ON ${table};
+      CREATE TRIGGER ${table}_append_only BEFORE UPDATE OR DELETE ON ${table}
+        FOR EACH ROW EXECUTE FUNCTION iadp_audit_events_append_only();
+    `)
+  }
 }
