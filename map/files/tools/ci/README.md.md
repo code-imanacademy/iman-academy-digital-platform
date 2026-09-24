@@ -26,7 +26,7 @@ last_commit: "2026-09-23 bfa44f1"
 ## Linked from
 
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 38)
-- [[files/README.md.md|README.md]] (link, line 40)
+- [[files/README.md.md|README.md]] (link, line 53)
 
 ## Changes
 

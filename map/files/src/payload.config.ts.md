@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 1405
+bytes: 1417
 lines: 43
-commits: 1
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 0204a45"
+last_commit: "2026-09-24 dcf55a7"
 ---
 # payload.config.ts
 
@@ -34,4 +34,5 @@ last_commit: "2026-09-24 0204a45"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+4 -4)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+42 -0)

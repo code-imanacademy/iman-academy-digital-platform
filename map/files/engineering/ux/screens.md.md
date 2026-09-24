@@ -2,11 +2,11 @@
 path: "engineering/ux/screens.md"
 group: "UX"
 tags: [area/ux, ext/md]
-bytes: 37747
+bytes: 37894
 lines: 396
-commits: 1
+commits: 2
 first_commit: 2026-09-23
-last_commit: "2026-09-23 bfa44f1"
+last_commit: "2026-09-24 dcf55a7"
 ---
 # screens.md
 
@@ -30,4 +30,5 @@ last_commit: "2026-09-23 bfa44f1"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+3 -3)
 - 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (+395 -0)

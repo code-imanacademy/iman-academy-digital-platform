@@ -2,11 +2,11 @@
 path: "next.config.ts"
 group: "Other"
 tags: [area/other, ext/ts]
-bytes: 810
-lines: 26
-commits: 1
+bytes: 1043
+lines: 29
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 0204a45"
+last_commit: "2026-09-24 dcf55a7"
 ---
 # next.config.ts
 
@@ -14,11 +14,11 @@ last_commit: "2026-09-24 0204a45"
 
 ## Links to
 
-- none
+- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 12)
 
 ## Linked from
 
-- [[files/README.md.md|README.md]] (link, line 32)
+- [[files/README.md.md|README.md]] (link, line 45)
 
 ## Packages imported
 
@@ -29,4 +29,5 @@ last_commit: "2026-09-24 0204a45"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+4 -1)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+25 -0)

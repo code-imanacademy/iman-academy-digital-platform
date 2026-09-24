@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `c5f1f08` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 127 files, 441 connections between files, 16 commits.
+Built from commit `dcf55a7` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 153 files, 499 connections between files, 17 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 5 | 9 |
+| [[areas/Tests\|Tests]] | 9 | 18 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 36 | 266 |
-| [[areas/Application\|Application]] | 16 | 11 |
+| [[areas/Engineering records\|Engineering records]] | 36 | 276 |
+| [[areas/Application\|Application]] | 38 | 46 |
 | [[areas/Tools\|Tools]] | 11 | 32 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 1 | 1 |
-| [[areas/Other\|Other]] | 13 | 27 |
+| [[areas/Other\|Other]] | 13 | 31 |
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (45 files)
 - 2026-09-24 [[changes/2026-09|c5f1f08]] docs: percent-encode the Next.js route links in README.md for the project map (1 files)
 - 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (2 files)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (39 files)
@@ -172,6 +173,9 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 Files with no connection in or out. Each is either self-contained or missing a link.
 
 - [[files/Iman_Academy_Digital_Platform_PRD_v0.2.docx.md|Iman_Academy_Digital_Platform_PRD_v0.2.docx]]
+- [[files/src/migrations/20260924_070555_staff_sign_in.json.md|src/migrations/20260924_070555_staff_sign_in.json]]
+- [[files/src/migrations/20260924_072200_system_administrator_flag.json.md|src/migrations/20260924_072200_system_administrator_flag.json]]
+- [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references
 

@@ -21,7 +21,7 @@ last_commit: "2026-09-23 1d89716"
 
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 28)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 101)
-- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 228)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 229)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 65)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 12)

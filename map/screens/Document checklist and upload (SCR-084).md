@@ -38,5 +38,6 @@ Features: F-060, F-061.
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-060, F-061)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-060, F-061)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-060, F-061)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-061)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-061)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-061)

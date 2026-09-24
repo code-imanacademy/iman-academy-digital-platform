@@ -20,7 +20,7 @@ last_commit: "2026-09-23 1d89716"
 
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 28)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 146)
-- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 38)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 39)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (mention, line 229)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (mention, line 201)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (mention, line 162)

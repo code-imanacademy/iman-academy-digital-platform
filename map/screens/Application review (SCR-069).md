@@ -40,6 +40,7 @@ Features: F-064, F-060, F-061, F-070, F-077, F-083.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-064, F-060, F-061, F-077, F-083)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-064, F-060, F-061)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-064, F-060, F-061)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-061)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-061)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-083)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-083)

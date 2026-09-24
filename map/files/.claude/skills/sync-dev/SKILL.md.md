@@ -24,7 +24,7 @@ last_commit: "2026-09-23 9e2fcc2"
 ## Linked from
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 197)
-- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 70)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 73)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 82)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 33)

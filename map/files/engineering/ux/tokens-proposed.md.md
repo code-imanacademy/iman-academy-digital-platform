@@ -21,6 +21,7 @@ last_commit: "2026-09-23 9e5d77f"
 
 ## Linked from
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 241)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 24)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (mention, line 83)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 8)
