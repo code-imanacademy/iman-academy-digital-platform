@@ -3,7 +3,7 @@ version: 2
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-23T08:15Z (no later than: first committed in 9e5d77f; the exact creation time was not recorded, corrected 2026-09-23)
-status: proposed (version 2, 2026-09-23: corrected after the independent review, reports/review-2026-09-23.md)
+status: approved (D-053, 2026-09-24; version 2 was corrected after the independent review, reports/review-2026-09-23.md)
 project: IADP, Iman Academy Digital Platform
 kind: web application (public website, staff CMS, later transactions and admissions), one modular monolith; greenfield
 tier: T3, because it will hold children's personal and sensitive data (PRD 26), move money (PRD 17, 18, 22) and carries legal duties on retention and guardian access (PRD 14.4, 10.3)

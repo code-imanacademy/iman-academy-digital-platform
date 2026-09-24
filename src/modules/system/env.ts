@@ -1,0 +1,51 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 1
+// Environment values, validated once at start-up (architecture section 3, the system module).
+// Names follow engineering/environments.md sections 4 and 5. Secrets are read here and nowhere
+// else, and a validation error names the key, never its value (R-040).
+import { z } from 'zod'
+
+const placeholder = 'change-me-local-only'
+
+const schema = z
+  .object({
+    IADP_ENV: z.enum(['local', 'test', 'staging', 'production', 'restore-target']),
+    DATABASE_HOST: z.string().min(1),
+    DATABASE_PORT: z.coerce.number().int().min(1).max(65535).default(5432),
+    DATABASE_NAME: z.string().min(1),
+    DATABASE_USER: z.string().min(1),
+    DB_APP_PASSWORD: z.string().min(1),
+    PAYLOAD_SECRET: z.string().min(1),
+    SITE_URL_MAIN: z.url().default('http://localhost:3000'),
+    LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+  })
+  .superRefine((env, ctx) => {
+    // Outside local development and tests, the local placeholders and short secrets are refused.
+    if (env.IADP_ENV === 'local' || env.IADP_ENV === 'test') return
+    for (const key of ['DB_APP_PASSWORD', 'PAYLOAD_SECRET'] as const) {
+      if (env[key] === placeholder || env[key].length < 32) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [key],
+          message: `${key} must be a generated secret of at least 32 characters in ${env.IADP_ENV}`,
+        })
+      }
+    }
+  })
+
+export type Env = z.infer<typeof schema>
+
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const result = schema.safeParse(source)
+  if (!result.success) {
+    // Only key names and rule messages are reported, so a value can never reach a log.
+    const problems = result.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
+    throw new Error(`Invalid environment:\n  ${problems.join('\n  ')}`)
+  }
+  return result.data
+}
+
+export function databaseConnectionString(env: Env): string {
+  const user = encodeURIComponent(env.DATABASE_USER)
+  const password = encodeURIComponent(env.DB_APP_PASSWORD)
+  return `postgres://${user}:${password}@${env.DATABASE_HOST}:${env.DATABASE_PORT}/${env.DATABASE_NAME}`
+}

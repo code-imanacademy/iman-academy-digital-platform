@@ -38,3 +38,7 @@ engineering/work/
 ~$*
 .DS_Store
 Thumbs.db
+
+# Application (F-002): Next.js and TypeScript byproducts, and the local Docker database volume.
+next-env.d.ts
+*.tsbuildinfo

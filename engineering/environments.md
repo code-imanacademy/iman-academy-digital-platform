@@ -158,6 +158,7 @@ Values that differ by environment and are not secret. Business values the PRD ex
 | `IADP_ROLE` | process role of the one image: `web`, `worker` or `migrate` (D-026) | per service | per service | per service |
 | `SITE_URL_MAIN`, `SITE_URL_TRUST` | public base address of each site (D-023) | local addresses | staging addresses (U-002) | iman.academy and trust.iman.academy |
 | `DATABASE_HOST`, `DATABASE_NAME` | where the database is; the user and password come from the secrets. `DATABASE_NAME` is the key a path B rollback changes to point `web` and `worker` at a restored database (release-runbook.md procedure 2) | the local database | the `db` service | the `db` service |
+| `DATABASE_PORT`, `DATABASE_USER` | the database port (default 5432) and the application role's user name; its password is the secret `db_app_password`, read as `DB_APP_PASSWORD`. Added by F-002 (2026-09-24), which reads them in src/modules/system/env.ts | the local port of docker-compose.yml (D-055), a local user | the `db` service, the application role | the `db` service, the application role |
 | `INTERNAL_REVALIDATE_URL` | the address on the backend network where `worker` reaches `web`'s internal revalidation endpoint (D-047); never routed by the proxy | local address | backend address | backend address |
 | `EMAIL_FROM_ADDRESS` | the role mailbox that sends (U-007) | a local address | a staging sender | the production role mailbox |
 | `EMAIL_ALLOWLIST` | staging only: the only recipients mail may reach | not used | the team's addresses | not used |

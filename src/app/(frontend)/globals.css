@@ -1,0 +1,4 @@
+/* Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 1 */
+/* Tailwind CSS 4 entry. The Academy tokens (engineering/ux/tokens-proposed.md) are added as a
+   @theme block once the owner approves them (U-025, F-008). */
+@import 'tailwindcss';

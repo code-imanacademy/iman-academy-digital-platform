@@ -16,7 +16,7 @@ The index of every feature, and the ordered DEPENDENCY_GRAPH (feature to feature
 | F- | Name | Milestone | Class | State | Hold | Critical | Structural | Domains touched | Record |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | F-001 | Project map | M0 | MVP or Version 1 (platform) | Implemented (built in WF-001, awaiting verification) | none | no | n/a | none | [m0-foundations.md](features/m0-foundations.md) |
-| F-002 | Repository, local development and continuous integration | M0 | MVP or Version 1 (platform) | Proposed | none | yes | n/a | data, delivery, dependency | [m0-foundations.md](features/m0-foundations.md) |
+| F-002 | Repository, local development and continuous integration | M0 | MVP or Version 1 (platform) | Implemented (2026-09-24, awaiting verification) | none | yes | n/a | data, delivery, dependency | [m0-foundations.md](features/m0-foundations.md) |
 | F-003 | Staging and production environments, deployment and rollback | M0 | MVP or Version 1 (platform) | Proposed | none | yes | n/a | data, delivery, dependency, observability | [m0-foundations.md](features/m0-foundations.md) |
 | F-004 | Backups and restore | M0 | MVP or Version 1 (platform) | Proposed | none | yes | n/a | data, delivery, observability | [m0-foundations.md](features/m0-foundations.md) |
 | F-005 | Migration inventory and disposition register | M0 | MVP or Version 1 | Proposed | Needs Decision (U-005) | yes | n/a | data | [m0-foundations.md](features/m0-foundations.md) |

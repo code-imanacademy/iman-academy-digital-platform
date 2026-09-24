@@ -33,7 +33,7 @@ refs: R-009, R-060, AC-001, D-010, A-002
 ```
 
 ```
-F-002 | name: Repository, local development and continuous integration | state: Proposed | hold: none
+F-002 | name: Repository, local development and continuous integration | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; local CI under D-043, the GitHub Actions part of AC-002 waits for DS-4) | hold: none
 class: MVP or Version 1 (platform) | critical: yes | journey step: prerequisite of every journey
 source: PRD 27.1, PRD 27.2, PRD 31 (Milestone 0); D-004
 1 user: developers (the owner, Ahmed Azim) | ASSUMED (owner-documented)
