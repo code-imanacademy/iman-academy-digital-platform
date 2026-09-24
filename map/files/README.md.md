@@ -2,11 +2,11 @@
 path: "README.md"
 group: "Other"
 tags: [area/other, ext/md]
-bytes: 5582
+bytes: 5595
 lines: 66
-commits: 6
+commits: 7
 first_commit: 2026-09-24
-last_commit: "2026-09-24 a148fab"
+last_commit: "2026-09-24 e9602cb"
 ---
 # README.md
 
@@ -29,6 +29,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 - [[files/package.json.md|package.json]] (mention, line 16)
 - [[files/postcss.config.mjs.md|postcss.config.mjs]] (link, line 53)
 - [[files/prettier.config.mjs.md|prettier.config.mjs]] (link, line 53)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (link, line 12)
 - [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]] (link, line 12)
 - [[files/src/migrations/20260924_063629_initial.json.md|src/migrations/20260924_063629_initial.json]] (link, line 65)
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (link, line 33)
@@ -45,6 +46,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|e9602cb]] docs: point README at the public page route (+1 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+7 -1)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+3 -1)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+20 -7)

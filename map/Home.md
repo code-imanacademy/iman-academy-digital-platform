@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `a148fab` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 588 connections between files, 19 commits.
+Built from commit `e9602cb` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 589 connections between files, 20 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -146,10 +146,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tools\|Tools]] | 11 | 32 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 1 | 1 |
-| [[areas/Other\|Other]] | 13 | 32 |
+| [[areas/Other\|Other]] | 13 | 33 |
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|e9602cb]] docs: point README at the public page route (1 files)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (41 files)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (30 files)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (45 files)
@@ -186,4 +187,4 @@ Files with no connection in or out. Each is either self-contained or missing a l
 
 Relative links or imports that point at a file that does not exist.
 
-- [[files/README.md.md|README.md]] line 12: `src/app/%28frontend%29/page.tsx`
+- none
