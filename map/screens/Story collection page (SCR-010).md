@@ -38,6 +38,7 @@ Features: F-010, F-012.
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-010, F-012)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-012)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010)

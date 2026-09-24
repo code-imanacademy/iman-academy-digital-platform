@@ -34,6 +34,7 @@ Features: F-044, F-010.
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-044, F-010)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-044, F-010)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-044)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-044)

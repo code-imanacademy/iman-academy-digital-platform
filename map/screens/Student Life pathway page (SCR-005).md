@@ -36,6 +36,7 @@ Users: Public visitor, Prospective parent.
 
 Features: F-010, F-016, F-019.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010, F-016, F-019)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-010, F-016, F-019)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-010, F-016, F-019)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010, F-016, F-019)
@@ -43,7 +44,6 @@ Features: F-010, F-016, F-019.
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-010, F-016, F-019)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-016, F-019)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-019)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-016, F-019)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-016)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010)

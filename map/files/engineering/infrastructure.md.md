@@ -20,6 +20,7 @@ Screens: [[screens/Media library (SCR-052)|Media library]], [[screens/Migration 
 
 - [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 65)
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 8)
+- [[files/.env.example.md|.env.example]] (mention, line 66)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 8)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 8)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 8)

@@ -2,11 +2,11 @@
 path: "engineering/scope.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 24849
+bytes: 24859
 lines: 247
-commits: 3
+commits: 4
 first_commit: 2026-09-23
-last_commit: "2026-09-23 faf9643"
+last_commit: "2026-09-24 0204a45"
 ---
 # scope.md
 
@@ -32,6 +32,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 8)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 8)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 10)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 226)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 115)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 12)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 12)
@@ -48,11 +49,13 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 7)
+- [[files/README.md.md|README.md]] (link, line 12)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 28)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -1)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+32 -24)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+238 -0)

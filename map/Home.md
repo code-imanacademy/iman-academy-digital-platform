@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7d77e2e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 97 files, 382 connections between files, 13 commits.
+Built from commit `0204a45` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 127 files, 425 connections between files, 14 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,16 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 3 | 8 |
-| [[areas/UX\|UX]] | 27 | 65 |
+| [[areas/Tests\|Tests]] | 5 | 9 |
+| [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 36 | 250 |
-| [[areas/Tools\|Tools]] | 11 | 30 |
-| [[areas/Harness\|Harness]] | 7 | 23 |
-| [[areas/Other\|Other]] | 2 | 2 |
+| [[areas/Engineering records\|Engineering records]] | 36 | 261 |
+| [[areas/Application\|Application]] | 16 | 11 |
+| [[areas/Tools\|Tools]] | 11 | 32 |
+| [[areas/Harness\|Harness]] | 7 | 24 |
+| [[areas/Delivery\|Delivery]] | 1 | 1 |
+| [[areas/Other\|Other]] | 13 | 16 |
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (39 files)
 - 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (5 files)
 - 2026-09-23 [[changes/2026-09|667fe42]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
 - 2026-09-23 [[changes/2026-09|4c1d837]] chore: send Obsidian's new notes to an ignored notes-local folder (3 files)
@@ -166,10 +169,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 Files with no connection in or out. Each is either self-contained or missing a link.
 
+- [[files/.prettierignore.md|.prettierignore]]
 - [[files/Iman_Academy_Digital_Platform_PRD_v0.2.docx.md|Iman_Academy_Digital_Platform_PRD_v0.2.docx]]
+- [[files/next.config.ts.md|next.config.ts]]
+- [[files/postcss.config.mjs.md|postcss.config.mjs]]
+- [[files/prettier.config.mjs.md|prettier.config.mjs]]
+- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]]
+- [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]]
+- [[files/src/migrations/20260924_063629_initial.json.md|src/migrations/20260924_063629_initial.json]]
+- [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]]
+- [[files/vitest.config.mts.md|vitest.config.mts]]
 
 ## Broken references
 
 Relative links or imports that point at a file that does not exist.
 
-- none
+- [[files/README.md.md|README.md]] line 10: `engineering/`

@@ -2,11 +2,11 @@
 path: "engineering/environments.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 24158
-lines: 190
-commits: 2
+bytes: 24559
+lines: 191
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-09-24 0204a45"
 ---
 # environments.md
 
@@ -18,6 +18,7 @@ Screens: [[screens/Media library (SCR-052)|Media library]]
 
 ## Links to
 
+- [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 161)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 8)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 8)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 8)
@@ -25,18 +26,23 @@ Screens: [[screens/Media library (SCR-052)|Media library]]
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 67)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 78)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 153)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 161)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 53)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 54)
 
 ## Linked from
 
+- [[files/.env.example.md|.env.example]] (mention, line 3)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 222)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 238)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 66)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 13)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 3)
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+129 -57)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+117 -0)

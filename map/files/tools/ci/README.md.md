@@ -16,6 +16,7 @@ last_commit: "2026-09-23 bfa44f1"
 
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 33)
 - [[files/.githooks/pre-push.md|.githooks/pre-push]] (link, line 10)
+- [[files/package.json.md|package.json]] (mention, line 27)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (link, line 10)
 - [[files/tools/ci/local-ci.test.mjs.md|tools/ci/local-ci.test.mjs]] (mention, line 24)
 - [[files/tools/project-map/build.test.mjs.md|tools/project-map/build.test.mjs]] (mention, line 24)
@@ -25,6 +26,7 @@ last_commit: "2026-09-23 bfa44f1"
 ## Linked from
 
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 38)
+- [[files/README.md.md|README.md]] (link, line 38)
 
 ## Changes
 

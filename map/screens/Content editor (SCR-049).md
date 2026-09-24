@@ -40,7 +40,7 @@ Features: F-010, F-019, F-024, F-025, F-030, F-015, F-016.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-019, F-024, F-025, F-030, F-015, F-016)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010, F-019, F-024, F-025, F-016)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-019, F-024, F-025)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-019, F-024, F-016)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010, F-019, F-024, F-016)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010, F-024, F-025)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-019, F-030, F-015)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-024, F-016)

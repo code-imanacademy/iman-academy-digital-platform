@@ -2,11 +2,11 @@
 path: "engineering/architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 31188
+bytes: 31196
 lines: 310
-commits: 4
+commits: 5
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-09-24 0204a45"
 ---
 # architecture.md
 
@@ -27,6 +27,7 @@ Screens: [[screens/Student Life pathway page (SCR-005)|Student Life pathway page
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (mention, line 8)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 10)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 226)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 8)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 8)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 8)
@@ -44,6 +45,7 @@ Screens: [[screens/Student Life pathway page (SCR-005)|Student Life pathway page
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -1)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+3 -2)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+27 -13)

@@ -25,7 +25,7 @@ Users: Public visitor, Prospective parent.
 
 ## Built in
 
-- no route file yet
+- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]]
 
 ## Specified in
 
@@ -36,10 +36,12 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-008, F-009, F-010, F-011, F-012)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-008, F-009, F-010, F-011, F-012)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-008, F-009, F-010, F-011, F-012)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-008, F-009, F-010)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-008, F-009, F-010)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-008, F-009, F-010)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-008, F-009)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-008, F-009)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-009)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (F-008)
+- [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]] (F-008)

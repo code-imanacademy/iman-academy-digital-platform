@@ -22,7 +22,7 @@ Users: Trust supporter, Public visitor.
 
 ## Built in
 
-- no route file yet
+- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]]
 
 ## Specified in
 
