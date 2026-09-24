@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7271043` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 591 connections between files, 25 commits.
+Built from commit `5a9c93e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 591 connections between files, 26 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|5a9c93e]] chore: track the project map's note on .env.example (1 files)
 - 2026-09-24 [[changes/2026-09|7271043]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
 - 2026-09-24 [[changes/2026-09|c163ea7]] docs: record D-062, Azim's PC reads the development database without sign-in data (2 files)
 - 2026-09-24 [[changes/2026-09|e9602cb]] docs: point README at the public page route (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-23 [[changes/2026-09|ecca010]] docs: link each git hook from the READMEs so the map connects them (2 files)
 - 2026-09-23 [[changes/2026-09|43d1771]] chore: mark the git hooks executable so macOS and Linux clones run them (5 files)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (22 files)
-- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (17 files)
 
 ## Unlinked files
 
