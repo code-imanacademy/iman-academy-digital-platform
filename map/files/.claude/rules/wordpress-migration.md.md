@@ -20,6 +20,7 @@ last_commit: "2026-09-23 1d89716"
 ## Linked from
 
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 27)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 236)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 101)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 228)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 65)

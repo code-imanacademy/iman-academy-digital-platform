@@ -35,6 +35,7 @@ Features: F-026, F-055.
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-026, F-055)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-026, F-055)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-026)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-026)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-026)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-026)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-026)
