@@ -69,6 +69,8 @@ Features: F-021, F-022.
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (F-021)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (F-022)
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]] (F-021)
+- [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (F-022)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-022)
 - [[files/src/proxy.ts.md|src/proxy.ts]] (F-021)
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]] (F-022)
+- [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-022)

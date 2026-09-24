@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 41395
-lines: 299
-commits: 8
+bytes: 42513
+lines: 309
+commits: 9
 first_commit: 2026-09-23
-last_commit: "2026-09-24 fda6846"
+last_commit: "2026-09-24 a148fab"
 ---
 # decisions.md
 
@@ -35,6 +35,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 21)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (mention, line 226)
 - [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 12)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 308)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 297)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 272)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 267)
@@ -62,6 +63,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+10 -0)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+20 -0)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+40 -0)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+16 -0)

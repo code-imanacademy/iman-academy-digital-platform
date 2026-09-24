@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/staff/sign-in/sign-in-form.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 4164
+bytes: 4174
 lines: 130
-commits: 1
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-24 a148fab"
 ---
 # sign-in-form.tsx
 
@@ -28,4 +28,5 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+2 -2)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+129 -0)

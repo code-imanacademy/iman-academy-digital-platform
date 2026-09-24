@@ -19,7 +19,7 @@ last_commit: "2026-09-24 dcf55a7"
 ## Linked from
 
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
-- [[files/README.md.md|README.md]] (link, line 47)
+- [[files/README.md.md|README.md]] (link, line 53)
 
 ## Packages imported
 

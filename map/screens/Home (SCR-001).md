@@ -25,7 +25,7 @@ Users: Public visitor, Prospective parent.
 
 ## Built in
 
-- [[files/src/app/(frontend)/page.tsx.md|src/app/(frontend)/page.tsx]]
+- no route file yet
 
 ## Specified in
 
@@ -41,8 +41,17 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-008, F-009, F-010)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-008, F-009)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-008, F-009)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-008, F-010)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-008, F-010)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (F-008, F-009)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-008, F-010)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-008)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-010)
 - [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (F-008)
 - [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]] (F-008)
 - [[files/src/app/(frontend)/staff/ui.tsx.md|src/app/(frontend)/staff/ui.tsx]] (F-008)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-010)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-010)
+- [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)

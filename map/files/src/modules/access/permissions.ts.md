@@ -24,6 +24,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 9)
+- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 9)
 - [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 7)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 7)
 - [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 7)

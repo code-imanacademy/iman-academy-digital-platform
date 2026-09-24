@@ -29,7 +29,7 @@ last_commit: "2026-09-23 bfa44f1"
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 66)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 461)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 27)
-- [[files/README.md.md|README.md]] (mention, line 55)
+- [[files/README.md.md|README.md]] (mention, line 61)
 - [[files/tools/ci/local-ci.test.mjs.md|tools/ci/local-ci.test.mjs]] (import, line 5)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (link, line 10)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (import, line 11)

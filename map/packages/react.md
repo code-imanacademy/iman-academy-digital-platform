@@ -13,3 +13,5 @@ Imported by:
 - [[files/src/app/(frontend)/staff/sign-out/page.tsx.md|src/app/(frontend)/staff/sign-out/page.tsx]]
 - [[files/src/app/(frontend)/staff/ui.tsx.md|src/app/(frontend)/staff/ui.tsx]]
 - [[files/src/app/(payload)/layout.tsx.md|src/app/(payload)/layout.tsx]]
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]]
+- [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]]

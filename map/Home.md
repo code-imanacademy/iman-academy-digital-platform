@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `fda6846` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 167 files, 546 connections between files, 18 commits.
+Built from commit `a148fab` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 185 files, 588 connections between files, 19 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 11 | 24 |
+| [[areas/Tests\|Tests]] | 14 | 29 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 36 | 285 |
-| [[areas/Application\|Application]] | 50 | 77 |
+| [[areas/Engineering records\|Engineering records]] | 36 | 297 |
+| [[areas/Application\|Application]] | 65 | 102 |
 | [[areas/Tools\|Tools]] | 11 | 32 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 1 | 1 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (41 files)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (30 files)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (45 files)
 - 2026-09-24 [[changes/2026-09|c5f1f08]] docs: percent-encode the Next.js route links in README.md for the project map (1 files)
@@ -177,10 +178,12 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260924_070555_staff_sign_in.json.md|src/migrations/20260924_070555_staff_sign_in.json]]
 - [[files/src/migrations/20260924_072200_system_administrator_flag.json.md|src/migrations/20260924_072200_system_administrator_flag.json]]
 - [[files/src/migrations/20260924_082217_roles_sites_audit.json.md|src/migrations/20260924_082217_roles_sites_audit.json]]
+- [[files/src/migrations/20260924_104605_pages_workflows.json.md|src/migrations/20260924_104605_pages_workflows.json]]
+- [[files/src/migrations/20260924_111533_page_address_unique.json.md|src/migrations/20260924_111533_page_address_unique.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references
 
 Relative links or imports that point at a file that does not exist.
 
-- none
+- [[files/README.md.md|README.md]] line 12: `src/app/%28frontend%29/page.tsx`

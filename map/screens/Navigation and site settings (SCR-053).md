@@ -48,3 +48,4 @@ Features: F-009, F-033, F-037.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-037)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-037)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (F-009)

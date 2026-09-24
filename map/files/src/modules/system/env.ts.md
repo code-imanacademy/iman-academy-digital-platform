@@ -2,11 +2,11 @@
 path: "src/modules/system/env.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 3584
-lines: 88
-commits: 2
+bytes: 3741
+lines: 90
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-24 a148fab"
 ---
 # env.ts
 
@@ -14,6 +14,7 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Links to
 
+- [[files/.env.example.md|.env.example]] (mention, line 66)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 3)
 
 ## Linked from
@@ -25,7 +26,7 @@ last_commit: "2026-09-24 dcf55a7"
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (import, line 5)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 8)
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (import, line 5)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 17)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 21)
 
 ## Packages imported
 
@@ -33,5 +34,6 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+4 -2)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+39 -3)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+51 -0)
