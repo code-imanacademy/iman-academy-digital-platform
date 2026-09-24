@@ -50,7 +50,7 @@ source: PRD 27.1, PRD 27.2, PRD 31 (Milestone 0); D-004
 11 future status: not deferred
 12 risk: a secret committed early is hard to remove from history (critical) | ASSUMED
 13 uncertainty: none open
-refs: R-061, R-040, R-041, AC-002, AC-004, D-004
+refs: R-061, R-040, R-041, AC-002, AC-004, D-004, D-053, D-054, D-055; built in package.json, docker-compose.yml, src/payload.config.ts, src/modules/system/env.ts, tests/int/payload.int.test.ts (2026-09-24)
 ```
 
 ```

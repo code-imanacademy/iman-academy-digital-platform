@@ -2,14 +2,14 @@
 author: M Azim Abdul Majeed
 assisted-by: Claude Code
 created: 2026-09-24T07:00Z
-version: 1
+version: 2 (2026-09-24T07:20Z: links to the scaffold files for the project map)
 ---
 
 # Iman Academy Digital Platform
 
-The institution-owned replacement for the iman.academy WordPress site: one modular monolith built with Next.js, Payload CMS and PostgreSQL. The requirements are in `Iman_Academy_Digital_Platform_PRD_v1.0.docx`. Scope, decisions and the architecture are in [engineering/](engineering/). Project conventions are in [CLAUDE.md](CLAUDE.md).
+The institution-owned replacement for the iman.academy WordPress site: one modular monolith built with Next.js, Payload CMS and PostgreSQL. The requirements are in `Iman_Academy_Digital_Platform_PRD_v1.0.docx`. Scope, decisions and the architecture are in `engineering/`, indexed by [features.md](engineering/features.md). Project conventions are in [CLAUDE.md](CLAUDE.md).
 
-This is the F-002 scaffold (Milestone 0). It has the admin panel with a staff users collection, a placeholder home page and the local CI. Features arrive slice by slice, starting with S1 ([scope.md](engineering/scope.md)).
+This is the F-002 scaffold (Milestone 0). It has the admin panel with a staff users collection ([payload.config.ts](src/payload.config.ts), with the REST routes in [route.ts](src/app/(payload)/api/[...slug]/route.ts)), a placeholder home page ([page.tsx](src/app/(frontend)/page.tsx)) and the local CI. Features arrive slice by slice, starting with S1 ([scope.md](engineering/scope.md)).
 
 ## Local development
 
@@ -29,6 +29,8 @@ The admin login is Payload's own local login for now. Slice S1 replaces it with 
 
 ## Checks
 
+Configuration: [next.config.ts](next.config.ts), [postcss.config.mjs](postcss.config.mjs) (Tailwind), [prettier.config.mjs](prettier.config.mjs) with [.prettierignore](.prettierignore), [vitest.config.mts](vitest.config.mts). The database integration test is [payload.int.test.ts](tests/int/payload.int.test.ts).
+
 | Command | What it does |
 | --- | --- |
 | `pnpm lint` | ESLint with typescript-eslint |
@@ -39,4 +41,4 @@ The admin login is Payload's own local login for now. Slice S1 replaces it with 
 
 ## Database changes
 
-Local development pushes the schema directly (`IADP_ENV=local`). Every other environment applies migrations from `src/migrations/`. After you change a collection, run `pnpm migrate:create <name>` and commit the migration with the change. Regenerate types with `pnpm generate:types`, and regenerate the admin import map with `pnpm generate:importmap` whenever you add admin components.
+Local development pushes the schema directly (`IADP_ENV=local`). Every other environment applies migrations from `src/migrations/`, starting with [the initial schema](src/migrations/20260924_063629_initial.json). After you change a collection, run `pnpm migrate:create <name>` and commit the migration with the change. Regenerate types with `pnpm generate:types`, and regenerate the admin import map with `pnpm generate:importmap` whenever you add admin components.
