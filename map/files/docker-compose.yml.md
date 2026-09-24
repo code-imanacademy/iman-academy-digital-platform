@@ -21,6 +21,7 @@ last_commit: "2026-09-24 0204a45"
 - [[files/.env.example.md|.env.example]] (mention, line 7)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 237)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 161)
+- [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
 - [[files/README.md.md|README.md]] (mention, line 26)
 
 ## Changes

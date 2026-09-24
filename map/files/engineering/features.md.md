@@ -35,6 +35,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 28)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 16)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 7)
+- [[files/README.md.md|README.md]] (link, line 10)
 
 ## Changes
 

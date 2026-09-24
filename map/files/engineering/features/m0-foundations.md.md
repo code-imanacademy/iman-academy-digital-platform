@@ -2,11 +2,11 @@
 path: "engineering/features/m0-foundations.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 11715
+bytes: 11873
 lines: 161
-commits: 3
+commits: 4
 first_commit: 2026-09-23
-last_commit: "2026-09-24 0204a45"
+last_commit: "2026-09-24 7a7180f"
 ---
 # m0-foundations.md
 
@@ -21,8 +21,13 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 ## Links to
 
 - [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 101)
+- [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 53)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 115)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 12)
+- [[files/package.json.md|package.json]] (mention, line 53)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 53)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 53)
+- [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (mention, line 53)
 
 ## Linked from
 
@@ -30,6 +35,7 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (+1 -1)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+1 -1)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+160 -0)

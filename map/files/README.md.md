@@ -2,11 +2,11 @@
 path: "README.md"
 group: "Other"
 tags: [area/other, ext/md]
-bytes: 2601
-lines: 43
-commits: 1
+bytes: 3267
+lines: 45
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 0204a45"
+last_commit: "2026-09-24 7a7180f"
 ---
 # README.md
 
@@ -15,14 +15,24 @@ last_commit: "2026-09-24 0204a45"
 ## Links to
 
 - [[files/.env.example.md|.env.example]] (mention, line 20)
+- [[files/.prettierignore.md|.prettierignore]] (link, line 32)
 - [[files/CLAUDE.md.md|CLAUDE.md]] (link, line 10)
 - [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 26)
+- [[files/engineering/features.md.md|engineering/features.md]] (link, line 10)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (link, line 12)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (mention, line 10)
+- [[files/next.config.ts.md|next.config.ts]] (link, line 32)
 - [[files/package.json.md|package.json]] (mention, line 16)
-- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 38)
-- [[files/tools/ci/README.md.md|tools/ci/README.md]] (link, line 38)
+- [[files/postcss.config.mjs.md|postcss.config.mjs]] (link, line 32)
+- [[files/prettier.config.mjs.md|prettier.config.mjs]] (link, line 32)
+- [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]] (mention, line 12)
+- [[files/src/migrations/20260924_063629_initial.json.md|src/migrations/20260924_063629_initial.json]] (link, line 44)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (link, line 12)
+- [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (link, line 32)
+- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 40)
+- [[files/tools/ci/README.md.md|tools/ci/README.md]] (link, line 40)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 19)
+- [[files/vitest.config.mts.md|vitest.config.mts]] (link, line 32)
 
 ## Linked from
 
@@ -30,4 +40,5 @@ last_commit: "2026-09-24 0204a45"
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (+6 -4)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+42 -0)

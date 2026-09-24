@@ -5,4 +5,4 @@ tags: [area/delivery, area-index]
 
 1 files.
 
-- [[files/docker-compose.yml.md|docker-compose.yml]] (1 out, 4 in)
+- [[files/docker-compose.yml.md|docker-compose.yml]] (1 out, 5 in)
