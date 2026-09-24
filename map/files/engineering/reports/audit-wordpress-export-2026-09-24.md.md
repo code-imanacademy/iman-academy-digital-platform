@@ -4,9 +4,9 @@ group: "Engineering records"
 tags: [area/engineering, ext/md]
 bytes: 9857
 lines: 114
-commits: 1
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 5cd8b4a"
+last_commit: "2026-09-24 2e68a85"
 ---
 # audit-wordpress-export-2026-09-24.md
 
@@ -29,4 +29,5 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|2e68a85]] docs: renumber the two colliding decisions to D-068 and D-069, and record C-006 (+7 -7)
 - 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (+113 -0)

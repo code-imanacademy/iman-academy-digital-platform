@@ -19,6 +19,7 @@ last_commit: "2026-09-24 6c40622"
 
 ## Linked from
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 360)
 - [[files/tools/db/README.md.md|tools/db/README.md]] (link, line 10)
 
 ## Changes

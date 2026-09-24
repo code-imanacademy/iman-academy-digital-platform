@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `f23d082` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 189 files, 605 connections between files, 30 commits.
+Built from commit `2e68a85` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 189 files, 606 connections between files, 31 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 14 | 29 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 37 | 304 |
+| [[areas/Engineering records\|Engineering records]] | 37 | 305 |
 | [[areas/Application\|Application]] | 65 | 102 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-24 [[changes/2026-09|2e68a85]] docs: renumber the two colliding decisions to D-068 and D-069, and record C-006 (3 files)
 - 2026-09-24 [[changes/2026-09|f23d082]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-azim (0 files)
 - 2026-09-24 [[changes/2026-09|6c40622]] feat(tools): one-way copy of the staging database over the LAN (D-065, D-062) (2 files)
 - 2026-09-24 [[changes/2026-09|1487b4e]] fix(ci): the secret scan skips code and templates, and honours a reviewed allow-list (D-061) (5 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (39 files)
 - 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (5 files)
 - 2026-09-23 [[changes/2026-09|667fe42]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
-- 2026-09-23 [[changes/2026-09|4c1d837]] chore: send Obsidian's new notes to an ignored notes-local folder (3 files)
 
 ## Unlinked files
 

@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 56088
-lines: 357
-commits: 13
+bytes: 57190
+lines: 362
+commits: 14
 first_commit: 2026-09-23
-last_commit: "2026-09-24 1487b4e"
+last_commit: "2026-09-24 2e68a85"
 ---
 # decisions.md
 
@@ -44,6 +44,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 266)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 283)
 - [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 282)
+- [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (mention, line 360)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 99)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 196)
@@ -66,6 +67,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-24 [[changes/2026-09|2e68a85]] docs: renumber the two colliding decisions to D-068 and D-069, and record C-006 (+11 -6)
 - 2026-09-24 [[changes/2026-09|1487b4e]] fix(ci): the secret scan skips code and templates, and honours a reviewed allow-list (D-061) (+1 -1)
 - 2026-09-24 [[changes/2026-09|c163ea7]] docs: record D-062, Azim's PC reads the development database without sign-in data (+6 -0)
 - 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (+14 -0)
@@ -75,5 +77,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+40 -0)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+16 -0)
 - 2026-09-23 [[changes/2026-09|7d77e2e]] chore(obsidian): ignore graph.json instead of committing it (D-052) (+5 -0)
-- 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+20 -0)
-- and 3 earlier changes
+- and 4 earlier changes
