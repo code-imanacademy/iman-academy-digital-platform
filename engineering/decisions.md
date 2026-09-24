@@ -279,7 +279,7 @@ refs: F-021, F-022, D-018, R-042, AC-025, AC-027
 
 ### D-061 | decision | DECIDED | The local secret scan is made precise, with a reviewed allow-list (option A)
 DECIDED | source: this session, the owner's account azim@goodness.exchange: "go with A" (option A as offered: the built-in scan skips code expressions such as `z.string().min(1)` and `${...}` template placeholders, and honours a reviewed allow-list of line fingerprints, never values, for made-up test values) | certainty: high | may be changed by: the owner | 2026-09-24T13:20Z
-Status of the work: NOT DONE. The edit to tools/ci/local-ci.mjs was refused by the session's permission classifier as weakening a security control, and the session did not work around it. Until it is made by a person, or with an explicit permission for it, a push is refused by the scan's 8 findings in commits 0204a45 and dcf55a7, all read and judged not to be secrets (setting names in a validation schema, a connection-string template, and made-up test values).
+Status of the work: DONE 2026-09-24T19:10Z, after the owner confirmed option A a second time ("go with option A"); the first attempt had been refused by the session's permission classifier and was not worked around. The two precision rules cleared 5 of the 8 findings (setting names in the validation schema, the connection-string template); the other 3, made-up test values, are listed by fingerprint in tools/ci/secret-allowlist.txt after each was matched to its line. The local CI then passed all four stages over 20 unpushed commits.
 refs: D-043, R-040, AC-004, tools/ci/local-ci.mjs, DPX-8
 
 ### A-045 | assumption | closed (superseded) | Until roles exist, one "system administrator" flag guards staff account management
