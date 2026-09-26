@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `fd182e4` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 189 files, 606 connections between files, 37 commits.
+Built from commit `1c9855b` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 201 files, 647 connections between files, 38 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 14 | 29 |
+| [[areas/Tests\|Tests]] | 17 | 38 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 37 | 305 |
-| [[areas/Application\|Application]] | 65 | 102 |
+| [[areas/Engineering records\|Engineering records]] | 38 | 310 |
+| [[areas/Application\|Application]] | 73 | 128 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 1 | 1 |
-| [[areas/Other\|Other]] | 13 | 33 |
+| [[areas/Other\|Other]] | 13 | 34 |
 
 ## Recent changes
 
+- 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (15 files)
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (2 files)
 - 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (1 files)
 - 2026-09-26 [[changes/2026-09|0c0dea8]] docs: record the delivery of the WordPress import package to the dev-ahmed PC (D-068) (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|8fce869]] Merge remote-tracking branch 'origin/dev-azim' into dev-azim (0 files)
 - 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (2 files)
 - 2026-09-24 [[changes/2026-09|23cf3e4]] chore(harness): refresh the workspace skill copies (18 files)
-- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (30 files)
 
 ## Unlinked files
 
