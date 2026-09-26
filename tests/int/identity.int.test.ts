@@ -96,7 +96,7 @@ async function createStaff(
 async function setPasswordFromLink(email: string) {
   const message = [...localMessages()].reverse().find((m) => m.to === email)
   expect(message, 'a set-password link was sent').toBeDefined()
-  const token = new URL(message!.link).pathname.split('/').pop()!
+  const token = new URL(message!.link!).pathname.split('/').pop()!
   await auth.api.resetPassword({ body: { newPassword: password, token } })
 }
 

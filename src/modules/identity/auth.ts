@@ -18,7 +18,8 @@ import { twoFactor } from 'better-auth/plugins/two-factor'
 import { Pool } from 'pg'
 
 import { databaseConnectionString, getEnv, type Env } from '../system/env'
-import { sendLocalMessage } from './local-mailbox'
+import { recordDirectResult, sendEmail } from '../notify/mailer'
+import { renderTemplate } from '../notify/templates'
 import { isWorkspaceProfile, providerForSignInMethod, type SignInMethod } from './policy'
 
 export const IDENTITY_SCHEMA = 'identity'
@@ -195,11 +196,14 @@ function createAuth(env: Env) {
       sendResetPassword: async ({ user, url }) => {
         // Google accounts have no password; the request is answered the same way (no enumeration).
         if ((await signInMethodOf(user.id)) !== 'password') return
-        sendLocalMessage({
-          to: user.email,
-          subject: 'Set your Iman Academy staff password',
-          link: url,
-        })
+        // Sent directly, never through the outbox: the link is a live credential and must not be
+        // stored (R-040). The result is recorded, never thrown, so the public endpoint answers
+        // the same way whether or not mail works (no enumeration).
+        const { subject, text } = renderTemplate('identity.set-password', { link: url })
+        recordDirectResult(
+          user.email,
+          await sendEmail({ to: user.email, subject, text, link: url }),
+        )
       },
     },
     socialProviders: google

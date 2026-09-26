@@ -75,6 +75,8 @@ export interface Config {
     'workflow-events': WorkflowEvent;
     'config-changes': ConfigChange;
     'config-values': ConfigValue;
+    'outbox-messages': OutboxMessage;
+    'outbox-attempts': OutboxAttempt;
     'audit-events': AuditEvent;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -91,6 +93,8 @@ export interface Config {
     'workflow-events': WorkflowEventsSelect<false> | WorkflowEventsSelect<true>;
     'config-changes': ConfigChangesSelect<false> | ConfigChangesSelect<true>;
     'config-values': ConfigValuesSelect<false> | ConfigValuesSelect<true>;
+    'outbox-messages': OutboxMessagesSelect<false> | OutboxMessagesSelect<true>;
+    'outbox-attempts': OutboxAttemptsSelect<false> | OutboxAttemptsSelect<true>;
     'audit-events': AuditEventsSelect<false> | AuditEventsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -448,6 +452,39 @@ export interface ConfigValue {
   createdAt: string;
 }
 /**
+ * Outgoing email, newest first. Its delivery is under Outbox attempts.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "outbox-messages".
+ */
+export interface OutboxMessage {
+  id: number;
+  idempotencyKey: string;
+  channel: 'email';
+  recipient: string;
+  template: string;
+  templateVersion: number;
+  subject: string;
+  body: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Delivery attempts. Dead-lettered ones were not delivered and need a person.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "outbox-attempts".
+ */
+export interface OutboxAttempt {
+  id: number;
+  message: number | OutboxMessage;
+  attempt: number;
+  outcome: 'sent' | 'retry' | 'blocked' | 'dead-lettered';
+  errorClass?: string | null;
+  nextAttemptAt?: string | null;
+  occurredAt: string;
+}
+/**
  * Append-only. Entries cannot be edited or deleted by anyone.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -539,6 +576,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'config-values';
         value: number | ConfigValue;
+      } | null)
+    | ({
+        relationTo: 'outbox-messages';
+        value: number | OutboxMessage;
+      } | null)
+    | ({
+        relationTo: 'outbox-attempts';
+        value: number | OutboxAttempt;
       } | null)
     | ({
         relationTo: 'audit-events';
@@ -778,6 +823,33 @@ export interface ConfigValuesSelect<T extends boolean = true> {
   approvedBy?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "outbox-messages_select".
+ */
+export interface OutboxMessagesSelect<T extends boolean = true> {
+  idempotencyKey?: T;
+  channel?: T;
+  recipient?: T;
+  template?: T;
+  templateVersion?: T;
+  subject?: T;
+  body?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "outbox-attempts_select".
+ */
+export interface OutboxAttemptsSelect<T extends boolean = true> {
+  message?: T;
+  attempt?: T;
+  outcome?: T;
+  errorClass?: T;
+  nextAttemptAt?: T;
+  occurredAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

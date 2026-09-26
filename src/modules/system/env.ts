@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 4 (2026-09-24T17:45Z: an empty value counts as unset)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 5 (2026-09-26T18:30Z: outbound email settings and the process role, F-026)
 // Environment values, validated once at start-up (architecture section 3, the system module).
 // Names follow engineering/environments.md sections 4 and 5. Secrets are read here and nowhere
 // else, and a validation error names the key, never its value (R-040).
@@ -23,6 +23,19 @@ const schema = z
     GOOGLE_WORKSPACE_DOMAIN: z.string().min(1).optional(),
     // Required outside local development and tests; see the rule below.
     SITE_URL_MAIN: z.url().optional(),
+    // Outbound email (F-026; D-063, D-072, D-077). Local development and tests capture mail and
+    // never deliver it. Elsewhere mail is sent by SMTP only when the credential is set; without it,
+    // messages wait in the outbox as not sent, visibly (R-052), and direct mail is refused.
+    EMAIL_FROM_ADDRESS: z.email().default('no-reply@iman.academy'),
+    EMAIL_FROM_NAME: z.string().min(1).default('Iman Academy'),
+    SMTP_HOST: z.string().min(1).default('smtp.gmail.com'),
+    SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),
+    // The secret email_provider_credential: the app password of the sending mailbox (D-077).
+    EMAIL_PROVIDER_CREDENTIAL: z.string().min(1).optional(),
+    // Staging only: the comma-separated addresses mail may reach; anything else is blocked.
+    EMAIL_ALLOWLIST: z.string().optional(),
+    // The process role of the one image (D-026): web serves requests, worker sends the outbox.
+    IADP_ROLE: z.enum(['web', 'worker', 'migrate']).default('web'),
     LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
   })
   .superRefine((env, ctx) => {

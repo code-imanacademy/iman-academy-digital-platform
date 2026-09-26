@@ -10,7 +10,7 @@
 # unchanged. Runbook: engineering/release-runbook.md, "Staging on the developer PC".
 #   docker compose --profile staging build
 #   docker compose --profile staging run --rm migrate
-#   docker compose --profile staging up -d app
+#   docker compose --profile staging up -d app worker
 services:
   db:
     image: postgres:17@sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232
@@ -55,6 +55,20 @@ services:
     build: { context: ., target: migrate }
     env_file: .env
     environment: *staging-env
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Sends the outbox (F-026, D-026 role worker). The migrate image holds the full workspace that
+  # `pnpm worker` runs from.
+  worker:
+    profiles: [staging]
+    image: iadp-migrate:${IADP_IMAGE_TAG:-staging}
+    restart: unless-stopped
+    command: ['pnpm', 'worker']
+    env_file: .env
+    environment:
+      <<: *staging-env
+      IADP_ROLE: worker
     depends_on:
       db: { condition: service_healthy }
 

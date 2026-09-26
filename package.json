@@ -32,11 +32,13 @@
     "staff:create": "payload run src/scripts/create-staff-account.ts",
     "staff:grant": "payload run src/scripts/grant-role.ts",
     "demo:home": "payload run src/scripts/demo-home.ts",
-    "wp:dry-run": "payload run src/scripts/wp-import-dry-run.ts"
+    "wp:dry-run": "payload run src/scripts/wp-import-dry-run.ts",
+    "worker": "payload run src/scripts/worker.ts"
   },
   "dependencies": {
     "@fontsource/nunito-sans": "5.3.0",
     "@payloadcms/db-postgres": "3.89.0",
+    "@payloadcms/email-nodemailer": "3.89.0",
     "@payloadcms/next": "3.89.0",
     "@payloadcms/richtext-lexical": "3.89.0",
     "better-auth": "1.7.5",

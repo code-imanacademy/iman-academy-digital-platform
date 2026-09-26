@@ -139,8 +139,8 @@ Columns: the DP- id and key; purpose and need; scope; licence as published; the 
 
 | DP- id and key | Purpose and need | Scope | Licence as published | Licence source | Maintenance and provenance | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| DP-032 npm:@payloadcms/email-nodemailer | Payload's SMTP adapter | production | MIT | npm @payloadcms/email-nodemailer@3.90.1 | not attested | proposed, option for U-009 |
-| DP-033 npm:nodemailer | the SMTP client under DP-032 | production | MIT-0 | npm nodemailer@10.0.10 | latest 10.0.10, 2026-09-14; attested | proposed, option for U-009 |
+| DP-032 npm:@payloadcms/email-nodemailer | Payload's SMTP adapter | production | MIT | npm @payloadcms/email-nodemailer@3.90.1 | not attested | accepted (D-063, D-077): pinned 3.89.0 (published 2026-09-10) to match payload 3.89.0; added 2026-09-26 for F-026 |
+| DP-033 npm:nodemailer | the SMTP client under DP-032 | production | MIT-0 | npm nodemailer@10.0.10 | latest 10.0.10, 2026-09-14; attested | accepted (D-063, D-077): 9.1.1 (MIT-0, published 2026-09-01, no install scripts), the version DP-032 3.89.0 requires (^9.0.1), not the 10.x read at proposal; transitive, in the lockfile only |
 | DP-034 npm:@payloadcms/email-resend | Payload's adapter for one transactional email service | production | MIT | npm @payloadcms/email-resend@3.90.1 | not attested | proposed, option for U-009; the service's own terms are the owner's to read when chosen |
 
 ### Analytics (D-039; U-022)

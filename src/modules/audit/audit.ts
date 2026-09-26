@@ -73,10 +73,16 @@ export function changedFields(
 }
 
 /**
- * Tables that only ever gain rows (D-021, D-049): the audit log, the workflow history and the
- * configuration history (MG-006).
+ * Tables that only ever gain rows (D-021, D-049): the audit log, the workflow history, the
+ * configuration history (MG-006) and the outbox (MG-008).
  */
-export const APPEND_ONLY_TABLES = ['audit_events', 'workflow_events', 'config_values'] as const
+export const APPEND_ONLY_TABLES = [
+  'audit_events',
+  'workflow_events',
+  'config_values',
+  'outbox_messages',
+  'outbox_attempts',
+] as const
 
 /**
  * Makes the append-only tables append-only in the database: any UPDATE or DELETE raises an error.
