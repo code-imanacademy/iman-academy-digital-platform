@@ -6,6 +6,8 @@
 //   unconfigured  staging or production without the credential: nothing is sent, visibly
 // On staging only the addresses in EMAIL_ALLOWLIST are reachable (environments.md section 1);
 // any other recipient is blocked, never silently dropped. Message text is never logged.
+import { AsyncLocalStorage } from 'node:async_hooks'
+
 import type { Payload } from 'payload'
 
 import { sendLocalMessage } from '../identity/local-mailbox'
@@ -80,19 +82,31 @@ export async function sendEmail(message: OutgoingEmail): Promise<SendResult> {
 }
 
 /**
- * The last direct send per address in this process. A callback that must not reveal whether an
- * account exists (Better Auth's password reset) records its result here instead of throwing; the
- * administrator's own call reads it back and reports a failure (src/modules/identity/accounts.ts).
+ * Direct sends that must report back without shared state (review of 2026-09-26, finding 1). An
+ * administrator's call runs inside withDirectResult; the send made during that call records its
+ * result in the call's own context, so two overlapping calls for one address never see each
+ * other's result, and nothing outlives the call. Outside such a call (the public forgot-password
+ * endpoint) the send runs in the background, so the endpoint answers equally fast whether or not
+ * the account has a password (finding 6).
  */
-const lastDirect = new Map<string, SendResult>()
+const directCall = new AsyncLocalStorage<{ result?: SendResult }>()
 
-export function recordDirectResult(to: string, result: SendResult): void {
-  lastDirect.set(to.trim().toLowerCase(), result)
+export async function withDirectResult<T>(
+  fn: () => Promise<T>,
+): Promise<{ value: T; result: SendResult | undefined }> {
+  const holder: { result?: SendResult } = {}
+  const value = await directCall.run(holder, fn)
+  return { value, result: holder.result }
 }
 
-export function takeDirectResult(to: string): SendResult | undefined {
-  const key = to.trim().toLowerCase()
-  const result = lastDirect.get(key)
-  lastDirect.delete(key)
-  return result
+export async function sendDirect(message: OutgoingEmail): Promise<void> {
+  const holder = directCall.getStore()
+  if (holder) {
+    holder.result = await sendEmail(message)
+    return
+  }
+  void sendEmail(message).then((r) => {
+    // The public path is never told; the class alone is logged, never the address or the link.
+    if (r.outcome !== 'sent') console.warn(`[mail] a direct message was not sent (${r.outcome})`)
+  })
 }

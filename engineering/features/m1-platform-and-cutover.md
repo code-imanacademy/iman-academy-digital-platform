@@ -120,7 +120,7 @@ refs: R-085, R-052, AC-035
 ```
 
 ```
-F-026 | name: Workflow notifications and work queues | state: Proposed | hold: Needs Decision (U-007 for the receiving mailboxes; U-009 answered by D-063: Google Workspace, sender no-reply@iman.academy by D-072)
+F-026 | name: Workflow notifications and work queues | state: Implemented (2026-09-26 on dev-ahmed: email channel with the staging allowlist, outbox with retries and dead letters, worker, review-request, return and reminder mail, dashboard work queue; AC-036 and the queue half of AC-033 proved by integration tests; independent review findings fixed; real-system verification pending) | hold: none for staff notifications; U-007 still decides the mailboxes that receive enquiries (F-028)
 class: MVP or Version 1 | critical: no | journey step: J2.2, J1.4
 source: PRD 9.2, PRD 23
 1 user: staff who must act | ASSUMED

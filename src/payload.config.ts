@@ -23,6 +23,7 @@ import { ensureAccessDefaults } from './modules/access/defaults'
 import { installAdministrationGuard } from './modules/access/protection'
 import { installAuditProtection } from './modules/audit/audit'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
+import { workQueue } from './modules/workflow/notifications'
 import { ensureWorkflowDefaults } from './modules/workflow/service'
 import { databaseConnectionString, getEnv } from './modules/system/env'
 
@@ -35,7 +36,27 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      // The work queue of the signed-in person (F-026, AC-036, AC-033).
+      afterDashboard: ['/modules/workflow/admin/WorkQueue#WorkQueue'],
+    },
   },
+  endpoints: [
+    {
+      path: '/work-queue',
+      method: 'get',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
+        const user = await req.payload.findByID({
+          collection: 'users',
+          id: req.user.id,
+          depth: 1,
+          overrideAccess: true,
+        })
+        return Response.json(await workQueue(req.payload, user as never))
+      },
+    },
+  ],
   collections: [
     Pages,
     Users,
@@ -71,6 +92,8 @@ export default buildConfig({
             host: env.SMTP_HOST,
             port: env.SMTP_PORT,
             secure: env.SMTP_PORT === 465,
+            // Never fall back to plain text on another port (review of 2026-09-26, note 8).
+            requireTLS: true,
             auth: { user: env.EMAIL_FROM_ADDRESS, pass: env.EMAIL_PROVIDER_CREDENTIAL },
           },
         }),

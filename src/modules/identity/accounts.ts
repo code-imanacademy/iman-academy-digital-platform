@@ -1,7 +1,7 @@
 // Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:15Z | Version: 2 (2026-09-24T10:30Z: sign-in method held on the identity, RV-1)
 // Staff account operations on the identity side (F-021, D-034, D-046). Called by the users
 // collection's hooks and by the administrator scripts, never from the browser.
-import { takeDirectResult } from '../notify/mailer'
+import { withDirectResult } from '../notify/mailer'
 import { getAuth } from './auth'
 import { providerForSignInMethod, type SignInMethod } from './policy'
 
@@ -52,13 +52,16 @@ export async function setSignInMethod(authUserId: string, method: SignInMethod):
 export async function sendSetPasswordLink(email: string): Promise<void> {
   const auth = getAuth()
   const ctx = await auth.$context
-  takeDirectResult(email)
-  await auth.api.requestPasswordReset({
-    body: { email, redirectTo: `${ctx.baseURL.replace(/\/api\/auth$/, '')}/staff/reset-password` },
-  })
+  const { result } = await withDirectResult(() =>
+    auth.api.requestPasswordReset({
+      body: {
+        email,
+        redirectTo: `${ctx.baseURL.replace(/\/api\/auth$/, '')}/staff/reset-password`,
+      },
+    }),
+  )
   // The administrator is told when the link did not leave (F-026): an address off the staging
   // allowlist, or no mail credential. The message is never stored, so it cannot be resent later.
-  const result = takeDirectResult(email)
   if (result && result.outcome !== 'sent') {
     throw new Error(
       result.outcome === 'blocked'

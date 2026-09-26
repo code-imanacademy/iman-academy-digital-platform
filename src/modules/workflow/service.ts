@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:05Z | Version: 2 (2026-09-24T17:15Z: steps and edits of one item take turns, review warning 3)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:05Z | Version: 3 (2026-09-26T19:00Z: each step notifies reviewers or the author, F-026)
 // The workflow service (F-024, D-019): the only code that moves content between workflow states and
 // the only code that publishes (R-046). Each step is decided by the engine against the definition
 // in force now, then recorded in the workflow history and the audit log, and applied to the item,
@@ -15,6 +15,7 @@ import {
 import { sql } from '@payloadcms/db-postgres'
 
 import { recordAudit } from '../audit/audit'
+import { notifyTransition } from './notifications'
 import {
   DEFAULT_EDITORIAL_WORKFLOW,
   REFUSAL_MESSAGES,
@@ -208,7 +209,7 @@ export async function applyTransition(
     })
     if (!decision.allowed) throw new APIError(REFUSAL_MESSAGES[decision.reason], 403, null, true)
 
-    await req.payload.create({
+    const event = await req.payload.create({
       collection: 'workflow-events',
       data: {
         occurredAt: new Date().toISOString(),
@@ -232,6 +233,20 @@ export async function applyTransition(
       site,
       before: { workflowState: state },
       after: { workflowState: decision.to },
+    })
+    // Reviewers and the author hear about the step in the same transaction (F-026, AC-036).
+    await notifyTransition(req, {
+      collection,
+      id,
+      title: String((item as { title?: unknown }).title ?? '(untitled)'),
+      site,
+      def,
+      from: state,
+      to: decision.to,
+      eventId: event.id,
+      actor: idOf(req.user),
+      comment: input.comment?.trim() || null,
+      history: events as never,
     })
 
     if (decision.to !== state) {

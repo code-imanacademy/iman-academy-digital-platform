@@ -4,7 +4,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { parseEnv } from '../system/env'
-import { classifyError, deliveryMode, recipientAllowed } from './mailer'
+import {
+  classifyError,
+  deliveryMode,
+  recipientAllowed,
+  sendDirect,
+  withDirectResult,
+} from './mailer'
 import { decideAttempt, MAX_ATTEMPTS } from './outbox'
 import { renderTemplate } from './templates'
 
@@ -86,5 +92,26 @@ describe('templates', () => {
     expect(r.version).toBe(1)
     expect(r.text).toContain('https://x.example.test/r/abc')
     expect(r.text).not.toMatch(/<[a-z]/i)
+  })
+})
+
+describe('direct sends report to their own call only (review finding 1)', () => {
+  it('gives each overlapping call its own result, and nothing to a call that sent nothing', async () => {
+    const one = withDirectResult(async () => {
+      await new Promise((r) => setTimeout(r, 20))
+      await sendDirect({ to: 'one@example.test', subject: 's', text: 't' })
+    })
+    const none = withDirectResult(async () => {
+      await new Promise((r) => setTimeout(r, 10))
+    })
+    const [a, b] = await Promise.all([one, none])
+    expect(a.result).toEqual({ outcome: 'sent' })
+    expect(b.result).toBeUndefined()
+  })
+
+  it('sends in the background, without reporting, outside an administrator call', async () => {
+    await expect(
+      sendDirect({ to: 'public@example.test', subject: 's', text: 't' }),
+    ).resolves.toBeUndefined()
   })
 })

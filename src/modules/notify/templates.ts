@@ -25,6 +25,43 @@ export const TEMPLATES = {
       text: `An administrator created or reset your Iman Academy staff account.\n\nSet your password with this link. It works once and expires in one hour:\n${link}\n\nIf you did not expect this, tell a system administrator.${footer}`,
     }),
   } satisfies Template<{ link: string }>,
+  'workflow.review-requested': {
+    version: 1,
+    render: ({ title, link }: { title: string; link: string }) => ({
+      subject: `Waiting for your review: ${title}`,
+      text: `A draft was submitted for review and you are one of its reviewers.
+
+${title}
+${link}
+
+It is also in your work queue on the admin dashboard.${footer}`,
+    }),
+  } satisfies Template<{ title: string; link: string }>,
+  'workflow.returned': {
+    version: 1,
+    render: ({ title, link, comment }: { title: string; link: string; comment: string }) => ({
+      subject: `Returned to you with a comment: ${title}`,
+      text: `Your draft was returned by a reviewer.
+
+${title}
+${link}
+
+Comment:
+${comment}
+
+It is also in your work queue on the admin dashboard.${footer}`,
+    }),
+  } satisfies Template<{ title: string; link: string; comment: string }>,
+  'workflow.review-reminder': {
+    version: 1,
+    render: ({ title, link, hours }: { title: string; link: string; hours: number }) => ({
+      subject: `Still waiting for review: ${title}`,
+      text: `This draft has been waiting for review for more than ${hours} hours.
+
+${title}
+${link}${footer}`,
+    }),
+  } satisfies Template<{ title: string; link: string; hours: number }>,
 } as const
 
 export type TemplateKey = keyof typeof TEMPLATES

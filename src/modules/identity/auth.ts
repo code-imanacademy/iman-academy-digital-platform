@@ -18,7 +18,7 @@ import { twoFactor } from 'better-auth/plugins/two-factor'
 import { Pool } from 'pg'
 
 import { databaseConnectionString, getEnv, type Env } from '../system/env'
-import { recordDirectResult, sendEmail } from '../notify/mailer'
+import { sendDirect } from '../notify/mailer'
 import { renderTemplate } from '../notify/templates'
 import { isWorkspaceProfile, providerForSignInMethod, type SignInMethod } from './policy'
 
@@ -197,13 +197,10 @@ function createAuth(env: Env) {
         // Google accounts have no password; the request is answered the same way (no enumeration).
         if ((await signInMethodOf(user.id)) !== 'password') return
         // Sent directly, never through the outbox: the link is a live credential and must not be
-        // stored (R-040). The result is recorded, never thrown, so the public endpoint answers
-        // the same way whether or not mail works (no enumeration).
+        // stored (R-040). Never thrown: the public endpoint answers the same way, and as fast,
+        // whether or not mail works (no enumeration); an administrator's call gets the result.
         const { subject, text } = renderTemplate('identity.set-password', { link: url })
-        recordDirectResult(
-          user.email,
-          await sendEmail({ to: user.email, subject, text, link: url }),
-        )
+        await sendDirect({ to: user.email, subject, text, link: url })
       },
     },
     socialProviders: google
