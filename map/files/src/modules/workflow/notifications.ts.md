@@ -2,11 +2,11 @@
 path: "src/modules/workflow/notifications.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 9154
-lines: 254
-commits: 1
+bytes: 10090
+lines: 271
+commits: 2
 first_commit: 2026-09-26
-last_commit: "2026-09-26 84e5afe"
+last_commit: "2026-09-26 d8a2fa4"
 ---
 # notifications.ts
 
@@ -38,4 +38,5 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|d8a2fa4]] fix(m1): every return reaches the author, and the work queue queries by state (F-026 part b review) (+43 -26)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+253 -0)

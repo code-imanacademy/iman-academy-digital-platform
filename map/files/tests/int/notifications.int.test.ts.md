@@ -2,11 +2,11 @@
 path: "tests/int/notifications.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 8173
-lines: 221
-commits: 1
+bytes: 9496
+lines: 257
+commits: 2
 first_commit: 2026-09-26
-last_commit: "2026-09-26 84e5afe"
+last_commit: "2026-09-26 d8a2fa4"
 ---
 # notifications.int.test.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Links to
 
-- [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (import, line 172)
+- [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (import, line 208)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 15)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 12)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 11)
@@ -35,4 +35,5 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|d8a2fa4]] fix(m1): every return reaches the author, and the work queue queries by state (F-026 part b review) (+36 -0)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+220 -0)

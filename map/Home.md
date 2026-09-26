@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `84e5afe` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 227 files, 740 connections between files, 45 commits.
+Built from commit `d8a2fa4` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 227 files, 740 connections between files, 46 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-26 [[changes/2026-09|d8a2fa4]] fix(m1): every return reaches the author, and the work queue queries by state (F-026 part b review) (3 files)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (16 files)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (23 files)
 - 2026-09-26 [[changes/2026-09|41cb122]] docs: record D-077, SMTP with an app password for no-reply@iman.academy (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|6c40622]] feat(tools): one-way copy of the staging database over the LAN (D-065, D-062) (2 files)
 - 2026-09-24 [[changes/2026-09|1487b4e]] fix(ci): the secret scan skips code and templates, and honours a reviewed allow-list (D-061) (5 files)
 - 2026-09-24 [[changes/2026-09|5a9c93e]] chore: track the project map's note on .env.example (1 files)
-- 2026-09-24 [[changes/2026-09|7271043]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
 
 ## Unlinked files
 

@@ -2,11 +2,11 @@
 path: "src/modules/notify/templates.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 2804
-lines: 77
-commits: 2
+bytes: 3047
+lines: 79
+commits: 3
 first_commit: 2026-09-26
-last_commit: "2026-09-26 84e5afe"
+last_commit: "2026-09-26 d8a2fa4"
 ---
 # templates.ts
 
@@ -28,5 +28,6 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|d8a2fa4]] fix(m1): every return reaches the author, and the work queue queries by state (F-026 part b review) (+3 -1)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+37 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+39 -0)
