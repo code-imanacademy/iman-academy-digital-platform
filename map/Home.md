@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `96d589d` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 189 files, 606 connections between files, 36 commits.
+Built from commit `fd182e4` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 189 files, 606 connections between files, 37 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (2 files)
 - 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (1 files)
 - 2026-09-26 [[changes/2026-09|0c0dea8]] docs: record the delivery of the WordPress import package to the dev-ahmed PC (D-068) (1 files)
 - 2026-09-24 [[changes/2026-09|c9b19da]] docs: record the built WordPress import package under D-068 (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (2 files)
 - 2026-09-24 [[changes/2026-09|23cf3e4]] chore(harness): refresh the workspace skill copies (18 files)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (30 files)
-- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (45 files)
 
 ## Unlinked files
 

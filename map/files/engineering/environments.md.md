@@ -2,11 +2,11 @@
 path: "engineering/environments.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 25051
+bytes: 25077
 lines: 192
-commits: 4
+commits: 5
 first_commit: 2026-09-23
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-26 fd182e4"
 ---
 # environments.md
 
@@ -44,6 +44,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (+1 -1)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+1 -0)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+129 -57)
