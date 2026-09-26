@@ -56,7 +56,7 @@ built: the permission vocabulary src/modules/access/permissions.ts, can() in src
 ```
 
 ```
-F-023 | name: Configuration service | state: In progress (built 2026-09-26 on dev-ahmed: keys, change and value collections, second approval, audit; review and verification pending) | hold: none
+F-023 | name: Configuration service | state: Implemented (2026-09-26, commit 0292aee, deployed to staging e7f11cd; independent review findings fixed with tests; AC-030 and AC-031 proved by integration tests, real-system verification pending) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2 (workflow settings), J1 (operations link, form routing)
 source: PRD 25.2, PRD 25.3; D-007
 1 user: authorised administrators | DECIDED (D-007)
