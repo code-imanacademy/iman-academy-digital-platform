@@ -129,7 +129,7 @@ Deploy a commit:
 2. Build: `IADP_IMAGE_TAG=<tag> docker compose --profile staging build`. It builds two images from the Dockerfile: `iadp-app:<tag>` (the web server) and `iadp-migrate:<tag>` (the migration runner).
 3. Check the migrations before running them: `IADP_IMAGE_TAG=<tag> docker compose --profile staging run --rm migrate pnpm payload migrate:status`. Every migration either ran already or is new in this commit.
 4. Migrate: `IADP_IMAGE_TAG=<tag> docker compose --profile staging run --rm migrate`. It runs the Payload migrations, then the identity tables.
-5. Start: `IADP_IMAGE_TAG=<tag> docker compose --profile staging up -d app`.
+5. Start: `IADP_IMAGE_TAG=<tag> docker compose --profile staging up -d app worker`. The worker sends the outbox (F-026); after adding or changing the mail settings in `.env`, restart both.
 6. Check: `curl -s -o /dev/null -w '%{http_code}' http://192.168.1.200:3100/` and `/admin` both give 200, and `docker compose --profile staging logs app --tail 30` shows "Ready" and no error. Write the tag and the date in the deploy log below.
 
 Roll back:
@@ -145,6 +145,7 @@ Deploy log:
 | --- | --- | --- | --- | --- |
 | 2026-09-26 | 8b01e50 plus the uncommitted staging files (first build) | 6 of 6 from empty, then identity | Claude Code session on the dev-ahmed PC | home and admin 200 on 127.0.0.1 and 192.168.1.200 |
 | 2026-09-26 | e7f11cd (F-023 configuration service), deploy approved by the owner in session | 1 new (20260926_171434_config_service), 6 already run | Claude Code session on the dev-ahmed PC | home and admin 200; anonymous /api/config-changes 403; config_values append-only trigger present; iadp_sync reads config_values |
+| 2026-09-27 | da315ed (F-026 email channel, outbox, workflow notifications), deploy approved by the owner in session | 1 new (20260926_174752_outbox) | Claude Code session on the dev-ahmed PC | home and admin 200; anonymous /api/work-queue 401 and /api/outbox-messages 403; worker container started; append-only triggers on audit, workflow, config and both outbox tables; mail credential not yet set, so nothing is sent |
 
 
 ## Procedures for later
