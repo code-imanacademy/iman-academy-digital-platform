@@ -2,11 +2,11 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 29652
+bytes: 29929
 lines: 376
-commits: 9
+commits: 10
 first_commit: 2026-09-23
-last_commit: "2026-09-26 4611e5e"
+last_commit: "2026-09-26 84e5afe"
 ---
 # m1-platform-and-cutover.md
 
@@ -53,6 +53,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+1 -1)
 - 2026-09-26 [[changes/2026-09|4611e5e]] docs: log the F-023 staging deploy (e7f11cd) and its state (+1 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+1 -1)
 - 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (+2 -2)

@@ -1,0 +1,41 @@
+---
+path: "src/modules/workflow/notifications.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 9154
+lines: 254
+commits: 1
+first_commit: 2026-09-26
+last_commit: "2026-09-26 84e5afe"
+---
+# notifications.ts
+
+`src/modules/workflow/notifications.ts` in **Application**. [Open the file](../../../../../src/modules/workflow/notifications.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+
+## Links to
+
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 10)
+- [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (import, line 11)
+- [[files/src/modules/notify/outbox.ts.md|src/modules/notify/outbox.ts]] (import, line 12)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 13)
+- [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (import, line 14)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 15)
+
+## Linked from
+
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 18)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 26)
+- [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (import, line 12)
+- [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 12)
+
+## Packages imported
+
+- [[packages/payload|payload]]
+
+## Changes
+
+- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+253 -0)

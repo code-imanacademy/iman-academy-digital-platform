@@ -2,11 +2,11 @@
 path: "src/scripts/worker.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 1525
-lines: 34
-commits: 1
+bytes: 2012
+lines: 40
+commits: 2
 first_commit: 2026-09-26
-last_commit: "2026-09-26 b296b38"
+last_commit: "2026-09-26 84e5afe"
 ---
 # worker.ts
 
@@ -18,7 +18,8 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Links to
 
-- [[files/src/modules/notify/outbox.ts.md|src/modules/notify/outbox.ts]] (import, line 10)
+- [[files/src/modules/notify/outbox.ts.md|src/modules/notify/outbox.ts]] (import, line 11)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 12)
 
 ## Linked from
 
@@ -32,4 +33,5 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+11 -5)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+33 -0)

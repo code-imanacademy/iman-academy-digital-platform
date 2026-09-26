@@ -19,6 +19,7 @@ Imported by:
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]]
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]]
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]]
+- [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]]
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]]
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]]
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]]

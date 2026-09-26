@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 3792
-lines: 98
-commits: 6
+bytes: 4602
+lines: 121
+commits: 7
 first_commit: 2026-09-24
-last_commit: "2026-09-26 b296b38"
+last_commit: "2026-09-26 84e5afe"
 ---
 # payload.config.ts
 
@@ -33,9 +33,10 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 23)
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 24)
 - [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 25)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 27)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 26)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 86)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 28)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 26)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 27)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 109)
 
 ## Linked from
 
@@ -55,6 +56,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+23 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+26 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+14 -2)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+8 -3)

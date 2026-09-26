@@ -25,7 +25,9 @@ Screens: [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending co
 
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 27)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (mention, line 3)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 11)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (import, line 10)
+- [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 172)
 
 ## Packages imported
 

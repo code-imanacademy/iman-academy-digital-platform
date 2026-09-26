@@ -2,11 +2,11 @@
 path: "src/modules/identity/accounts.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4092
-lines: 91
-commits: 2
+bytes: 4103
+lines: 94
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-26 b296b38"
+last_commit: "2026-09-26 84e5afe"
 ---
 # accounts.ts
 
@@ -26,10 +26,10 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 272)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 33)
-- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (mention, line 85)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (import, line 15)
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+9 -6)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+12 -0)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+78 -0)

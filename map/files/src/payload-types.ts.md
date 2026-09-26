@@ -23,7 +23,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 ## Linked from
 
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 86)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 109)
 
 ## Changes
 

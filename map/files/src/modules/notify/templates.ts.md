@@ -2,11 +2,11 @@
 path: "src/modules/notify/templates.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 1588
-lines: 40
-commits: 1
+bytes: 2804
+lines: 77
+commits: 2
 first_commit: 2026-09-26
-last_commit: "2026-09-26 b296b38"
+last_commit: "2026-09-26 84e5afe"
 ---
 # templates.ts
 
@@ -23,9 +23,10 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 ## Linked from
 
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 22)
-- [[files/src/modules/notify/notify.test.ts.md|src/modules/notify/notify.test.ts]] (import, line 9)
+- [[files/src/modules/notify/notify.test.ts.md|src/modules/notify/notify.test.ts]] (import, line 15)
 - [[files/src/modules/notify/outbox.ts.md|src/modules/notify/outbox.ts]] (import, line 11)
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+37 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+39 -0)

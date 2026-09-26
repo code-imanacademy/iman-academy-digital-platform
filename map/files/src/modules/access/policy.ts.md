@@ -34,6 +34,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 8)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 11)
 - [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (import, line 7)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 10)
 
 ## Changes
 

@@ -57,5 +57,7 @@ Features: F-023, F-027.
 - [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (F-023)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (F-027)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (F-023)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (F-023)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-027)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (F-023)
+- [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (F-023)

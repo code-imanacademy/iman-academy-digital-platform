@@ -2,11 +2,11 @@
 path: "tests/int/outbox.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 5681
-lines: 149
-commits: 1
+bytes: 7817
+lines: 210
+commits: 2
 first_commit: 2026-09-26
-last_commit: "2026-09-26 b296b38"
+last_commit: "2026-09-26 84e5afe"
 ---
 # outbox.int.test.ts
 
@@ -33,4 +33,5 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+61 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+148 -0)
