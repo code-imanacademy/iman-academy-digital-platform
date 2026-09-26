@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `c9b19da` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 189 files, 606 connections between files, 34 commits.
+Built from commit `0c0dea8` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 189 files, 606 connections between files, 35 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-26 [[changes/2026-09|0c0dea8]] docs: record the delivery of the WordPress import package to the dev-ahmed PC (D-068) (1 files)
 - 2026-09-24 [[changes/2026-09|c9b19da]] docs: record the built WordPress import package under D-068 (1 files)
 - 2026-09-24 [[changes/2026-09|40c1a95]] docs: close C-006, the sync user reads the public schema only (D-062) (1 files)
 - 2026-09-24 [[changes/2026-09|b42fd06]] fix(lint): skip the git-ignored engineering/work/ folder (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (30 files)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (45 files)
 - 2026-09-24 [[changes/2026-09|c5f1f08]] docs: percent-encode the Next.js route links in README.md for the project map (1 files)
-- 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (2 files)
 
 ## Unlinked files
 
