@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 27072
+bytes: 27092
 lines: 233
-commits: 7
+commits: 8
 first_commit: 2026-09-23
-last_commit: "2026-09-26 0bf7893"
+last_commit: "2026-09-26 7a59b8b"
 ---
 # features.md
 
@@ -40,6 +40,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (+2 -2)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+11 -11)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+3 -3)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+2 -2)

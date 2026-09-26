@@ -33,7 +33,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 ## Linked from
 
 - [[files/.env.example.md|.env.example]] (mention, line 3)
-- [[files/Dockerfile.md|Dockerfile]] (mention, line 6)
+- [[files/Dockerfile.md|Dockerfile]] (mention, line 7)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 222)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 238)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 66)

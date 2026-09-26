@@ -30,6 +30,7 @@ Users: Buyer.
 Features: F-045.
 
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-045)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-045)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-045)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-045)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-045)

@@ -38,6 +38,7 @@ Features: F-040, F-038, F-041.
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-040, F-038, F-041)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-040, F-038, F-041)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-040, F-041)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-038)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-038)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-038)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-038)

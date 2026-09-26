@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `0bf7893` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 204 files, 677 connections between files, 39 commits.
+Built from commit `7a59b8b` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 204 files, 677 connections between files, 40 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (4 files)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (14 files)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (15 files)
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (2 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|e9602cb]] docs: point README at the public page route (1 files)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (41 files)
 - 2026-09-24 [[changes/2026-09|8fce869]] Merge remote-tracking branch 'origin/dev-azim' into dev-azim (0 files)
-- 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (2 files)
 
 ## Unlinked files
 

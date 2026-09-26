@@ -40,4 +40,5 @@ Features: F-045, F-047, F-050, F-051.
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-045, F-051)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-045, F-051)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-051)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-045)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-045)

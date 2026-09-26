@@ -36,6 +36,7 @@ Features: F-046, F-038, F-050.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-046, F-038, F-050)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-046, F-038)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-046, F-038)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-038)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-038)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-038)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-038)
