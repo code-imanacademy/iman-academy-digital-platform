@@ -42,6 +42,7 @@ Features: F-023, F-027.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-023, F-027)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-027)
 - [[files/engineering/features/cross-cutting.md.md|engineering/features/cross-cutting.md]] (F-027)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-023)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-023)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-027)
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (F-027)
