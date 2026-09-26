@@ -34,7 +34,7 @@ built: src/modules/identity/auth.ts, src/modules/identity/policy.ts, src/modules
 ```
 
 ```
-F-022 | name: Roles, permissions and data compartments | state: Implemented, partly verified (AC-028 PASS; AC-029 PASS for audit records, BLOCKED for admissions, fundraising and shop until those collections exist; reports/verification-2026-09-26.md; slice S1 part 2) | hold: none
+F-022 | name: Roles, permissions and data compartments | state: Verified for S1 with named gaps (D-076; AC-028 PASS; AC-029 PASS for audit records, BLOCKED for admissions, fundraising and shop until those collections exist; reports/verification-2026-09-26.md; slice S1 part 2) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.1 to J2.4
 source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 1 user: the system administrator; every staff user | ASSUMED
@@ -77,7 +77,7 @@ refs: R-083, AC-030, AC-031
 ```
 
 ```
-F-024 | name: Editorial workflow | state: Implemented, partly verified (AC-032, AC-034 PASS; AC-033 BLOCKED on the work queue of F-026; reports/verification-2026-09-26.md; slice S1 part 3) | hold: none
+F-024 | name: Editorial workflow | state: Verified for S1 with named gaps (D-076; AC-032, AC-034 PASS; AC-033 BLOCKED on the work queue of F-026; reports/verification-2026-09-26.md; slice S1 part 3) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.2, J2.3
 source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customizable process will sufficiently address any given scenario. Process and event driven algorithm, not individual driven."
 1 user: contributors, reviewers, publishers | DECIDED (B3)

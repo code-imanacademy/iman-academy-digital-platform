@@ -1,5 +1,6 @@
 # Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T16:00Z | Version: 1
-# The application image (F-003, D-074). One image per commit, three targets:
+# The application image (F-003, D-074). The build context is filtered by .dockerignore (no secrets,
+# no local state). One tag per commit, two targets:
 #   runtime  the web server (Next.js standalone output), run as the unprivileged node user
 #   migrate  the full workspace, for `pnpm migrate` and `pnpm identity:migrate` (D-026 role migrate)
 # The base is the official Node 24 LTS slim image, pinned by digest (DP-052, accepted by D-074).
