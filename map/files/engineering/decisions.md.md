@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 58961
-lines: 364
-commits: 17
+bytes: 60748
+lines: 374
+commits: 18
 first_commit: 2026-09-23
-last_commit: "2026-09-26 0c0dea8"
+last_commit: "2026-09-26 96d589d"
 ---
 # decisions.md
 
@@ -67,6 +67,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (+10 -0)
 - 2026-09-26 [[changes/2026-09|0c0dea8]] docs: record the delivery of the WordPress import package to the dev-ahmed PC (D-068) (+1 -1)
 - 2026-09-24 [[changes/2026-09|c9b19da]] docs: record the built WordPress import package under D-068 (+1 -0)
 - 2026-09-24 [[changes/2026-09|40c1a95]] docs: close C-006, the sync user reads the public schema only (D-062) (+2 -1)
@@ -76,5 +77,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (+14 -0)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+10 -0)
 - 2026-09-24 [[changes/2026-09|6c654d5]] docs: record decisions D-053 to D-057, and ignore OAuth downloads and WordPress exports (+25 -0)
-- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+20 -0)
-- and 7 earlier changes
+- and 8 earlier changes
