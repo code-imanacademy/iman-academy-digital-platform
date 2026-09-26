@@ -41,6 +41,7 @@ Features: F-010, F-012.
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-010)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-010)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-010)

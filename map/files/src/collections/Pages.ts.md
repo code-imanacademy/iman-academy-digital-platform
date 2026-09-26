@@ -25,6 +25,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 ## Linked from
 
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 76)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 226)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 11)
 
 ## Packages imported

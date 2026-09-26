@@ -24,6 +24,7 @@ Screens: [[screens/Home (SCR-001)|Home]]
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 308)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 33)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 179)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 52)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 121)
 - [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]] (import, line 6)

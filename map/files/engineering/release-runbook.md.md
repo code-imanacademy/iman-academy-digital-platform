@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 40024
-lines: 368
-commits: 2
+bytes: 43439
+lines: 401
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-09-26 0bf7893"
 ---
 # release-runbook.md
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-23 9e2fcc2"
 
 ## Screens and workflows
 
-Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
+Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
@@ -26,19 +26,24 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 124)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 66)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 95)
 
 ## Linked from
 
+- [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 10)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 67)
+- [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 57)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 31)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 88)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 13)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+33 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+224 -108)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+251 -0)

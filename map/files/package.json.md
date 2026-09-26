@@ -23,6 +23,7 @@ last_commit: "2026-09-26 1c9855b"
 ## Linked from
 
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 120)
+- [[files/Dockerfile.md|Dockerfile]] (mention, line 13)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
 - [[files/README.md.md|README.md]] (mention, line 16)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 151)

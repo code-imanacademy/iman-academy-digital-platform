@@ -41,6 +41,7 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-008, F-009, F-010)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-008, F-009)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-008, F-009)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-008, F-010)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-008, F-010)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-008, F-010)
 - [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (F-008, F-009)

@@ -40,3 +40,4 @@ Features: F-017, F-045, F-051.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-045, F-051)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-051)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-017)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-045)

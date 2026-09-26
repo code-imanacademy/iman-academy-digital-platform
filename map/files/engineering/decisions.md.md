@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 63447
-lines: 384
-commits: 20
+bytes: 66025
+lines: 394
+commits: 21
 first_commit: 2026-09-23
-last_commit: "2026-09-26 1c9855b"
+last_commit: "2026-09-26 0bf7893"
 ---
 # decisions.md
 
@@ -41,10 +41,12 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 297)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 272)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 267)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 392)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 266)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 283)
 - [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 282)
 - [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (mention, line 361)
+- [[files/tools/db/README.md.md|tools/db/README.md]] (mention, line 392)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 99)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 196)
@@ -59,6 +61,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 36)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 16)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
@@ -67,6 +70,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+10 -0)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (+5 -0)
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (+5 -0)
 - 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (+10 -0)
@@ -76,5 +80,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-24 [[changes/2026-09|2e68a85]] docs: renumber the two colliding decisions to D-068 and D-069, and record C-006 (+11 -6)
 - 2026-09-24 [[changes/2026-09|1487b4e]] fix(ci): the secret scan skips code and templates, and honours a reviewed allow-list (D-061) (+1 -1)
 - 2026-09-24 [[changes/2026-09|c163ea7]] docs: record D-062, Azim's PC reads the development database without sign-in data (+6 -0)
-- 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (+14 -0)
-- and 10 earlier changes
+- and 11 earlier changes

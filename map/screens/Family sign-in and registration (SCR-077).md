@@ -42,4 +42,5 @@ Features: F-056, F-075.
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-056)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-056)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-056)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-056)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-075)

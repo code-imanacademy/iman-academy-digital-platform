@@ -22,6 +22,7 @@ Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and 
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 74)
 - [[files/src/app/(payload)/admin/importMap.js.md|src/app/(payload)/admin/importMap.js]] (import, line 16)
 
 ## Packages imported

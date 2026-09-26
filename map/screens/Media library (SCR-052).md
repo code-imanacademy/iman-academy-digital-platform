@@ -42,6 +42,7 @@ Features: F-020, F-016, F-006.
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-020, F-006)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-020, F-006)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-020, F-006)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-020, F-016)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-020, F-016)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-016)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-006)

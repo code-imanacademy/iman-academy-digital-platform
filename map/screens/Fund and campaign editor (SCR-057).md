@@ -47,6 +47,7 @@ Features: F-039, F-024, F-037.
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-024)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (F-037)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-037)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-024)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-024)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-024)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)

@@ -19,6 +19,7 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 49)
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 21)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (import, line 14)
 

@@ -34,6 +34,7 @@ Features: F-045.
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-045)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-045)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-045)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-045)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-045)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-045)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-045)

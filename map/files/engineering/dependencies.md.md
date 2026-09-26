@@ -2,11 +2,11 @@
 path: "engineering/dependencies.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 40569
+bytes: 40651
 lines: 263
-commits: 5
+commits: 6
 first_commit: 2026-09-23
-last_commit: "2026-09-24 a148fab"
+last_commit: "2026-09-26 0bf7893"
 ---
 # dependencies.md
 
@@ -33,9 +33,11 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 13)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+1 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+1 -1)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+3 -0)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+15 -2)

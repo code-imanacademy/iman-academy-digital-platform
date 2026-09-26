@@ -2,11 +2,11 @@
 path: "next.config.ts"
 group: "Other"
 tags: [area/other, ext/ts]
-bytes: 1043
-lines: 29
-commits: 2
+bytes: 1148
+lines: 31
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-26 0bf7893"
 ---
 # next.config.ts
 
@@ -14,10 +14,11 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Links to
 
-- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 12)
+- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 14)
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
 - [[files/README.md.md|README.md]] (link, line 53)
 
 ## Packages imported
@@ -29,5 +30,6 @@ last_commit: "2026-09-24 dcf55a7"
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+2 -0)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+4 -1)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+25 -0)

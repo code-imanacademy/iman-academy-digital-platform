@@ -40,5 +40,6 @@ Features: F-046, F-038, F-050.
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-038)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-038)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-046)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-038)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-038)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-038)

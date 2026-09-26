@@ -47,7 +47,7 @@ Screens: [[screens/Media library (SCR-052)|Media library]], [[screens/Migration 
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 13)
 - [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (mention, line 16)
-- [[files/tools/db/README.md.md|tools/db/README.md]] (mention, line 15)
+- [[files/tools/db/README.md.md|tools/db/README.md]] (mention, line 17)
 
 ## Changes
 

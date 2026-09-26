@@ -31,7 +31,7 @@ last_commit: "2026-09-24 0204a45"
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 225)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 12)
 - [[files/engineering/ux/current-site-audit.md.md|engineering/ux/current-site-audit.md]] (mention, line 228)
-- [[files/next.config.ts.md|next.config.ts]] (mention, line 12)
+- [[files/next.config.ts.md|next.config.ts]] (mention, line 14)
 - [[files/README.md.md|README.md]] (link, line 10)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 130)
 

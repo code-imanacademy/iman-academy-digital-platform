@@ -43,6 +43,7 @@ Features: F-010, F-019, F-024, F-025, F-030, F-015, F-016.
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010, F-019, F-024, F-016)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010, F-024, F-025)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-019, F-030, F-015)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-010, F-024, F-016)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-024, F-016)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-015, F-016)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-024, F-016)
