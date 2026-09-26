@@ -99,7 +99,9 @@ export async function notifyTransition(
     }
   }
   const returned = phaseOf(def, from) === 'review' && phaseOf(def, to) === 'draft'
-  if (returned && input.comment) {
+  // Every return reaches the author, with or without a comment: a workflow may be configured not
+  // to require one (review of part b).
+  if (returned) {
     const submitter = idOf(reviewEntry(def, input.history)?.actor)
     if (submitter == null || String(submitter) === String(input.actor)) return
     const author = (await staffWith(req.payload, 'cms.content.edit', input.site, req)).find(
@@ -109,11 +111,13 @@ export async function notifyTransition(
     await enqueueEmail(req, {
       to: author.email,
       template: 'workflow.returned',
-      data: { title: input.title, link, comment: input.comment },
+      data: { title: input.title, link, comment: input.comment ?? NO_COMMENT },
       idempotencyKey: `workflow.returned:${input.collection}:${input.id}:${input.eventId}`,
     })
   }
 }
+
+export const NO_COMMENT = 'No comment was given.'
 
 interface QueueItem {
   collection: string
@@ -122,20 +126,6 @@ interface QueueItem {
   site: Id | null
   since: string
   comment?: string
-}
-
-async function historyOf(payload: Payload, collection: string, id: Id): Promise<HistoryRow[]> {
-  const found = await payload.find({
-    collection: 'workflow-events',
-    where: {
-      and: [{ collectionSlug: { equals: collection } }, { documentId: { equals: String(id) } }],
-    },
-    sort: 'occurredAt',
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-  })
-  return found.docs as unknown as HistoryRow[]
 }
 
 async function definitionOf(payload: Payload, key: string): Promise<WorkflowDefinition> {
@@ -149,8 +139,12 @@ async function definitionOf(payload: Payload, key: string): Promise<WorkflowDefi
   return found.docs[0] as unknown as WorkflowDefinition
 }
 
-/** Every item in a review state, with its definition and history. */
-async function itemsInReview(payload: Payload) {
+/**
+ * The items in the given workflow phases, with their definition and history. Filtered by state in
+ * the query, only the fields a queue shows, and every history read in one query, so neither the
+ * dashboard nor the worker loads page bodies or queries once per item (review of part b).
+ */
+async function itemsIn(payload: Payload, phases: readonly string[]) {
   const out: Array<{
     collection: CollectionSlug
     def: WorkflowDefinition
@@ -160,19 +154,42 @@ async function itemsInReview(payload: Payload) {
   for (const [collection, workflow] of Object.entries(WORKFLOW_OF)) {
     const def = await definitionOf(payload, workflow!)
     if (!def) continue
+    const states = def.states.filter((st) => phases.includes(st.phase)).map((st) => st.key)
+    if (states.length === 0) continue
     const found = await payload.find({
       collection: collection as CollectionSlug,
       draft: true,
+      where: { workflowState: { in: states } },
+      select: { title: true, site: true, workflowState: true } as never,
       depth: 0,
       pagination: false,
       overrideAccess: true,
     })
-    for (const item of found.docs as unknown as Array<{ id: Id; workflowState?: string }>) {
+    const items = found.docs as unknown as Array<{ id: Id; workflowState?: string }>
+    if (items.length === 0) continue
+    const events = await payload.find({
+      collection: 'workflow-events',
+      where: {
+        and: [
+          { collectionSlug: { equals: collection } },
+          { documentId: { in: items.map((i) => String(i.id)) } },
+        ],
+      },
+      sort: 'occurredAt',
+      depth: 0,
+      pagination: false,
+      overrideAccess: true,
+    })
+    const byItem = new Map<string, HistoryRow[]>()
+    for (const e of events.docs as unknown as Array<HistoryRow & { documentId: string }>) {
+      byItem.set(e.documentId, [...(byItem.get(e.documentId) ?? []), e])
+    }
+    for (const item of items) {
       out.push({
         collection: collection as CollectionSlug,
         def,
         item,
-        history: await historyOf(payload, collection, item.id),
+        history: byItem.get(String(item.id)) ?? [],
       })
     }
   }
@@ -181,8 +198,8 @@ async function itemsInReview(payload: Payload) {
 
 /**
  * The person's work queue (F-026, AC-036, AC-033): drafts waiting for their review on the sites
- * they review, except their own submissions; and their own submissions returned with a comment
- * and not yet resubmitted.
+ * they review, except their own submissions; and their own submissions returned to draft and not
+ * yet resubmitted, with the reviewer's comment when there is one.
  */
 export async function workQueue(
   payload: Payload,
@@ -190,7 +207,7 @@ export async function workQueue(
 ): Promise<{ toReview: QueueItem[]; returned: QueueItem[] }> {
   const toReview: QueueItem[] = []
   const returned: QueueItem[] = []
-  for (const { collection, def, item, history } of await itemsInReview(payload)) {
+  for (const { collection, def, item, history } of await itemsIn(payload, ['review', 'draft'])) {
     const state = item.workflowState ?? 'draft'
     const site = idOf(item.site)
     const base = { collection, id: item.id, title: item.title ?? '(untitled)', site }
@@ -212,10 +229,10 @@ export async function workQueue(
       }
     } else if (phaseOf(def, state) === 'draft') {
       const last = history.at(-1)
-      if (last && phaseOf(def, last.from) === 'review' && last.comment) {
+      if (last && phaseOf(def, last.from) === 'review') {
         const submitter = idOf(reviewEntry(def, history)?.actor)
         if (String(submitter) === String(user.id)) {
-          returned.push({ ...base, since: last.occurredAt, comment: last.comment })
+          returned.push({ ...base, since: last.occurredAt, comment: last.comment || NO_COMMENT })
         }
       }
     }
@@ -229,7 +246,7 @@ export async function remindWaitingReviews(payload: Payload, now = new Date()): 
   if (hours == null) return 0
   const req = await createLocalReq({}, payload)
   let queued = 0
-  for (const { collection, def, item, history } of await itemsInReview(payload)) {
+  for (const { collection, def, item, history } of await itemsIn(payload, ['review'])) {
     if (phaseOf(def, item.workflowState ?? 'draft') !== 'review') continue
     const entry = reviewEntry(def, history)
     if (!entry || now.getTime() - new Date(entry.occurredAt).getTime() < hours * 3_600_000) continue

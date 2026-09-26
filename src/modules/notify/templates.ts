@@ -2,7 +2,9 @@
 // Email templates (F-026, D-025, AC-036). Each has a key and a version; the outbox records which
 // version rendered a message. They live in code for Milestone 1; staff-editable templates
 // (MG-008 notification_template) can replace this list without changing the outbox. Plain text
-// only: nothing a person typed is ever rendered as HTML.
+// only: nothing a person typed is ever rendered as HTML. Titles go into subjects unfiltered: a line
+// break there cannot add a header only because nodemailer strips CR and LF from every header value
+// (mime-node _encodeHeaderValue, nodemailer 9.1.1). Recheck this before changing the mail library.
 
 export interface RenderedEmail {
   subject: string

@@ -163,6 +163,42 @@ describe('returns reach the author (AC-033, the queue half)', () => {
   })
 })
 
+describe('a return without a comment still reaches the author (review of part b)', () => {
+  it('queues and mails the author when the workflow does not require a comment', async () => {
+    const wf = await one('workflows', 'editorial')
+    const transitions = (wf as unknown as { transitions: Array<Record<string, unknown>> })
+      .transitions
+    const relaxed = transitions.map((t) =>
+      t.key === 'return' ? { ...t, requiresComment: false } : t,
+    )
+    await payload.update({
+      collection: 'workflows',
+      id: wf.id,
+      data: { transitions: relaxed } as never,
+      overrideAccess: true,
+    })
+    try {
+      const page = await newPage(author)
+      await step(author, page.id, 'submit')
+      await step(reviewer, page.id, 'return')
+      const mail = (await outboxFor('workflow.returned', author.email)).filter((m) =>
+        m.subject.includes(page.title),
+      )
+      expect(mail).toHaveLength(1)
+      expect(mail[0]!.body).toContain('No comment was given.')
+      const queue = await notifications.workQueue(payload, author as never)
+      expect(queue.returned.map((i) => i.id)).toContain(page.id)
+    } finally {
+      await payload.update({
+        collection: 'workflows',
+        id: wf.id,
+        data: { transitions } as never,
+        overrideAccess: true,
+      })
+    }
+  })
+})
+
 describe('review reminders (F-023 key notifications.review-reminder-hours)', () => {
   it('sends none while the delay is empty, then one per waiting reviewer per round', async () => {
     const page = await newPage(author)
