@@ -1,0 +1,16 @@
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T16:00Z | Version: 1
+# Kept out of the image build context (Dockerfile, F-003): secrets, local state, build output,
+# and the records and map, which the application does not need.
+.env
+.env.*
+!.env.example
+.git
+node_modules
+.next
+map
+.obsidian
+engineering
+tests
+*.docx
+tsconfig.tsbuildinfo
+docker-compose*.yml

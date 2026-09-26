@@ -34,7 +34,7 @@ built: tokens in src/app/(frontend)/globals.css (D-056; breakpoints A-047), Nuni
 ```
 
 ```
-F-009 | name: Site shell: navigation, footer, global settings and banners | state: Proposed | hold: Needs Decision (U-006)
+F-009 | name: Site shell: navigation, footer, global settings and banners | state: Proposed | hold: none (U-006 answered by D-057)
 class: MVP or Version 1 | critical: yes | journey step: J1.1
 source: PRD 7.2, PRD 9.1; D-009; ux/current-site-audit.md section 2.6
 1 user: visitors; staff who edit menus | ASSUMED
@@ -55,7 +55,7 @@ refs: R-069, AC-012, AC-013, U-006
 ```
 
 ```
-F-010 | name: Pages built from structured blocks | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 4) | hold: none
+F-010 | name: Pages built from structured blocks | state: Verified (AC-014 PASS, reports/verification-2026-09-26.md; slice S1 part 4) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.2, J2.1
 source: PRD 8, PRD 9.1, PRD 28.1 step 6
 1 user: content staff; visitors | ASSUMED

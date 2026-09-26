@@ -54,7 +54,7 @@ refs: R-061, R-040, R-041, AC-002, AC-004, D-004, D-053, D-054, D-055; built in 
 ```
 
 ```
-F-003 | name: Staging and production environments, deployment and rollback | state: Proposed | hold: none
+F-003 | name: Staging and production environments, deployment and rollback | state: In progress (staging built 2026-09-26 on the dev-ahmed PC: image, iadp_staging, deploy and rollback in release-runbook.md N4; D-074, D-075. Production waits for the VPS, D-064) | hold: none
 class: MVP or Version 1 (platform) | critical: yes | journey step: prerequisite of J1, J2, J3
 source: PRD 27; D-004
 1 user: the designated administrator (today the owner, Clarification A3) | ASSUMED

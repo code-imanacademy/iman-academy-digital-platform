@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:40Z | Version: 2 (2026-09-24T14:10Z: skip the identity schema entirely, D-062; decision ids after the merge)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:40Z | Version: 3 (2026-09-26T16:25Z: the source defaults to iadp_staging, D-075)
 // One-way copy of the staging database (decisions D-065 and D-062). The main database lives on Ahmed Azim's PC;
 // this script replaces the local copy with a fresh one over the office LAN. Nothing flows back.
 // Zero dependencies: Node 24 (DP-052) and the PostgreSQL client tools (pg_dump, pg_restore, psql,
@@ -26,7 +26,7 @@ function loadConfig() {
   }
   const get = (k, d) => process.env[k] ?? file[k] ?? d;
   return {
-    source: { host: get('IADP_PULL_SOURCE_HOST'), port: get('IADP_PULL_SOURCE_PORT', '5432'), db: get('IADP_PULL_SOURCE_DB', 'iadp'), user: get('IADP_PULL_SOURCE_USER', 'iadp_sync') },
+    source: { host: get('IADP_PULL_SOURCE_HOST'), port: get('IADP_PULL_SOURCE_PORT', '5432'), db: get('IADP_PULL_SOURCE_DB', 'iadp_staging'), user: get('IADP_PULL_SOURCE_USER', 'iadp_sync') },
     target: { host: get('IADP_PULL_TARGET_HOST', 'localhost'), port: get('IADP_PULL_TARGET_PORT', '5432'), db: get('IADP_PULL_TARGET_DB', 'iadp'), user: get('IADP_PULL_TARGET_USER', 'postgres') },
     pgBin: get('IADP_PULL_PG_BIN', ''),
   };

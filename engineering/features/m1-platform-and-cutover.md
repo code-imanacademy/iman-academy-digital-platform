@@ -12,7 +12,7 @@ writer: eng-scope (INTENDED facet)
 Continues `m1-site-and-content.md`. Several of these features are the foundation that Milestones 2 and 3 build on. Their structural lines name what Milestone 1 must not preclude. The full list of structural deferrals is in scope.md section 9.
 
 ```
-F-021 | name: Staff accounts and sign-in | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 1) | hold: none (U-073 answered by D-058)
+F-021 | name: Staff accounts and sign-in | state: Verified (AC-025, AC-026, AC-027 PASS, reports/verification-2026-09-26.md; Google sign-in was off and is not yet verified; slice S1 part 1) | hold: none (U-073 answered by D-058)
 class: MVP or Version 1 | critical: yes | journey step: J2.1
 source: PRD 5.1, PRD 10.1; Clarification C1: "staff already have academy-managed Google Workspace accounts. But this should not be restricted to only those staff"; C7: "Yes." (MFA)
 1 user: all staff; the system administrator | DECIDED (C1, C7)
@@ -34,7 +34,7 @@ built: src/modules/identity/auth.ts, src/modules/identity/policy.ts, src/modules
 ```
 
 ```
-F-022 | name: Roles, permissions and data compartments | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 2) | hold: none
+F-022 | name: Roles, permissions and data compartments | state: Implemented, partly verified (AC-028 PASS; AC-029 PASS for audit records, BLOCKED for admissions, fundraising and shop until those collections exist; reports/verification-2026-09-26.md; slice S1 part 2) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.1 to J2.4
 source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 1 user: the system administrator; every staff user | ASSUMED
@@ -77,7 +77,7 @@ refs: R-083, AC-030, AC-031
 ```
 
 ```
-F-024 | name: Editorial workflow | state: Implemented (2026-09-24 on dev-ahmed, awaiting verification; slice S1 part 3) | hold: none
+F-024 | name: Editorial workflow | state: Implemented, partly verified (AC-032, AC-034 PASS; AC-033 BLOCKED on the work queue of F-026; reports/verification-2026-09-26.md; slice S1 part 3) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.2, J2.3
 source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customizable process will sufficiently address any given scenario. Process and event driven algorithm, not individual driven."
 1 user: contributors, reviewers, publishers | DECIDED (B3)
@@ -120,7 +120,7 @@ refs: R-085, R-052, AC-035
 ```
 
 ```
-F-026 | name: Workflow notifications and work queues | state: Proposed | hold: Needs Decision (U-009 for the email provider)
+F-026 | name: Workflow notifications and work queues | state: Proposed | hold: Needs Decision (U-007 for the receiving mailboxes; U-009 answered by D-063: Google Workspace, sender no-reply@iman.academy by D-072)
 class: MVP or Version 1 | critical: no | journey step: J2.2, J1.4
 source: PRD 9.2, PRD 23
 1 user: staff who must act | ASSUMED
@@ -129,7 +129,7 @@ source: PRD 9.2, PRD 23
 4 trigger: a workflow event; a form submission | ASSUMED
 5 workflow: event, queue item for the role, templated email, reminder after the configured time | ASSUMED
 6 expected result: AC-036 | ASSUMED
-7 dependencies: needs F-022 (blocking), F-023 (blocking), U-009 (blocking for email, open), U-007 (blocking for the sender and role mailboxes, open)
+7 dependencies: needs F-022 (blocking), F-023 (blocking), U-009 (answered, D-063 and D-072), U-007 (blocking for the receiving role mailboxes, open; the sender is settled by D-072)
   domains touched: dependency: touched, an email provider | delivery: touched, sender domain records | data: touched, templates and queue items | observability: touched, delivery-failure signal | rollout: none
 8 business rules: R-086, R-050 | ASSUMED
 9 acceptance criteria: AC-036
@@ -247,7 +247,7 @@ refs: R-091, R-044, AC-042, A-009
 ```
 
 ```
-F-032 | name: WordPress content migration | state: Proposed | hold: Blocked (U-001: WordPress export access)
+F-032 | name: WordPress content migration | state: In progress (slice A, the reader and dry run, built 2026-09-26 on dev-ahmed, D-073; reports/dry-run-wordpress-2026-09-26.md) | hold: none (U-001 answered by D-068)
 class: MVP or Version 1 | critical: yes | journey step: J3.2
 source: PRD 28.1; .claude/rules/wordpress-migration.md
 1 user: developers; content staff who review the result | ASSUMED
@@ -256,7 +256,7 @@ source: PRD 28.1; .claude/rules/wordpress-migration.md
 4 trigger: each migration run; the final run after the content freeze | ASSUMED
 5 workflow: export, map each item to its content type by disposition, import, reconcile counts, review | ASSUMED
 6 expected result: AC-043, AC-044 | ASSUMED
-7 dependencies: needs U-001 (blocking, open), F-005 (blocking), F-010 (blocking), F-011 (blocking), F-012 (blocking), F-013 (blocking), F-014 (blocking), F-015 (blocking), F-016 (blocking), F-017 (blocking), F-018 (blocking), F-020 (blocking) (the target content types), F-031 (soft)
+7 dependencies: needs U-001 (answered, D-068), F-005 (blocking), F-010 (blocking), F-011 (blocking), F-012 (blocking), F-013 (blocking), F-014 (blocking), F-015 (blocking), F-016 (blocking), F-017 (blocking), F-018 (blocking), F-020 (blocking) (the target content types), F-031 (soft)
   domains touched: data: touched, bulk import; the export holds personal data and stays outside the repository (rule) | delivery: none | dependency: touched, possibly an export or parsing library | observability: none | rollout: none
 8 business rules: R-092, R-041 | ASSUMED
 9 acceptance criteria: AC-043, AC-044

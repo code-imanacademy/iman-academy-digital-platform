@@ -113,6 +113,39 @@ Who: the developer who opens the pull request; the owner merges. The rule is pro
 
 `git push --no-verify` skips every local check. It is allowed only when the owner approves that push explicitly, for a reason the owner states (for example, the check itself is broken and the fix is the push). Record the date, the branch and the reason in the pull request that carries the work. The next push runs the full local CI.
 
+### N4. Staging on the developer PC (F-003, D-064, D-074, D-075)
+
+Who: Ahmed Azim, on his PC, which holds staging. What runs: the application image built from a commit, on the database `iadp_staging` (built only by migrations), published at `http://192.168.1.200:3100` for the owner's PC only. `iadp` on the same server is the development database and is never used by staging. Staging holds public content and synthetic accounts only (D-044, R-041).
+
+Once per PC:
+
+1. `docker-compose.override.yml` (git-ignored) publishes the app on the PC's office-network address and sets `SITE_URL_MAIN` to it. Without it staging answers on `http://127.0.0.1:3100` only.
+2. Windows firewall, in an administrator PowerShell: an allow rule for TCP 3100 from the owner's PC ("IADP app 3100 from Azim PC") and a block rule for every other address on every network profile ("IADP block app 3100 except Azim PC"), the same pair as the database. The block rule matters because Docker Desktop allows any address on networks marked Public.
+3. The secrets in `.env` are generated values of at least 32 characters: staging refuses the local placeholders (src/modules/system/env.ts).
+
+Deploy a commit:
+
+1. Commit and push first; a deploy is always of a pushed commit, so the image tag names something anyone can check out. With a clean tree: `git rev-parse --short HEAD` gives the tag.
+2. Build: `IADP_IMAGE_TAG=<tag> docker compose --profile staging build`. It builds two images from the Dockerfile: `iadp-app:<tag>` (the web server) and `iadp-migrate:<tag>` (the migration runner).
+3. Check the migrations before running them: `IADP_IMAGE_TAG=<tag> docker compose --profile staging run --rm migrate pnpm payload migrate:status`. Every migration either ran already or is new in this commit.
+4. Migrate: `IADP_IMAGE_TAG=<tag> docker compose --profile staging run --rm migrate`. It runs the Payload migrations, then the identity tables.
+5. Start: `IADP_IMAGE_TAG=<tag> docker compose --profile staging up -d app`.
+6. Check: `curl -s -o /dev/null -w '%{http_code}' http://192.168.1.200:3100/` and `/admin` both give 200, and `docker compose --profile staging logs app --tail 30` shows "Ready" and no error. Write the tag and the date in the deploy log below.
+
+Roll back:
+
+1. If the release ran no migration, start the previous image: `IADP_IMAGE_TAG=<previous tag> docker compose --profile staging up -d app`. The images of earlier tags stay on the PC until removed.
+2. If it ran a migration, the migrations are expand-only in this period (migration-plan.md section 2), so the previous image runs on the newer schema: do step 1. If that ever fails, rebuild `iadp_staging` from nothing: stop the app, drop and recreate the database, migrate with the previous tag, start. Staging data is synthetic or re-importable, so nothing is lost that git and the import package cannot restore. The owner's copy refreshes from it at its next run.
+
+Known gaps, for later slices: the security headers of infrastructure.md section 11 are not sent yet (planned with the proxy); no backups, by design (infrastructure.md section 10); email goes to the log until F-026.
+
+Deploy log:
+
+| Date | Tag | Migrations | By | Result |
+| --- | --- | --- | --- | --- |
+| 2026-09-26 | 8b01e50 plus the uncommitted staging files (first build) | 6 of 6 from empty, then identity | Claude Code session on the dev-ahmed PC | home and admin 200 on 127.0.0.1 and 192.168.1.200 |
+
+
 ## Procedures for later
 
 ### 0. Conventions for every later procedure

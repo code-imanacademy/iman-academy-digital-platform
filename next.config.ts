@@ -9,6 +9,8 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // A self-contained server for the container image (Dockerfile, F-003, D-074).
+  output: 'standalone',
   // Next.js 16 otherwise writes its own agent rules into CLAUDE.md on every `next dev`. CLAUDE.md
   // holds the project's instructions and changes only by the owner's edits.
   agentRules: false,
