@@ -73,6 +73,8 @@ export interface Config {
     sites: Site;
     workflows: Workflow;
     'workflow-events': WorkflowEvent;
+    'config-changes': ConfigChange;
+    'config-values': ConfigValue;
     'audit-events': AuditEvent;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -87,6 +89,8 @@ export interface Config {
     sites: SitesSelect<false> | SitesSelect<true>;
     workflows: WorkflowsSelect<false> | WorkflowsSelect<true>;
     'workflow-events': WorkflowEventsSelect<false> | WorkflowEventsSelect<true>;
+    'config-changes': ConfigChangesSelect<false> | ConfigChangesSelect<true>;
+    'config-values': ConfigValuesSelect<false> | ConfigValuesSelect<true>;
     'audit-events': AuditEventsSelect<false> | AuditEventsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -377,6 +381,73 @@ export interface WorkflowEvent {
   comment?: string | null;
 }
 /**
+ * Change a configuration value. It takes effect without a deployment. A high-impact change waits for a second administrator: open it and set its status to approve or reject.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "config-changes".
+ */
+export interface ConfigChange {
+  id: number;
+  /**
+   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site.
+   */
+  key: 'site.operations-link.url' | 'site.operations-link.label' | 'notifications.review-reminder-hours';
+  /**
+   * Empty: every site. Only keys that allow it may be set for one site.
+   */
+  site?: (number | null) | Site;
+  /**
+   * The new value, as text. Empty clears it.
+   */
+  value?: string | null;
+  parsedValue?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * When it takes effect. Empty: at once (or at approval).
+   */
+  effectiveFrom?: string | null;
+  status: 'pending' | 'applied' | 'rejected';
+  requestedBy?: (number | null) | User;
+  decidedBy?: (number | null) | User;
+  decidedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Append-only history of configuration values. Change a value under Config changes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "config-values".
+ */
+export interface ConfigValue {
+  id: number;
+  key: 'site.operations-link.url' | 'site.operations-link.label' | 'notifications.review-reminder-hours';
+  site?: (number | null) | Site;
+  value?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  version: number;
+  effectiveFrom: string;
+  change: number | ConfigChange;
+  setBy?: (number | null) | User;
+  approvedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Append-only. Entries cannot be edited or deleted by anyone.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -460,6 +531,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'workflow-events';
         value: number | WorkflowEvent;
+      } | null)
+    | ({
+        relationTo: 'config-changes';
+        value: number | ConfigChange;
+      } | null)
+    | ({
+        relationTo: 'config-values';
+        value: number | ConfigValue;
       } | null)
     | ({
         relationTo: 'audit-events';
@@ -666,6 +745,39 @@ export interface WorkflowEventsSelect<T extends boolean = true> {
   to?: T;
   actor?: T;
   comment?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "config-changes_select".
+ */
+export interface ConfigChangesSelect<T extends boolean = true> {
+  key?: T;
+  site?: T;
+  value?: T;
+  parsedValue?: T;
+  effectiveFrom?: T;
+  status?: T;
+  requestedBy?: T;
+  decidedBy?: T;
+  decidedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "config-values_select".
+ */
+export interface ConfigValuesSelect<T extends boolean = true> {
+  key?: T;
+  site?: T;
+  value?: T;
+  version?: T;
+  effectiveFrom?: T;
+  change?: T;
+  setBy?: T;
+  approvedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

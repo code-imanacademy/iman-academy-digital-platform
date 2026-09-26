@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 4 (2026-09-24T15:15Z: pages, workflows and their history, F-010, F-024)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 5 (2026-09-26T17:00Z: configuration changes and values, F-023)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
@@ -8,6 +8,8 @@ import { buildConfig, createLocalReq } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { AuditEvents } from './collections/AuditEvents'
+import { ConfigChanges } from './collections/ConfigChanges'
+import { ConfigValues } from './collections/ConfigValues'
 import { Pages } from './collections/Pages'
 import { Roles } from './collections/Roles'
 import { Sites } from './collections/Sites'
@@ -30,7 +32,17 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Pages, Users, Roles, Sites, Workflows, WorkflowEvents, AuditEvents],
+  collections: [
+    Pages,
+    Users,
+    Roles,
+    Sites,
+    Workflows,
+    WorkflowEvents,
+    ConfigChanges,
+    ConfigValues,
+    AuditEvents,
+  ],
   // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
   // rule that one active system administrator always remains (F-022).
   onInit: async (payload) => {

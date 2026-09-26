@@ -137,7 +137,7 @@ Roll back:
 1. If the release ran no migration, start the previous image: `IADP_IMAGE_TAG=<previous tag> docker compose --profile staging up -d app`. The images of earlier tags stay on the PC until removed.
 2. If it ran a migration, the migrations are expand-only in this period (migration-plan.md section 2), so the previous image runs on the newer schema: do step 1. If that ever fails, rebuild `iadp_staging` from nothing: stop the app, drop and recreate the database, migrate with the previous tag, start. Staging data is synthetic or re-importable, so nothing is lost that git and the import package cannot restore. The owner's copy refreshes from it at its next run.
 
-Known gaps, for later slices: the security headers of infrastructure.md section 11 are not sent yet (planned with the proxy); no backups, by design (infrastructure.md section 10); email goes to the log until F-026.
+Known gaps, for later slices: the security headers of infrastructure.md section 11 are not sent yet (planned with the proxy); no backups, by design (infrastructure.md section 10); email goes to the log until F-026. The generated down() of the six S1 migrations (20260924_*) drops tables before the foreign keys that point at them and fails (found 2026-09-26 on a scratch database), so those six cannot be rolled back with `migrate:down`: roll back staging by rebuilding `iadp_staging` as above. 20260926_171434_config_service has a corrected down(), proved up, down and up on a copy of staging. Routed to eng-data to correct the six before production.
 
 Deploy log:
 

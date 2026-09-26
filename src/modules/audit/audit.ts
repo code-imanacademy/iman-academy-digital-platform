@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 4 (2026-09-24T15:00Z: the workflow history is append-only too, D-049)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 5 (2026-09-26T17:00Z: the configuration history is append-only too, MG-006)
 // The audit module (F-027 core, D-021): append-only events, written only here, in the same
 // transaction as the change they record (the caller passes its req). Sensitive values are never
 // stored, only that they changed. The database refuses UPDATE and DELETE on the table, so not even
@@ -72,8 +72,11 @@ export function changedFields(
   return Object.keys(a).length ? { before: b, after: a } : null
 }
 
-/** Tables that only ever gain rows (D-021, D-049): the audit log and the workflow history. */
-export const APPEND_ONLY_TABLES = ['audit_events', 'workflow_events'] as const
+/**
+ * Tables that only ever gain rows (D-021, D-049): the audit log, the workflow history and the
+ * configuration history (MG-006).
+ */
+export const APPEND_ONLY_TABLES = ['audit_events', 'workflow_events', 'config_values'] as const
 
 /**
  * Makes the append-only tables append-only in the database: any UPDATE or DELETE raises an error.

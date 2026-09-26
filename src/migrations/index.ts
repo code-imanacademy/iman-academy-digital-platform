@@ -4,6 +4,7 @@ import * as migration_20260924_072200_system_administrator_flag from './20260924
 import * as migration_20260924_082217_roles_sites_audit from './20260924_082217_roles_sites_audit';
 import * as migration_20260924_104605_pages_workflows from './20260924_104605_pages_workflows';
 import * as migration_20260924_111533_page_address_unique from './20260924_111533_page_address_unique';
+import * as migration_20260926_171434_config_service from './20260926_171434_config_service';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20260924_111533_page_address_unique.up,
     down: migration_20260924_111533_page_address_unique.down,
-    name: '20260924_111533_page_address_unique'
+    name: '20260924_111533_page_address_unique',
+  },
+  {
+    up: migration_20260926_171434_config_service.up,
+    down: migration_20260926_171434_config_service.down,
+    name: '20260926_171434_config_service'
   },
 ];
