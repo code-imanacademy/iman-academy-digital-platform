@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `41cb122` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 214 files, 701 connections between files, 43 commits.
+Built from commit `b296b38` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 224 files, 728 connections between files, 44 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 19 | 42 |
+| [[areas/Tests\|Tests]] | 21 | 49 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 39 | 336 |
-| [[areas/Application\|Application]] | 81 | 148 |
+| [[areas/Application\|Application]] | 89 | 167 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
-| [[areas/Other\|Other]] | 14 | 34 |
+| [[areas/Other\|Other]] | 14 | 35 |
 
 ## Recent changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (23 files)
 - 2026-09-26 [[changes/2026-09|41cb122]] docs: record D-077, SMTP with an app password for no-reply@iman.academy (1 files)
 - 2026-09-26 [[changes/2026-09|4611e5e]] docs: log the F-023 staging deploy (e7f11cd) and its state (3 files)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (17 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|5a9c93e]] chore: track the project map's note on .env.example (1 files)
 - 2026-09-24 [[changes/2026-09|7271043]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-ahmed (0 files)
 - 2026-09-24 [[changes/2026-09|c163ea7]] docs: record D-062, Azim's PC reads the development database without sign-in data (2 files)
-- 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (3 files)
 
 ## Unlinked files
 
@@ -183,6 +183,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260924_104605_pages_workflows.json.md|src/migrations/20260924_104605_pages_workflows.json]]
 - [[files/src/migrations/20260924_111533_page_address_unique.json.md|src/migrations/20260924_111533_page_address_unique.json]]
 - [[files/src/migrations/20260926_171434_config_service.json.md|src/migrations/20260926_171434_config_service.json]]
+- [[files/src/migrations/20260926_174752_outbox.json.md|src/migrations/20260926_174752_outbox.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

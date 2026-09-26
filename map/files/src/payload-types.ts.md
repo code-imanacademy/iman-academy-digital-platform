@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 20352
-lines: 858
-commits: 5
+bytes: 22286
+lines: 930
+commits: 6
 first_commit: 2026-09-24
-last_commit: "2026-09-26 0292aee"
+last_commit: "2026-09-26 b296b38"
 ---
 # payload-types.ts
 
@@ -23,10 +23,11 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 ## Linked from
 
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 61)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 86)
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+72 -0)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+112 -0)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+300 -7)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+170 -7)

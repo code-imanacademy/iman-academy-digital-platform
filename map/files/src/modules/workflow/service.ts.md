@@ -24,7 +24,7 @@ Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and 
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 98)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 4)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 22)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 26)
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (import, line 9)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (import, line 10)
 

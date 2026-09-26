@@ -26,6 +26,8 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (import, line 8)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 16)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 7)
+- [[files/src/collections/OutboxAttempts.ts.md|src/collections/OutboxAttempts.ts]] (import, line 8)
+- [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (import, line 8)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 8)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 8)
 - [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 7)

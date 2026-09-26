@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 2716
-lines: 73
-commits: 5
+bytes: 3792
+lines: 98
+commits: 6
 first_commit: 2026-09-24
-last_commit: "2026-09-26 0292aee"
+last_commit: "2026-09-26 b296b38"
 ---
 # payload.config.ts
 
@@ -14,25 +14,28 @@ last_commit: "2026-09-26 0292aee"
 
 ## Screens and workflows
 
-Screens: [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
-- [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (import, line 10)
-- [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 11)
-- [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 12)
-- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 13)
-- [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 14)
-- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 15)
-- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 16)
-- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 17)
-- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 18)
-- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 19)
-- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 20)
-- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 21)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 23)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 22)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 61)
+- [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (import, line 11)
+- [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 12)
+- [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 13)
+- [[files/src/collections/OutboxAttempts.ts.md|src/collections/OutboxAttempts.ts]] (import, line 14)
+- [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (import, line 15)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 16)
+- [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 17)
+- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 18)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 19)
+- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 20)
+- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 21)
+- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 22)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 23)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 24)
+- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 25)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 27)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 26)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 86)
 
 ## Linked from
 
@@ -44,6 +47,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 ## Packages imported
 
 - [[packages/@payloadcms__db-postgres|@payloadcms/db-postgres]]
+- [[packages/@payloadcms__email-nodemailer|@payloadcms/email-nodemailer]]
 - [[packages/@payloadcms__richtext-lexical|@payloadcms/richtext-lexical]]
 - [[packages/path|path]]
 - [[packages/payload|payload]]
@@ -51,6 +55,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+26 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+14 -2)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+8 -3)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+15 -2)

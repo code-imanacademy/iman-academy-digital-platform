@@ -2,11 +2,11 @@
 path: "src/modules/audit/audit.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4444
-lines: 105
-commits: 3
+bytes: 4516
+lines: 111
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-09-26 0292aee"
+last_commit: "2026-09-26 b296b38"
 ---
 # audit.ts
 
@@ -30,8 +30,9 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 10)
 - [[files/src/migrations/20260924_082217_roles_sites_audit.ts.md|src/migrations/20260924_082217_roles_sites_audit.ts]] (import, line 4)
 - [[files/src/migrations/20260926_171434_config_service.ts.md|src/migrations/20260926_171434_config_service.ts]] (mention, line 4)
+- [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]] (mention, line 2)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 17)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 21)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 24)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (import, line 252)
 
 ## Packages imported
@@ -40,6 +41,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+9 -3)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+6 -3)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+15 -7)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+93 -0)

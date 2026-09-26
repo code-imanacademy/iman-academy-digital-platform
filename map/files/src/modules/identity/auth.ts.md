@@ -2,11 +2,11 @@
 path: "src/modules/identity/auth.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 11390
-lines: 280
-commits: 1
+bytes: 11797
+lines: 284
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 dcf55a7"
+last_commit: "2026-09-26 b296b38"
 ---
 # auth.ts
 
@@ -18,10 +18,11 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Links to
 
-- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (mention, line 167)
-- [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (import, line 21)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (mention, line 168)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 8)
-- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (import, line 22)
+- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (import, line 23)
+- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 21)
+- [[files/src/modules/notify/templates.ts.md|src/modules/notify/templates.ts]] (import, line 22)
 - [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 20)
 
 ## Linked from
@@ -30,7 +31,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 - [[files/README.md.md|README.md]] (link, line 33)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (import, line 6)
 - [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 13)
-- [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (import, line 4)
+- [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (import, line 5)
 - [[files/src/modules/identity/client.ts.md|src/modules/identity/client.ts]] (mention, line 2)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 9)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 9)
@@ -43,4 +44,5 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+10 -6)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+279 -0)

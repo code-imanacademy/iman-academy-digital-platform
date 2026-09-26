@@ -25,7 +25,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 297)
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 16)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 20)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 23)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (import, line 373)
 
 ## Packages imported

@@ -24,8 +24,8 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 33)
 - [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 14)
-- [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (import, line 5)
-- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 22)
+- [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (import, line 6)
+- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 23)
 - [[files/src/modules/identity/client.ts.md|src/modules/identity/client.ts]] (import, line 19)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 10)
 - [[files/src/proxy.ts.md|src/proxy.ts]] (import, line 7)

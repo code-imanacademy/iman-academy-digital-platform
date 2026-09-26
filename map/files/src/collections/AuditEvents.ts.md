@@ -23,7 +23,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 10)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 11)
 
 ## Packages imported
 

@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 1890
-lines: 46
-commits: 5
+bytes: 2107
+lines: 52
+commits: 6
 first_commit: 2026-09-24
-last_commit: "2026-09-26 0292aee"
+last_commit: "2026-09-26 b296b38"
 ---
 # index.ts
 
@@ -21,6 +21,7 @@ last_commit: "2026-09-26 0292aee"
 - [[files/src/migrations/20260924_104605_pages_workflows.ts.md|src/migrations/20260924_104605_pages_workflows.ts]] (import, line 5)
 - [[files/src/migrations/20260924_111533_page_address_unique.ts.md|src/migrations/20260924_111533_page_address_unique.ts]] (import, line 6)
 - [[files/src/migrations/20260926_171434_config_service.ts.md|src/migrations/20260926_171434_config_service.ts]] (import, line 7)
+- [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]] (import, line 8)
 
 ## Linked from
 
@@ -28,6 +29,7 @@ last_commit: "2026-09-26 0292aee"
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+7 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+7 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+13 -1)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+7 -1)

@@ -2,11 +2,11 @@
 path: "engineering/dependencies.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 40651
+bytes: 40902
 lines: 263
-commits: 6
+commits: 7
 first_commit: 2026-09-23
-last_commit: "2026-09-26 0bf7893"
+last_commit: "2026-09-26 b296b38"
 ---
 # dependencies.md
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-26 0bf7893"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Media library (SCR-052)|Media library]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
@@ -37,6 +37,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+2 -2)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+1 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+1 -1)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+3 -0)

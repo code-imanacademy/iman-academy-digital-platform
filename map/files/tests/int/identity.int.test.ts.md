@@ -2,11 +2,11 @@
 path: "tests/int/identity.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 15823
+bytes: 15824
 lines: 395
-commits: 2
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-24 fda6846"
+last_commit: "2026-09-26 b296b38"
 ---
 # identity.int.test.ts
 
@@ -39,5 +39,6 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+1 -1)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+29 -137)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+502 -0)
