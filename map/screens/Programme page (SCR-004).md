@@ -53,5 +53,4 @@ Features: F-011, F-010, F-028.
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-010)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-010)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-010)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-010)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)

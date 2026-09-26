@@ -20,7 +20,7 @@ last_commit: "2026-09-24 fda6846"
 ## Linked from
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 13)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 15)
 
 ## Packages imported
 

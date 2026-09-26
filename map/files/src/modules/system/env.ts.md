@@ -27,7 +27,7 @@ last_commit: "2026-09-24 a148fab"
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (import, line 5)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 8)
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (import, line 5)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 21)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 23)
 
 ## Packages imported
 

@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7a59b8b` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 204 files, 677 connections between files, 40 commits.
+Built from commit `0292aee` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 214 files, 701 connections between files, 41 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 17 | 38 |
+| [[areas/Tests\|Tests]] | 19 | 42 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 39 | 336 |
-| [[areas/Application\|Application]] | 73 | 128 |
+| [[areas/Application\|Application]] | 81 | 148 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (17 files)
 - 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (4 files)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (14 files)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (15 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|5cd8b4a]] docs: audit the WordPress export, and record decisions D-058 and D-059 (3 files)
 - 2026-09-24 [[changes/2026-09|e9602cb]] docs: point README at the public page route (1 files)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (41 files)
-- 2026-09-24 [[changes/2026-09|8fce869]] Merge remote-tracking branch 'origin/dev-azim' into dev-azim (0 files)
 
 ## Unlinked files
 
@@ -182,6 +182,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260924_082217_roles_sites_audit.json.md|src/migrations/20260924_082217_roles_sites_audit.json]]
 - [[files/src/migrations/20260924_104605_pages_workflows.json.md|src/migrations/20260924_104605_pages_workflows.json]]
 - [[files/src/migrations/20260924_111533_page_address_unique.json.md|src/migrations/20260924_111533_page_address_unique.json]]
+- [[files/src/migrations/20260926_171434_config_service.json.md|src/migrations/20260926_171434_config_service.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

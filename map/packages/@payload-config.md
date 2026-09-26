@@ -16,6 +16,7 @@ Imported by:
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]]
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]]
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]]
+- [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]]
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]]
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]]
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]]

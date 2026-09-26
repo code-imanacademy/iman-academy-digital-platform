@@ -56,6 +56,5 @@ Features: F-024, F-027.
 - [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (F-024)
 - [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (F-024)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-024)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-024)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-027)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-024)

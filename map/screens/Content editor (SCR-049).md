@@ -48,7 +48,6 @@ Features: F-010, F-019, F-024, F-025, F-030, F-015, F-016.
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-015, F-016)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-024, F-016)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-010, F-024)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-010, F-024)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010, F-024)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-016)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)

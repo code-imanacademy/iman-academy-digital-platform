@@ -48,3 +48,5 @@ Features: F-028, F-026, F-035.
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-026)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-026)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-028)
+- [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (F-026)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (F-026)

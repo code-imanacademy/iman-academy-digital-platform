@@ -54,5 +54,4 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]] (F-008)
 - [[files/src/app/(frontend)/staff/ui.tsx.md|src/app/(frontend)/staff/ui.tsx]] (F-008)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-010)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-010)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)

@@ -25,7 +25,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 ## Linked from
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 12)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 14)
 
 ## Packages imported
 

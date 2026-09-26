@@ -49,3 +49,5 @@ Features: F-026, F-055.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-055)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-055)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-026)
+- [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (F-026)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (F-026)

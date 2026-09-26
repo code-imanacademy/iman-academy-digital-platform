@@ -12,6 +12,7 @@ Imported by:
 - [[files/src/migrations/20260924_082217_roles_sites_audit.ts.md|src/migrations/20260924_082217_roles_sites_audit.ts]]
 - [[files/src/migrations/20260924_104605_pages_workflows.ts.md|src/migrations/20260924_104605_pages_workflows.ts]]
 - [[files/src/migrations/20260924_111533_page_address_unique.ts.md|src/migrations/20260924_111533_page_address_unique.ts]]
+- [[files/src/migrations/20260926_171434_config_service.ts.md|src/migrations/20260926_171434_config_service.ts]]
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]]
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]]
 - [[files/src/payload.config.ts.md|src/payload.config.ts]]
