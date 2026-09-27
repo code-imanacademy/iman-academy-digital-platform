@@ -30,6 +30,7 @@ Users: System administrator.
 Features: F-024, F-023.
 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-024, F-023)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-024, F-023)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-024, F-023)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-024, F-023)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-024, F-023)
@@ -41,7 +42,6 @@ Features: F-024, F-023.
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-024, F-023)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-024, F-023)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (F-024, F-023)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-024)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-024)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-023)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-023)

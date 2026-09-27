@@ -39,6 +39,7 @@ Features: F-023, F-033.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-023, F-033)
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (F-033)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-023)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-023)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-033)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-023)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (F-033)
