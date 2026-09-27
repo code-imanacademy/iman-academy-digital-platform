@@ -56,7 +56,7 @@ built: the permission vocabulary src/modules/access/permissions.ts, can() in src
 ```
 
 ```
-F-023 | name: Configuration service | state: Implemented (2026-09-26, commit 0292aee, deployed to staging e7f11cd; independent review findings fixed with tests; AC-030 and AC-031 proved by integration tests, real-system verification pending) | hold: none
+F-023 | name: Configuration service | state: Verified on staging 2026-09-27 (reports/verification-2026-09-27.md: AC-030, AC-031, AC-033 queue half, AC-035, AC-036 and the R-052 failure path pass on the running system; delivery of workflow email to a real inbox pending the D-079 accounts, Finding A). Before: Implemented (2026-09-26, commit 0292aee, deployed to staging e7f11cd; independent review findings fixed with tests; AC-030 and AC-031 proved by integration tests, real-system verification pending) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2 (workflow settings), J1 (operations link, form routing)
 source: PRD 25.2, PRD 25.3; D-007
 1 user: authorised administrators | DECIDED (D-007)
@@ -99,7 +99,7 @@ built: engine src/modules/workflow/engine.ts (pure, tested), service src/modules
 ```
 
 ```
-F-025 | name: Scheduled publishing and unpublishing | state: Implemented (2026-09-27 on dev-ahmed: publish-schedules collection, schedule set, cancel and dismiss in the workflow panel, the worker takes due steps through applyTransition as the person who set them, refused and failed runs emailed to publishers and listed in the work queue, D-078; AC-035 proved by integration tests; take-down of an edited published item fixed in the workflow service; independent review findings fixed: workflow status and schedules only for people whose content roles cover the site, one failing row no longer stops a round, dismiss takes the item lock, unpublish offered only where it can apply; the 404 or 403 answer of cancel and dismiss still tells whether a schedule id exists, accepted as very low risk; real-system verification pending) | hold: none
+F-025 | name: Scheduled publishing and unpublishing | state: Verified on staging 2026-09-27 (reports/verification-2026-09-27.md: AC-030, AC-031, AC-033 queue half, AC-035, AC-036 and the R-052 failure path pass on the running system; delivery of workflow email to a real inbox pending the D-079 accounts, Finding A). Before: Implemented (2026-09-27 on dev-ahmed: publish-schedules collection, schedule set, cancel and dismiss in the workflow panel, the worker takes due steps through applyTransition as the person who set them, refused and failed runs emailed to publishers and listed in the work queue, D-078; AC-035 proved by integration tests; take-down of an edited published item fixed in the workflow service; independent review findings fixed: workflow status and schedules only for people whose content roles cover the site, one failing row no longer stops a round, dismiss takes the item lock, unpublish offered only where it can apply; the 404 or 403 answer of cancel and dismiss still tells whether a schedule id exists, accepted as very low risk; real-system verification pending) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J2.4
 source: Clarification B4: "YES."; PRD 9.2
 1 user: publishers | DECIDED
@@ -121,7 +121,7 @@ built: collection src/collections/PublishSchedules.ts, service src/modules/workf
 ```
 
 ```
-F-026 | name: Workflow notifications and work queues | state: Implemented (2026-09-26 on dev-ahmed: email channel with the staging allowlist, outbox with retries and dead letters, worker, review-request, return and reminder mail, dashboard work queue; AC-036 and the queue half of AC-033 proved by integration tests; independent review findings fixed; real-system verification pending) | hold: none for staff notifications; U-007 still decides the mailboxes that receive enquiries (F-028)
+F-026 | name: Workflow notifications and work queues | state: Verified on staging 2026-09-27 (reports/verification-2026-09-27.md: AC-030, AC-031, AC-033 queue half, AC-035, AC-036 and the R-052 failure path pass on the running system; delivery of workflow email to a real inbox pending the D-079 accounts, Finding A). Before: Implemented (2026-09-26 on dev-ahmed: email channel with the staging allowlist, outbox with retries and dead letters, worker, review-request, return and reminder mail, dashboard work queue; AC-036 and the queue half of AC-033 proved by integration tests; independent review findings fixed; real-system verification pending) | hold: none for staff notifications; U-007 still decides the mailboxes that receive enquiries (F-028)
 class: MVP or Version 1 | critical: no | journey step: J2.2, J1.4
 source: PRD 9.2, PRD 23
 1 user: staff who must act | ASSUMED
