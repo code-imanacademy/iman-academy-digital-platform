@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:30Z | Version: 3 (2026-09-24T12:30Z: staff hold a privileged role by default; account-management tests moved to access.int.test.ts, F-022)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:30Z | Version: 4 (2026-09-27T11:35Z: a failed creation does not block a retry)
 // Integration tests of staff sign-in against the local database (F-021). Proves assumption A-040
 // (the Better Auth to Payload bridge) and the backup-code half of A-043, and covers AC-025,
 // AC-026, AC-027 and AC-187 at the service level. Every account here is synthetic (R-041).
@@ -139,6 +139,35 @@ describe('staff accounts (AC-025)', () => {
     await expect(
       auth.api.signUpEmail({
         body: { email: `self-${randomUUID()}@example.test`, password, name: 'Nobody' },
+      }),
+    ).rejects.toThrow()
+  })
+
+  it('a creation that failed after the identity was made does not block a retry (2026-09-27)', async () => {
+    // What a failed creation leaves: an identity with no staff record (staging, set-password
+    // email refused by the allowlist).
+    const { provisionAuthUser } = await import('../../src/modules/identity/accounts')
+    const email = `retry-${randomUUID()}@example.test`
+    const orphan = await provisionAuthUser({
+      email,
+      name: 'Left Behind',
+      signInMethod: 'password',
+      isLinked: async () => false,
+    })
+    const retried = await payload.create({
+      collection: 'users',
+      data: { email, name: 'Synthetic Staff', signInMethod: 'password', status: 'active' },
+      overrideAccess: true,
+    })
+    expect(retried.authUserId).toBe(orphan)
+    await setPasswordFromLink(email)
+    expect((await signIn(email)).status).toBe(200)
+    // An identity a staff record links to is still refused.
+    await expect(
+      payload.create({
+        collection: 'users',
+        data: { email, name: 'Duplicate', signInMethod: 'password', status: 'active' },
+        overrideAccess: true,
       }),
     ).rejects.toThrow()
   })

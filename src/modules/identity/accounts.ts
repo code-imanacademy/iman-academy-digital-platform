@@ -1,20 +1,40 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:15Z | Version: 2 (2026-09-24T10:30Z: sign-in method held on the identity, RV-1)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:15Z | Version: 3 (2026-09-27T11:30Z: a failed creation's identity is re-used on retry)
 // Staff account operations on the identity side (F-021, D-034, D-046). Called by the users
 // collection's hooks and by the administrator scripts, never from the browser.
 import { withDirectResult } from '../notify/mailer'
 import { getAuth } from './auth'
 import { providerForSignInMethod, type SignInMethod } from './policy'
 
-/** Creates the Better Auth user behind a new staff account. Returns its id. */
+/**
+ * Creates the Better Auth user behind a new staff account. Returns its id. The identity lives in its
+ * own store, outside Payload's transaction, so a staff creation that fails after this step (the
+ * set-password email refused, the database refusing the record) leaves the identity behind with no
+ * staff record. Such an identity is re-used by the next attempt instead of blocking it. One that a
+ * staff record links to is refused.
+ */
 export async function provisionAuthUser(input: {
   email: string
   name: string
   signInMethod: SignInMethod
+  /** Whether a staff record already links to this identity id. */
+  isLinked: (authUserId: string) => Promise<boolean>
 }): Promise<string> {
   const ctx = await getAuth().$context
   const email = input.email.trim().toLowerCase()
-  if (await ctx.internalAdapter.findUserByEmail(email, { includeAccounts: false })) {
-    throw new Error('A sign-in account with this email address already exists.')
+  const existing = await ctx.internalAdapter.findUserByEmail(email, { includeAccounts: false })
+  if (existing) {
+    if (await input.isLinked(existing.user.id)) {
+      throw new Error('A sign-in account with this email address already exists.')
+    }
+    // Left by a failed creation: take it over with this attempt's details. Any sign-in route it
+    // may somehow have gained is removed, as a method change would (D-034).
+    await ctx.internalAdapter.updateUser(existing.user.id, {
+      name: input.name,
+      emailVerified: true,
+      signInMethod: input.signInMethod,
+    })
+    await setSignInMethod(existing.user.id, input.signInMethod)
+    return existing.user.id
   }
   const user = await ctx.internalAdapter.createUser(
     {

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 6 (2026-09-24T13:40Z: review fixes C1, N1; the database enforces the last administrator, C2)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 7 (2026-09-27T11:30Z: a failed creation no longer blocks a retry)
 // Staff accounts (F-021, F-022). Sign-in belongs to Better Auth (D-017): Payload's own password
 // login and forgot-password endpoints are switched off (D-034, AC-187), and the only way in is the
 // better-auth strategy, which requires the second factor for privileged roles
@@ -190,6 +190,17 @@ export const Users: CollectionConfig = {
             email: data.email,
             name: data.name,
             signInMethod: data.signInMethod ?? 'password',
+            isLinked: async (authUserId) =>
+              (
+                await req.payload.find({
+                  collection: 'users',
+                  where: { authUserId: { equals: authUserId } },
+                  limit: 1,
+                  depth: 0,
+                  overrideAccess: true,
+                  req,
+                })
+              ).docs.length > 0,
           })
         }
         return data
