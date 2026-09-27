@@ -2,11 +2,11 @@
 path: "engineering/features/m1-site-and-content.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 19280
+bytes: 19488
 lines: 288
-commits: 5
+commits: 6
 first_commit: 2026-09-23
-last_commit: "2026-09-27 c946c4a"
+last_commit: "2026-09-27 b00190f"
 ---
 # m1-site-and-content.md
 
@@ -38,6 +38,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|b00190f]] docs: F-009 review findings fixed (+1 -1)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+1 -1)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+2 -2)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+4 -2)
