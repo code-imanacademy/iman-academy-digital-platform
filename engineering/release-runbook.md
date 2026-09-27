@@ -146,6 +146,7 @@ Deploy log:
 | 2026-09-26 | 8b01e50 plus the uncommitted staging files (first build) | 6 of 6 from empty, then identity | Claude Code session on the dev-ahmed PC | home and admin 200 on 127.0.0.1 and 192.168.1.200 |
 | 2026-09-26 | e7f11cd (F-023 configuration service), deploy approved by the owner in session | 1 new (20260926_171434_config_service), 6 already run | Claude Code session on the dev-ahmed PC | home and admin 200; anonymous /api/config-changes 403; config_values append-only trigger present; iadp_sync reads config_values |
 | 2026-09-27 | da315ed (F-026 email channel, outbox, workflow notifications), deploy approved by the owner in session | 1 new (20260926_174752_outbox) | Claude Code session on the dev-ahmed PC | home and admin 200; anonymous /api/work-queue 401 and /api/outbox-messages 403; worker container started; append-only triggers on audit, workflow, config and both outbox tables; mail credential not yet set, so nothing is sent |
+| 2026-09-27 | cf363b6 (F-025 scheduled publishing and its review fixes), deploy approved by the owner in session | 1 new (20260927_033247_publish_schedules), 8 already run | Claude Code session on the dev-ahmed PC | home and admin 200; anonymous /api/pages/1/schedule 401 and /api/publish-schedules 403; app Ready; worker started with no schedule error; mail credential still not set |
 
 
 ## Procedures for later
