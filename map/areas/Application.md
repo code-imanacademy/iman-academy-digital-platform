@@ -98,5 +98,5 @@ tags: [area/application, area-index]
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (1 out, 1 in)
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]] (0 out, 1 in)
 - [[files/src/scripts/identity-migrate.ts.md|src/scripts/identity-migrate.ts]] (1 out, 2 in)
-- [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (3 out, 4 in)
+- [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (3 out, 5 in)
 - [[files/src/scripts/wp-import-dry-run.ts.md|src/scripts/wp-import-dry-run.ts]] (4 out, 1 in)

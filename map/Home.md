@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `d7da9aa` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 233 files, 770 connections between files, 52 commits.
+Built from commit `8db765a` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 234 files, 774 connections between files, 53 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 24 | 58 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 39 | 346 |
+| [[areas/Engineering records\|Engineering records]] | 40 | 350 |
 | [[areas/Application\|Application]] | 95 | 190 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (3 files)
 - 2026-09-27 [[changes/2026-09|d7da9aa]] docs: record D-079, two real-address test staff accounts for the staging check (1 files)
 - 2026-09-27 [[changes/2026-09|97adfb7]] docs: log the staging mail configuration and its check (1 files)
 - 2026-09-27 [[changes/2026-09|121a400]] docs: log the F-025 staging deploy (cf363b6) (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (1 files)
 - 2026-09-26 [[changes/2026-09|0c0dea8]] docs: record the delivery of the WordPress import package to the dev-ahmed PC (D-068) (1 files)
 - 2026-09-24 [[changes/2026-09|c9b19da]] docs: record the built WordPress import package under D-068 (1 files)
-- 2026-09-24 [[changes/2026-09|40c1a95]] docs: close C-006, the sync user reads the public schema only (D-062) (1 files)
 
 ## Unlinked files
 

@@ -26,6 +26,7 @@ last_commit: "2026-09-26 b296b38"
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 120)
 - [[files/Dockerfile.md|Dockerfile]] (mention, line 14)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
+- [[files/engineering/reports/verification-2026-09-27.md.md|engineering/reports/verification-2026-09-27.md]] (mention, line 45)
 - [[files/README.md.md|README.md]] (mention, line 16)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 151)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 27)
