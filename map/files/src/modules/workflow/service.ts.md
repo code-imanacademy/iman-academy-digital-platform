@@ -2,11 +2,11 @@
 path: "src/modules/workflow/service.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 12125
-lines: 359
-commits: 3
+bytes: 12918
+lines: 379
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-09-27 68eb888"
+last_commit: "2026-09-27 ee79540"
 ---
 # service.ts
 
@@ -18,8 +18,9 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Links to
 
-- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 17)
-- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 18)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 17)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 18)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 19)
 
 ## Linked from
 
@@ -40,6 +41,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (+21 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+73 -10)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+17 -2)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+280 -0)

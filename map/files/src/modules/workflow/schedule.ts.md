@@ -2,11 +2,11 @@
 path: "src/modules/workflow/schedule.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 22009
-lines: 622
-commits: 1
+bytes: 23100
+lines: 645
+commits: 2
 first_commit: 2026-09-27
-last_commit: "2026-09-27 68eb888"
+last_commit: "2026-09-27 ee79540"
 ---
 # schedule.ts
 
@@ -37,4 +37,5 @@ Screens: [[screens/Content editor (SCR-049)|Content editor]], [[screens/Publishi
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (+27 -4)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+621 -0)

@@ -37,6 +37,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (import, line 7)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 10)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 22)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 17)
 
 ## Changes
 

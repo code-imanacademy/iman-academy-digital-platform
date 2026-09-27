@@ -32,7 +32,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 - [[files/src/migrations/20260926_171434_config_service.ts.md|src/migrations/20260926_171434_config_service.ts]] (mention, line 4)
 - [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]] (mention, line 2)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 23)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 17)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 18)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 25)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (import, line 252)
 
