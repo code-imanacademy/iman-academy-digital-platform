@@ -142,7 +142,7 @@ refs: R-086, AC-036, U-007, U-009
 ```
 
 ```
-F-027 | name: Audit log | state: In progress (core built 2026-09-24 with F-022: append-only events in the same transaction, database trigger against UPDATE and DELETE, read by audit.read only, refusals logged, AC-037 tested; not yet: sign-in and failed sign-in events, configuration, workflow and redirect events as those features arrive) | hold: none
+F-027 | name: Audit log | state: Implemented for the actions that exist (2026-09-27: core 2026-09-24 with F-022, append-only events in the same transaction, database trigger against UPDATE and DELETE, read by audit.read only, refusals logged, AC-037 tested; role and account changes (F-022), configuration (F-023), workflow steps, publish and unpublish (F-024), schedules (F-025); sign-in and failed sign-in added 2026-09-27 by src/modules/identity/sign-in-audit.ts, attributed to the staff account without the typed address, password or IP address, failures at most once a minute per account; Google sign-in events tested by unit test only until Google sign-in is configured. Redirect changes and exports arrive with F-031 and the first export) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: required by R-030 and R-048
 source: PRD 26.1, PRD 30
 1 user: the owner; administrators; later auditors | ASSUMED

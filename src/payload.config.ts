@@ -22,7 +22,7 @@ import { WorkflowEvents } from './collections/WorkflowEvents'
 import { Workflows } from './collections/Workflows'
 import { ensureAccessDefaults } from './modules/access/defaults'
 import { installAdministrationGuard } from './modules/access/protection'
-import { installAuditProtection } from './modules/audit/audit'
+import { installAuditProtection, registerAuditWriter } from './modules/audit/audit'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
 import { failedSchedulesFor } from './modules/workflow/schedule'
@@ -81,6 +81,7 @@ export default buildConfig({
   // rule that one active system administrator always remains (F-022).
   onInit: async (payload) => {
     registerMailer(payload)
+    registerAuditWriter(payload)
     await installAuditProtection(payload)
     await ensureAccessDefaults(payload)
     await installAdministrationGuard(payload)

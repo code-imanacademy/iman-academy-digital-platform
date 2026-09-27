@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 5 (2026-09-26T17:00Z: the configuration history is append-only too, MG-006)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 6 (2026-09-27T12:00Z: events from outside a Payload request, for sign-in, F-027)
 // The audit module (F-027 core, D-021): append-only events, written only here, in the same
 // transaction as the change they record (the caller passes its req). Sensitive values are never
 // stored, only that they changed. The database refuses UPDATE and DELETE on the table, so not even
@@ -45,6 +45,68 @@ export async function recordAudit(
     overrideAccess: true,
     ...(options.independent ? {} : { req }),
   })
+}
+
+let registered: Payload | undefined
+
+/** Called once at start-up, so code outside a Payload request (Better Auth) can write events. */
+export function registerAuditWriter(payload: Payload): void {
+  registered = payload
+}
+
+/** The Payload instance registered at start-up, for code outside a Payload request. */
+export function auditPayload(): Payload | undefined {
+  return registered
+}
+
+/**
+ * Records an event from outside a Payload request (sign-in, F-027), committed on its own. With
+ * onceEvery, an event of the same action and subject within that many milliseconds is not written
+ * again, so repeated failed attempts cannot flood the log (as AuditEvents does for refusals).
+ * Returns whether it wrote. Nothing is written before start-up registered the writer.
+ */
+export async function recordAuditUnbound(
+  input: AuditInput & { actor: number | null },
+  options: { onceEvery?: number } = {},
+): Promise<boolean> {
+  const payload = registered
+  if (!payload) return false
+  if (options.onceEvery) {
+    const recent = await payload.count({
+      collection: AUDIT_COLLECTION,
+      where: {
+        and: [
+          { action: { equals: input.action } },
+          input.subjectId == null
+            ? { subjectId: { exists: false } }
+            : { subjectId: { equals: String(input.subjectId) } },
+          {
+            occurredAt: {
+              greater_than: new Date(Date.now() - options.onceEvery).toISOString(),
+            },
+          },
+        ],
+      },
+      overrideAccess: true,
+    })
+    if (recent.totalDocs > 0) return false
+  }
+  await payload.create({
+    collection: AUDIT_COLLECTION,
+    data: {
+      occurredAt: new Date().toISOString(),
+      actor: input.actor,
+      actorLabel: input.actor != null ? `staff:${input.actor}` : 'system',
+      action: input.action,
+      subjectType: input.subjectType,
+      subjectId: input.subjectId == null ? null : String(input.subjectId),
+      site: typeof input.site === 'number' ? input.site : null,
+      before: input.before ?? null,
+      after: input.after ?? null,
+    },
+    overrideAccess: true,
+  })
+  return true
 }
 
 /** Marker stored instead of a personal value: the field changed, its value is not kept (D-049). */

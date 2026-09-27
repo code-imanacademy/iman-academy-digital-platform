@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:10Z | Version: 2 (2026-09-24T10:30Z: review fixes RV-1, RV-4, RV-8: sign-in method enforced, step-up lockout, email codes closed)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:10Z | Version: 3 (2026-09-27T12:10Z: sign-in and failed sign-in audited, F-027)
 // The identity engine (F-021, D-017, D-034, D-058): Better Auth for staff sign-in, sessions, the
 // authenticator-app second factor, backup codes and Google sign-in. Its tables live in their own
 // PostgreSQL schema, `identity`, so Payload's schema management never touches them.
@@ -21,6 +21,7 @@ import { databaseConnectionString, getEnv, type Env } from '../system/env'
 import { sendDirect } from '../notify/mailer'
 import { renderTemplate } from '../notify/templates'
 import { isWorkspaceProfile, providerForSignInMethod, type SignInMethod } from './policy'
+import { signInAudit } from './sign-in-audit'
 
 export const IDENTITY_SCHEMA = 'identity'
 
@@ -263,6 +264,8 @@ function createAuth(env: Env) {
         backupCodeOptions: { amount: 10, length: 10 },
       }),
       secondFactorGuard(),
+      // Sign-in and failed sign-in in the audit log (F-027, R-087).
+      signInAudit(),
       // Must stay last: lets server actions set cookies (Better Auth Next.js integration).
       nextCookies(),
     ],

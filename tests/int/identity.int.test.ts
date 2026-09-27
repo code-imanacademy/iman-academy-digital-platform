@@ -421,3 +421,101 @@ async function signCookie(token: string): Promise<string> {
   const signature = createHmac('sha256', secret).update(token).digest('base64')
   return encodeURIComponent(`${token}.${signature}`)
 }
+
+describe('sign-in in the audit log (F-027, R-087)', () => {
+  const events = async (action: string, staffId: number | null) =>
+    (
+      await payload.find({
+        collection: 'audit-events',
+        where: {
+          and: [
+            { action: { equals: action } },
+            staffId == null
+              ? { subjectId: { exists: false } }
+              : { subjectId: { equals: String(staffId) } },
+          ],
+        },
+        sort: 'occurredAt',
+        depth: 0,
+        pagination: false,
+        overrideAccess: true,
+      })
+    ).docs
+
+  it('a password sign-in without a second factor is recorded, attributed to the person', async () => {
+    const { email, user } = await createStaff('password', 'content-contributor')
+    await setPasswordFromLink(email)
+    expect((await signIn(email)).status).toBe(200)
+    const [event] = await events('identity.sign-in', user.id)
+    expect(event).toMatchObject({
+      actor: user.id,
+      actorLabel: `staff:${user.id}`,
+      after: { method: 'password', secondFactor: false },
+    })
+  })
+
+  it('an enrolled person is recorded once the code completes the sign-in, not before', async () => {
+    const { email, user, secret } = await enrolledStaff()
+    const before = (await events('identity.sign-in', user.id)).length
+    const challenge = cookieFrom(await signIn(email))
+    expect((await events('identity.sign-in', user.id)).length).toBe(before)
+    await auth.api.verifyTOTP({ body: { code: totp(secret) }, headers: challenge })
+    const after = await events('identity.sign-in', user.id)
+    expect(after.length).toBe(before + 1)
+    expect(after.at(-1)?.after).toEqual({ method: 'password', secondFactor: true })
+  })
+
+  it('a step-up on an existing session is not recorded as a sign-in', async () => {
+    const { user, secret, headers } = await enrolledStaff()
+    const before = (await events('identity.sign-in', user.id)).length
+    await auth.api.verifyTOTP({ body: { code: totp(secret, Date.now() + 30_000) }, headers })
+    expect((await events('identity.sign-in', user.id)).length).toBe(before)
+  })
+
+  it('a wrong password is recorded against the account, without the address or the password', async () => {
+    const { email, user } = await createStaff('password', 'content-contributor')
+    await setPasswordFromLink(email)
+    await expect(
+      auth.api.signInEmail({ body: { email, password: 'not the right password' } }),
+    ).rejects.toThrow()
+    const [event] = await events('identity.sign-in-failed', user.id)
+    expect(event).toMatchObject({
+      actor: null,
+      actorLabel: 'system',
+      after: { method: 'password', reason: 'invalid-credentials' },
+    })
+    expect(JSON.stringify(event)).not.toContain(email)
+    expect(JSON.stringify(event)).not.toContain('not the right password')
+  })
+
+  it('repeated failures on one account within a minute are recorded once', async () => {
+    const { email, user } = await createStaff('password', 'content-contributor')
+    await setPasswordFromLink(email)
+    for (let i = 0; i < 3; i++) {
+      await expect(
+        auth.api.signInEmail({ body: { email, password: `wrong password ${i}` } }),
+      ).rejects.toThrow()
+    }
+    expect(await events('identity.sign-in-failed', user.id)).toHaveLength(1)
+  })
+
+  it('an unknown address is recorded with no subject and without the address', async () => {
+    const email = `nobody-${randomUUID()}@example.test`
+    await expect(
+      auth.api.signInEmail({ body: { email, password: 'whatever it may be' } }),
+    ).rejects.toThrow()
+    const recent = await events('identity.sign-in-failed', null)
+    expect(recent.length).toBeGreaterThanOrEqual(1)
+    expect(recent.map((e) => JSON.stringify(e)).join()).not.toContain(email)
+  })
+
+  it('a wrong code at the sign-in challenge is recorded against the account', async () => {
+    const { email, user } = await enrolledStaff()
+    const challenge = cookieFrom(await signIn(email))
+    await expect(
+      auth.api.verifyTOTP({ body: { code: '000000' }, headers: challenge }),
+    ).rejects.toThrow()
+    const [event] = await events('identity.sign-in-failed', user.id)
+    expect(event?.after).toEqual({ method: 'password', reason: 'wrong-code' })
+  })
+})
