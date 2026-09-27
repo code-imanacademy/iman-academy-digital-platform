@@ -2,11 +2,11 @@
 path: "src/modules/identity/accounts.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5105
-lines: 114
-commits: 4
+bytes: 5552
+lines: 121
+commits: 5
 first_commit: 2026-09-24
-last_commit: "2026-09-27 1f9756d"
+last_commit: "2026-09-27 e0e6405"
 ---
 # accounts.ts
 
@@ -30,6 +30,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+13 -6)
 - 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (+24 -4)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+9 -6)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+12 -0)

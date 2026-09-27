@@ -2,11 +2,11 @@
 path: "src/modules/identity/sign-in-audit.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7602
-lines: 180
-commits: 1
+bytes: 7861
+lines: 182
+commits: 2
 first_commit: 2026-09-27
-last_commit: "2026-09-27 a406b70"
+last_commit: "2026-09-27 e0e6405"
 ---
 # sign-in-audit.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 
 ## Links to
 
-- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 14)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 15)
 
 ## Linked from
 
@@ -32,4 +32,5 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+6 -4)
 - 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+179 -0)

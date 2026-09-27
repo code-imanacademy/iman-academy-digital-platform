@@ -2,11 +2,11 @@
 path: "tests/int/identity.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 21125
-lines: 522
-commits: 5
+bytes: 23547
+lines: 579
+commits: 6
 first_commit: 2026-09-24
-last_commit: "2026-09-27 a406b70"
+last_commit: "2026-09-27 e0e6405"
 ---
 # identity.int.test.ts
 
@@ -22,7 +22,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 10)
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (import, line 14)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 20)
-- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (import, line 378)
+- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (import, line 420)
 
 ## Linked from
 
@@ -38,6 +38,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+57 -0)
 - 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+98 -0)
 - 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (+30 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+1 -1)

@@ -2,11 +2,11 @@
 path: "tests/int/workflow.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 17377
-lines: 521
-commits: 1
+bytes: 18107
+lines: 542
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 a148fab"
+last_commit: "2026-09-27 e0e6405"
 ---
 # workflow.int.test.ts
 
@@ -33,4 +33,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+21 -0)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+520 -0)

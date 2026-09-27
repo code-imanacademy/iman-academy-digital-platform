@@ -2,11 +2,11 @@
 path: "tests/int/site-settings.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 6031
-lines: 184
-commits: 1
+bytes: 6577
+lines: 197
+commits: 2
 first_commit: 2026-09-27
-last_commit: "2026-09-27 c946c4a"
+last_commit: "2026-09-27 e0e6405"
 ---
 # site-settings.int.test.ts
 
@@ -33,4 +33,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+13 -0)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+183 -0)
