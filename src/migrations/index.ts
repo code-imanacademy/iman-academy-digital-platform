@@ -6,6 +6,7 @@ import * as migration_20260924_104605_pages_workflows from './20260924_104605_pa
 import * as migration_20260924_111533_page_address_unique from './20260924_111533_page_address_unique';
 import * as migration_20260926_171434_config_service from './20260926_171434_config_service';
 import * as migration_20260926_174752_outbox from './20260926_174752_outbox';
+import * as migration_20260927_033247_publish_schedules from './20260927_033247_publish_schedules';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20260926_174752_outbox.up,
     down: migration_20260926_174752_outbox.down,
-    name: '20260926_174752_outbox'
+    name: '20260926_174752_outbox',
+  },
+  {
+    up: migration_20260927_033247_publish_schedules.up,
+    down: migration_20260927_033247_publish_schedules.down,
+    name: '20260927_033247_publish_schedules'
   },
 ];

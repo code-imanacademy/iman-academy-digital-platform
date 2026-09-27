@@ -1,6 +1,7 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T19:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T19:00Z | Version: 2 (2026-09-27T09:55Z: scheduled steps that did not happen, F-025)
 // The work queue on the admin dashboard (F-026, AC-036, AC-033): drafts waiting for this person's
-// review, and their own drafts returned with a comment. It only shows what the server says
+// review, their own drafts returned with a comment, and, for publishers, scheduled steps that did
+// not happen, until a publisher dismisses them in the item's workflow panel (F-025, R-052). It only shows what the server says
 // (GET /api/work-queue); every step is still taken, and checked, in the item's workflow panel.
 'use client'
 
@@ -39,7 +40,11 @@ function List({ items, empty }: { items: Item[]; empty: string }) {
 }
 
 export function WorkQueue() {
-  const [queue, setQueue] = useState<{ toReview: Item[]; returned: Item[] } | null>(null)
+  const [queue, setQueue] = useState<{
+    toReview: Item[]
+    returned: Item[]
+    failedSchedules?: Item[]
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -64,6 +69,12 @@ export function WorkQueue() {
           <List items={queue.toReview} empty="Nothing is waiting for your review." />
           <h3>Returned to you ({queue.returned.length})</h3>
           <List items={queue.returned} empty="None of your drafts has been returned." />
+          {(queue.failedSchedules?.length ?? 0) > 0 && (
+            <>
+              <h3>Scheduled steps that did not happen ({queue.failedSchedules!.length})</h3>
+              <List items={queue.failedSchedules!} empty="" />
+            </>
+          )}
         </>
       )}
     </section>

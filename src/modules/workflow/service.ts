@@ -93,7 +93,7 @@ export async function loadDefinition(
   }
 }
 
-async function historyOf(req: PayloadRequest, collection: string, id: number | string) {
+export async function historyOf(req: PayloadRequest, collection: string, id: number | string) {
   const found = await req.payload.find({
     collection: 'workflow-events',
     where: {
@@ -108,13 +108,17 @@ async function historyOf(req: PayloadRequest, collection: string, id: number | s
   return found.docs
 }
 
-function workflowOf(collection: CollectionSlug): string {
+export function workflowOf(collection: CollectionSlug): string {
   const key = WORKFLOW_OF[collection]
   if (!key) throw new APIError(`"${collection}" does not follow a workflow.`, 400)
   return key
 }
 
-async function loadItem(req: PayloadRequest, collection: CollectionSlug, id: number | string) {
+export async function loadItem(
+  req: PayloadRequest,
+  collection: CollectionSlug,
+  id: number | string,
+) {
   // The latest draft, which is what the workflow moves. Access was checked by the caller.
   return (await req.payload.findByID({
     collection,
@@ -128,6 +132,50 @@ async function loadItem(req: PayloadRequest, collection: CollectionSlug, id: num
     workflowState?: string
     site?: unknown
   }
+}
+
+/**
+ * The workflow state of the version the public sees, or null when nothing is public. It differs from
+ * the working copy's state once a published item is edited: the edit returns the working copy to
+ * draft while the published version stays public.
+ */
+export async function publicStateOf(
+  req: PayloadRequest,
+  collection: CollectionSlug,
+  id: number | string,
+) {
+  const main = (await req.payload.findByID({
+    collection,
+    id,
+    draft: false,
+    depth: 0,
+    overrideAccess: true,
+    req,
+  })) as unknown as { _status?: string; workflowState?: string }
+  return main._status === 'published' ? (main.workflowState ?? null) : null
+}
+
+/**
+ * The state a step starts from. While a version is public, a step that takes the item off the public
+ * site (unpublish, archive) acts on that public version, even after the item was edited: otherwise
+ * the edit, which returns the working copy to draft, would make unpublishing impossible, and
+ * archiving the draft would leave the public version live (F-025 finding in F-024). Every other step
+ * acts on the working copy.
+ */
+export function stateForStep(
+  def: WorkflowDefinition,
+  transition: string,
+  working: string,
+  publicState: string | null,
+): string {
+  const t = def.transitions.find((x) => x.key === transition)
+  if (!t || publicState == null) return working
+  const phase = (key: string) => def.states.find((s) => s.key === key)?.phase
+  const takesDown =
+    t.from.includes(publicState) &&
+    phase(publicState) === 'published' &&
+    phase(t.to) !== 'published'
+  return takesDown ? publicState : working
 }
 
 /**
@@ -156,18 +204,28 @@ export async function workflowStatus(
   const item = await loadItem(req, collection, id)
   const events = await historyOf(req, collection, id)
   const state = item.workflowState ?? 'draft'
+  const publicState = await publicStateOf(req, collection, id)
   const history: HistoryEvent[] = events.map((e) => ({ ...e, actor: idOf(e.actor) }))
+  const input = { actor: req.user as unknown as Actor, site: idOf(item.site), history }
+  const steps = availableTransitions(def, { ...input, state })
+  // Steps that take the public version down stay offered after an edit (stateForStep).
+  if (publicState != null && publicState !== state) {
+    for (const t of availableTransitions(def, { ...input, state: publicState })) {
+      if (stateForStep(def, t.key, state, publicState) !== publicState) continue
+      if (!steps.some((s) => s.key === t.key)) steps.push(t)
+    }
+  }
   return {
     state,
     stateLabel: def.states.find((s) => s.key === state)?.label ?? state,
+    isPublic: publicState != null,
     orphaned: isOrphaned(def, state),
     requiredApprovals: def.requiredApprovals,
-    transitions: availableTransitions(def, {
-      state,
-      actor: req.user as unknown as Actor,
-      site: idOf(item.site),
-      history,
-    }).map((t) => ({ key: t.key, label: t.label, requiresComment: Boolean(t.requiresComment) })),
+    transitions: steps.map((t) => ({
+      key: t.key,
+      label: t.label,
+      requiresComment: Boolean(t.requiresComment),
+    })),
     history: events.map((e) => ({
       occurredAt: e.occurredAt,
       transition: e.transition,
@@ -197,7 +255,12 @@ export async function applyTransition(
     const def = await loadDefinition(req, workflowOf(collection))
     const item = await loadItem(req, collection, id)
     const events = await historyOf(req, collection, id)
-    const state = item.workflowState ?? 'draft'
+    const state = stateForStep(
+      def,
+      input.transition,
+      item.workflowState ?? 'draft',
+      await publicStateOf(req, collection, id),
+    )
     const site = idOf(item.site)
     const decision = decide(def, {
       state,

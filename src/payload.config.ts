@@ -14,6 +14,7 @@ import { ConfigValues } from './collections/ConfigValues'
 import { OutboxAttempts } from './collections/OutboxAttempts'
 import { OutboxMessages } from './collections/OutboxMessages'
 import { Pages } from './collections/Pages'
+import { PublishSchedules } from './collections/PublishSchedules'
 import { Roles } from './collections/Roles'
 import { Sites } from './collections/Sites'
 import { Users } from './collections/Users'
@@ -24,6 +25,7 @@ import { installAdministrationGuard } from './modules/access/protection'
 import { installAuditProtection } from './modules/audit/audit'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
+import { failedSchedulesFor } from './modules/workflow/schedule'
 import { ensureWorkflowDefaults } from './modules/workflow/service'
 import { databaseConnectionString, getEnv } from './modules/system/env'
 
@@ -53,7 +55,11 @@ export default buildConfig({
           depth: 1,
           overrideAccess: true,
         })
-        return Response.json(await workQueue(req.payload, user as never))
+        return Response.json({
+          ...(await workQueue(req.payload, user as never)),
+          // Scheduled steps that did not happen, until a publisher dismisses them (F-025, R-052).
+          failedSchedules: await failedSchedulesFor(req.payload, user as never),
+        })
       },
     },
   ],
@@ -64,6 +70,7 @@ export default buildConfig({
     Sites,
     Workflows,
     WorkflowEvents,
+    PublishSchedules,
     ConfigChanges,
     ConfigValues,
     OutboxMessages,

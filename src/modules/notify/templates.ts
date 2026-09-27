@@ -64,6 +64,38 @@ ${title}
 ${link}${footer}`,
     }),
   } satisfies Template<{ title: string; link: string; hours: number }>,
+  'workflow.schedule-failed': {
+    version: 1,
+    render: ({
+      title,
+      link,
+      direction,
+      runAt,
+      reason,
+    }: {
+      title: string
+      link: string
+      direction: 'publish' | 'unpublish'
+      runAt: string
+      reason: string
+    }) => ({
+      subject: `Scheduled ${direction} did not happen: ${title}`,
+      text: `A scheduled ${direction} set for ${runAt} (UTC) did not happen, so the item is unchanged.
+
+${title}
+${link}
+
+Reason: ${reason}
+
+${direction === 'unpublish' ? 'The item is still public. Unpublish it from its workflow panel if it should not be.' : 'Publish it from its workflow panel when it is ready.'} It is also listed in the work queue on the admin dashboard until a publisher dismisses it.${footer}`,
+    }),
+  } satisfies Template<{
+    title: string
+    link: string
+    direction: 'publish' | 'unpublish'
+    runAt: string
+    reason: string
+  }>,
 } as const
 
 export type TemplateKey = keyof typeof TEMPLATES

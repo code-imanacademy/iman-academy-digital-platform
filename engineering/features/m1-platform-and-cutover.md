@@ -99,7 +99,7 @@ built: engine src/modules/workflow/engine.ts (pure, tested), service src/modules
 ```
 
 ```
-F-025 | name: Scheduled publishing and unpublishing | state: Proposed | hold: none
+F-025 | name: Scheduled publishing and unpublishing | state: Implemented (2026-09-27 on dev-ahmed: publish-schedules collection, schedule set, cancel and dismiss in the workflow panel, the worker takes due steps through applyTransition as the person who set them, refused and failed runs emailed to publishers and listed in the work queue, D-078; AC-035 proved by integration tests; take-down of an edited published item fixed in the workflow service; independent review and real-system verification pending) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J2.4
 source: Clarification B4: "YES."; PRD 9.2
 1 user: publishers | DECIDED
@@ -116,7 +116,8 @@ source: Clarification B4: "YES."; PRD 9.2
 11 future status: not deferred
 12 risk: a silently missed schedule | ASSUMED
 13 uncertainty: none open
-refs: R-085, R-052, AC-035
+refs: R-085, R-052, AC-035, D-038, D-078
+built: collection src/collections/PublishSchedules.ts, service src/modules/workflow/schedule.ts, worker round src/scripts/worker.ts, endpoints GET and POST /api/pages/:id/schedule and POST /api/publish-schedules/:id/cancel and /dismiss, panel src/modules/workflow/admin/WorkflowPanel.tsx, work queue src/modules/workflow/admin/WorkQueue.tsx, migration 20260927_033247_publish_schedules, tests src/modules/workflow/schedule.test.ts and tests/int/schedule.int.test.ts. SCR-051 (a publishing schedule screen) is served for now by the collection list at /admin/collections/publish-schedules. TS-009 is emitted as log events only (workflow.schedule.<outcome> with lateness); the metric and alert wait for the telemetry stack.
 ```
 
 ```

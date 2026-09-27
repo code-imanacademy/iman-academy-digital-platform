@@ -73,6 +73,7 @@ export interface Config {
     sites: Site;
     workflows: Workflow;
     'workflow-events': WorkflowEvent;
+    'publish-schedules': PublishSchedule;
     'config-changes': ConfigChange;
     'config-values': ConfigValue;
     'outbox-messages': OutboxMessage;
@@ -91,6 +92,7 @@ export interface Config {
     sites: SitesSelect<false> | SitesSelect<true>;
     workflows: WorkflowsSelect<false> | WorkflowsSelect<true>;
     'workflow-events': WorkflowEventsSelect<false> | WorkflowEventsSelect<true>;
+    'publish-schedules': PublishSchedulesSelect<false> | PublishSchedulesSelect<true>;
     'config-changes': ConfigChangesSelect<false> | ConfigChangesSelect<true>;
     'config-values': ConfigValuesSelect<false> | ConfigValuesSelect<true>;
     'outbox-messages': OutboxMessagesSelect<false> | OutboxMessagesSelect<true>;
@@ -385,6 +387,38 @@ export interface WorkflowEvent {
   comment?: string | null;
 }
 /**
+ * Scheduled publish and unpublish steps. Set and cancelled in the workflow panel of each item.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publish-schedules".
+ */
+export interface PublishSchedule {
+  id: number;
+  collectionSlug: string;
+  documentId: string;
+  site?: (number | null) | Site;
+  direction: 'publish' | 'unpublish';
+  transition: string;
+  runAt: string;
+  status: 'pending' | 'done' | 'refused' | 'failed' | 'cancelled';
+  attempts?: number | null;
+  nextAttemptAt?: string | null;
+  /**
+   * Why a run was refused or failed. No personal data.
+   */
+  outcome?: string | null;
+  scheduledBy?: (number | null) | User;
+  completedAt?: string | null;
+  cancelledBy?: (number | null) | User;
+  /**
+   * When a publisher acknowledged a refused or failed run.
+   */
+  dismissedAt?: string | null;
+  dismissedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Change a configuration value. It takes effect without a deployment. A high-impact change waits for a second administrator: open it and set its status to approve or reject.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -568,6 +602,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'workflow-events';
         value: number | WorkflowEvent;
+      } | null)
+    | ({
+        relationTo: 'publish-schedules';
+        value: number | PublishSchedule;
       } | null)
     | ({
         relationTo: 'config-changes';
@@ -790,6 +828,29 @@ export interface WorkflowEventsSelect<T extends boolean = true> {
   to?: T;
   actor?: T;
   comment?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publish-schedules_select".
+ */
+export interface PublishSchedulesSelect<T extends boolean = true> {
+  collectionSlug?: T;
+  documentId?: T;
+  site?: T;
+  direction?: T;
+  transition?: T;
+  runAt?: T;
+  status?: T;
+  attempts?: T;
+  nextAttemptAt?: T;
+  outcome?: T;
+  scheduledBy?: T;
+  completedAt?: T;
+  cancelledBy?: T;
+  dismissedAt?: T;
+  dismissedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

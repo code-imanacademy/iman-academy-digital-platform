@@ -14,6 +14,7 @@ import {
   lockItem,
   workflowStatus,
 } from '../modules/workflow/service'
+import { scheduleStep, schedulesOf, type Direction } from '../modules/workflow/schedule'
 
 const SLUG = /^(?:home|[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*)$/
 
@@ -118,6 +119,60 @@ export const Pages: CollectionConfig = {
             { error: status < 500 ? (error as Error).message : 'Something went wrong.' },
             { status },
           )
+        }
+      },
+    },
+    {
+      // Scheduled publish and unpublish (F-025): the item's schedules, and setting a new one.
+      path: '/:id/schedule',
+      method: 'get',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
+        const id = req.routeParams?.id as string
+        try {
+          await req.payload.findByID({
+            collection: 'pages',
+            id,
+            draft: true,
+            depth: 0,
+            overrideAccess: false,
+            req,
+          })
+          return Response.json(await schedulesOf(req, 'pages', id))
+        } catch (error) {
+          const status = (error as { status?: number }).status ?? 500
+          const message = status < 500 ? (error as Error).message : 'Something went wrong.'
+          return Response.json({ error: message }, { status })
+        }
+      },
+    },
+    {
+      path: '/:id/schedule',
+      method: 'post',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
+        const id = req.routeParams?.id as string
+        const body = (await req.json?.()) as { direction?: string; runAt?: string } | undefined
+        try {
+          await req.payload.findByID({
+            collection: 'pages',
+            id,
+            draft: true,
+            depth: 0,
+            overrideAccess: false,
+            req,
+          })
+          const result = await scheduleStep(req, {
+            collection: 'pages',
+            id,
+            direction: String(body?.direction ?? '') as Direction,
+            runAt: String(body?.runAt ?? ''),
+          })
+          return Response.json(result)
+        } catch (error) {
+          const status = (error as { status?: number }).status ?? 500
+          const message = status < 500 ? (error as Error).message : 'Something went wrong.'
+          return Response.json({ error: message }, { status })
         }
       },
     },
