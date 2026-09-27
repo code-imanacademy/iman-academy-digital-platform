@@ -71,6 +71,7 @@ export interface Config {
     users: User;
     roles: Role;
     sites: Site;
+    'site-settings': SiteSetting;
     workflows: Workflow;
     'workflow-events': WorkflowEvent;
     'publish-schedules': PublishSchedule;
@@ -90,6 +91,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
     sites: SitesSelect<false> | SitesSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     workflows: WorkflowsSelect<false> | WorkflowsSelect<true>;
     'workflow-events': WorkflowEventsSelect<false> | WorkflowEventsSelect<true>;
     'publish-schedules': PublishSchedulesSelect<false> | PublishSchedulesSelect<true>;
@@ -308,6 +310,79 @@ export interface Role {
   locked?: boolean | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * The menu, footer, banner and search defaults of each site. Publish to change the live site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  site: number | Site;
+  /**
+   * The top-level menu, in order. Today: four sections (D-057).
+   */
+  sections: {
+    label: string;
+    links: {
+      label: string;
+      href: string;
+      description?: string | null;
+      style?: ('link' | 'button' | 'card') | null;
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  callToAction: {
+    label: string;
+    href: string;
+  };
+  footer?: {
+    address?: string | null;
+    directionsUrl?: string | null;
+    phones?:
+      | {
+          label: string;
+          number: string;
+          id?: string | null;
+        }[]
+      | null;
+    links?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  social?:
+    | {
+        network: 'Facebook' | 'Instagram' | 'YouTube' | 'LinkedIn' | 'X' | 'TikTok' | 'WhatsApp';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A short notice above the menu on every page, optionally for a time.
+   */
+  banner?: {
+    enabled?: boolean | null;
+    text?: string | null;
+    href?: string | null;
+    startsAt?: string | null;
+    endsAt?: string | null;
+  };
+  seo?: {
+    /**
+     * Added after each page title, such as "Iman Academy".
+     */
+    titleSuffix?: string | null;
+    defaultDescription?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * How content moves from draft to published. Changes apply to the next step taken.
@@ -596,6 +671,10 @@ export interface PayloadLockedDocument {
         value: number | Site;
       } | null)
     | ({
+        relationTo: 'site-settings';
+        value: number | SiteSetting;
+      } | null)
+    | ({
         relationTo: 'workflows';
         value: number | Workflow;
       } | null)
@@ -780,6 +859,79 @@ export interface SitesSelect<T extends boolean = true> {
   domain?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  site?: T;
+  sections?:
+    | T
+    | {
+        label?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              description?: T;
+              style?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  callToAction?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  footer?:
+    | T
+    | {
+        address?: T;
+        directionsUrl?: T;
+        phones?:
+          | T
+          | {
+              label?: T;
+              number?: T;
+              id?: T;
+            };
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  social?:
+    | T
+    | {
+        network?: T;
+        url?: T;
+        id?: T;
+      };
+  banner?:
+    | T
+    | {
+        enabled?: T;
+        text?: T;
+        href?: T;
+        startsAt?: T;
+        endsAt?: T;
+      };
+  seo?:
+    | T
+    | {
+        titleSuffix?: T;
+        defaultDescription?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

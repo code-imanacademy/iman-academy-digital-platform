@@ -259,3 +259,12 @@ Rejected: Payload jobs with `waitUntil` (D-038's mechanism). Listing, cancelling
 Consequences: `publish_schedules` changes status in place, so it is not one of the insert-only tables of D-049. Its history is the audit log: workflow.schedule.set, cancel, done, refused, failed and dismiss events, plus the workflow history of the step itself. Found while building it: once a published item was edited, its working copy went back to draft, so the unpublish step was not available and archiving left the public version live. A step that takes an item off the public site now acts on the public version (stateForStep in src/modules/workflow/service.ts). That fixes F-024 behaviour by hand as well as by schedule.
 Reversibility: reversible before production. The rows carry everything a jobs-queue task would need.
 Revisit: when another background task needs retries and backoff (the cache purge of D-047, the import of F-032), decide once whether the worker moves to the jobs queue for all of them.
+
+## D-080: Site settings are published by their editors, with no review step (F-009)
+
+status: proposed (a default taken while building F-009 on 2026-09-27; the owner decides) | refs: R-069, D-057, D-019, R-087, AC-012, F-009
+Requirement: R-069 says authorised staff edit the menu, footer, contact details, social links, search defaults and banners without a deployment. It does not say whether a change needs a second person.
+Recommendation and reason: one `site-settings` record per site, with drafts and versions. A holder of `cms.navigation.manage` for that site (today the publisher role) saves drafts and publishes them directly. Every published change is audited, with before and after values, since none of these fields is personal (D-049). A menu is navigation, not content, and a review step would slow an urgent banner or phone-number correction. The permission is already privileged and needs a second factor (D-034).
+Rejected: routing settings through the editorial workflow (D-019). That would need a second person for every link fix. It stays available if the owner wants it: settings would then move through the same workflow service as pages.
+Consequences: a wrong or unwanted change reaches the live site at once. The audit log and the version history (50 versions kept) show who changed what, and an earlier version can be restored.
+Reversibility: reversible at any time. It is a change to access and hooks only.

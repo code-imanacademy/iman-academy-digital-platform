@@ -23,7 +23,7 @@ The index of every feature, and the ordered DEPENDENCY_GRAPH (feature to feature
 | F-006 | Public media storage and CDN | M0 | MVP or Version 1 (platform) | Proposed | none | no | n/a | data, delivery, dependency | [m0-foundations.md](features/m0-foundations.md) |
 | F-007 | Payment gateway selection | M0 | Required after MVP (Milestone 0 work that serves Milestone 2) | Proposed | Needs Decision (U-026, U-027) | yes | no | data, delivery, dependency | [m0-foundations.md](features/m0-foundations.md) |
 | F-008 | Design system: tokens and Academy components | M1 | MVP or Version 1 | In progress (tokens and S1 components built 2026-09-24) | Needs Decision (U-006 for the navigation contract only) | no | n/a | dependency | [m1-site-and-content.md](features/m1-site-and-content.md) |
-| F-009 | Site shell: navigation, footer, global settings and banners | M1 | MVP or Version 1 | Proposed | none (U-006 answered by D-057) | yes | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
+| F-009 | Site shell: navigation, footer, global settings and banners | M1 | MVP or Version 1 | Implemented (2026-09-27, verification pending) | none (U-006 answered by D-057) | yes | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-010 | Pages built from structured blocks | M1 | MVP or Version 1 | Verified (2026-09-26) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-011 | Programmes | M1 | MVP or Version 1 | Proposed | none | no | n/a | data, observability | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-012 | News and stories | M1 | MVP or Version 1 | Proposed | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 3 (2026-09-24T17:40Z: no automatic links; every autolink address checked, re-review finding)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 4 (2026-09-27T13:10Z: the link rule moved to href.ts, for browser components)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -20,6 +20,8 @@ import {
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 import type { Block, TextFieldSingleValidation } from 'payload'
+
+import { isSafeHref } from './href'
 
 /** The only formatting editors get. Headings start at h2: the page title is the one h1 (R-068). */
 export const academyRichText = lexicalEditor({
@@ -58,16 +60,8 @@ export const academyRichText = lexicalEditor({
 
 const HREF_MESSAGE = 'Use a path on this site, such as /admissions, or an https:// address.'
 
-/** A link is a path on this site or an https address; never javascript:, data: or another scheme. */
-export function isSafeHref(value: unknown): value is string {
-  if (typeof value !== 'string' || !value) return false
-  if (/^\/(?![/\\])[^\s\\]*$/.test(value)) return true
-  try {
-    return new URL(value).protocol === 'https:'
-  } catch {
-    return false
-  }
-}
+// The rule itself lives in href.ts, so browser components can use it without the editor config.
+export { isSafeHref }
 
 export const validateHref: TextFieldSingleValidation = (value) =>
   !value ? 'Enter a link.' : isSafeHref(value) ? true : HREF_MESSAGE

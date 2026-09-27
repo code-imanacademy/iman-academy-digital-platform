@@ -16,6 +16,7 @@ import { OutboxMessages } from './collections/OutboxMessages'
 import { Pages } from './collections/Pages'
 import { PublishSchedules } from './collections/PublishSchedules'
 import { Roles } from './collections/Roles'
+import { SiteSettings } from './collections/SiteSettings'
 import { Sites } from './collections/Sites'
 import { Users } from './collections/Users'
 import { WorkflowEvents } from './collections/WorkflowEvents'
@@ -23,6 +24,7 @@ import { Workflows } from './collections/Workflows'
 import { ensureAccessDefaults } from './modules/access/defaults'
 import { installAdministrationGuard } from './modules/access/protection'
 import { installAuditProtection, registerAuditWriter } from './modules/audit/audit'
+import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
 import { failedSchedulesFor } from './modules/workflow/schedule'
@@ -68,6 +70,7 @@ export default buildConfig({
     Users,
     Roles,
     Sites,
+    SiteSettings,
     Workflows,
     WorkflowEvents,
     PublishSchedules,
@@ -86,6 +89,7 @@ export default buildConfig({
     await ensureAccessDefaults(payload)
     await installAdministrationGuard(payload)
     await ensureWorkflowDefaults(await createLocalReq({}, payload))
+    await ensureSiteSettingsDefaults(payload)
   },
   // Outbound mail (F-026, D-077): SMTP as no-reply@iman.academy only when the credential is set
   // outside local development and tests. Otherwise no adapter: src/modules/notify/mailer.ts never
