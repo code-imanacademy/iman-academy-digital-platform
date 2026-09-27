@@ -518,3 +518,24 @@ describe('one address per site (re-review finding)', () => {
     expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
   })
 })
+
+describe('version history by site (review of 2026-09-27)', () => {
+  it("staff covering only the Trust site cannot read the main site's page drafts", async () => {
+    const page = await newPage(author)
+    const trustEditor = await staff(['trust-content-editor'], 'trust')
+    const versions = await payload.findVersions({
+      collection: 'pages',
+      where: { parent: { equals: page.id } },
+      overrideAccess: false,
+      user: trustEditor,
+    })
+    expect(versions.docs).toHaveLength(0)
+    const own = await payload.findVersions({
+      collection: 'pages',
+      where: { parent: { equals: page.id } },
+      overrideAccess: false,
+      user: author,
+    })
+    expect(own.docs.length).toBeGreaterThan(0)
+  })
+})

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 3 (2026-09-24T17:40Z: unique address per site in the database)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 4 (2026-09-27T14:20Z: version history limited to the sites a person covers)
 // Pages built from the approved Academy blocks (F-010, R-070, AC-014), each belonging to a site
 // (D-023) and moved through the editorial workflow (F-024). Only the workflow service publishes:
 // any other attempt to publish, through the admin panel, the API or code, is refused (R-046).
@@ -59,7 +59,14 @@ export const Pages: CollectionConfig = {
   indexes: [{ fields: ['site', 'slug'], unique: true }],
   access: {
     read,
-    readVersions: ({ req }) => STAFF_CONTENT.some((p) => can(userOf(req), p)),
+    // Drafts and history only of the sites a person's content roles cover (R-042; the same gap as
+    // the site settings, found by the review of 2026-09-27).
+    readVersions: ({ req }) => {
+      const reach = STAFF_CONTENT.map((p) => sitesFor(userOf(req), p))
+      if (reach.includes('all')) return true
+      const sites = [...new Set(reach.flatMap((r) => (r === 'all' ? [] : r)))]
+      return sites.length ? ({ 'version.site': { in: sites } } as Where) : false
+    },
     create: ({ req }) => can(userOf(req), 'cms.content.create'),
     update: ({ req }) => bySite(userOf(req), 'cms.content.edit'),
     // Pages are archived through the workflow, never deleted, so addresses and history survive.

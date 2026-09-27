@@ -172,6 +172,48 @@ describe('staff accounts (AC-025)', () => {
     ).rejects.toThrow()
   })
 
+  it('a re-used identity keeps no sign-in account, second factor or session it gained meanwhile', async () => {
+    const { provisionAuthUser } = await import('../../src/modules/identity/accounts')
+    const email = `adopt-${randomUUID()}@example.test`
+    const orphan = await provisionAuthUser({
+      email,
+      name: 'Left Behind',
+      signInMethod: 'password',
+      isLinked: async () => false,
+    })
+    // Whatever someone could have attached to it before the retry.
+    const ctx = await auth.$context
+    await ctx.internalAdapter.linkAccount({
+      userId: orphan,
+      providerId: 'credential',
+      accountId: orphan,
+      password: await ctx.password.hash('planted password 12345'),
+    })
+    await ctx.internalAdapter.createSession(orphan)
+    await ctx.adapter.create({
+      model: 'twoFactor',
+      data: { userId: orphan, secret: 'planted', backupCodes: 'planted' },
+    })
+    await ctx.internalAdapter.updateUser(orphan, { twoFactorEnabled: true })
+
+    await payload.create({
+      collection: 'users',
+      data: { email, name: 'Synthetic Staff', signInMethod: 'password', status: 'active' },
+      overrideAccess: true,
+    })
+    const where = [{ field: 'userId', value: orphan }]
+    expect(await ctx.adapter.findMany({ model: 'account', where })).toHaveLength(0)
+    expect(await ctx.adapter.findMany({ model: 'twoFactor', where })).toHaveLength(0)
+    expect(await ctx.internalAdapter.listSessions(orphan)).toHaveLength(0)
+    const adopted = (await ctx.internalAdapter.findUserById(orphan)) as {
+      twoFactorEnabled?: boolean
+    }
+    expect(adopted?.twoFactorEnabled).toBeFalsy()
+    await expect(
+      auth.api.signInEmail({ body: { email, password: 'planted password 12345' } }),
+    ).rejects.toThrow()
+  })
+
   it('sends no set-password link to a Google Workspace account', async () => {
     const before = localMessages().length
     await createStaff('google')
@@ -507,6 +549,21 @@ describe('sign-in in the audit log (F-027, R-087)', () => {
     const recent = await events('identity.sign-in-failed', null)
     expect(recent.length).toBeGreaterThanOrEqual(1)
     expect(recent.map((e) => JSON.stringify(e)).join()).not.toContain(email)
+  })
+
+  it('a wrong password and then a wrong code within the minute are both recorded', async () => {
+    const { email, user } = await enrolledStaff()
+    await expect(
+      auth.api.signInEmail({ body: { email, password: 'not the right password' } }),
+    ).rejects.toThrow()
+    const challenge = cookieFrom(await signIn(email))
+    await expect(
+      auth.api.verifyTOTP({ body: { code: '000000' }, headers: challenge }),
+    ).rejects.toThrow()
+    const reasons = (await events('identity.sign-in-failed', user.id)).map(
+      (e) => (e.after as { reason?: string }).reason,
+    )
+    expect(reasons.sort()).toEqual(['invalid-credentials', 'wrong-code'])
   })
 
   it('a wrong code at the sign-in challenge is recorded against the account', async () => {

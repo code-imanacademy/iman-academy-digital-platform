@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:40Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:40Z | Version: 2 (2026-09-27T14:10Z: the directions link kept, review finding 5)
 // Site settings (F-009, R-069, D-057): each site's menu, footer, social links, banner and search
 // defaults, edited by holders of cms.navigation.manage and published without a deployment. The
 // defaults below are today's iman.academy menu and footer as the audit recorded them
@@ -130,7 +130,10 @@ export const DEFAULT_MAIN_SETTINGS: SiteSettingsData = {
   callToAction: { label: 'Admissions', href: '/en/explore/admissions-page' },
   footer: {
     address: '145 Kawdana Road, Dehiwela 10350, Sri Lanka',
-    directionsUrl: null,
+    // Today's footer has a Google Maps directions link to this address (audit 2026-09-23 section
+    // 3.3; its exact URL was not recorded). This is Google's standard directions link to it.
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=145+Kawdana+Road%2C+Dehiwela+10350%2C+Sri+Lanka',
     phones: [
       { label: 'Pre-School', number: '071 999 2020' },
       { label: 'Primary Section', number: '071 999 2020' },

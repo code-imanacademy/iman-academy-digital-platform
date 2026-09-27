@@ -61,13 +61,15 @@ export function auditPayload(): Payload | undefined {
 
 /**
  * Records an event from outside a Payload request (sign-in, F-027), committed on its own. With
- * onceEvery, an event of the same action and subject within that many milliseconds is not written
- * again, so repeated failed attempts cannot flood the log (as AuditEvents does for refusals).
- * Returns whether it wrote. Nothing is written before start-up registered the writer.
+ * onceEvery, an event of the same action, subject and `after` values named in sameAfter within
+ * that many milliseconds is not written again, so repeated failed attempts cannot flood the log
+ * (as AuditEvents does for refusals). The check and the write are not atomic: two attempts at the
+ * same instant may both be written, which only adds an entry, never loses one. Returns whether it
+ * wrote. Nothing is written before start-up registered the writer.
  */
 export async function recordAuditUnbound(
   input: AuditInput & { actor: number | null },
-  options: { onceEvery?: number } = {},
+  options: { onceEvery?: number; sameAfter?: string[] } = {},
 ): Promise<boolean> {
   const payload = registered
   if (!payload) return false
@@ -85,6 +87,9 @@ export async function recordAuditUnbound(
               greater_than: new Date(Date.now() - options.onceEvery).toISOString(),
             },
           },
+          ...(options.sameAfter ?? []).map((key) => ({
+            [`after.${key}`]: { equals: (input.after ?? {})[key] ?? null },
+          })),
         ],
       },
       overrideAccess: true,

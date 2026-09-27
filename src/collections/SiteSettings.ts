@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:50Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:50Z | Version: 2 (2026-09-27T14:10Z: version history limited to the sites a person manages, review)
 // Site settings (F-009, R-069, D-057): one record per site holding its menu, footer, social links,
 // banner and search defaults (src/modules/cms/site-settings.ts). The public sees only the published
 // version. Holders of cms.navigation.manage for the site save drafts and publish them, with no
@@ -54,7 +54,14 @@ export const SiteSettings: CollectionConfig = {
   versions: { drafts: true, maxPerDoc: 50 },
   access: {
     read,
-    readVersions: ({ req }) => can(userOf(req), PERMISSION),
+    // Drafts and history only for the sites a person manages (review of 2026-09-27, finding 2).
+    readVersions: ({ req }) => {
+      const sites = sitesFor(userOf(req), PERMISSION)
+      if (sites === 'all') return true
+      return sites.length ? ({ 'version.site': { in: sites } } as Where) : false
+    },
+    // Creation cannot be limited by a query; the beforeChange hook checks the record's site, and
+    // the site field is unique. Keep both if this changes (review note 10).
     create: ({ req }) => can(userOf(req), PERMISSION),
     update: ({ req }) => bySite(req),
     delete: () => false,

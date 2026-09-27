@@ -150,6 +150,19 @@ describe('editing and publishing (R-069, AC-012 service half)', () => {
     ).rejects.toThrow()
   })
 
+  it("a navigation manager for the Trust site cannot read the main site's drafts or history", async () => {
+    const trustPublisher = await staff('publisher', 'trust')
+    const versions = await payload.findVersions({
+      collection: 'site-settings',
+      overrideAccess: false,
+      user: trustPublisher,
+    })
+    const main = await one('sites', 'main')
+    const mainRecord = await mainSettings()
+    expect(versions.docs.filter((v) => String(v.parent) === String(mainRecord.id))).toHaveLength(0)
+    expect(main.id).toBeDefined()
+  })
+
   it('a link that is not a site path or https is refused', async () => {
     const publisher = await staff('publisher')
     const current = await mainSettings()

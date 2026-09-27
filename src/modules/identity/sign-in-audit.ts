@@ -1,11 +1,12 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:05Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:05Z | Version: 2 (2026-09-27T14:15Z: kinds of failure kept apart, review finding 3)
 // Sign-in and failed sign-in in the audit log (F-027, R-087, R-030). A Better Auth plugin that looks
 // at the outcome of each sign-in endpoint and writes one audit event through the audit module:
 // identity.sign-in when a session was created (password without a second factor, a completed
 // second-factor challenge, or Google), identity.sign-in-failed when it was refused. The event names
 // the staff account when one is known, never the email address typed, the password or the IP
-// address (D-049). Failed attempts are written at most once a minute per account (and once a
-// minute for unknown addresses), so guessing cannot flood the log. A step-up or enrolment on an
+// address (D-049). Failed attempts are written about once a minute per account and kind of failure
+// (and once a minute for all unknown addresses together, since no address is stored), so guessing
+// cannot flood the log. A step-up or enrolment on an
 // existing session is not a sign-in and writes nothing here. Writing never blocks a sign-in: a
 // failed write is logged by error class.
 import type { BetterAuthPlugin } from 'better-auth'
@@ -164,7 +165,8 @@ export function signInAudit(): BetterAuthPlugin {
                   actor: null,
                   after: { method: event.method, reason: event.reason },
                 },
-                { onceEvery: FAILED_SIGN_IN_WINDOW_MS },
+                // A wrong password and a wrong code are different steps: each is kept (review).
+                { onceEvery: FAILED_SIGN_IN_WINDOW_MS, sameAfter: ['method', 'reason'] },
               )
             } catch (error) {
               auditPayload()?.logger.error(

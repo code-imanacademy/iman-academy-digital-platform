@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:15Z | Version: 3 (2026-09-27T11:30Z: a failed creation's identity is re-used on retry)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:15Z | Version: 4 (2026-09-27T14:00Z: a re-used identity starts from nothing, review finding 1)
 // Staff account operations on the identity side (F-021, D-034, D-046). Called by the users
 // collection's hooks and by the administrator scripts, never from the browser.
 import { withDirectResult } from '../notify/mailer'
@@ -26,15 +26,22 @@ export async function provisionAuthUser(input: {
     if (await input.isLinked(existing.user.id)) {
       throw new Error('A sign-in account with this email address already exists.')
     }
-    // Left by a failed creation: take it over with this attempt's details. Any sign-in route it
-    // may somehow have gained is removed, as a method change would (D-034).
-    await ctx.internalAdapter.updateUser(existing.user.id, {
+    // Left by a failed creation: take it over with this attempt's details, from nothing. The
+    // identity could be signed in to meanwhile (a Google account of that address), so every
+    // sign-in account of any kind, every second factor and every session it gained is removed:
+    // the person sets a password or links Google, and enrols, afresh (review of 2026-09-27,
+    // finding 1).
+    const id = existing.user.id
+    await ctx.adapter.deleteMany({ model: 'account', where: [{ field: 'userId', value: id }] })
+    await ctx.adapter.deleteMany({ model: 'twoFactor', where: [{ field: 'userId', value: id }] })
+    await ctx.internalAdapter.updateUser(id, {
       name: input.name,
       emailVerified: true,
       signInMethod: input.signInMethod,
+      twoFactorEnabled: false,
     })
-    await setSignInMethod(existing.user.id, input.signInMethod)
-    return existing.user.id
+    await ctx.internalAdapter.deleteUserSessions(id)
+    return id
   }
   const user = await ctx.internalAdapter.createUser(
     {
