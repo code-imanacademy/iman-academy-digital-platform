@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 45122
-lines: 404
-commits: 7
+bytes: 45571
+lines: 405
+commits: 8
 first_commit: 2026-09-23
-last_commit: "2026-09-27 121a400"
+last_commit: "2026-09-27 97adfb7"
 ---
 # release-runbook.md
 
@@ -44,6 +44,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|97adfb7]] docs: log the staging mail configuration and its check (+1 -0)
 - 2026-09-27 [[changes/2026-09|121a400]] docs: log the F-025 staging deploy (cf363b6) (+1 -0)
 - 2026-09-27 [[changes/2026-09|7da4b38]] docs: log the F-026 staging deploy (da315ed) and start the worker in N4 (+2 -1)
 - 2026-09-26 [[changes/2026-09|4611e5e]] docs: log the F-023 staging deploy (e7f11cd) and its state (+1 -0)

@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `121a400` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 233 files, 770 connections between files, 50 commits.
+Built from commit `97adfb7` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 233 files, 770 connections between files, 51 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-27 [[changes/2026-09|97adfb7]] docs: log the staging mail configuration and its check (1 files)
 - 2026-09-27 [[changes/2026-09|121a400]] docs: log the F-025 staging deploy (cf363b6) (1 files)
 - 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (4 files)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (18 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|c9b19da]] docs: record the built WordPress import package under D-068 (1 files)
 - 2026-09-24 [[changes/2026-09|40c1a95]] docs: close C-006, the sync user reads the public schema only (D-062) (1 files)
 - 2026-09-24 [[changes/2026-09|b42fd06]] fix(lint): skip the git-ignored engineering/work/ folder (1 files)
-- 2026-09-24 [[changes/2026-09|2e68a85]] docs: renumber the two colliding decisions to D-068 and D-069, and record C-006 (3 files)
 
 ## Unlinked files
 
