@@ -15,6 +15,7 @@ Imported by:
 - [[files/src/migrations/20260926_171434_config_service.ts.md|src/migrations/20260926_171434_config_service.ts]]
 - [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]]
 - [[files/src/migrations/20260927_033247_publish_schedules.ts.md|src/migrations/20260927_033247_publish_schedules.ts]]
+- [[files/src/migrations/20260927_073722_site_settings.ts.md|src/migrations/20260927_073722_site_settings.ts]]
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]]
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]]
 - [[files/src/payload.config.ts.md|src/payload.config.ts]]

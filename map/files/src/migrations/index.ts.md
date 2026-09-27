@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 2379
-lines: 58
-commits: 7
+bytes: 2631
+lines: 64
+commits: 8
 first_commit: 2026-09-24
-last_commit: "2026-09-27 68eb888"
+last_commit: "2026-09-27 c946c4a"
 ---
 # index.ts
 
@@ -23,6 +23,7 @@ last_commit: "2026-09-27 68eb888"
 - [[files/src/migrations/20260926_171434_config_service.ts.md|src/migrations/20260926_171434_config_service.ts]] (import, line 7)
 - [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]] (import, line 8)
 - [[files/src/migrations/20260927_033247_publish_schedules.ts.md|src/migrations/20260927_033247_publish_schedules.ts]] (import, line 9)
+- [[files/src/migrations/20260927_073722_site_settings.ts.md|src/migrations/20260927_073722_site_settings.ts]] (import, line 10)
 
 ## Linked from
 
@@ -30,6 +31,7 @@ last_commit: "2026-09-27 68eb888"
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+7 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+7 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+7 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+7 -1)

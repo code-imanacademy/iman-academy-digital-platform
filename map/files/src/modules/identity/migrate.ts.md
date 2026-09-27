@@ -25,6 +25,7 @@ last_commit: "2026-09-24 dcf55a7"
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (import, line 20)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 15)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 16)
+- [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (import, line 15)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (import, line 14)
 
 ## Packages imported

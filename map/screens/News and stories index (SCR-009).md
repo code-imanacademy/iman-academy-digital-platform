@@ -38,3 +38,5 @@ Features: F-012, F-013.
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-012, F-013)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-013)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-012)
+- [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (F-012)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-012)

@@ -29,7 +29,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 4)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 15)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 29)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 31)
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (import, line 9)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 11)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 12)

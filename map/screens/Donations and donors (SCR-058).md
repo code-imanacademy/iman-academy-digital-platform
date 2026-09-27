@@ -40,3 +40,4 @@ Features: F-040, F-087, F-054.
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-040)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-087)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (F-087)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-040)

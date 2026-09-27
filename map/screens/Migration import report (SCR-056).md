@@ -48,6 +48,7 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (F-036)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (F-032)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-032)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-032)
 - [[files/src/modules/migration/wordpress/builders.test.ts.md|src/modules/migration/wordpress/builders.test.ts]] (F-032)
 - [[files/src/modules/migration/wordpress/cornerstone.ts.md|src/modules/migration/wordpress/cornerstone.ts]] (F-032)
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]] (F-032)

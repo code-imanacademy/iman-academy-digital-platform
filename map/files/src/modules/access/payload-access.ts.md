@@ -32,6 +32,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 9)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 8)
 - [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 7)
+- [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 9)
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 17)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 7)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 8)

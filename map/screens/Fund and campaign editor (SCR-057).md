@@ -52,6 +52,7 @@ Features: F-039, F-024, F-037.
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-024)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-024)
+- [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (F-037)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (F-024)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (F-024)
 - [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]] (F-024)

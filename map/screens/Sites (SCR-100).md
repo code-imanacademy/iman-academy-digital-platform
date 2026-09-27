@@ -43,3 +43,4 @@ Features: F-037.
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-037)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-037)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
+- [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (F-037)

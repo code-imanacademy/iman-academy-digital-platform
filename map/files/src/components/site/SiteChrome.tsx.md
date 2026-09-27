@@ -2,11 +2,11 @@
 path: "src/components/site/SiteChrome.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 1664
-lines: 44
-commits: 1
+bytes: 5053
+lines: 139
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 a148fab"
+last_commit: "2026-09-27 c946c4a"
 ---
 # SiteChrome.tsx
 
@@ -18,13 +18,16 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Links to
 
-- none
+- [[files/src/components/site/SiteNavigation.tsx.md|src/components/site/SiteNavigation.tsx]] (import, line 11)
+- [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (import, line 9)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 10)
 
 ## Linked from
 
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 394)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 11)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 10)
+- [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (import, line 15)
 
 ## Packages imported
 
@@ -32,4 +35,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+110 -15)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+43 -0)

@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 23945
-lines: 991
-commits: 7
+bytes: 27067
+lines: 1143
+commits: 8
 first_commit: 2026-09-24
-last_commit: "2026-09-27 68eb888"
+last_commit: "2026-09-27 c946c4a"
 ---
 # payload-types.ts
 
@@ -23,10 +23,11 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 ## Linked from
 
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 117)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 121)
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+152 -0)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+61 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+72 -0)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+112 -0)

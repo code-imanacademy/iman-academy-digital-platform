@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5017
-lines: 129
-commits: 9
+bytes: 5212
+lines: 133
+commits: 10
 first_commit: 2026-09-24
-last_commit: "2026-09-27 a406b70"
+last_commit: "2026-09-27 c946c4a"
 ---
 # payload.config.ts
 
@@ -26,19 +26,21 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 16)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 17)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 18)
-- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 19)
-- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 20)
-- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 21)
-- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 22)
-- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 23)
-- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 24)
-- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 25)
-- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 26)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 30)
-- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 27)
-- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 28)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 29)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 117)
+- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 20)
+- [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 19)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 21)
+- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 22)
+- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 23)
+- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 24)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 25)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 26)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 27)
+- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 28)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 32)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 29)
+- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 30)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 31)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 121)
 
 ## Linked from
 
@@ -58,6 +60,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+4 -0)
 - 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+2 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+8 -1)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+23 -0)

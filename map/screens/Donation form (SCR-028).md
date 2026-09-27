@@ -42,3 +42,4 @@ Features: F-040, F-042, F-043, F-087.
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-042)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-040)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (F-087)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-040)

@@ -14,5 +14,6 @@ Imported by:
 - [[files/src/app/(frontend)/staff/ui.tsx.md|src/app/(frontend)/staff/ui.tsx]]
 - [[files/src/app/(payload)/layout.tsx.md|src/app/(payload)/layout.tsx]]
 - [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]]
+- [[files/src/components/site/SiteNavigation.tsx.md|src/components/site/SiteNavigation.tsx]]
 - [[files/src/modules/workflow/admin/WorkQueue.tsx.md|src/modules/workflow/admin/WorkQueue.tsx]]
 - [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]]

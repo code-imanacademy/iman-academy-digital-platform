@@ -26,6 +26,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 18)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 10)
 - [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 8)
+- [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 11)
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 19)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 10)
 - [[files/src/migrations/20260924_082217_roles_sites_audit.ts.md|src/migrations/20260924_082217_roles_sites_audit.ts]] (import, line 4)
@@ -34,7 +35,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 - [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (import, line 14)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 23)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 18)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 25)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 26)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (import, line 252)
 
 ## Packages imported

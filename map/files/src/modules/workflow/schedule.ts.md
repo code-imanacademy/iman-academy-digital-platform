@@ -31,7 +31,7 @@ Screens: [[screens/Content editor (SCR-049)|Content editor]], [[screens/Publishi
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 17)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 11)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (import, line 8)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 28)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 30)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (import, line 13)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 13)
 

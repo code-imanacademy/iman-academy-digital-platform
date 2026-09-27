@@ -2,11 +2,11 @@
 path: "src/modules/cms/blocks.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5401
-lines: 145
-commits: 1
+bytes: 5176
+lines: 139
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 a148fab"
+last_commit: "2026-09-27 c946c4a"
 ---
 # blocks.ts
 
@@ -18,15 +18,17 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Links to
 
-- none
+- [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (import, line 24)
 
 ## Linked from
 
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 76)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 155)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 10)
+- [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 12)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 9)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (import, line 11)
+- [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (mention, line 3)
 
 ## Packages imported
 
@@ -34,4 +36,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+5 -11)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+144 -0)
