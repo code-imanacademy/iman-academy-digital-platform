@@ -3,12 +3,13 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-24 files.
+25 files.
 
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 1 in)
 - [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (1 out, 1 in)
 - [[files/src/modules/config/config.test.ts.md|src/modules/config/config.test.ts]] (2 out, 0 in)
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]] (0 out, 0 in)
+- [[files/src/modules/identity/sign-in-audit.test.ts.md|src/modules/identity/sign-in-audit.test.ts]] (1 out, 0 in)
 - [[files/src/modules/migration/wordpress/builders.test.ts.md|src/modules/migration/wordpress/builders.test.ts]] (3 out, 0 in)
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]] (4 out, 0 in)
 - [[files/src/modules/migration/wordpress/html.test.ts.md|src/modules/migration/wordpress/html.test.ts]] (2 out, 0 in)

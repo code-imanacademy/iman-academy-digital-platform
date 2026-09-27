@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `1f9756d` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 234 files, 773 connections between files, 55 commits.
+Built from commit `a406b70` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 236 files, 777 connections between files, 56 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 24 | 57 |
+| [[areas/Tests\|Tests]] | 25 | 58 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 40 | 350 |
-| [[areas/Application\|Application]] | 95 | 190 |
+| [[areas/Engineering records\|Engineering records]] | 40 | 351 |
+| [[areas/Application\|Application]] | 96 | 192 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (8 files)
 - 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (3 files)
 - 2026-09-27 [[changes/2026-09|ace03c2]] chore: keep the git-ignored engineering/work/ out of the typecheck, as eslint already does (1 files)
 - 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (14 files)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (15 files)
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (2 files)
-- 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (1 files)
 
 ## Unlinked files
 

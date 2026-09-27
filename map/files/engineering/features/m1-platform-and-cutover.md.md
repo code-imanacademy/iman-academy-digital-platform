@@ -2,11 +2,11 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 32215
+bytes: 32622
 lines: 377
-commits: 13
+commits: 14
 first_commit: 2026-09-23
-last_commit: "2026-09-27 8db765a"
+last_commit: "2026-09-27 a406b70"
 ---
 # m1-platform-and-cutover.md
 
@@ -40,6 +40,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (mention, line 33)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 33)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 33)
+- [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (mention, line 145)
 - [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]] (mention, line 120)
 - [[files/src/modules/workflow/admin/WorkQueue.tsx.md|src/modules/workflow/admin/WorkQueue.tsx]] (mention, line 120)
 - [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (mention, line 98)
@@ -60,6 +61,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+1 -1)
 - 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (+3 -3)
 - 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (+1 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+3 -2)
@@ -69,5 +71,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (+2 -2)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+7 -7)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+2 -1)
-- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+3 -2)
-- and 3 earlier changes
+- and 4 earlier changes

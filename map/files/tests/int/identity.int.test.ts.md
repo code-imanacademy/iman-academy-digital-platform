@@ -2,11 +2,11 @@
 path: "tests/int/identity.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 16925
-lines: 424
-commits: 4
+bytes: 21125
+lines: 522
+commits: 5
 first_commit: 2026-09-24
-last_commit: "2026-09-27 1f9756d"
+last_commit: "2026-09-27 a406b70"
 ---
 # identity.int.test.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-27 1f9756d"
 
 ## Screens and workflows
 
-Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]]
+Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Audit log (SCR-099)|Audit log]]
 
 ## Links to
 
@@ -38,6 +38,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+98 -0)
 - 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (+30 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+1 -1)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+29 -137)

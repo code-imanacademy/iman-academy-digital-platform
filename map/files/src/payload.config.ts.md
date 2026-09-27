@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4963
-lines: 128
-commits: 8
+bytes: 5017
+lines: 129
+commits: 9
 first_commit: 2026-09-24
-last_commit: "2026-09-27 68eb888"
+last_commit: "2026-09-27 a406b70"
 ---
 # payload.config.ts
 
@@ -38,7 +38,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 27)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 28)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 29)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 116)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 117)
 
 ## Linked from
 
@@ -58,6 +58,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+2 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+8 -1)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+23 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+26 -1)

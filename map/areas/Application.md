@@ -3,7 +3,7 @@ tags: [area/application, area-index]
 ---
 # Application
 
-95 files.
+96 files.
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (3 out, 1 in)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (1 out, 0 in)
@@ -60,7 +60,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (0 out, 7 in)
 - [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (1 out, 16 in)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (2 out, 4 in)
-- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (0 out, 13 in)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (0 out, 14 in)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (0 out, 5 in)
 - [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (0 out, 2 in)
 - [[files/src/modules/config/access.ts.md|src/modules/config/access.ts]] (3 out, 2 in)
@@ -68,12 +68,13 @@ tags: [area/application, area-index]
 - [[files/src/modules/config/resolve.ts.md|src/modules/config/resolve.ts]] (1 out, 2 in)
 - [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (2 out, 5 in)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (3 out, 3 in)
-- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (6 out, 9 in)
+- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (7 out, 9 in)
 - [[files/src/modules/identity/client.ts.md|src/modules/identity/client.ts]] (2 out, 4 in)
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (3 out, 3 in)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (2 out, 7 in)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (3 out, 4 in)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (1 out, 8 in)
+- [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (1 out, 3 in)
 - [[files/src/modules/migration/wordpress/cornerstone.ts.md|src/modules/migration/wordpress/cornerstone.ts]] (2 out, 2 in)
 - [[files/src/modules/migration/wordpress/dry-run.ts.md|src/modules/migration/wordpress/dry-run.ts]] (4 out, 2 in)
 - [[files/src/modules/migration/wordpress/fusion.ts.md|src/modules/migration/wordpress/fusion.ts]] (3 out, 2 in)

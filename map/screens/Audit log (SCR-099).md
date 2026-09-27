@@ -48,4 +48,8 @@ Features: F-027.
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (F-027)
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (F-027)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (F-027)
+- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (F-027)
+- [[files/src/modules/identity/sign-in-audit.test.ts.md|src/modules/identity/sign-in-audit.test.ts]] (F-027)
+- [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (F-027)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-027)
+- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (F-027)
