@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `8db765a` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 234 files, 774 connections between files, 53 commits.
+Built from commit `ace03c2` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 234 files, 774 connections between files, 54 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-27 [[changes/2026-09|ace03c2]] chore: keep the git-ignored engineering/work/ out of the typecheck, as eslint already does (1 files)
 - 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (3 files)
 - 2026-09-27 [[changes/2026-09|d7da9aa]] docs: record D-079, two real-address test staff accounts for the staging check (1 files)
 - 2026-09-27 [[changes/2026-09|97adfb7]] docs: log the staging mail configuration and its check (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (2 files)
 - 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (1 files)
 - 2026-09-26 [[changes/2026-09|0c0dea8]] docs: record the delivery of the WordPress import package to the dev-ahmed PC (D-068) (1 files)
-- 2026-09-24 [[changes/2026-09|c9b19da]] docs: record the built WordPress import package under D-068 (1 files)
 
 ## Unlinked files
 
