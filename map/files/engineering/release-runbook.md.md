@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 44735
-lines: 403
-commits: 6
+bytes: 45122
+lines: 404
+commits: 7
 first_commit: 2026-09-23
-last_commit: "2026-09-27 7da4b38"
+last_commit: "2026-09-27 121a400"
 ---
 # release-runbook.md
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-27 7da4b38"
 
 ## Screens and workflows
 
-Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
@@ -44,6 +44,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|121a400]] docs: log the F-025 staging deploy (cf363b6) (+1 -0)
 - 2026-09-27 [[changes/2026-09|7da4b38]] docs: log the F-026 staging deploy (da315ed) and start the worker in N4 (+2 -1)
 - 2026-09-26 [[changes/2026-09|4611e5e]] docs: log the F-023 staging deploy (e7f11cd) and its state (+1 -0)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+1 -1)
