@@ -35,9 +35,10 @@ const one = async (collection: 'roles' | 'sites', key: string) =>
     })
   ).docs[0]!
 
-async function staff(roleKeys: string[]) {
+async function staff(roleKeys: string[], siteKey?: string) {
+  const site = siteKey ? (await one('sites', siteKey)).id : null
   const roles = []
-  for (const key of roleKeys) roles.push({ role: (await one('roles', key)).id, site: null })
+  for (const key of roleKeys) roles.push({ role: (await one('roles', key)).id, site })
   const doc = await payload.create({
     collection: 'users',
     data: {
@@ -306,5 +307,33 @@ describe('taking down a published page that was edited since (F-024 fix found by
       await step(publisher, page.id, transition)
       expect(await isPublic(page.slug)).toBe(false)
     }
+  })
+})
+
+describe('review fixes (F-025 review, 2026-09-27)', () => {
+  it('staff whose roles do not cover the site see neither schedules nor workflow history', async () => {
+    const page = await approvedPage()
+    await step(publisher, page.id, 'publish')
+    await set(publisher, page.id, 'unpublish', later(1))
+    const trustOnly = await staff(['trust-content-editor'], 'trust')
+    await expect(schedule.schedulesOf(await reqAs(trustOnly), 'pages', page.id)).rejects.toThrow(
+      /do not cover this site/,
+    )
+    await expect(service.workflowStatus(await reqAs(trustOnly), 'pages', page.id)).rejects.toThrow(
+      /do not cover this site/,
+    )
+    const seen = await schedule.schedulesOf(await reqAs(publisher), 'pages', page.id)
+    expect(seen.schedules.map((x) => x.direction)).toContain('unpublish')
+    await schedule.cancelSchedule(await reqAs(publisher), { id: seen.schedules[0]!.id })
+  })
+
+  it('unpublish is offered only when the page is public or a publish is scheduled first', async () => {
+    const page = await approvedPage()
+    const before = await schedule.schedulesOf(await reqAs(publisher), 'pages', page.id)
+    expect(before).toMatchObject({ canSchedulePublish: true, canScheduleUnpublish: false })
+    const { id } = await set(publisher, page.id, 'publish', later(1))
+    const after = await schedule.schedulesOf(await reqAs(publisher), 'pages', page.id)
+    expect(after.canScheduleUnpublish).toBe(true)
+    await schedule.cancelSchedule(await reqAs(publisher), { id })
   })
 })

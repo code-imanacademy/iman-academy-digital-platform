@@ -33,6 +33,7 @@ import { adminLink, staffWith } from './notifications'
 import {
   WORKFLOW_OF,
   applyTransition,
+  assertCoversSite,
   historyOf,
   loadDefinition,
   loadItem,
@@ -291,6 +292,9 @@ export async function dismissSchedule(req: PayloadRequest, input: { id: Id }): P
   if (!req.user) throw new APIError('Sign in first.', 401)
   const shouldCommit = await initTransaction(req)
   try {
+    const first = await loadSchedule(req, input.id)
+    // The item's lock, then a fresh read, as in cancelSchedule: two dismissals never both apply.
+    await lockItem(req, first.collectionSlug, first.documentId)
     const schedule = await loadSchedule(req, input.id)
     if ((schedule.status !== 'refused' && schedule.status !== 'failed') || schedule.dismissedAt)
       throw refuse('Only a refused or failed schedule that is still listed can be dismissed.')
@@ -326,6 +330,7 @@ export async function schedulesOf(req: PayloadRequest, collection: CollectionSlu
   const def = await loadDefinition(req, workflowOf(collection))
   const item = await loadItem(req, collection, id)
   const site = idOf(item.site)
+  assertCoversSite(req, site)
   const found = await req.payload.find({
     collection: SCHEDULES,
     where: {
@@ -349,13 +354,18 @@ export async function schedulesOf(req: PayloadRequest, collection: CollectionSlu
     req,
   })
   const actor = req.user as unknown as Actor
+  const pending = (found.docs as unknown as ScheduleRow[]).filter((s) => s.status === 'pending')
+  // Unpublish is offered only where scheduleStep would accept it (review, note 4).
+  const unpublishable =
+    (await publicStateOf(req, collection, id)) != null ||
+    pending.some((s) => s.direction === 'publish')
   const mayTake = (direction: Direction) => {
     const t = transitionFor(def, direction, item.workflowState ?? 'draft')
     return Boolean(t && can(actor, t.permission, { site }))
   }
   return {
     canSchedulePublish: mayTake('publish'),
-    canScheduleUnpublish: mayTake('unpublish'),
+    canScheduleUnpublish: unpublishable && mayTake('unpublish'),
     schedules: (found.docs as unknown as ScheduleRow[]).map((s) => ({
       id: s.id,
       direction: s.direction,
@@ -424,7 +434,10 @@ interface Pool {
   }>
 }
 
-export type RunCounts = Record<'done' | 'refused' | 'failed' | 'retry' | 'skipped', number>
+export type RunCounts = Record<
+  'done' | 'refused' | 'failed' | 'retry' | 'skipped' | 'error',
+  number
+>
 
 /**
  * Takes every due step once (the worker calls it each round). Returns counts by outcome, or null
@@ -436,7 +449,7 @@ export async function runDueSchedules(
   options: { now?: Date; limit?: number } = {},
 ): Promise<RunCounts | null> {
   const now = options.now ?? new Date()
-  const counts: RunCounts = { done: 0, refused: 0, failed: 0, retry: 0, skipped: 0 }
+  const counts: RunCounts = { done: 0, refused: 0, failed: 0, retry: 0, skipped: 0, error: 0 }
   const pool = (payload.db as unknown as { pool?: Pool }).pool
   if (!pool) throw new Error('Scheduling needs the PostgreSQL adapter.')
   const client = await pool.connect()
@@ -466,7 +479,17 @@ export async function runDueSchedules(
         overrideAccess: true,
       })
       for (const schedule of due.docs as unknown as ScheduleRow[]) {
-        counts[await runOne(payload, schedule, now)]++
+        try {
+          counts[await runOne(payload, schedule, now)]++
+        } catch (error) {
+          // Even recording the failure failed. The schedule stays pending and is logged by id each
+          // round, and the rest of the round goes on: one bad row never holds up the others
+          // (review, warning 2).
+          counts.error++
+          payload.logger.error(
+            `workflow.schedule.error schedule=${schedule.id} direction=${schedule.direction} (${(error as Error).name})`,
+          )
+        }
       }
     } finally {
       await client.query('SELECT pg_advisory_unlock(hashtext($1))', ['iadp-schedules'])

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:05Z | Version: 3 (2026-09-26T19:00Z: each step notifies reviewers or the author, F-026)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:05Z | Version: 4 (2026-09-27T10:30Z: take-down steps act on the public version, and status only for people covering the site, F-025 and its review)
 // The workflow service (F-024, D-019): the only code that moves content between workflow states and
 // the only code that publishes (R-046). Each step is decided by the engine against the definition
 // in force now, then recorded in the workflow history and the audit log, and applied to the item,
@@ -14,6 +14,7 @@ import {
 
 import { sql } from '@payloadcms/db-postgres'
 
+import { can } from '../access/policy'
 import { recordAudit } from '../audit/audit'
 import { notifyTransition } from './notifications'
 import {
@@ -194,6 +195,24 @@ export async function lockItem(req: PayloadRequest, collection: string, id: numb
   await session.db.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`${collection}:${id}`}))`)
 }
 
+const CONTENT_PERMISSIONS = [
+  'cms.content.create',
+  'cms.content.edit',
+  'cms.content.review',
+  'cms.content.publish',
+]
+
+/**
+ * Refuses a person whose content roles do not cover the item's site. Reading a published page is
+ * open to everyone, so it is not enough to see its workflow history or schedules (R-042; F-025
+ * review, warning 1).
+ */
+export function assertCoversSite(req: PayloadRequest, site: number | string | null): void {
+  const actor = req.user as unknown as Actor | null
+  if (!actor || !CONTENT_PERMISSIONS.some((p) => can(actor, p, { site })))
+    throw new APIError('Your roles do not cover this site.', 403, null, true)
+}
+
 /** What the workflow panel shows: the state, the steps this person may take, and the history. */
 export async function workflowStatus(
   req: PayloadRequest,
@@ -202,6 +221,7 @@ export async function workflowStatus(
 ) {
   const def = await loadDefinition(req, workflowOf(collection))
   const item = await loadItem(req, collection, id)
+  assertCoversSite(req, idOf(item.site))
   const events = await historyOf(req, collection, id)
   const state = item.workflowState ?? 'draft'
   const publicState = await publicStateOf(req, collection, id)

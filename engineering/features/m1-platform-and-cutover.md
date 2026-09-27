@@ -99,7 +99,7 @@ built: engine src/modules/workflow/engine.ts (pure, tested), service src/modules
 ```
 
 ```
-F-025 | name: Scheduled publishing and unpublishing | state: Implemented (2026-09-27 on dev-ahmed: publish-schedules collection, schedule set, cancel and dismiss in the workflow panel, the worker takes due steps through applyTransition as the person who set them, refused and failed runs emailed to publishers and listed in the work queue, D-078; AC-035 proved by integration tests; take-down of an edited published item fixed in the workflow service; independent review and real-system verification pending) | hold: none
+F-025 | name: Scheduled publishing and unpublishing | state: Implemented (2026-09-27 on dev-ahmed: publish-schedules collection, schedule set, cancel and dismiss in the workflow panel, the worker takes due steps through applyTransition as the person who set them, refused and failed runs emailed to publishers and listed in the work queue, D-078; AC-035 proved by integration tests; take-down of an edited published item fixed in the workflow service; independent review findings fixed: workflow status and schedules only for people whose content roles cover the site, one failing row no longer stops a round, dismiss takes the item lock, unpublish offered only where it can apply; the 404 or 403 answer of cancel and dismiss still tells whether a schedule id exists, accepted as very low risk; real-system verification pending) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J2.4
 source: Clarification B4: "YES."; PRD 9.2
 1 user: publishers | DECIDED
