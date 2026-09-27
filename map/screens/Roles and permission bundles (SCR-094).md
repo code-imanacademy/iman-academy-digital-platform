@@ -59,5 +59,4 @@ Features: F-022.
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-022)
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]] (F-022)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-022)
-- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (F-022)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-022)

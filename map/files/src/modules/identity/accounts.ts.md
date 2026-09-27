@@ -2,11 +2,11 @@
 path: "src/modules/identity/accounts.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4103
-lines: 94
-commits: 3
+bytes: 5105
+lines: 114
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-09-26 84e5afe"
+last_commit: "2026-09-27 1f9756d"
 ---
 # accounts.ts
 
@@ -30,6 +30,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (+24 -4)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+9 -6)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+12 -0)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+78 -0)

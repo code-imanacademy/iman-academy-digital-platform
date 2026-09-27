@@ -2,11 +2,11 @@
 path: "tests/int/identity.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 15824
-lines: 395
-commits: 3
+bytes: 16925
+lines: 424
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-09-26 b296b38"
+last_commit: "2026-09-27 1f9756d"
 ---
 # identity.int.test.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-26 b296b38"
 
 ## Screens and workflows
 
-Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]]
+Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]]
 
 ## Links to
 
@@ -22,8 +22,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 10)
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (import, line 14)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 20)
-- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (import, line 349)
-- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (mention, line 1)
+- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (import, line 378)
 
 ## Linked from
 
@@ -39,6 +38,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (+30 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+1 -1)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+29 -137)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+502 -0)

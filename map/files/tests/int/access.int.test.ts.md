@@ -27,7 +27,6 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 ## Linked from
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
-- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 1)
 
 ## Packages imported
 

@@ -2,11 +2,11 @@
 path: "src/collections/Users.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 8711
-lines: 239
-commits: 3
+bytes: 9060
+lines: 250
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-09-24 fda6846"
+last_commit: "2026-09-27 1f9756d"
 ---
 # Users.ts
 
@@ -38,6 +38,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (+12 -1)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+124 -59)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+166 -8)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+15 -0)

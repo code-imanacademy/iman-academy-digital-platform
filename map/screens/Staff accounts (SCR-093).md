@@ -46,7 +46,6 @@ Features: F-021, F-022.
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (F-021, F-022)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (F-021, F-022)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (F-021, F-022)
-- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (F-021, F-022)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-021)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-021)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (F-021)
@@ -74,4 +73,5 @@ Features: F-021, F-022.
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-022)
 - [[files/src/proxy.ts.md|src/proxy.ts]] (F-021)
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]] (F-022)
+- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (F-021)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-022)
