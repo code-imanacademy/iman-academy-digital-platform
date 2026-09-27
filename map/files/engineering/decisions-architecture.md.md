@@ -2,11 +2,11 @@
 path: "engineering/decisions-architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 30613
-lines: 251
-commits: 4
+bytes: 33489
+lines: 262
+commits: 5
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-09-27 68eb888"
 ---
 # decisions-architecture.md
 
@@ -24,6 +24,9 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 10)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 28)
 - [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (mention, line 20)
+- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (mention, line 257)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (mention, line 259)
+- [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (mention, line 256)
 
 ## Linked from
 
@@ -41,6 +44,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+11 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+52 -0)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+62 -1)

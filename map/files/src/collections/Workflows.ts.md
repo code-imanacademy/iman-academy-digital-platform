@@ -25,7 +25,7 @@ Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and 
 ## Linked from
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 98)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 21)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 22)
 
 ## Packages imported
 

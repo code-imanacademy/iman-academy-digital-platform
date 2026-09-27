@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7da4b38` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 227 files, 740 connections between files, 47 commits.
+Built from commit `68eb888` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 233 files, 769 connections between files, 48 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 22 | 52 |
+| [[areas/Tests\|Tests]] | 24 | 58 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 39 | 336 |
-| [[areas/Application\|Application]] | 91 | 176 |
+| [[areas/Engineering records\|Engineering records]] | 39 | 346 |
+| [[areas/Application\|Application]] | 95 | 189 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (18 files)
 - 2026-09-27 [[changes/2026-09|7da4b38]] docs: log the F-026 staging deploy (da315ed) and start the worker in N4 (1 files)
 - 2026-09-26 [[changes/2026-09|d8a2fa4]] fix(m1): every return reaches the author, and the work queue queries by state (F-026 part b review) (3 files)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (16 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-24 [[changes/2026-09|2e68a85]] docs: renumber the two colliding decisions to D-068 and D-069, and record C-006 (3 files)
 - 2026-09-24 [[changes/2026-09|f23d082]] Merge remote-tracking branch 'origin/dev-ahmed' into dev-azim (0 files)
 - 2026-09-24 [[changes/2026-09|6c40622]] feat(tools): one-way copy of the staging database over the LAN (D-065, D-062) (2 files)
-- 2026-09-24 [[changes/2026-09|1487b4e]] fix(ci): the secret scan skips code and templates, and honours a reviewed allow-list (D-061) (5 files)
 
 ## Unlinked files
 
@@ -184,6 +184,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260924_111533_page_address_unique.json.md|src/migrations/20260924_111533_page_address_unique.json]]
 - [[files/src/migrations/20260926_171434_config_service.json.md|src/migrations/20260926_171434_config_service.json]]
 - [[files/src/migrations/20260926_174752_outbox.json.md|src/migrations/20260926_174752_outbox.json]]
+- [[files/src/migrations/20260927_033247_publish_schedules.json.md|src/migrations/20260927_033247_publish_schedules.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

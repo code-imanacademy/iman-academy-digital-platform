@@ -63,4 +63,5 @@ Features: F-024, F-023.
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (F-023)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-024)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (F-023)
+- [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (F-024)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-024)

@@ -79,4 +79,5 @@ Features: F-026, F-024, F-033.
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-026)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (F-026)
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (F-026)
+- [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (F-024)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-024)

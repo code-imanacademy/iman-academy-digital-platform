@@ -22,4 +22,5 @@ Imported by:
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]]
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]]
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]]
+- [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]]
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]]

@@ -59,4 +59,5 @@ Features: F-039, F-024, F-037.
 - [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (F-024)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-024)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (F-024)
+- [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (F-024)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-024)

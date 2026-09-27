@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 2107
-lines: 52
-commits: 6
+bytes: 2379
+lines: 58
+commits: 7
 first_commit: 2026-09-24
-last_commit: "2026-09-26 b296b38"
+last_commit: "2026-09-27 68eb888"
 ---
 # index.ts
 
@@ -22,6 +22,7 @@ last_commit: "2026-09-26 b296b38"
 - [[files/src/migrations/20260924_111533_page_address_unique.ts.md|src/migrations/20260924_111533_page_address_unique.ts]] (import, line 6)
 - [[files/src/migrations/20260926_171434_config_service.ts.md|src/migrations/20260926_171434_config_service.ts]] (import, line 7)
 - [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]] (import, line 8)
+- [[files/src/migrations/20260927_033247_publish_schedules.ts.md|src/migrations/20260927_033247_publish_schedules.ts]] (import, line 9)
 
 ## Linked from
 
@@ -29,6 +30,7 @@ last_commit: "2026-09-26 b296b38"
 
 ## Changes
 
+- 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+7 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+7 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+7 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+13 -1)
