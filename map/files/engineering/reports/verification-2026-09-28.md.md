@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-09-28.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 10456
+bytes: 10550
 lines: 94
-commits: 5
+commits: 6
 first_commit: 2026-09-28
-last_commit: "2026-09-28 29cc72f"
+last_commit: "2026-09-28 cb9cf26"
 ---
 # verification-2026-09-28.md
 
@@ -21,6 +21,8 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 7)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 36)
 - [[files/src/app/(payload)/admin/[[...segments]]/not-found.tsx.md|src/app/(payload)/admin/[[...segments]]/not-found.tsx]] (mention, line 36)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (mention, line 83)
+- [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (mention, line 83)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (mention, line 83)
 
 ## Linked from
@@ -29,6 +31,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|cb9cf26]] docs: correct the F-012 test counts (+1 -1)
 - 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (+30 -0)
 - 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (+2 -2)
 - 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (+5 -3)

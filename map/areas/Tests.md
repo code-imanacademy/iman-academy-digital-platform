@@ -6,8 +6,8 @@ tags: [area/tests, area-index]
 29 files.
 
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
-- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 1 in)
-- [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (2 out, 0 in)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 2 in)
+- [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (1 out, 1 in)
 - [[files/src/modules/config/config.test.ts.md|src/modules/config/config.test.ts]] (2 out, 0 in)
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]] (0 out, 0 in)
