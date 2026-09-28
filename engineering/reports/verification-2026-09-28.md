@@ -27,9 +27,9 @@ supersedes: none
 | AC-012 | PASS for the pages the site shell renders; the not-found page is finding A | The publisher added "Verification link 2026-09-28" to the Explore section and published at 02:28:28Z through the platform's own access (`overrideAccess: false`). It appeared on `/` at the first poll, within 1 second, with no deployment (the page is `force-dynamic`, so there is no cache delay). It was removed at 02:29:57Z and was gone from `/` at the next request. The contributor's identical update was refused with 403. The audit log holds `site-settings.publish` for both publishes (02:28:28.175Z and 02:29:57.953Z), plus the one written when the defaults were seeded at start-up (02:27:23.478Z) |
 | AC-013 | PASS (real system, in addition to the automated test) | The served home page holds "145 Kawdana Road" and the numbers 071 999 2020, 0716 111 666 and 0716 111 999, as `tel:0719992020`, `tel:0716111666` and `tel:0716111999` links. It holds 0 of 3 placeholder strings ("GDST", "agile minds", "Short and Sweet Headlines") |
 | Shell markup | PASS (static) | One skip link to `#main` and one `<main id="main">`. `<nav aria-label="Primary">`. 5 disclosure buttons carry `aria-expanded="false"`. Every one of the 9 `aria-controls` targets exists exactly once (4 panels, 4 tab panels, 1 mobile menu). `/` and `/admin` answer 200 on both addresses; the page title is "Iman Academy" |
-| Keyboard and pointer behaviour | NOT RUN | No browser automation was available to this session: the repository has no browser test tool, and the Chrome extension was declined for this session. A person checks it by hand (section 4) |
+| Keyboard and pointer behaviour | PASS (by hand) | Ahmed Azim checked the menu in a real browser on 2026-09-28. It works; its design "could do with some changes in design to better fit what were looking for". Design changes are deferred, to be taken up later with eng-uiux |
 
-Counts: PASS 3 of 4 rows, NOT RUN 1 of 4, FAIL 0 of 4.
+Counts: PASS 4 of 4 rows, FAIL 0 of 4.
 
 ## 3. Findings
 
