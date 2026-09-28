@@ -2,11 +2,11 @@
 path: "src/modules/workflow/collection.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7758
-lines: 203
-commits: 1
+bytes: 7958
+lines: 204
+commits: 2
 first_commit: 2026-09-28
-last_commit: "2026-09-28 a23f1ee"
+last_commit: "2026-09-28 0cdf059"
 ---
 # collection.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-28 a23f1ee"
 
 ## Screens and workflows
 
-Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
 
 ## Links to
 
@@ -30,4 +30,5 @@ Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and 
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+3 -2)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+202 -0)

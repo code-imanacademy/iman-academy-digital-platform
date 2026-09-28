@@ -2,11 +2,11 @@
 path: "src/components/site/site.test.tsx"
 group: "Tests"
 tags: [area/tests, ext/tsx]
-bytes: 8484
-lines: 267
-commits: 2
+bytes: 9113
+lines: 279
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-28 a23f1ee"
+last_commit: "2026-09-28 0cdf059"
 ---
 # site.test.tsx
 
@@ -18,7 +18,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Links to
 
-- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 110)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 122)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 12)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 11)
 
@@ -33,5 +33,6 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+12 -0)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+13 -2)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+255 -0)

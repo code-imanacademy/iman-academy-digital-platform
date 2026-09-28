@@ -2,11 +2,11 @@
 path: "tests/int/stories.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 11281
-lines: 326
-commits: 1
+bytes: 12317
+lines: 358
+commits: 2
 first_commit: 2026-09-28
-last_commit: "2026-09-28 a23f1ee"
+last_commit: "2026-09-28 0cdf059"
 ---
 # stories.int.test.ts
 
@@ -35,4 +35,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+32 -0)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+325 -0)

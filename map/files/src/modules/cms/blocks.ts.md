@@ -2,11 +2,11 @@
 path: "src/modules/cms/blocks.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6092
-lines: 165
-commits: 3
+bytes: 6501
+lines: 177
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-09-28 a23f1ee"
+last_commit: "2026-09-28 0cdf059"
 ---
 # blocks.ts
 
@@ -37,6 +37,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+14 -2)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+28 -2)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+5 -11)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+144 -0)
