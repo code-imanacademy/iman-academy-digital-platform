@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 2 (2026-09-28T06:40Z: the step endpoint answers an unreadable item like the others, F-012 review)
 // What every workflow-managed collection shares (F-024, F-025, D-082): who reads it, its workflow
 // and schedule endpoints, and the guard that keeps publishing inside the workflow service (R-046).
 // Pages and stories use this one module, so the rule cannot drift between them. Moved out of
@@ -84,8 +84,9 @@ export function workflowEndpoints(collection: CollectionSlug): Endpoint[] {
         if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
         const id = req.routeParams?.id as string
         const body = (await req.json?.()) as { transition?: string; comment?: string } | undefined
-        await readable(req, collection, id)
         try {
+          // Inside the try, like the other three, so the panel always gets { error } (F-012 review).
+          await readable(req, collection, id)
           const result = await applyTransition(req, {
             collection,
             id,

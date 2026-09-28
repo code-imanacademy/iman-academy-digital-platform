@@ -195,6 +195,38 @@ describe('stories follow the editorial workflow (R-046, D-082)', () => {
   })
 })
 
+describe('the story routes own their addresses (D-082, review finding)', () => {
+  it('a page cannot take an address the story routes serve', async () => {
+    for (const slug of [
+      'en/news-and-stories/stories',
+      'en/news-and-stories/category',
+      'en/news-and-stories/tag/igcse',
+    ]) {
+      await expect(
+        payload.create({
+          collection: 'pages',
+          data: { title: 'Clash', slug, site: main, hero: { heading: 'Clash' } },
+          draft: true,
+          overrideAccess: false,
+          user: author,
+        }),
+      ).rejects.toThrow(/belongs to the story pages/)
+    }
+  })
+
+  it('the index and story collections stay ordinary page addresses', async () => {
+    const slug = `en/news-and-stories/categories-${short()}`
+    const page = await payload.create({
+      collection: 'pages',
+      data: { title: 'Collection', slug, site: main, hero: { heading: 'Collection' } },
+      draft: true,
+      overrideAccess: false,
+      user: author,
+    })
+    expect(page.slug).toBe(slug)
+  })
+})
+
 describe('categories and tags (R-072, D-082)', () => {
   it('a publisher of the site creates them, and the change is audited', async () => {
     const category = await term('story-categories')

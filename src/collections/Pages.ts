@@ -1,9 +1,9 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 5 (2026-09-28T04:15Z: access, endpoints and guard moved to modules/workflow/collection.ts, shared with stories, D-082)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 6 (2026-09-28T06:40Z: the story routes' addresses are refused, F-012 review)
 // Pages built from the approved Academy blocks (F-010, R-070, AC-014), each belonging to a site
 // (D-023) and moved through the editorial workflow (F-024). Only the workflow service publishes:
 // any other attempt to publish, through the admin panel, the API or code, is refused (R-046).
 // The public reads published pages only; staff read and edit the sites their roles cover (R-042).
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
 
 import { userOf } from '../modules/access/payload-access'
 import { can } from '../modules/access/policy'
@@ -16,6 +16,16 @@ import {
   workflowGuard,
   workflowStateField,
 } from '../modules/workflow/collection'
+
+// Addresses the news and stories routes own (D-082): a page there would never be shown.
+const RESERVED = /^en\/news-and-stories\/(?:stories|category|tag)(?:\/|$)/
+
+// Field validators do not run on draft saves, so the hook refuses it on every save.
+const notReserved: CollectionBeforeChangeHook = ({ data }) => {
+  if (typeof data.slug === 'string' && RESERVED.test(data.slug))
+    throw new APIError('That address belongs to the story pages. Choose another.', 400, null, true)
+  return data
+}
 
 const SLUG = /^(?:home|[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*)$/
 
@@ -60,9 +70,11 @@ export const Pages: CollectionConfig = {
           'The address after the site name, such as "admissions" or "about/our-story". "home" is the home page.',
       },
       validate: (value: unknown) =>
-        typeof value === 'string' && SLUG.test(value)
-          ? true
-          : 'Use lower-case words joined by hyphens, with / between levels.',
+        typeof value !== 'string' || !SLUG.test(value)
+          ? 'Use lower-case words joined by hyphens, with / between levels.'
+          : RESERVED.test(value)
+            ? 'That address belongs to the story pages. Choose another.'
+            : true,
     },
     {
       name: 'site',
@@ -98,6 +110,9 @@ export const Pages: CollectionConfig = {
     },
   ],
   hooks: {
-    beforeChange: [workflowGuard('pages', 'Another page on this site uses that address.')],
+    beforeChange: [
+      notReserved,
+      workflowGuard('pages', 'Another page on this site uses that address.'),
+    ],
   },
 }

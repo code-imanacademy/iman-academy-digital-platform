@@ -70,6 +70,18 @@ describe('only the approved blocks, and no raw HTML or styling (AC-014)', () => 
     ])
   })
 
+  it("a story list's category and tag pickers offer only the page's site (review finding)", () => {
+    const list = PAGE_BLOCKS.find((b) => b.slug === 'storyList')!
+    for (const name of ['category', 'tag']) {
+      const field = list.fields.find((f) => 'name' in f && f.name === name) as unknown as {
+        filterOptions: (o: { data?: unknown }) => unknown
+      }
+      expect(field.filterOptions({ data: { site: 4 } })).toEqual({ site: { equals: 4 } })
+      expect(field.filterOptions({ data: { site: { id: 5 } } })).toEqual({ site: { equals: 5 } })
+      expect(field.filterOptions({ data: {} })).toBe(true)
+    }
+  })
+
   it('a story body offers the page blocks without a story list inside it (D-082)', () => {
     expect(STORY_BLOCKS.map((b) => b.slug)).toEqual([
       'richText',

@@ -135,6 +135,12 @@ export const StatisticsBlock: Block = {
   ],
 }
 
+const ownSite = ({ data }: { data?: { site?: unknown } }) => {
+  const site = data?.site
+  const id = typeof site === 'object' && site ? (site as { id?: unknown }).id : site
+  return id != null ? { site: { equals: id } } : true
+}
+
 /**
  * The newest published stories, optionally of one category or tag (F-012, D-082). It turns a page
  * into a story collection (SCR-010) or the news index (SCR-009); the page stays editorial.
@@ -144,8 +150,14 @@ export const StoryListBlock: Block = {
   labels: { singular: 'Story list', plural: 'Story lists' },
   fields: [
     { name: 'heading', type: 'text', maxLength: 80 },
-    { name: 'category', type: 'relationship', relationTo: 'story-categories' },
-    { name: 'tag', type: 'relationship', relationTo: 'story-tags' },
+    // Only the page's own site's categories and tags (F-012 review); the list reads that site only.
+    {
+      name: 'category',
+      type: 'relationship',
+      relationTo: 'story-categories',
+      filterOptions: ownSite,
+    },
+    { name: 'tag', type: 'relationship', relationTo: 'story-tags', filterOptions: ownSite },
     {
       name: 'count',
       type: 'number',
