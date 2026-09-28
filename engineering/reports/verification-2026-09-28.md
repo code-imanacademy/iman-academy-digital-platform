@@ -40,7 +40,7 @@ Counts: PASS 3 of 4 rows, NOT RUN 1 of 4, FAIL 0 of 4.
 ## 4. Still open
 
 - Keyboard and pointer behaviour of the menu, by hand in a real browser on `http://192.168.1.200:3100/`: Tab reaches the skip link first. Enter or Space on a section button opens its panel, and Escape closes it and returns focus to the button. Each panel sits under its own button. At phone width the menu button opens the full-width tabbed menu, and its tabs work with the arrow keys.
-- Arrival of the 4 emails in section 5 in the `no-reply@iman.academy` inbox, confirmed by a person with access to that mailbox.
+- Nothing further for the D-081 mail check: arrival of the 4 emails was confirmed on 2026-09-28 (section 5).
 
 ## 5. D-081 mail check: the real-inbox halves of AC-036 and R-052
 
@@ -57,5 +57,7 @@ In the same window, the worker blocked 7 of 7 messages to the synthetic `@exampl
 
 | Id | Status |
 | --- | --- |
-| AC-036, real-inbox half | PASS for sending (the SMTP server accepted both review-requested messages and the returned message). Arrival is still to be confirmed in the inbox |
-| R-052, schedule-failed email | PASS for sending (message 20 was accepted 19 seconds after the scheduled time). Arrival is still to be confirmed in the inbox |
+| AC-036, real-inbox half | PASS: sent (the SMTP server accepted both review-requested messages and the returned message) and received |
+| R-052, schedule-failed email | PASS: sent (message 20 was accepted 19 seconds after the scheduled time) and received |
+
+Arrival confirmed: Ahmed Azim reported on 2026-09-28 that 4 of 4 emails were received in the `no-reply@iman.academy` inbox ("4 emails recieved").
