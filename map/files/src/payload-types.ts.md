@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 27067
-lines: 1143
-commits: 8
+bytes: 33217
+lines: 1397
+commits: 9
 first_commit: 2026-09-24
-last_commit: "2026-09-27 c946c4a"
+last_commit: "2026-09-28 a23f1ee"
 ---
 # payload-types.ts
 
@@ -23,10 +23,12 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 ## Linked from
 
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 121)
+- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 126)
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+254 -0)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+152 -0)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+61 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+72 -0)

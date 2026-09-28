@@ -2,11 +2,11 @@
 path: "src/collections/Pages.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 10969
-lines: 296
-commits: 3
+bytes: 3870
+lines: 104
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-09-27 e0e6405"
+last_commit: "2026-09-28 a23f1ee"
 ---
 # Pages.ts
 
@@ -21,12 +21,12 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 8)
 - [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 9)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 10)
-- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 17)
 
 ## Linked from
 
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 76)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 226)
+- [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (mention, line 5)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 16)
 
 ## Packages imported
@@ -35,6 +35,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+16 -208)
 - 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+9 -2)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+55 -0)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+233 -0)

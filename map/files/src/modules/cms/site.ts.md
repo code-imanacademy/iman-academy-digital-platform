@@ -20,6 +20,7 @@ last_commit: "2026-09-24 a148fab"
 
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 76)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 12)
+- [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (import, line 9)
 
 ## Packages imported
 

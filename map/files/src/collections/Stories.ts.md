@@ -1,0 +1,35 @@
+---
+path: "src/collections/Stories.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 6492
+lines: 200
+commits: 1
+first_commit: 2026-09-28
+last_commit: "2026-09-28 a23f1ee"
+---
+# Stories.ts
+
+`src/collections/Stories.ts` in **Application**. [Open the file](../../../../src/collections/Stories.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+
+## Links to
+
+- [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 10)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 11)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 12)
+
+## Linked from
+
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 20)
+
+## Packages imported
+
+- [[packages/payload|payload]]
+
+## Changes
+
+- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+199 -0)

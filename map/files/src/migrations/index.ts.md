@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 2631
-lines: 64
-commits: 8
+bytes: 2853
+lines: 70
+commits: 9
 first_commit: 2026-09-24
-last_commit: "2026-09-27 c946c4a"
+last_commit: "2026-09-28 a23f1ee"
 ---
 # index.ts
 
@@ -24,6 +24,7 @@ last_commit: "2026-09-27 c946c4a"
 - [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]] (import, line 8)
 - [[files/src/migrations/20260927_033247_publish_schedules.ts.md|src/migrations/20260927_033247_publish_schedules.ts]] (import, line 9)
 - [[files/src/migrations/20260927_073722_site_settings.ts.md|src/migrations/20260927_073722_site_settings.ts]] (import, line 10)
+- [[files/src/migrations/20260928_071551_stories.ts.md|src/migrations/20260928_071551_stories.ts]] (import, line 11)
 
 ## Linked from
 
@@ -31,6 +32,7 @@ last_commit: "2026-09-27 c946c4a"
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+7 -1)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+7 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+7 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+7 -1)

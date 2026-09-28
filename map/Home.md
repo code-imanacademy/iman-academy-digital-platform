@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `363dd6f` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 245 files, 799 connections between files, 64 commits.
+Built from commit `a23f1ee` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 259 files, 836 connections between files, 65 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 27 | 61 |
+| [[areas/Tests\|Tests]] | 29 | 67 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 41 | 354 |
-| [[areas/Application\|Application]] | 102 | 208 |
+| [[areas/Engineering records\|Engineering records]] | 41 | 355 |
+| [[areas/Application\|Application]] | 114 | 238 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (26 files)
 - 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (2 files)
 - 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (2 files)
 - 2026-09-28 [[changes/2026-09|de2661a]] docs: D-081 mail check on staging, 4 of 4 workflow emails sent to the no-reply test addresses (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (18 files)
 - 2026-09-27 [[changes/2026-09|7da4b38]] docs: log the F-026 staging deploy (da315ed) and start the worker in N4 (1 files)
 - 2026-09-26 [[changes/2026-09|d8a2fa4]] fix(m1): every return reaches the author, and the work queue queries by state (F-026 part b review) (3 files)
-- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (16 files)
 
 ## Unlinked files
 
@@ -186,6 +186,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260926_174752_outbox.json.md|src/migrations/20260926_174752_outbox.json]]
 - [[files/src/migrations/20260927_033247_publish_schedules.json.md|src/migrations/20260927_033247_publish_schedules.json]]
 - [[files/src/migrations/20260927_073722_site_settings.json.md|src/migrations/20260927_073722_site_settings.json]]
+- [[files/src/migrations/20260928_071551_stories.json.md|src/migrations/20260928_071551_stories.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

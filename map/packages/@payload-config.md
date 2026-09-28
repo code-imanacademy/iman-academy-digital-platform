@@ -12,6 +12,7 @@ Imported by:
 - [[files/src/app/(payload)/admin/[[...segments]]/page.tsx.md|src/app/(payload)/admin/[[...segments]]/page.tsx]]
 - [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]]
 - [[files/src/app/(payload)/layout.tsx.md|src/app/(payload)/layout.tsx]]
+- [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]]
 - [[files/src/scripts/create-staff-account.ts.md|src/scripts/create-staff-account.ts]]
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]]
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]]
@@ -24,4 +25,5 @@ Imported by:
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]]
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]]
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]]
+- [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]]
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]]

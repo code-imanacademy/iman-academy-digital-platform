@@ -35,6 +35,7 @@ Features: F-031, F-030.
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-031, F-030)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-031, F-030)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-031, F-030)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-031)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-031)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-031)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-031)

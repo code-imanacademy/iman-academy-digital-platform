@@ -7,7 +7,7 @@ tags: [area/engineering, area-index]
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
-- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (9 out, 11 in)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (10 out, 11 in)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (32 out, 14 in)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (7 out, 6 in)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (11 out, 14 in)

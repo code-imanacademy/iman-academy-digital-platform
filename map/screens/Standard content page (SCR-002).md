@@ -76,4 +76,5 @@ Features: F-010, F-019, F-030.
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-010)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-010)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (F-010)
+- [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-010)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)

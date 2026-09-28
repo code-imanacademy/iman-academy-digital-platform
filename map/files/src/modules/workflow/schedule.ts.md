@@ -28,12 +28,13 @@ Screens: [[screens/Content editor (SCR-049)|Content editor]], [[screens/Publishi
 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 257)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 120)
-- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 17)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 11)
+- [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 19)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (import, line 8)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 30)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 32)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (import, line 13)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 13)
+- [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (import, line 14)
 
 ## Changes
 
