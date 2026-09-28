@@ -40,4 +40,22 @@ Counts: PASS 3 of 4 rows, NOT RUN 1 of 4, FAIL 0 of 4.
 ## 4. Still open
 
 - Keyboard and pointer behaviour of the menu, by hand in a real browser on `http://192.168.1.200:3100/`: Tab reaches the skip link first. Enter or Space on a section button opens its panel, and Escape closes it and returns focus to the button. Each panel sits under its own button. At phone width the menu button opens the full-width tabbed menu, and its tabs work with the arrow keys.
-- D-081 mail check: waiting for `no-reply+author@iman.academy` and `no-reply+reviewer@iman.academy` to be added to `EMAIL_ALLOWLIST` in `.env` by hand. Then app and worker are recreated, and `zz-mail-real-run.ts` and `zz-mail-real-check.ts` are run.
+- Arrival of the 4 emails in section 5 in the `no-reply@iman.academy` inbox, confirmed by a person with access to that mailbox.
+
+## 5. D-081 mail check: the real-inbox halves of AC-036 and R-052
+
+Ahmed Azim added both test addresses to `EMAIL_ALLOWLIST` in `.env` by hand. App and worker were recreated at c9ab568, and each address was then found exactly once in the worker's `EMAIL_ALLOWLIST` (checked by count, the list not printed). `zz-mail-real-run.ts` created 2 accounts with the Google sign-in method, so no set-password email was sent: `no-reply+author@iman.academy` (id 8, content-contributor on main) and `no-reply+reviewer@iman.academy` (id 9, content-reviewer and publisher on main). Two pages were used: 4, which was submitted and then returned with a comment, and 5, which was approved, scheduled to publish at 03:20:00Z and edited after being scheduled.
+
+| Message | To | Template | Subject | Worker outcome |
+| --- | --- | --- | --- | --- |
+| 11 | no-reply+reviewer | workflow.review-requested | Waiting for your review: Mail check 2026-09-28 notifications | sent, attempt 1, 03:19:11Z |
+| 15 | no-reply+author | workflow.returned | Returned to you with a comment: Mail check 2026-09-28 notifications | sent, attempt 1, 03:19:11Z |
+| 16 | no-reply+reviewer | workflow.review-requested | Waiting for your review: Mail check 2026-09-28 refusal | sent, attempt 1, 03:19:11Z |
+| 20 | no-reply+reviewer | workflow.schedule-failed | Scheduled publish did not happen: Mail check 2026-09-28 refusal | sent, attempt 1, 03:20:19Z |
+
+In the same window, the worker blocked 7 of 7 messages to the synthetic `@example.test` reviewers, and sent 4 of 4 to the allowlisted addresses. Schedule 4 (page 5) is `refused` with the stated reason "That step is not available from the current state.", and `/verify-2809-mail-refuse` answers 404. Both test accounts were suspended afterwards (ids 8 and 9, status `suspended`), and the scripts were removed from the container.
+
+| Id | Status |
+| --- | --- |
+| AC-036, real-inbox half | PASS for sending (the SMTP server accepted both review-requested messages and the returned message). Arrival is still to be confirmed in the inbox |
+| R-052, schedule-failed email | PASS for sending (message 20 was accepted 19 seconds after the scheduled time). Arrival is still to be confirmed in the inbox |
