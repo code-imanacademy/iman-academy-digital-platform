@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `0cdf059` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 259 files, 836 connections between files, 66 commits.
+Built from commit `29cc72f` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 259 files, 837 connections between files, 67 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 29 | 67 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 41 | 355 |
+| [[areas/Engineering records\|Engineering records]] | 41 | 356 |
 | [[areas/Application\|Application]] | 114 | 238 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (4 files)
 - 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (6 files)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (26 files)
 - 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (2 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-27 [[changes/2026-09|121a400]] docs: log the F-025 staging deploy (cf363b6) (1 files)
 - 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (4 files)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (18 files)
-- 2026-09-27 [[changes/2026-09|7da4b38]] docs: log the F-026 staging deploy (da315ed) and start the worker in N4 (1 files)
 
 ## Unlinked files
 

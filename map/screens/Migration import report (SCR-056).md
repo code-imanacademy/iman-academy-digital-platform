@@ -48,6 +48,7 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/flags.md.md|engineering/flags.md]] (F-036)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (F-036)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (F-032)
+- [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-032)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-032)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-032)
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-032)

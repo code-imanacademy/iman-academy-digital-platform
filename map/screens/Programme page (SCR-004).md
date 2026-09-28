@@ -47,6 +47,7 @@ Features: F-011, F-010, F-028.
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-028)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-028)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-010)
+- [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-010)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-028)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-010)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-010)

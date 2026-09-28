@@ -28,7 +28,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (1 out, 2 in)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (2 out, 0 in)
-- [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (4 out, 0 in)
+- [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (4 out, 1 in)
 - [[files/tests/int/test-env.ts.md|tests/int/test-env.ts]] (2 out, 1 in)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (2 out, 1 in)
 - [[files/tools/ci/local-ci.test.mjs.md|tools/ci/local-ci.test.mjs]] (1 out, 3 in)
