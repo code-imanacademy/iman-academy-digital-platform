@@ -80,7 +80,7 @@ Candidate: 1a7d8c1 (the build a23f1ee plus the review fixes 0cdf059), deployed t
 
 Counts: 10 of 10 requests answered as expected, on both addresses. The draft appeared in 0 of 10 responses.
 
-The rest of F-012 is proved by tests on the test database, not on staging: 19 integration tests (tests/int/stories.int.test.ts) and 10 component tests, 312 of 312 across the suite at 0cdf059. They cover the workflow and schedules, refusals, site scoping, and addresses reserved from pages. A mutation check showed the tests can fail: without the same-site hook 2 of 17 failed, and without the workflow registration 6 of 17 failed. The independent review (L1, read-only, fresh context) returned APPROVE WITH FINDINGS. Its 2 warnings and 1 note were fixed in 0cdf059. Its note on the page size and list counts is kept as the D-082 default.
+The rest of F-012 is proved by tests on the test database, not on staging: 19 integration tests (tests/int/stories.int.test.ts), 9 component tests (src/components/site/stories.test.tsx) and 2 new block checks (src/components/site/site.test.tsx), 312 of 312 across the suite at 0cdf059. They cover the workflow and schedules, refusals, site scoping, and addresses reserved from pages. A mutation check showed the tests can fail: without the same-site hook 2 of 17 failed, and without the workflow registration 6 of 17 failed. The independent review (L1, read-only, fresh context) returned APPROVE WITH FINDINGS. Its 2 warnings and 1 note were fixed in 0cdf059. Its note on the page size and list counts is kept as the D-082 default.
 
 | Id | Status |
 | --- | --- |
