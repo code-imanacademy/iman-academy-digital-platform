@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 6 (2026-09-26T18:30Z: the SMTP adapter and the outbox, F-026)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 7 (2026-09-28T04:40Z: stories, story categories and story tags, F-012)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
@@ -17,6 +17,8 @@ import { Pages } from './collections/Pages'
 import { PublishSchedules } from './collections/PublishSchedules'
 import { Roles } from './collections/Roles'
 import { SiteSettings } from './collections/SiteSettings'
+import { Stories } from './collections/Stories'
+import { StoryCategories, StoryTags } from './collections/StoryTaxonomies'
 import { Sites } from './collections/Sites'
 import { Users } from './collections/Users'
 import { WorkflowEvents } from './collections/WorkflowEvents'
@@ -67,6 +69,9 @@ export default buildConfig({
   ],
   collections: [
     Pages,
+    Stories,
+    StoryCategories,
+    StoryTags,
     Users,
     Roles,
     Sites,

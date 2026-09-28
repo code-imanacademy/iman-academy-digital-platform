@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 2 (2026-09-24T17:20Z: security review findings)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 3 (2026-09-28T06:00Z: the story list block joins the approved set, D-082)
 // Checks of the Academy components and tokens (F-008, F-010): exactly one h1 on a page (AC-010,
 // R-068), only the approved blocks and no raw HTML, CSS or style field (AC-014, R-070), safe links,
 // and WCAG 2.2 AA contrast for every text and background pair the components use (AC-011, R-023).
@@ -8,7 +8,7 @@ import path from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { PAGE_BLOCKS, validateHref } from '../../modules/cms/blocks'
+import { PAGE_BLOCKS, STORY_BLOCKS, validateHref } from '../../modules/cms/blocks'
 import { Blocks, Hero, type PageBlock } from './blocks'
 
 const richText = (tag: 'h2' | 'h3', text: string) => ({
@@ -61,6 +61,17 @@ describe('a page has exactly one h1 (AC-010)', () => {
 describe('only the approved blocks, and no raw HTML or styling (AC-014)', () => {
   it('offers exactly the approved blocks', () => {
     expect(PAGE_BLOCKS.map((b) => b.slug)).toEqual([
+      'richText',
+      'callToAction',
+      'quote',
+      'statistics',
+      // The story list of F-012 (D-082): a list of published stories, no free content.
+      'storyList',
+    ])
+  })
+
+  it('a story body offers the page blocks without a story list inside it (D-082)', () => {
+    expect(STORY_BLOCKS.map((b) => b.slug)).toEqual([
       'richText',
       'callToAction',
       'quote',

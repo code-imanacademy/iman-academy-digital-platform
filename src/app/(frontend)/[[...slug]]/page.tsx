@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 2 (2026-09-27T13:15Z: menu, footer, banner and title suffix from the site settings, F-009)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 3 (2026-09-28T05:40Z: story-list blocks get their stories before rendering, F-012)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 import config from '@payload-config'
@@ -11,6 +11,7 @@ import { Blocks, Hero, type PageBlock } from '../../../components/site/blocks'
 import { SiteFooter, SiteHeader } from '../../../components/site/SiteChrome'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
 import { publishedSettings } from '../../../modules/cms/site-settings'
+import { withStoryLists } from '../../../modules/cms/stories'
 
 export const dynamic = 'force-dynamic'
 
@@ -69,12 +70,17 @@ export default async function PublicPage({ params }: Props) {
     }
     notFound()
   }
+  const blocks = await withStoryLists(
+    await getPayload({ config }),
+    site.id,
+    (page.layout ?? []) as PageBlock[],
+  )
   return (
     <>
       <SiteHeader siteName={site.name} settings={settings} />
       <main id="main">
         <Hero heading={page.hero.heading} intro={page.hero.intro} />
-        <Blocks blocks={(page.layout ?? []) as PageBlock[]} />
+        <Blocks blocks={blocks} />
       </main>
       <SiteFooter siteName={site.name} settings={settings} />
     </>

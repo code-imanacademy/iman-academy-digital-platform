@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 2 (2026-09-24T17:10Z: links sanitised at render, review finding 1)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 3 (2026-09-28T05:15Z: the story list block, F-012)
 // The Academy components that render page blocks (F-008, F-010). They use design tokens only
 // (AC-009). Headings inside blocks start at h2, because the hero heading is the page's one h1
 // (R-068, AC-010). Rich text is rendered from its structured form, never as HTML (R-070).
@@ -7,7 +7,9 @@ import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical
 import { ArrowRight } from 'lucide-react'
 
 import { isSafeHref, sanitizeRichText } from '../../modules/cms/blocks'
+import type { StorySummary } from '../../modules/cms/stories'
 import { Section } from './SiteChrome'
+import { StoryGrid } from './stories'
 
 export type PageBlock =
   | { blockType: 'richText'; id?: string | null; content: unknown }
@@ -25,6 +27,13 @@ export type PageBlock =
       id?: string | null
       heading?: string | null
       items: Array<{ id?: string | null; value: string; label: string }>
+    }
+  | {
+      blockType: 'storyList'
+      id?: string | null
+      heading?: string | null
+      // Attached by the page before rendering (withStoryLists); the block reads nothing itself.
+      stories?: StorySummary[]
     }
 
 export function Hero({ heading, intro }: { heading: string; intro?: string | null }) {
@@ -113,6 +122,15 @@ export function Blocks({ blocks }: { blocks: PageBlock[] }) {
             return <Quote key={key} {...block} />
           case 'statistics':
             return <Statistics key={key} {...block} />
+          case 'storyList':
+            return (
+              <Section key={key}>
+                {block.heading && (
+                  <h2 className="mb-6 text-h2 font-bold text-primary">{block.heading}</h2>
+                )}
+                <StoryGrid stories={block.stories ?? []} headingLevel={block.heading ? 3 : 2} />
+              </Section>
+            )
           default:
             return null
         }

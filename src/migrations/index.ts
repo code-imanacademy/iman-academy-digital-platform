@@ -8,6 +8,7 @@ import * as migration_20260926_171434_config_service from './20260926_171434_con
 import * as migration_20260926_174752_outbox from './20260926_174752_outbox';
 import * as migration_20260927_033247_publish_schedules from './20260927_033247_publish_schedules';
 import * as migration_20260927_073722_site_settings from './20260927_073722_site_settings';
+import * as migration_20260928_071551_stories from './20260928_071551_stories';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20260927_073722_site_settings.up,
     down: migration_20260927_073722_site_settings.down,
-    name: '20260927_073722_site_settings'
+    name: '20260927_073722_site_settings',
+  },
+  {
+    up: migration_20260928_071551_stories.up,
+    down: migration_20260928_071551_stories.down,
+    name: '20260928_071551_stories'
   },
 ];

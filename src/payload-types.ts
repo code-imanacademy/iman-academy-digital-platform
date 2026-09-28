@@ -68,6 +68,9 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    stories: Story;
+    'story-categories': StoryCategory;
+    'story-tags': StoryTag;
     users: User;
     roles: Role;
     sites: Site;
@@ -88,6 +91,9 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    stories: StoriesSelect<false> | StoriesSelect<true>;
+    'story-categories': StoryCategoriesSelect<false> | StoryCategoriesSelect<true>;
+    'story-tags': StoryTagsSelect<false> | StoryTagsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
     sites: SitesSelect<false> | SitesSelect<true>;
@@ -211,6 +217,18 @@ export interface Page {
             blockName?: string | null;
             blockType: 'statistics';
           }
+        | {
+            heading?: string | null;
+            category?: (number | null) | StoryCategory;
+            tag?: (number | null) | StoryTag;
+            /**
+             * How many of the newest stories to show, 3 to 12.
+             */
+            count: number;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'storyList';
+          }
       )[]
     | null;
   seo?: {
@@ -238,6 +256,128 @@ export interface Site {
   domain?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "story-categories".
+ */
+export interface StoryCategory {
+  id: number;
+  name: string;
+  /**
+   * The address of the category's listing, such as "achievements".
+   */
+  slug: string;
+  site: number | Site;
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "story-tags".
+ */
+export interface StoryTag {
+  id: number;
+  name: string;
+  /**
+   * The address of the tag's listing, such as "achievements".
+   */
+  slug: string;
+  site: number | Site;
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stories".
+ */
+export interface Story {
+  id: number;
+  title: string;
+  /**
+   * The story's address after /en/news-and-stories/stories/, such as "sports-day-2026".
+   */
+  slug: string;
+  site: number | Site;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  /**
+   * The date shown on the story. Listings are newest first by this date.
+   */
+  date: string;
+  /**
+   * The name shown as the author, if any.
+   */
+  authorName?: string | null;
+  category?: (number | null) | StoryCategory;
+  tags?: (number | StoryTag)[] | null;
+  /**
+   * One or two sentences, shown in listings and under the title.
+   */
+  summary: string;
+  layout?:
+    | (
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            label: string;
+            href: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'callToAction';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            items: {
+              value: string;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statistics';
+          }
+      )[]
+    | null;
+  related?: (number | Story)[] | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -659,6 +799,18 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'stories';
+        value: number | Story;
+      } | null)
+    | ({
+        relationTo: 'story-categories';
+        value: number | StoryCategory;
+      } | null)
+    | ({
+        relationTo: 'story-tags';
+        value: number | StoryTag;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -805,6 +957,16 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        storyList?:
+          | T
+          | {
+              heading?: T;
+              category?: T;
+              tag?: T;
+              count?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -815,6 +977,98 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stories_select".
+ */
+export interface StoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  site?: T;
+  workflowState?: T;
+  date?: T;
+  authorName?: T;
+  category?: T;
+  tags?: T;
+  summary?: T;
+  layout?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        callToAction?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              label?: T;
+              href?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        statistics?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  related?: T;
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "story-categories_select".
+ */
+export interface StoryCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  site?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "story-tags_select".
+ */
+export interface StoryTagsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  site?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

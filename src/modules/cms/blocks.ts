@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 4 (2026-09-27T13:10Z: the link rule moved to href.ts, for browser components)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 5 (2026-09-28T04:40Z: the story list block and the story body blocks, F-012)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -135,4 +135,30 @@ export const StatisticsBlock: Block = {
   ],
 }
 
-export const PAGE_BLOCKS: Block[] = [RichTextBlock, CallToActionBlock, QuoteBlock, StatisticsBlock]
+/**
+ * The newest published stories, optionally of one category or tag (F-012, D-082). It turns a page
+ * into a story collection (SCR-010) or the news index (SCR-009); the page stays editorial.
+ */
+export const StoryListBlock: Block = {
+  slug: 'storyList',
+  labels: { singular: 'Story list', plural: 'Story lists' },
+  fields: [
+    { name: 'heading', type: 'text', maxLength: 80 },
+    { name: 'category', type: 'relationship', relationTo: 'story-categories' },
+    { name: 'tag', type: 'relationship', relationTo: 'story-tags' },
+    {
+      name: 'count',
+      type: 'number',
+      required: true,
+      defaultValue: 6,
+      min: 3,
+      max: 12,
+      admin: { description: 'How many of the newest stories to show, 3 to 12.' },
+    },
+  ],
+}
+
+/** The blocks of a story's body: the page blocks without a story list inside a story. */
+export const STORY_BLOCKS: Block[] = [RichTextBlock, CallToActionBlock, QuoteBlock, StatisticsBlock]
+
+export const PAGE_BLOCKS: Block[] = [...STORY_BLOCKS, StoryListBlock]
