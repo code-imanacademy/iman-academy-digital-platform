@@ -26,7 +26,7 @@ The index of every feature, and the ordered DEPENDENCY_GRAPH (feature to feature
 | F-009 | Site shell: navigation, footer, global settings and banners | M1 | MVP or Version 1 | Verified on staging (2026-09-28, reports/verification-2026-09-28.md; menu design changes deferred) | none (U-006 answered by D-057) | yes | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-010 | Pages built from structured blocks | M1 | MVP or Version 1 | Verified (2026-09-26) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-011 | Programmes | M1 | MVP or Version 1 | Proposed | none | no | n/a | data, observability | [m1-site-and-content.md](features/m1-site-and-content.md) |
-| F-012 | News and stories | M1 | MVP or Version 1 | Implemented (2026-09-28, awaiting review and verification) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
+| F-012 | News and stories | M1 | MVP or Version 1 | Verified on staging (2026-09-28; AC-016 waits for F-031 and F-032) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-013 | Events | M1 | MVP or Version 1 | Proposed | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-014 | People profiles | M1 | MVP or Version 1 | Proposed | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-015 | Testimonials with consent state | M1 | MVP or Version 1 | Proposed | Needs Decision (U-095) | yes | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |

@@ -61,3 +61,33 @@ In the same window, the worker blocked 7 of 7 messages to the synthetic `@exampl
 | R-052, schedule-failed email | PASS: sent (message 20 was accepted 19 seconds after the scheduled time) and received |
 
 Arrival confirmed: Ahmed Azim reported on 2026-09-28 that 4 of 4 emails were received in the `no-reply@iman.academy` inbox ("4 emails recieved").
+
+## 6. F-012 news and stories on staging (D-082)
+
+Candidate: 1a7d8c1 (the build a23f1ee plus the review fixes 0cdf059), deployed to staging this run. There was 1 new migration (20260928_071551_stories), and 11 had already run. The content was made by `engineering/work/verify-s2/zz-f012-stories.ts` (git-ignored), through the platform's own access and workflow, with the synthetic accounts only. The publisher created a category and a tag. The synthetic author, reviewer and publisher then created three stories and published two of them ("older", dated 1 September 2026, and "newer", dated 15 September 2026). The third story, the draft, dated 20 September 2026, was left unpublished. "Newer" names both "older" and the draft as related. A page at `en/news-and-stories` holds a story-list block and was published the same way.
+
+| Address (requested as the public, on 127.0.0.1 and 192.168.1.200) | Status | What it held |
+| --- | --- | --- |
+| /en/news-and-stories | 200 | 1 h1; newer, then older; the draft absent; the menu present; title "News and stories \| Iman Academy" |
+| /en/news-and-stories/stories/verify-2809-newer | 200 | 1 h1; breadcrumb; the date 15 September 2026 with its `dateTime`; "By Verification Author"; a link to the tag listing; related stories: older only, the draft left out; description from the summary |
+| /en/news-and-stories/stories/verify-2809-older | 200 | 1 h1 |
+| /en/news-and-stories/stories/verify-2809-draft | 404 | nothing |
+| /en/news-and-stories/category/verify-2809-category | 200 | 1 h1; newer, then older; the draft absent; title "Verification category \| News and stories \| Iman Academy" |
+| /en/news-and-stories/tag/verify-2809-tag | 200 | newer and older; the draft absent |
+| category listing ?page=2 (past the end) | 404 | nothing |
+| category listing ?page=abc | 200 | page 1 |
+| /en/news-and-stories/category/nope, /stories/nope | 404 | nothing |
+
+Counts: 10 of 10 requests answered as expected, on both addresses. The draft appeared in 0 of 10 responses.
+
+The rest of F-012 is proved by tests on the test database, not on staging: 19 integration tests (tests/int/stories.int.test.ts) and 10 component tests, 312 of 312 across the suite at 0cdf059. They cover the workflow and schedules, refusals, site scoping, and addresses reserved from pages. A mutation check showed the tests can fail: without the same-site hook 2 of 17 failed, and without the workflow registration 6 of 17 failed. The independent review (L1, read-only, fresh context) returned APPROVE WITH FINDINGS. Its 2 warnings and 1 note were fixed in 0cdf059. Its note on the page size and list counts is kept as the D-082 default.
+
+| Id | Status |
+| --- | --- |
+| R-072 (category, author, dates, related content, scheduled publication, category and tag listings) | PASS on staging for everything except media. The featured image waits for F-020 (D-082) |
+| AC-016 | NOT RUN: it needs the 28 migrated posts (F-032) and their redirects (F-031) |
+
+Findings, existing before this change and not caused by it:
+
+- **C. Field validators do not run on draft saves.** Payload skips them. So the address format of a page or story is checked only when it is published, not when a draft is saved. The reserved story addresses are refused in a hook for that reason. Whether the address format should also move into a hook is a question for the next change to F-010.
+- **D. Internal links in rich text have no address.** The rich-text renderer is given no converter from a linked document to its address, so an internal link to a page is not rendered with that page's address. Stories were therefore left out of the link picker. Routed to F-010.
