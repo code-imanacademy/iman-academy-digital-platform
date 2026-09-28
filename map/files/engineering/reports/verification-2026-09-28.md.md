@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-09-28.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 4649
-lines: 44
-commits: 1
+bytes: 6735
+lines: 62
+commits: 2
 first_commit: 2026-09-28
-last_commit: "2026-09-28 82b5233"
+last_commit: "2026-09-28 de2661a"
 ---
 # verification-2026-09-28.md
 
@@ -28,4 +28,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|de2661a]] docs: D-081 mail check on staging, 4 of 4 workflow emails sent to the no-reply test addresses (+19 -1)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (+43 -0)
