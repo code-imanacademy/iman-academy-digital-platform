@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `112a681` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 245 files, 799 connections between files, 63 commits.
+Built from commit `363dd6f` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 245 files, 799 connections between files, 64 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (2 files)
 - 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (2 files)
 - 2026-09-28 [[changes/2026-09|de2661a]] docs: D-081 mail check on staging, 4 of 4 workflow emails sent to the no-reply test addresses (1 files)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-27 [[changes/2026-09|7da4b38]] docs: log the F-026 staging deploy (da315ed) and start the worker in N4 (1 files)
 - 2026-09-26 [[changes/2026-09|d8a2fa4]] fix(m1): every return reaches the author, and the work queue queries by state (F-026 part b review) (3 files)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (16 files)
-- 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (23 files)
 
 ## Unlinked files
 

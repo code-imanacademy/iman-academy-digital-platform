@@ -2,11 +2,11 @@
 path: "engineering/features/m1-site-and-content.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 19650
+bytes: 19645
 lines: 288
-commits: 7
+commits: 8
 first_commit: 2026-09-23
-last_commit: "2026-09-28 82b5233"
+last_commit: "2026-09-28 363dd6f"
 ---
 # m1-site-and-content.md
 
@@ -38,6 +38,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (+1 -1)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (+1 -1)
 - 2026-09-27 [[changes/2026-09|b00190f]] docs: F-009 review findings fixed (+1 -1)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+1 -1)
