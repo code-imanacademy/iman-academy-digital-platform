@@ -16,7 +16,7 @@ tags: [area/application, area-index]
 - [[files/src/app/(frontend)/staff/sign-in/sign-in-form.tsx.md|src/app/(frontend)/staff/sign-in/sign-in-form.tsx]] (2 out, 1 in)
 - [[files/src/app/(frontend)/staff/sign-out/page.tsx.md|src/app/(frontend)/staff/sign-out/page.tsx]] (3 out, 0 in)
 - [[files/src/app/(frontend)/staff/ui.tsx.md|src/app/(frontend)/staff/ui.tsx]] (0 out, 4 in)
-- [[files/src/app/(payload)/admin/[[...segments]]/not-found.tsx.md|src/app/(payload)/admin/[[...segments]]/not-found.tsx]] (1 out, 0 in)
+- [[files/src/app/(payload)/admin/[[...segments]]/not-found.tsx.md|src/app/(payload)/admin/[[...segments]]/not-found.tsx]] (1 out, 1 in)
 - [[files/src/app/(payload)/admin/[[...segments]]/page.tsx.md|src/app/(payload)/admin/[[...segments]]/page.tsx]] (1 out, 0 in)
 - [[files/src/app/(payload)/admin/importMap.js.md|src/app/(payload)/admin/importMap.js]] (2 out, 3 in)
 - [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]] (0 out, 1 in)

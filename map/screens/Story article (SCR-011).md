@@ -62,6 +62,7 @@ Features: F-012, F-019, F-030.
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-019)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-019)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)
+- [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-030)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-019)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (F-012)
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-012)

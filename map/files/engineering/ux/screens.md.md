@@ -25,6 +25,7 @@ last_commit: "2026-09-24 fda6846"
 ## Linked from
 
 - [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (mention, line 7)
+- [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (mention, line 36)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 10)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (link, line 7)
 

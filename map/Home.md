@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7e8e88b` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 244 files, 796 connections between files, 60 commits.
+Built from commit `82b5233` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 245 files, 799 connections between files, 61 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 27 | 61 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 40 | 351 |
+| [[areas/Engineering records\|Engineering records]] | 41 | 354 |
 | [[areas/Application\|Application]] | 102 | 208 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (3 files)
 - 2026-09-28 [[changes/2026-09|7e8e88b]] docs: record D-081, the staging mail check sends to no-reply@iman.academy (1 files)
 - 2026-09-27 [[changes/2026-09|b00190f]] docs: F-009 review findings fixed (1 files)
 - 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (9 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (23 files)
 - 2026-09-26 [[changes/2026-09|41cb122]] docs: record D-077, SMTP with an app password for no-reply@iman.academy (1 files)
 - 2026-09-26 [[changes/2026-09|4611e5e]] docs: log the F-023 staging deploy (e7f11cd) and its state (3 files)
-- 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (17 files)
 
 ## Unlinked files
 

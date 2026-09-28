@@ -46,6 +46,8 @@ Features: F-009, F-033, F-037.
 - [[files/engineering/flags.md.md|engineering/flags.md]] (F-037)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-037)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-037)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-009)
+- [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-009)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-037)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-037)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
