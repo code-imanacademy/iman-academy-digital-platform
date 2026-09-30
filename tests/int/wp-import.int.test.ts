@@ -243,6 +243,29 @@ describe('the WordPress loader (F-032 slice B)', () => {
     expect(storyAfter!.title).toBe('Changed at the source')
   })
 
+  it('leaves an unmarked import as edited, unless told to adopt it', async () => {
+    const { pkg, inventory, id } = fixture()
+    await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)
+    const [story] = await byKey('stories', `wordpress:post:${id.post}`)
+    // As written by an import before fingerprints existed.
+    await payload.update({
+      collection: 'stories',
+      id: story!.id,
+      data: { legacySourceHash: null } as never,
+      draft: true,
+      overrideAccess: true,
+    })
+    pkg.posts.get(id.post)!.title = 'Changed at the source'
+    const plan = buildLoadPlan(pkg, inventory)
+    expect((await runLoad(payload, plan, siteId)).items.stories['edited-left']).toBe(1)
+    expect(
+      (await runLoad(payload, plan, siteId, { adoptUnmarked: true })).items.stories.updated,
+    ).toBe(1)
+    const [after] = await byKey('stories', `wordpress:post:${id.post}`)
+    expect(after!.title).toBe('Changed at the source')
+    expect((await runLoad(payload, plan, siteId)).items.stories.unchanged).toBe(2)
+  })
+
   it('leaves an item in review, and fails a story whose category did not load', async () => {
     const { pkg, inventory, id } = fixture()
     await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)

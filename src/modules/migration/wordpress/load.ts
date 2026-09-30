@@ -93,7 +93,21 @@ const readFingerprint = (value: unknown): Fingerprint | null => {
   }
 }
 
-export async function runLoad(payload: Payload, plan: LoadPlan, siteId: Id): Promise<LoadResult> {
+export interface LoadOptions {
+  /**
+   * Treat an imported item with no fingerprint (written by an import before fingerprints existed)
+   * as untouched, and bring it up to date. Only for a database where nobody has edited the imported
+   * drafts; otherwise such items are left, as if edited.
+   */
+  adoptUnmarked?: boolean
+}
+
+export async function runLoad(
+  payload: Payload,
+  plan: LoadPlan,
+  siteId: Id,
+  options: LoadOptions = {},
+): Promise<LoadResult> {
   const result: LoadResult = {
     terms: { created: 0, existing: 0, failed: 0 },
     items: { pages: emptyCounts(), stories: emptyCounts() },
@@ -136,10 +150,12 @@ export async function runLoad(payload: Payload, plan: LoadPlan, siteId: Id): Pro
   }
 
   for (const item of plan.items) {
-    const outcome = await loadItem(payload, item, siteId, termIds).catch((error: unknown) => ({
-      outcome: 'failed' as const,
-      detail: safeError(error),
-    }))
+    const outcome = await loadItem(payload, item, siteId, termIds, options).catch(
+      (error: unknown) => ({
+        outcome: 'failed' as const,
+        detail: safeError(error),
+      }),
+    )
     result.items[item.collection][outcome.outcome]++
     if (!['created', 'updated', 'unchanged'].includes(outcome.outcome))
       result.attention.push({ wpId: item.wpId, collection: item.collection, ...outcome })
@@ -152,6 +168,7 @@ async function loadItem(
   item: PlannedItem,
   siteId: Id,
   termIds: Map<string, Id>,
+  options: LoadOptions,
 ): Promise<{ outcome: ItemOutcome; detail?: string }> {
   const data: Record<string, unknown> = { ...item.data }
   if (item.collection === 'stories') {
@@ -181,8 +198,10 @@ async function loadItem(
     if (found._status === 'published') return { outcome: 'published-left' }
     if (found.workflowState && found.workflowState !== 'draft') return { outcome: 'in-review-left' }
     const print = readFingerprint(found.legacySourceHash)
-    if (!print || print.content !== hash(storedContent(found))) return { outcome: 'edited-left' }
-    if (print.source === source) return { outcome: 'unchanged' }
+    const adopt = !print && options.adoptUnmarked
+    if (!adopt && (!print || print.content !== hash(storedContent(found))))
+      return { outcome: 'edited-left' }
+    if (print?.source === source) return { outcome: 'unchanged' }
     await payload.update({
       collection: item.collection,
       id: found.id,

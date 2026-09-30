@@ -35,7 +35,10 @@ const main = (
 ).docs[0]
 if (!main) throw new Error('The main site does not exist yet.')
 
-const result = await runLoad(payload, plan, main.id)
+// IADP_IMPORT_ADOPT_UNMARKED=1: see LoadOptions in load.ts. Only where nobody edited the imports.
+const result = await runLoad(payload, plan, main.id, {
+  adoptUnmarked: process.env.IADP_IMPORT_ADOPT_UNMARKED === '1',
+})
 
 const count = (c: 'pages' | 'stories') => plan.items.filter((i) => i.collection === c).length
 console.log(`WordPress import into the main site (drafts only), package ${dir}`)
