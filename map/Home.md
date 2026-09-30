@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `4b98d99` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 270 files, 869 connections between files, 71 commits.
+Built from commit `0ecd07d` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 271 files, 871 connections between files, 72 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 32 | 73 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 41 | 361 |
+| [[areas/Engineering records\|Engineering records]] | 42 | 363 |
 | [[areas/Application\|Application]] | 122 | 258 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (4 files)
 - 2026-09-30 [[changes/2026-09|4b98d99]] fix(m1): F-031 redirects give Next an absolute Location (found on staging) (3 files)
 - 2026-09-30 [[changes/2026-09|161e2b3]] fix(m1): F-031 review findings (decoded addresses, save lock, unreadable rows) (8 files)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (22 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-27 [[changes/2026-09|1f9756d]] fix(m1): a failed staff creation no longer blocks a retry (F-021) (3 files)
 - 2026-09-27 [[changes/2026-09|ace03c2]] chore: keep the git-ignored engineering/work/ out of the typecheck, as eslint already does (1 files)
 - 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (3 files)
-- 2026-09-27 [[changes/2026-09|d7da9aa]] docs: record D-079, two real-address test staff accounts for the staging check (1 files)
 
 ## Unlinked files
 

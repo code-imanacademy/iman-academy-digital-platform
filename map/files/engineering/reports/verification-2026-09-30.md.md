@@ -1,0 +1,30 @@
+---
+path: "engineering/reports/verification-2026-09-30.md"
+group: "Engineering records"
+tags: [area/engineering, ext/md]
+bytes: 5544
+lines: 45
+commits: 1
+first_commit: 2026-09-30
+last_commit: "2026-09-30 0ecd07d"
+---
+# verification-2026-09-30.md
+
+`engineering/reports/verification-2026-09-30.md` in **Engineering records**. [Open the file](../../../../engineering/reports/verification-2026-09-30.md).
+
+## Screens and workflows
+
+Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]]
+
+## Links to
+
+- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 33)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 7)
+
+## Linked from
+
+- none
+
+## Changes
+
+- 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (+44 -0)
