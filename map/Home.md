@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `54818bc` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 291 files, 939 connections between files, 79 commits.
+Built from commit `01dbd85` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 291 files, 939 connections between files, 80 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-09-30 [[changes/2026-09|01dbd85]] fix(m1): F-032 plan finds a page by its own inventory row only (found on staging) (2 files)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (8 files)
 - 2026-09-30 [[changes/2026-09|da92eb9]] fix(m1): F-032 import can adopt drafts written before fingerprints, on request (3 files)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (13 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (2 files)
 - 2026-09-28 [[changes/2026-09|de2661a]] docs: D-081 mail check on staging, 4 of 4 workflow emails sent to the no-reply test addresses (1 files)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (3 files)
-- 2026-09-28 [[changes/2026-09|7e8e88b]] docs: record D-081, the staging mail check sends to no-reply@iman.academy (1 files)
 
 ## Unlinked files
 
