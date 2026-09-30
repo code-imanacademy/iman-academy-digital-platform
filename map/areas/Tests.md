@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-33 files.
+35 files.
 
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 2 in)
@@ -18,6 +18,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/migration/wordpress/builders.test.ts.md|src/modules/migration/wordpress/builders.test.ts]] (3 out, 0 in)
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]] (4 out, 0 in)
 - [[files/src/modules/migration/wordpress/html.test.ts.md|src/modules/migration/wordpress/html.test.ts]] (2 out, 0 in)
+- [[files/src/modules/migration/wordpress/to-payload.test.ts.md|src/modules/migration/wordpress/to-payload.test.ts]] (3 out, 0 in)
 - [[files/src/modules/notify/notify.test.ts.md|src/modules/notify/notify.test.ts]] (4 out, 0 in)
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (1 out, 1 in)
 - [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (0 out, 1 in)
@@ -35,6 +36,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (4 out, 1 in)
 - [[files/tests/int/test-env.ts.md|tests/int/test-env.ts]] (2 out, 1 in)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (2 out, 1 in)
+- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (8 out, 0 in)
 - [[files/tools/ci/local-ci.test.mjs.md|tools/ci/local-ci.test.mjs]] (1 out, 3 in)
 - [[files/tools/project-map/build.test.mjs.md|tools/project-map/build.test.mjs]] (0 out, 8 in)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (7 out, 4 in)

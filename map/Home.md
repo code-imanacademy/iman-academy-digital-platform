@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `8d59e00` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 277 files, 892 connections between files, 75 commits.
+Built from commit `d65e695` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 286 files, 926 connections between files, 76 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 33 | 76 |
+| [[areas/Tests\|Tests]] | 35 | 87 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 42 | 364 |
-| [[areas/Application\|Application]] | 127 | 272 |
+| [[areas/Application\|Application]] | 134 | 294 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
-| [[areas/Other\|Other]] | 14 | 39 |
+| [[areas/Other\|Other]] | 14 | 40 |
 
 ## Recent changes
 
+- 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (16 files)
 - 2026-09-30 [[changes/2026-09|8d59e00]] docs: F-005 redirect map loaded on staging at 340ed4c (44 of 44 in one hop; AC-042 waits for content) (2 files)
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (15 files)
 - 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-27 [[changes/2026-09|b00190f]] docs: F-009 review findings fixed (1 files)
 - 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (9 files)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (17 files)
-- 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (8 files)
 
 ## Unlinked files
 
@@ -188,6 +188,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260927_073722_site_settings.json.md|src/migrations/20260927_073722_site_settings.json]]
 - [[files/src/migrations/20260928_071551_stories.json.md|src/migrations/20260928_071551_stories.json]]
 - [[files/src/migrations/20260930_065303_redirects.json.md|src/migrations/20260930_065303_redirects.json]]
+- [[files/src/migrations/20260930_082815_import_legacy_source.json.md|src/migrations/20260930_082815_import_legacy_source.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

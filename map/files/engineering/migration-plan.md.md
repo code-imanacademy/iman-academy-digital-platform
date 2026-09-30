@@ -55,10 +55,15 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/migration/wordpress/fusion.ts.md|src/modules/migration/wordpress/fusion.ts]] (mention, line 6)
 - [[files/src/modules/migration/wordpress/html.test.ts.md|src/modules/migration/wordpress/html.test.ts]] (mention, line 2)
 - [[files/src/modules/migration/wordpress/html.ts.md|src/modules/migration/wordpress/html.ts]] (mention, line 2)
+- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (mention, line 8)
 - [[files/src/modules/migration/wordpress/package.ts.md|src/modules/migration/wordpress/package.ts]] (mention, line 4)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (mention, line 18)
+- [[files/src/modules/migration/wordpress/to-payload.test.ts.md|src/modules/migration/wordpress/to-payload.test.ts]] (mention, line 3)
+- [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (mention, line 3)
 - [[files/src/modules/migration/wordpress/types.ts.md|src/modules/migration/wordpress/types.ts]] (mention, line 4)
 - [[files/src/scripts/wp-import-dry-run.ts.md|src/scripts/wp-import-dry-run.ts]] (mention, line 8)
+- [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (mention, line 8)
+- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (mention, line 170)
 
 ## Changes
 

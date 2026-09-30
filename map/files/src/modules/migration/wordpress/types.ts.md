@@ -31,6 +31,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 - [[files/src/modules/migration/wordpress/html.ts.md|src/modules/migration/wordpress/html.ts]] (import, line 8)
 - [[files/src/modules/migration/wordpress/package.ts.md|src/modules/migration/wordpress/package.ts]] (import, line 9)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (import, line 10)
+- [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (import, line 10)
 
 ## Changes
 

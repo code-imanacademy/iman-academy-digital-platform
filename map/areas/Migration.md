@@ -9,4 +9,4 @@ tags: [area/migration, area-index]
 - [[files/engineering/migration/downloads-and-forms.csv.md|engineering/migration/downloads-and-forms.csv]] (0 out, 7 in)
 - [[files/engineering/migration/media-inventory.csv.md|engineering/migration/media-inventory.csv]] (0 out, 6 in)
 - [[files/engineering/migration/redirects-observed.csv.md|engineering/migration/redirects-observed.csv]] (0 out, 2 in)
-- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (0 out, 19 in)
+- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (0 out, 20 in)

@@ -2,11 +2,11 @@
 path: "src/collections/Pages.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4508
-lines: 119
-commits: 5
+bytes: 4634
+lines: 121
+commits: 6
 first_commit: 2026-09-24
-last_commit: "2026-09-28 0cdf059"
+last_commit: "2026-09-30 d65e695"
 ---
 # Pages.ts
 
@@ -19,8 +19,9 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 ## Links to
 
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 8)
-- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 9)
-- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 10)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 10)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 11)
+- [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (import, line 9)
 
 ## Linked from
 
@@ -35,6 +36,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+3 -1)
 - 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+21 -6)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+16 -208)
 - 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+9 -2)

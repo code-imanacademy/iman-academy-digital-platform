@@ -37,6 +37,7 @@ last_commit: "2026-09-30 340ed4c"
 - [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (mention, line 4)
 - [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (mention, line 5)
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (mention, line 9)
+- [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (mention, line 6)
 
 ## Changes
 

@@ -2,11 +2,11 @@
 path: "src/collections/Stories.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6492
-lines: 200
-commits: 1
+bytes: 6618
+lines: 202
+commits: 2
 first_commit: 2026-09-28
-last_commit: "2026-09-28 a23f1ee"
+last_commit: "2026-09-30 d65e695"
 ---
 # Stories.ts
 
@@ -19,8 +19,9 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 ## Links to
 
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 10)
-- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 11)
-- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 12)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 12)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 13)
+- [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (import, line 11)
 
 ## Linked from
 
@@ -32,4 +33,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+3 -1)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+199 -0)

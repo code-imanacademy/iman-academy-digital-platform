@@ -18,6 +18,7 @@ Imported by:
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]]
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]]
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]]
+- [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]]
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]]
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]]
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]]
@@ -29,3 +30,4 @@ Imported by:
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]]
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]]
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]]
+- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]]

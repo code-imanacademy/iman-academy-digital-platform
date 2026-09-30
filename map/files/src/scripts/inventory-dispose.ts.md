@@ -25,7 +25,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Linked from
 
-- [[files/package.json.md|package.json]] (mention, line 38)
+- [[files/package.json.md|package.json]] (mention, line 39)
 
 ## Changes
 
