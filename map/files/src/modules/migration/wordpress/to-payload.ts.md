@@ -2,11 +2,11 @@
 path: "src/modules/migration/wordpress/to-payload.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7288
-lines: 211
-commits: 1
+bytes: 7482
+lines: 213
+commits: 2
 first_commit: 2026-09-30
-last_commit: "2026-09-30 d65e695"
+last_commit: "2026-09-30 ac4590e"
 ---
 # to-payload.ts
 
@@ -30,4 +30,5 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+2 -0)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+210 -0)

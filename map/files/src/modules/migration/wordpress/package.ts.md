@@ -2,11 +2,11 @@
 path: "src/modules/migration/wordpress/package.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7054
-lines: 181
-commits: 2
+bytes: 7237
+lines: 189
+commits: 3
 first_commit: 2026-09-26
-last_commit: "2026-09-30 d65e695"
+last_commit: "2026-09-30 ac4590e"
 ---
 # package.ts
 
@@ -33,5 +33,6 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+9 -1)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+18 -3)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (+165 -0)

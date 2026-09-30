@@ -2,11 +2,11 @@
 path: "src/modules/migration/wordpress/load-plan.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7533
-lines: 200
-commits: 1
+bytes: 7551
+lines: 204
+commits: 2
 first_commit: 2026-09-30
-last_commit: "2026-09-30 d65e695"
+last_commit: "2026-09-30 ac4590e"
 ---
 # load-plan.ts
 
@@ -29,10 +29,11 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Linked from
 
-- [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (import, line 11)
+- [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (import, line 19)
 - [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (import, line 13)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 16)
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+10 -6)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+199 -0)

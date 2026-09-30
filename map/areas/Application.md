@@ -3,7 +3,7 @@ tags: [area/application, area-index]
 ---
 # Application
 
-134 files.
+136 files.
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (5 out, 1 in)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (1 out, 0 in)
@@ -31,13 +31,13 @@ tags: [area/application, area-index]
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (4 out, 1 in)
 - [[files/src/collections/OutboxAttempts.ts.md|src/collections/OutboxAttempts.ts]] (1 out, 1 in)
 - [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (2 out, 1 in)
-- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (4 out, 4 in)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (3 out, 4 in)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (3 out, 3 in)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (6 out, 1 in)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (3 out, 2 in)
 - [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (2 out, 2 in)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (5 out, 1 in)
-- [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (4 out, 1 in)
+- [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (3 out, 1 in)
 - [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]] (4 out, 1 in)
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (6 out, 4 in)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (3 out, 3 in)
@@ -73,7 +73,9 @@ tags: [area/application, area-index]
 - [[files/src/migrations/20260930_065303_redirects.ts.md|src/migrations/20260930_065303_redirects.ts]] (0 out, 1 in)
 - [[files/src/migrations/20260930_082815_import_legacy_source.json.md|src/migrations/20260930_082815_import_legacy_source.json]] (0 out, 0 in)
 - [[files/src/migrations/20260930_082815_import_legacy_source.ts.md|src/migrations/20260930_082815_import_legacy_source.ts]] (0 out, 1 in)
-- [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (13 out, 1 in)
+- [[files/src/migrations/20260930_084102_import_fingerprint.json.md|src/migrations/20260930_084102_import_fingerprint.json]] (0 out, 0 in)
+- [[files/src/migrations/20260930_084102_import_fingerprint.ts.md|src/migrations/20260930_084102_import_fingerprint.ts]] (0 out, 1 in)
+- [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (14 out, 1 in)
 - [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (1 out, 6 in)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (2 out, 18 in)
 - [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (0 out, 7 in)
@@ -82,7 +84,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (0 out, 17 in)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (1 out, 8 in)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (1 out, 5 in)
-- [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (0 out, 4 in)
+- [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (1 out, 2 in)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (2 out, 3 in)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (3 out, 2 in)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (2 out, 4 in)
@@ -109,7 +111,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/migration/wordpress/fusion.ts.md|src/modules/migration/wordpress/fusion.ts]] (3 out, 2 in)
 - [[files/src/modules/migration/wordpress/html.ts.md|src/modules/migration/wordpress/html.ts]] (2 out, 2 in)
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (8 out, 3 in)
-- [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (1 out, 2 in)
+- [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (2 out, 3 in)
 - [[files/src/modules/migration/wordpress/package.ts.md|src/modules/migration/wordpress/package.ts]] (2 out, 7 in)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (7 out, 3 in)
 - [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (4 out, 2 in)

@@ -2,11 +2,11 @@
 path: "tests/int/wp-import.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 10448
-lines: 290
-commits: 1
+bytes: 13613
+lines: 356
+commits: 2
 first_commit: 2026-09-30
-last_commit: "2026-09-30 d65e695"
+last_commit: "2026-09-30 ac4590e"
 ---
 # wp-import.int.test.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Links to
 
-- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 170)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 172)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 25)
 - [[files/src/modules/migration/csv.ts.md|src/modules/migration/csv.ts]] (import, line 15)
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 16)
@@ -39,4 +39,5 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+71 -5)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+289 -0)

@@ -54,6 +54,7 @@ Features: F-005, F-032, F-036.
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (F-005)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-032)
 - [[files/src/migrations/20260930_082815_import_legacy_source.ts.md|src/migrations/20260930_082815_import_legacy_source.ts]] (F-032)
+- [[files/src/migrations/20260930_084102_import_fingerprint.ts.md|src/migrations/20260930_084102_import_fingerprint.ts]] (F-032)
 - [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (F-032)
 - [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]] (F-005)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (F-005)

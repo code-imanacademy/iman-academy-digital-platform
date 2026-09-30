@@ -24,9 +24,9 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 76)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 155)
-- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 11)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 15)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 12)
-- [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 13)
+- [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 17)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 9)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (import, line 11)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (mention, line 3)
