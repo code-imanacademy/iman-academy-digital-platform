@@ -46,6 +46,7 @@ Screens: [[screens/Site search results (no workflow yet) (SCR-024)|Site search r
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 14)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 14)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 60)
+- [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (mention, line 2)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 2)
 
 ## Changes

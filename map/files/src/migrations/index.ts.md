@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 2853
-lines: 70
-commits: 9
+bytes: 3085
+lines: 76
+commits: 10
 first_commit: 2026-09-24
-last_commit: "2026-09-28 a23f1ee"
+last_commit: "2026-09-30 3c55e53"
 ---
 # index.ts
 
@@ -25,6 +25,7 @@ last_commit: "2026-09-28 a23f1ee"
 - [[files/src/migrations/20260927_033247_publish_schedules.ts.md|src/migrations/20260927_033247_publish_schedules.ts]] (import, line 9)
 - [[files/src/migrations/20260927_073722_site_settings.ts.md|src/migrations/20260927_073722_site_settings.ts]] (import, line 10)
 - [[files/src/migrations/20260928_071551_stories.ts.md|src/migrations/20260928_071551_stories.ts]] (import, line 11)
+- [[files/src/migrations/20260930_065303_redirects.ts.md|src/migrations/20260930_065303_redirects.ts]] (import, line 12)
 
 ## Linked from
 
@@ -32,6 +33,7 @@ last_commit: "2026-09-28 a23f1ee"
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+7 -1)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+7 -1)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+7 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+7 -1)

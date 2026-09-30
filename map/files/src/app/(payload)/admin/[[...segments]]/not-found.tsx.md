@@ -18,7 +18,7 @@ last_commit: "2026-09-24 0204a45"
 
 ## Linked from
 
-- [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (mention, line 36)
+- none
 
 ## Packages imported
 

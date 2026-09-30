@@ -27,6 +27,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 17)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 9)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 10)
+- [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 22)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 10)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 11)
 - [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]] (import, line 10)

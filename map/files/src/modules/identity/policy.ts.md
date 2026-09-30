@@ -28,7 +28,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 23)
 - [[files/src/modules/identity/client.ts.md|src/modules/identity/client.ts]] (import, line 19)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 10)
-- [[files/src/proxy.ts.md|src/proxy.ts]] (import, line 7)
+- [[files/src/proxy.ts.md|src/proxy.ts]] (import, line 13)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (import, line 420)
 
 ## Changes

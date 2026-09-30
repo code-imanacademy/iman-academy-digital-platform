@@ -27,6 +27,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 394)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 11)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 8)
+- [[files/src/app/(frontend)/not-found.tsx.md|src/app/(frontend)/not-found.tsx]] (import, line 7)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 11)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (import, line 15)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (import, line 17)

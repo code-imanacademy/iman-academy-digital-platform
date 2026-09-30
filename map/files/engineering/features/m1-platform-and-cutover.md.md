@@ -2,11 +2,11 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 32913
+bytes: 33945
 lines: 377
-commits: 15
+commits: 16
 first_commit: 2026-09-23
-last_commit: "2026-09-28 112a681"
+last_commit: "2026-09-30 3c55e53"
 ---
 # m1-platform-and-cutover.md
 
@@ -48,6 +48,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (mention, line 120)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (mention, line 120)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (mention, line 98)
+- [[files/src/proxy.ts.md|src/proxy.ts]] (mention, line 230)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (mention, line 120)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (mention, line 55)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 33)
@@ -61,6 +62,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+1 -1)
 - 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (+3 -3)
 - 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+1 -1)
 - 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (+3 -3)
@@ -70,5 +72,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-26 [[changes/2026-09|4611e5e]] docs: log the F-023 staging deploy (e7f11cd) and its state (+1 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+1 -1)
 - 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (+2 -2)
-- 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+7 -7)
-- and 5 earlier changes
+- and 6 earlier changes

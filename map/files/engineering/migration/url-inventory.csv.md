@@ -18,6 +18,7 @@ last_commit: "2026-09-23 9e5d77f"
 
 ## Linked from
 
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 289)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 163)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 250)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (mention, line 50)
@@ -28,7 +29,9 @@ last_commit: "2026-09-23 9e5d77f"
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (mention, line 105)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (mention, line 54)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 375)
+- [[files/src/modules/cms/redirect-rules.ts.md|src/modules/cms/redirect-rules.ts]] (mention, line 19)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (mention, line 19)
+- [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (mention, line 5)
 
 ## Changes
 

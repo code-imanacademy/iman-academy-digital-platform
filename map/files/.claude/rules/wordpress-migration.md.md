@@ -31,6 +31,7 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (mention, line 80)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 56)
 - [[files/src/modules/migration/wordpress/fusion.ts.md|src/modules/migration/wordpress/fusion.ts]] (mention, line 6)
+- [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (mention, line 10)
 - [[files/src/scripts/wp-import-dry-run.ts.md|src/scripts/wp-import-dry-run.ts]] (mention, line 8)
 
 ## Changes

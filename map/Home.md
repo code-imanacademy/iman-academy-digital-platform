@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `cb9cf26` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 259 files, 839 connections between files, 68 commits.
+Built from commit `3c55e53` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 270 files, 865 connections between files, 69 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 29 | 67 |
+| [[areas/Tests\|Tests]] | 32 | 70 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 41 | 358 |
-| [[areas/Application\|Application]] | 114 | 238 |
+| [[areas/Engineering records\|Engineering records]] | 41 | 361 |
+| [[areas/Application\|Application]] | 122 | 257 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
-| [[areas/Other\|Other]] | 14 | 35 |
+| [[areas/Other\|Other]] | 14 | 36 |
 
 ## Recent changes
 
+- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (22 files)
 - 2026-09-28 [[changes/2026-09|cb9cf26]] docs: correct the F-012 test counts (2 files)
 - 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (4 files)
 - 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (6 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-27 [[changes/2026-09|d7da9aa]] docs: record D-079, two real-address test staff accounts for the staging check (1 files)
 - 2026-09-27 [[changes/2026-09|97adfb7]] docs: log the staging mail configuration and its check (1 files)
 - 2026-09-27 [[changes/2026-09|121a400]] docs: log the F-025 staging deploy (cf363b6) (1 files)
-- 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (4 files)
 
 ## Unlinked files
 
@@ -187,6 +187,9 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260927_033247_publish_schedules.json.md|src/migrations/20260927_033247_publish_schedules.json]]
 - [[files/src/migrations/20260927_073722_site_settings.json.md|src/migrations/20260927_073722_site_settings.json]]
 - [[files/src/migrations/20260928_071551_stories.json.md|src/migrations/20260928_071551_stories.json]]
+- [[files/src/migrations/20260930_065303_redirects.json.md|src/migrations/20260930_065303_redirects.json]]
+- [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]]
+- [[files/src/modules/cms/redirect-rules.test.ts.md|src/modules/cms/redirect-rules.test.ts]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

@@ -53,7 +53,7 @@ Users: Public visitor, Prospective parent.
 
 Features: F-012, F-019, F-030.
 
-- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (names this screen) (F-012, F-019)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (names this screen) (F-012, F-019, F-030)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (names this screen) (F-012)
 - [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (names this screen) (F-012)
 - [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (names this screen) (F-012)
@@ -86,4 +86,3 @@ Features: F-012, F-019, F-030.
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (F-012)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (F-012)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-012)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-012)
