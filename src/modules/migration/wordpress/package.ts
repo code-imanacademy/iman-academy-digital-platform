@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T10:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T10:00Z | Version: 2 (2026-09-30T09:40Z: title, address, excerpt, date and term names for the loader, F-032 slice B)
 // Loads the cleaned WordPress import package of D-068 (content.json and the images folder) and
 // resolves image references against it (F-032 slice A, D-073). The package lives outside every
 // repository; its path comes from the machine that runs the import (migration-plan.md section 7.1).
@@ -24,12 +24,21 @@ export interface WpPost {
   content: string
   parent: number
   mime: string
+  /** For the loader (slice B): never written to a report or a log (migration-plan.md 7.1). */
+  title: string
+  /** The WordPress address slug (post_name). */
+  name: string
+  excerpt: string
+  /** post_date_gmt as stored, "YYYY-MM-DD HH:MM:SS" in UTC; empty or zeros if never set. */
+  dateGmt: string
 }
 
 export interface WpTerm {
   termTaxonomyId: number
   taxonomy: string
   slug: string
+  name: string
+  description: string
 }
 
 export interface WpPackage {
@@ -56,6 +65,10 @@ export function buildPackage(raw: RawContent, files: Iterable<string>): WpPackag
       content: text(p.post_content),
       parent: num(p.post_parent),
       mime: text(p.post_mime_type),
+      title: text(p.post_title),
+      name: text(p.post_name),
+      excerpt: text(p.post_excerpt),
+      dateGmt: text(p.post_date_gmt),
     })
   }
   const meta = new Map<number, Map<string, string[]>>()
@@ -66,14 +79,16 @@ export function buildPackage(raw: RawContent, files: Iterable<string>): WpPackag
     byKey.set(key, [...(byKey.get(key) ?? []), text(m.meta_value)])
     meta.set(postId, byKey)
   }
-  const slugByTermId = new Map((raw.wp_terms ?? []).map((t) => [num(t.term_id), text(t.slug)]))
+  const termById = new Map((raw.wp_terms ?? []).map((t) => [num(t.term_id), t]))
   const taxonomies = new Map(
     (raw.wp_term_taxonomy ?? []).map((t) => [
       num(t.term_taxonomy_id),
       {
         termTaxonomyId: num(t.term_taxonomy_id),
         taxonomy: text(t.taxonomy),
-        slug: slugByTermId.get(num(t.term_id)) ?? '',
+        slug: text(termById.get(num(t.term_id))?.slug),
+        name: text(termById.get(num(t.term_id))?.name),
+        description: text(t.description),
       },
     ]),
   )

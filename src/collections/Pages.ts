@@ -6,6 +6,7 @@
 import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
 
 import { userOf } from '../modules/access/payload-access'
+import { legacySourceField, legacySourceIndex } from '../modules/cms/legacy-source'
 import { can } from '../modules/access/policy'
 import { PAGE_BLOCKS } from '../modules/cms/blocks'
 import {
@@ -44,7 +45,7 @@ export const Pages: CollectionConfig = {
   versions: { drafts: true, maxPerDoc: 50 },
   // One page per address per site, enforced by the database, so two creations at once cannot
   // both take it (re-review finding). The check in beforeChange gives the clear message.
-  indexes: [{ fields: ['site', 'slug'], unique: true }],
+  indexes: [{ fields: ['site', 'slug'], unique: true }, legacySourceIndex],
   access: {
     read: readPublishedOrCovered,
     // Drafts and history only of the sites a person's content roles cover (R-042; the same gap as
@@ -84,6 +85,7 @@ export const Pages: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     workflowStateField,
+    legacySourceField,
     {
       name: 'hero',
       type: 'group',

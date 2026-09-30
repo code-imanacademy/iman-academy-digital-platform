@@ -10,6 +10,7 @@ import * as migration_20260927_033247_publish_schedules from './20260927_033247_
 import * as migration_20260927_073722_site_settings from './20260927_073722_site_settings';
 import * as migration_20260928_071551_stories from './20260928_071551_stories';
 import * as migration_20260930_065303_redirects from './20260930_065303_redirects';
+import * as migration_20260930_082815_import_legacy_source from './20260930_082815_import_legacy_source';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20260930_065303_redirects.up,
     down: migration_20260930_065303_redirects.down,
-    name: '20260930_065303_redirects'
+    name: '20260930_065303_redirects',
+  },
+  {
+    up: migration_20260930_082815_import_legacy_source.up,
+    down: migration_20260930_082815_import_legacy_source.down,
+    name: '20260930_082815_import_legacy_source'
   },
 ];

@@ -8,6 +8,7 @@
 import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
 
 import { userOf } from '../modules/access/payload-access'
+import { legacySourceField, legacySourceIndex } from '../modules/cms/legacy-source'
 import { can } from '../modules/access/policy'
 import { STORY_BLOCKS } from '../modules/cms/blocks'
 import {
@@ -84,7 +85,7 @@ export const Stories: CollectionConfig = {
   },
   versions: { drafts: true, maxPerDoc: 50 },
   defaultSort: '-date',
-  indexes: [{ fields: ['site', 'slug'], unique: true }],
+  indexes: [{ fields: ['site', 'slug'], unique: true }, legacySourceIndex],
   access: {
     read: readPublishedOrCovered,
     readVersions: readVersionsCovered,
@@ -119,6 +120,7 @@ export const Stories: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     workflowStateField,
+    legacySourceField,
     {
       name: 'date',
       type: 'date',

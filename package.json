@@ -33,6 +33,7 @@
     "staff:grant": "payload run src/scripts/grant-role.ts",
     "demo:home": "payload run src/scripts/demo-home.ts",
     "wp:dry-run": "payload run src/scripts/wp-import-dry-run.ts",
+    "wp:import": "payload run src/scripts/wp-import.ts",
     "redirects:check": "payload run src/scripts/redirect-check.ts",
     "redirects:load": "payload run src/scripts/redirects-load.ts",
     "inventory:dispose": "payload run src/scripts/inventory-dispose.ts",

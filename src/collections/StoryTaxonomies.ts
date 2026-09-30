@@ -7,6 +7,7 @@
 import { APIError, type Access, type CollectionConfig, type Where } from 'payload'
 
 import { userOf } from '../modules/access/payload-access'
+import { legacySourceField, legacySourceIndex } from '../modules/cms/legacy-source'
 import { can, sitesFor } from '../modules/access/policy'
 import { changedFields, recordAudit } from '../modules/audit/audit'
 
@@ -28,7 +29,7 @@ function taxonomy(slug: 'story-categories' | 'story-tags', singular: string, plu
       defaultColumns: ['name', 'slug', 'site', 'updatedAt'],
       group: 'News and stories',
     },
-    indexes: [{ fields: ['site', 'slug'], unique: true }],
+    indexes: [{ fields: ['site', 'slug'], unique: true }, legacySourceIndex],
     access: {
       read: () => true,
       // Creation cannot be limited by a query; the beforeChange hook checks the record's site.
@@ -60,6 +61,7 @@ function taxonomy(slug: 'story-categories' | 'story-tags', singular: string, plu
         admin: { position: 'sidebar' },
       },
       { name: 'description', type: 'textarea', maxLength: 300 },
+      legacySourceField,
     ],
     hooks: {
       beforeChange: [

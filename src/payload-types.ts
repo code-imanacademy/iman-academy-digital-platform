@@ -163,6 +163,10 @@ export interface Page {
    * Changed only by the workflow panel.
    */
   workflowState?: string | null;
+  /**
+   * The WordPress item this was imported from, if any.
+   */
+  legacySourceKey?: string | null;
   hero: {
     /**
      * The one main heading of the page.
@@ -272,6 +276,10 @@ export interface StoryCategory {
   slug: string;
   site: number | Site;
   description?: string | null;
+  /**
+   * The WordPress item this was imported from, if any.
+   */
+  legacySourceKey?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -288,6 +296,10 @@ export interface StoryTag {
   slug: string;
   site: number | Site;
   description?: string | null;
+  /**
+   * The WordPress item this was imported from, if any.
+   */
+  legacySourceKey?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -307,6 +319,10 @@ export interface Story {
    * Changed only by the workflow panel.
    */
   workflowState?: string | null;
+  /**
+   * The WordPress item this was imported from, if any.
+   */
+  legacySourceKey?: string | null;
   /**
    * The date shown on the story. Listings are newest first by this date.
    */
@@ -951,6 +967,7 @@ export interface PagesSelect<T extends boolean = true> {
   slug?: T;
   site?: T;
   workflowState?: T;
+  legacySourceKey?: T;
   hero?:
     | T
     | {
@@ -1029,6 +1046,7 @@ export interface StoriesSelect<T extends boolean = true> {
   slug?: T;
   site?: T;
   workflowState?: T;
+  legacySourceKey?: T;
   date?: T;
   authorName?: T;
   category?: T;
@@ -1097,6 +1115,7 @@ export interface StoryCategoriesSelect<T extends boolean = true> {
   slug?: T;
   site?: T;
   description?: T;
+  legacySourceKey?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1109,6 +1128,7 @@ export interface StoryTagsSelect<T extends boolean = true> {
   slug?: T;
   site?: T;
   description?: T;
+  legacySourceKey?: T;
   updatedAt?: T;
   createdAt?: T;
 }

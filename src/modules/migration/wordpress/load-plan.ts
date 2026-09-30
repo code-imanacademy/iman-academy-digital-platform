@@ -1,0 +1,199 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:10Z | Version: 1
+// What the loader writes (F-032 slice B, D-073, D-050, D-070, D-084, D-085): from the import
+// package and the migration inventory, one planned record per category, tag, story and page, each
+// keyed by its WordPress source. Pages keep their inventory address (A-009); a page whose address
+// the inventory redirects or merges is not imported, since its address leads elsewhere. Posts and
+// the nine old events become stories (D-070: the events in an archive category, with their event
+// date). Empty tags are not created (D-084). Everything is a draft (D-050). Pure: the plan carries
+// titles and text for the database only; its report holds ids and codes (migration-plan.md 7.1).
+import { normalizePath } from '../../cms/redirect-rules'
+import { legacyKey } from '../../cms/legacy-source'
+import { records } from '../csv'
+import { EMPTY_TAGS, plannedRedirects } from '../inventory'
+import type { WpPackage, WpPost, WpTerm } from './package'
+import { ImageResolver } from './package'
+import { isImported, readItem, type ItemResult } from './read'
+import { convertContext, summaryFrom, toLayout, type ConvertNote } from './to-payload'
+
+/** D-070's archive category for the old events: a default name, changeable by a publisher. */
+export const EVENTS_ARCHIVE = {
+  key: legacyKey('events-archive', 0),
+  name: 'Events archive',
+  slug: 'events-archive',
+  description: 'Events from 2019 to 2022, kept as news items.',
+}
+
+export interface PlannedTerm {
+  collection: 'story-categories' | 'story-tags'
+  key: string
+  data: { name: string; slug: string; description: string }
+}
+
+export interface PlannedItem {
+  collection: 'pages' | 'stories'
+  key: string
+  wpId: number
+  outcome: ItemResult['outcome']
+  flags: string[]
+  notes: Partial<Record<ConvertNote, number>>
+  data: Record<string, unknown>
+  /** For stories: the keys of their category and tags, resolved to ids when loading. */
+  categoryKey?: string
+  tagKeys?: string[]
+}
+
+export interface LoadPlan {
+  terms: PlannedTerm[]
+  items: PlannedItem[]
+  /** Items not imported, with the reason, by WordPress id. */
+  skipped: { wpId: number; reason: string }[]
+}
+
+const SITE_HOSTS = ['iman.academy', 'www.iman.academy']
+
+/** "2020-03-20 02:29:44" (UTC) as ISO, or null when WordPress never set it. */
+export function wpDate(value: string | undefined): string | null {
+  if (!value || value.startsWith('0000')) return null
+  const iso = `${value.replace(' ', 'T')}Z`
+  return Number.isNaN(Date.parse(iso)) ? null : new Date(iso).toISOString()
+}
+
+const termKey = (t: WpTerm) =>
+  legacyKey(t.taxonomy === 'category' ? 'category' : 'tag', t.termTaxonomyId)
+
+export function buildLoadPlan(pkg: WpPackage, inventoryCsv: string): LoadPlan {
+  const inventory = records(inventoryCsv).rows
+  const byWpId = new Map(inventory.filter((r) => r.wp_id).map((r) => [Number(r.wp_id), r]))
+  const redirects = new Map(
+    plannedRedirects(inventoryCsv).planned.map((p) => [
+      normalizePath(p.source)!,
+      normalizePath(p.target) ?? p.target,
+    ]),
+  )
+  const resolver = new ImageResolver(pkg)
+  const plan: LoadPlan = { terms: [], items: [], skipped: [] }
+
+  const used = new Map<number, WpTerm>()
+  const imported = [...pkg.posts.values()].filter(isImported)
+  for (const post of imported)
+    for (const t of pkg.terms.get(post.id) ?? [])
+      if (t.taxonomy === 'category' || t.taxonomy === 'post_tag') used.set(t.termTaxonomyId, t)
+  const allTerms = new Map<number, WpTerm>()
+  for (const list of pkg.terms.values()) for (const t of list) allTerms.set(t.termTaxonomyId, t)
+
+  // Every category (all five have listing addresses, D-085); tags only if some item uses them.
+  const categories = [...allTerms.values()].filter((t) => t.taxonomy === 'category')
+  const tags = [...used.values()].filter(
+    (t) => t.taxonomy === 'post_tag' && !EMPTY_TAGS.has(t.slug),
+  )
+  for (const t of [...categories, ...tags].sort((a, b) => a.termTaxonomyId - b.termTaxonomyId))
+    plan.terms.push({
+      collection: t.taxonomy === 'category' ? 'story-categories' : 'story-tags',
+      key: termKey(t),
+      data: { name: t.name || t.slug, slug: t.slug, description: t.description.slice(0, 300) },
+    })
+  if (imported.some((p) => p.type === 'tribe_events'))
+    plan.terms.push({
+      collection: 'story-categories',
+      key: EVENTS_ARCHIVE.key,
+      data: {
+        name: EVENTS_ARCHIVE.name,
+        slug: EVENTS_ARCHIVE.slug,
+        description: EVENTS_ARCHIVE.description,
+      },
+    })
+  const planned = new Set(plan.terms.map((t) => t.key))
+
+  for (const post of imported.sort((a, b) => a.id - b.id)) {
+    const read = readItem(pkg, resolver, post)
+    const ctx = convertContext(SITE_HOSTS, redirects)
+    const layout = toLayout(read.blocks, ctx)
+    const base = {
+      wpId: post.id,
+      outcome: read.outcome,
+      flags: read.flags.map((f) => f.code),
+      layout,
+      ctx,
+    }
+    if (read.target === 'story') plan.items.push(storyItem(pkg, post, read, base, planned))
+    else {
+      const page = pageItem(post, byWpId.get(post.id), base)
+      if ('reason' in page) plan.skipped.push({ wpId: post.id, reason: page.reason })
+      else plan.items.push(page)
+    }
+  }
+  return plan
+}
+
+type Base = {
+  wpId: number
+  outcome: ItemResult['outcome']
+  flags: string[]
+  layout: Record<string, unknown>[]
+  ctx: ReturnType<typeof convertContext>
+}
+
+function storyItem(
+  pkg: WpPackage,
+  post: WpPost,
+  read: ItemResult,
+  b: Base,
+  planned: ReadonlySet<string>,
+): PlannedItem {
+  const isEvent = post.type === 'tribe_events'
+  const terms = pkg.terms.get(post.id) ?? []
+  const firstCategory = [...terms]
+    .filter((t) => t.taxonomy === 'category')
+    .sort((x, y) => Number(x.slug === 'uncategorized') - Number(y.slug === 'uncategorized'))[0]
+  const categoryKey = isEvent
+    ? EVENTS_ARCHIVE.key
+    : firstCategory
+      ? termKey(firstCategory)
+      : undefined
+  const tagKeys = terms
+    .filter((t) => t.taxonomy === 'post_tag')
+    .map(termKey)
+    .filter((k) => planned.has(k))
+  const eventDate = isEvent ? wpDate(pkg.meta.get(post.id)?.get('_EventStartDateUTC')?.[0]) : null
+  const date = eventDate ?? wpDate(post.dateGmt) ?? new Date(0).toISOString()
+  return {
+    collection: 'stories',
+    key: legacyKey(isEvent ? 'event' : 'post', post.id),
+    wpId: post.id,
+    outcome: b.outcome,
+    flags: b.flags,
+    notes: Object.fromEntries(b.ctx.notes),
+    categoryKey,
+    tagKeys,
+    data: {
+      title: post.title.trim() || `Untitled ${post.id}`,
+      slug: post.name,
+      date,
+      summary: summaryFrom(post.excerpt, read.blocks, post.title),
+      layout: b.layout,
+    },
+  }
+}
+
+function pageItem(
+  post: WpPost,
+  row: Record<string, string> | undefined,
+  b: Base,
+): PlannedItem | { reason: string } {
+  if (!row) return { reason: 'not in the inventory' }
+  if (row.disposition !== 'keep' && row.disposition !== 'improve')
+    return { reason: `disposition ${row.disposition || 'none'}: its address leads elsewhere` }
+  const path = normalizePath(URL.parse(row.url ?? '')?.pathname ?? '')
+  if (!path) return { reason: 'unreadable address' }
+  const slug = path === '/' ? 'home' : path.slice(1)
+  const title = post.title.trim() || `Untitled ${post.id}`
+  return {
+    collection: 'pages',
+    key: legacyKey('page', post.id),
+    wpId: post.id,
+    outcome: b.outcome,
+    flags: b.flags,
+    notes: Object.fromEntries(b.ctx.notes),
+    data: { title, slug, hero: { heading: title }, layout: b.layout },
+  }
+}
