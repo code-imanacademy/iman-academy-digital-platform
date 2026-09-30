@@ -16,6 +16,7 @@ Imported by:
 - [[files/src/scripts/create-staff-account.ts.md|src/scripts/create-staff-account.ts]]
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]]
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]]
+- [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]]
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]]
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]]
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]]

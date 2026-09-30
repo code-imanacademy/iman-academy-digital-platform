@@ -2,11 +2,11 @@
 path: "engineering/migration/url-inventory.csv"
 group: "Migration"
 tags: [area/migration, ext/csv]
-bytes: 27122
+bytes: 32200
 lines: 117
-commits: 1
+commits: 2
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e5d77f"
+last_commit: "2026-09-30 340ed4c"
 ---
 # url-inventory.csv
 
@@ -31,9 +31,14 @@ last_commit: "2026-09-23 9e5d77f"
 - [[files/engineering/reports/verification-2026-09-30.md.md|engineering/reports/verification-2026-09-30.md]] (mention, line 33)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 375)
 - [[files/src/modules/cms/redirect-rules.ts.md|src/modules/cms/redirect-rules.ts]] (mention, line 19)
+- [[files/src/modules/migration/inventory.ts.md|src/modules/migration/inventory.ts]] (mention, line 43)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (mention, line 19)
+- [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (mention, line 14)
+- [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (mention, line 4)
 - [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (mention, line 5)
+- [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (mention, line 9)
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+116 -116)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+116 -0)

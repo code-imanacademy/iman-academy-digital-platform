@@ -54,6 +54,7 @@ Users: Public visitor, Prospective parent.
 Features: F-012, F-019, F-030.
 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (names this screen) (F-012, F-019, F-030)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (names this screen) (F-012, F-019, F-030)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (names this screen) (F-012)
 - [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (names this screen) (F-012)
 - [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (names this screen) (F-012)
@@ -63,7 +64,6 @@ Features: F-012, F-019, F-030.
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-012, F-019, F-030)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-012, F-019, F-030)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-012, F-019, F-030)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-019, F-030)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-019, F-030)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-012, F-030)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)

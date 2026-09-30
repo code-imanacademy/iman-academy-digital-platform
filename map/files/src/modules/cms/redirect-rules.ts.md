@@ -22,10 +22,11 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Linked from
 
-- [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (import, line 13)
+- [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (import, line 14)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (import, line 11)
 - [[files/src/modules/cms/redirect-rules.test.ts.md|src/modules/cms/redirect-rules.test.ts]] (mention, line 5)
 - [[files/src/proxy.ts.md|src/proxy.ts]] (import, line 12)
+- [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (import, line 15)
 
 ## Changes
 

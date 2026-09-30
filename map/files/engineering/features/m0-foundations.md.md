@@ -2,11 +2,11 @@
 path: "engineering/features/m0-foundations.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 12049
+bytes: 12802
 lines: 161
-commits: 6
+commits: 7
 first_commit: 2026-09-23
-last_commit: "2026-09-30 d59264f"
+last_commit: "2026-09-30 340ed4c"
 ---
 # m0-foundations.md
 
@@ -37,6 +37,7 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+1 -1)
 - 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (+1 -1)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+1 -1)
 - 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (+1 -1)

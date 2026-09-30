@@ -2,11 +2,11 @@
 path: "engineering/migration/downloads-and-forms.csv"
 group: "Migration"
 tags: [area/migration, ext/csv]
-bytes: 214
+bytes: 258
 lines: 3
-commits: 1
+commits: 2
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e5d77f"
+last_commit: "2026-09-30 340ed4c"
 ---
 # downloads-and-forms.csv
 
@@ -23,7 +23,10 @@ last_commit: "2026-09-23 9e5d77f"
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 146)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 69)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 219)
+- [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (mention, line 16)
+- [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (mention, line 4)
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+2 -2)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+2 -0)
