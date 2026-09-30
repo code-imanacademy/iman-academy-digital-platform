@@ -26,6 +26,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 259)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 98)
+- [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 33)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 4)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 18)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 15)

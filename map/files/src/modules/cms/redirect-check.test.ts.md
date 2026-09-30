@@ -2,11 +2,11 @@
 path: "src/modules/cms/redirect-check.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 5824
-lines: 168
-commits: 1
+bytes: 6456
+lines: 183
+commits: 2
 first_commit: 2026-09-30
-last_commit: "2026-09-30 3c55e53"
+last_commit: "2026-09-30 161e2b3"
 ---
 # redirect-check.test.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Links to
 
-- none
+- [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (mention, line 3)
 
 ## Linked from
 
@@ -30,4 +30,5 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|161e2b3]] fix(m1): F-031 review findings (decoded addresses, save lock, unreadable rows) (+16 -1)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+167 -0)
