@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 46944
-lines: 409
-commits: 11
+bytes: 47277
+lines: 410
+commits: 12
 first_commit: 2026-09-23
-last_commit: "2026-09-30 0ecd07d"
+last_commit: "2026-09-30 8d59e00"
 ---
 # release-runbook.md
 
@@ -44,6 +44,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|8d59e00]] docs: F-005 redirect map loaded on staging at 340ed4c (44 of 44 in one hop; AC-042 waits for content) (+1 -0)
 - 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (+2 -0)
 - 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (+1 -0)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (+1 -0)
@@ -53,5 +54,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 - 2026-09-26 [[changes/2026-09|4611e5e]] docs: log the F-023 staging deploy (e7f11cd) and its state (+1 -0)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+1 -1)
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+33 -0)
-- 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+224 -108)
-- and 1 earlier changes
+- and 2 earlier changes
