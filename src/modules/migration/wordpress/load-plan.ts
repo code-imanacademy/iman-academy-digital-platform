@@ -63,7 +63,13 @@ const termKey = (t: WpTerm) =>
 
 export function buildLoadPlan(pkg: WpPackage, inventoryCsv: string): LoadPlan {
   const inventory = records(inventoryCsv).rows
-  const byWpId = new Map(inventory.filter((r) => r.wp_id).map((r) => [Number(r.wp_id), r]))
+  // A page's own row only: a flat-slug or old-slug row names the page it leads to by the same
+  // WordPress id (found on staging, 2026-09-30).
+  const byWpId = new Map(
+    inventory
+      .filter((r) => r.wp_id && (r.type === 'page' || r.type === 'front-page'))
+      .map((r) => [Number(r.wp_id), r]),
+  )
   const redirects = new Map(
     plannedRedirects(inventoryCsv).planned.map((p) => [
       normalizePath(p.source)!,

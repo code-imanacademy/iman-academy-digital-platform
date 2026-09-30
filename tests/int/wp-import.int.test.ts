@@ -137,6 +137,16 @@ function fixture() {
       `https://iman.academy/en/news-and-stories/stories/sports-day-${tag}`,
       'D-085',
     ],
+    // A flat slug leading to the page carries the page's WordPress id too (F-005 slice B).
+    [
+      `legacy-slug-about-${tag}`,
+      'legacy-slug',
+      `https://iman.academy/about-${tag}/`,
+      String(id.page),
+      'redirect',
+      `https://iman.academy/en/about-${tag}/`,
+      'D-084',
+    ],
   ])
   return { pkg: buildPackage(raw as never, []), inventory, id, tag }
 }
