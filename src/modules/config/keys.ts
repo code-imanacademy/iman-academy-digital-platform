@@ -63,6 +63,23 @@ export const CONFIG_KEYS = {
       .nullable(),
     defaultValue: null,
   }),
+  'redirects.allowed-hosts': define({
+    label: 'Redirects: allowed hosts',
+    impact:
+      'Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform\'s own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform\'s sites.',
+    highImpact: true,
+    scope: 'global',
+    input: 'text',
+    schema: z
+      .string()
+      .max(500, 'Use at most 500 characters.')
+      .regex(
+        /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)(?:[\s,]+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)*$/,
+        'Enter host names only, in lower case, separated by spaces, such as example.org.',
+      )
+      .nullable(),
+    defaultValue: null,
+  }),
 } as const
 
 export type ConfigKeyName = keyof typeof CONFIG_KEYS

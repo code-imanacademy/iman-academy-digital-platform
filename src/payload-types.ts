@@ -71,6 +71,7 @@ export interface Config {
     stories: Story;
     'story-categories': StoryCategory;
     'story-tags': StoryTag;
+    redirects: Redirect;
     users: User;
     roles: Role;
     sites: Site;
@@ -94,6 +95,7 @@ export interface Config {
     stories: StoriesSelect<false> | StoriesSelect<true>;
     'story-categories': StoryCategoriesSelect<false> | StoryCategoriesSelect<true>;
     'story-tags': StoryTagsSelect<false> | StoryTagsSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
     sites: SitesSelect<false> | SitesSelect<true>;
@@ -380,6 +382,34 @@ export interface Story {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Old addresses and where they now go. A change is live within 30 seconds. Redirects are never deleted: change the target, or mark the address gone.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * The path visitors arrive at, such as /our-journey/. A trailing slash makes no difference. It cannot be changed once saved.
+   */
+  source: string;
+  statusCode: '301' | '410';
+  /**
+   * A path on this site, such as /en/explore/our-journey, or an https address on an allowed host. Leave empty for Gone.
+   */
+  target?: string | null;
+  site: number | Site;
+  origin: 'staff' | 'import';
+  /**
+   * The migration inventory row this redirect came from (F-005), if any.
+   */
+  inventoryKey?: string | null;
+  createdBy?: (number | null) | User;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -642,9 +672,13 @@ export interface PublishSchedule {
 export interface ConfigChange {
   id: number;
   /**
-   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site.
+   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites.
    */
-  key: 'site.operations-link.url' | 'site.operations-link.label' | 'notifications.review-reminder-hours';
+  key:
+    | 'site.operations-link.url'
+    | 'site.operations-link.label'
+    | 'notifications.review-reminder-hours'
+    | 'redirects.allowed-hosts';
   /**
    * Empty: every site. Only keys that allow it may be set for one site.
    */
@@ -681,7 +715,11 @@ export interface ConfigChange {
  */
 export interface ConfigValue {
   id: number;
-  key: 'site.operations-link.url' | 'site.operations-link.label' | 'notifications.review-reminder-hours';
+  key:
+    | 'site.operations-link.url'
+    | 'site.operations-link.label'
+    | 'notifications.review-reminder-hours'
+    | 'redirects.allowed-hosts';
   site?: (number | null) | Site;
   value?:
     | {
@@ -809,6 +847,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'story-tags';
         value: number | StoryTag;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
       } | null)
     | ({
         relationTo: 'users';
@@ -1067,6 +1109,22 @@ export interface StoryTagsSelect<T extends boolean = true> {
   slug?: T;
   site?: T;
   description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  source?: T;
+  statusCode?: T;
+  target?: T;
+  site?: T;
+  origin?: T;
+  inventoryKey?: T;
+  createdBy?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

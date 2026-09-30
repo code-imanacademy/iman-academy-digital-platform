@@ -33,6 +33,7 @@
     "staff:grant": "payload run src/scripts/grant-role.ts",
     "demo:home": "payload run src/scripts/demo-home.ts",
     "wp:dry-run": "payload run src/scripts/wp-import-dry-run.ts",
+    "redirects:check": "payload run src/scripts/redirect-check.ts",
     "worker": "payload run src/scripts/worker.ts"
   },
   "dependencies": {

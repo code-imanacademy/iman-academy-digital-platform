@@ -227,7 +227,7 @@ refs: R-090, AC-041, U-005
 ```
 
 ```
-F-031 | name: Redirect management | state: Proposed | hold: none
+F-031 | name: Redirect management | state: Implemented, slice 1: the machinery (2026-09-30 on dev-ahmed, D-083: the redirect table per site (MG-015) kept by holders of cms.navigation.manage in the admin panel (SCR-055), audited, never deleted, one hop enforced on every save, platform addresses refused, targets limited to site paths and allowed hosts (configuration key redirects.allowed-hosts); served by src/proxy.ts as 301 in one hop or 410, within 30 seconds of a save; old addresses with a trailing slash served in place (200) instead of Next's 308; the not-found screen inside the site shell (SCR-025, finding A of reports/verification-2026-09-28.md); the checker pnpm redirects:check for AC-042; 16 rule tests, 9 checker tests and 15 integration tests. Not yet: the real redirect map, which needs the inventory with dispositions (F-005, U-005) and the export's legacy slugs (U-001, F-032); the link to the inventory table MG-019; the TS-015 404 counter. AC-042 cannot pass until then; awaiting review and staging verification) | hold: none (the map waits for F-005, which waits for U-005)
 class: MVP or Version 1 | critical: yes | journey step: J3.3
 source: PRD 28.2; .claude/rules/wordpress-migration.md; ux audit 2.6 (every current menu link redirects from a legacy slug)
 1 user: every visitor with an old link; search engines | DECIDED (the rule)
