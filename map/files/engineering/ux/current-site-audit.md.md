@@ -45,6 +45,7 @@ last_commit: "2026-09-23 9e5d77f"
 
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 8)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 10)
+- [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (mention, line 3)
 
 ## Changes
 

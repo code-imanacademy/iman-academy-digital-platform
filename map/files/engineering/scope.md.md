@@ -50,6 +50,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 7)
 - [[files/README.md.md|README.md]] (link, line 12)
+- [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (mention, line 3)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 28)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
 

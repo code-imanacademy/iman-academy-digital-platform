@@ -3,7 +3,7 @@ tags: [area/application, area-index]
 ---
 # Application
 
-136 files.
+138 files.
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (5 out, 1 in)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (1 out, 0 in)
@@ -104,15 +104,16 @@ tags: [area/application, area-index]
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (3 out, 4 in)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (1 out, 8 in)
 - [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (1 out, 3 in)
-- [[files/src/modules/migration/csv.ts.md|src/modules/migration/csv.ts]] (0 out, 6 in)
+- [[files/src/modules/migration/csv.ts.md|src/modules/migration/csv.ts]] (0 out, 8 in)
 - [[files/src/modules/migration/inventory.ts.md|src/modules/migration/inventory.ts]] (2 out, 5 in)
+- [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (4 out, 2 in)
 - [[files/src/modules/migration/wordpress/cornerstone.ts.md|src/modules/migration/wordpress/cornerstone.ts]] (2 out, 2 in)
 - [[files/src/modules/migration/wordpress/dry-run.ts.md|src/modules/migration/wordpress/dry-run.ts]] (4 out, 2 in)
 - [[files/src/modules/migration/wordpress/fusion.ts.md|src/modules/migration/wordpress/fusion.ts]] (3 out, 2 in)
 - [[files/src/modules/migration/wordpress/html.ts.md|src/modules/migration/wordpress/html.ts]] (2 out, 2 in)
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (8 out, 3 in)
 - [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (2 out, 3 in)
-- [[files/src/modules/migration/wordpress/package.ts.md|src/modules/migration/wordpress/package.ts]] (2 out, 7 in)
+- [[files/src/modules/migration/wordpress/package.ts.md|src/modules/migration/wordpress/package.ts]] (2 out, 10 in)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (7 out, 3 in)
 - [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (4 out, 2 in)
 - [[files/src/modules/migration/wordpress/types.ts.md|src/modules/migration/wordpress/types.ts]] (2 out, 9 in)
@@ -136,6 +137,7 @@ tags: [area/application, area-index]
 - [[files/src/scripts/identity-migrate.ts.md|src/scripts/identity-migrate.ts]] (1 out, 2 in)
 - [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (4 out, 1 in)
 - [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (4 out, 1 in)
+- [[files/src/scripts/inventory-from-package.ts.md|src/scripts/inventory-from-package.ts]] (4 out, 1 in)
 - [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (3 out, 1 in)
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (3 out, 1 in)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (3 out, 5 in)

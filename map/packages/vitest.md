@@ -16,6 +16,7 @@ Imported by:
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 - [[files/src/modules/identity/sign-in-audit.test.ts.md|src/modules/identity/sign-in-audit.test.ts]]
 - [[files/src/modules/migration/inventory.test.ts.md|src/modules/migration/inventory.test.ts]]
+- [[files/src/modules/migration/legacy-addresses.test.ts.md|src/modules/migration/legacy-addresses.test.ts]]
 - [[files/src/modules/migration/wordpress/builders.test.ts.md|src/modules/migration/wordpress/builders.test.ts]]
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]]
 - [[files/src/modules/migration/wordpress/html.test.ts.md|src/modules/migration/wordpress/html.test.ts]]

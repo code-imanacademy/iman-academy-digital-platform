@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `da92eb9` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 288 files, 927 connections between files, 78 commits.
+Built from commit `54818bc` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 291 files, 939 connections between files, 79 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 35 | 87 |
+| [[areas/Tests\|Tests]] | 36 | 90 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 42 | 364 |
-| [[areas/Application\|Application]] | 136 | 295 |
+| [[areas/Application\|Application]] | 138 | 303 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 5 |
-| [[areas/Other\|Other]] | 14 | 40 |
+| [[areas/Other\|Other]] | 14 | 41 |
 
 ## Recent changes
 
+- 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (8 files)
 - 2026-09-30 [[changes/2026-09|da92eb9]] fix(m1): F-032 import can adopt drafts written before fingerprints, on request (3 files)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (13 files)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (16 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-28 [[changes/2026-09|de2661a]] docs: D-081 mail check on staging, 4 of 4 workflow emails sent to the no-reply test addresses (1 files)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (3 files)
 - 2026-09-28 [[changes/2026-09|7e8e88b]] docs: record D-081, the staging mail check sends to no-reply@iman.academy (1 files)
-- 2026-09-27 [[changes/2026-09|b00190f]] docs: F-009 review findings fixed (1 files)
 
 ## Unlinked files
 
