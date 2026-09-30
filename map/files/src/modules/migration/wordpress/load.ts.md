@@ -2,11 +2,11 @@
 path: "src/modules/migration/wordpress/load.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 8227
-lines: 237
-commits: 2
+bytes: 8716
+lines: 256
+commits: 3
 first_commit: 2026-09-30
-last_commit: "2026-09-30 ac4590e"
+last_commit: "2026-09-30 da92eb9"
 ---
 # load.ts
 
@@ -33,5 +33,6 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|da92eb9]] fix(m1): F-032 import can adopt drafts written before fingerprints, on request (+26 -7)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+119 -25)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+142 -0)
