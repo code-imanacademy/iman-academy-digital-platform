@@ -7,11 +7,11 @@ import {
   checkRow,
   hopProblems,
   inventoryRows,
-  parseCsv,
   summarise,
   type InventoryRow,
   type ProbeAnswer,
 } from './redirect-check'
+import { parseCsv } from '../migration/csv'
 
 const site =
   (answers: Record<string, ProbeAnswer>) =>

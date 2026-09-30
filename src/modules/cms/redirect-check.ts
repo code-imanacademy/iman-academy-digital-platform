@@ -10,6 +10,7 @@
 // - no disposition: a failure, since every address needs one (AC-006, F-005).
 // The result is N of M, and the never-event count: 404 answers for addresses not retired. Pure
 // apart from the probe it is given, so the oracle is tested without a server.
+import { parseCsv } from '../migration/csv'
 import { normalizePath, targetPath, type ServedRedirect } from './redirect-rules'
 
 export const DISPOSITIONS = ['keep', 'improve', 'merge', 'redirect', 'archive', 'retire'] as const
@@ -46,37 +47,6 @@ export interface RowResult {
   detail: string
   /** A 404 on an address whose disposition is not retire (R-044). */
   neverEvent: boolean
-}
-
-/** A CSV file as rows of fields: commas, double-quoted fields and doubled quotes. Pure. */
-export function parseCsv(text: string): string[][] {
-  const rows: string[][] = []
-  let row: string[] = []
-  let field = ''
-  let quoted = false
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i]!
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
-        field += '"'
-        i++
-      } else if (c === '"') quoted = false
-      else field += c
-    } else if (c === '"') quoted = true
-    else if (c === ',') {
-      row.push(field)
-      field = ''
-    } else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i++
-      row.push(field)
-      if (row.some((f) => f !== '')) rows.push(row)
-      row = []
-      field = ''
-    } else field += c
-  }
-  row.push(field)
-  if (row.some((f) => f !== '')) rows.push(row)
-  return rows
 }
 
 /**

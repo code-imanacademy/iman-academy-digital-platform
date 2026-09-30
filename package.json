@@ -34,6 +34,9 @@
     "demo:home": "payload run src/scripts/demo-home.ts",
     "wp:dry-run": "payload run src/scripts/wp-import-dry-run.ts",
     "redirects:check": "payload run src/scripts/redirect-check.ts",
+    "redirects:load": "payload run src/scripts/redirects-load.ts",
+    "inventory:dispose": "payload run src/scripts/inventory-dispose.ts",
+    "inventory:check": "payload run src/scripts/inventory-check.ts",
     "worker": "payload run src/scripts/worker.ts"
   },
   "dependencies": {

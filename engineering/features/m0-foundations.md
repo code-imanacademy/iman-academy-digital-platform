@@ -96,7 +96,7 @@ refs: R-063, R-021, AC-005, U-011
 ```
 
 ```
-F-005 | name: Migration inventory and disposition register | state: Proposed | hold: none (U-005 answered by D-084)
+F-005 | name: Migration inventory and disposition register | state: In progress, slice A (2026-09-30 on dev-ahmed: the owner's dispositions D-084 and D-085 recorded in engineering/migration/ as three new columns, disposition, target_url and approval, by pnpm inventory:dispose, which fills only empty rows so a hand change survives a refresh: 959 of 959 rows, url-inventory 115 (keep 71, merge 3, redirect 41), media 843 keep, downloads 1 keep; pnpm inventory:check (AC-006) passes every class but media, 843 of 863, the 20 the crawl could not see; pnpm redirects:load loads the 44 redirect and merge rows of the main site into the redirect table (origin import, keyed by inventory key); 13 unit tests. Not yet: the 20 media rows and the legacy redirecting slugs, both from the import package (D-068); the inventory table MG-019) | hold: none (U-005 answered by D-084)
 class: MVP or Version 1 | critical: yes | journey step: J3.1
 source: PRD 7.3, PRD 28; .claude/rules/wordpress-migration.md; reports/audit-2026-09-23.md
 1 user: the owner (decides dispositions), content staff, developers | DECIDED (the rule)
