@@ -42,3 +42,24 @@ supersedes: none
 ## 4. Left on staging
 
 Redirects are never deleted (R-044), so the 4 verification redirects stay on staging, each with the note "Verification 2026-09-30 (F-031), synthetic": `/verify-3009-old-news`, `/category/verify-3009-achievements`, `/verify-3009-retired` and `/verify-3009-timing`. No script or file is left in the container.
+
+## 5. The redirect map from the inventory (F-005 slice A, D-084, D-085), at 340ed4c
+
+Candidate 340ed4c (`iadp-app:340ed4c`, `iadp-migrate:340ed4c`), no new migration. `pnpm redirects:load` was run twice in the worker container with the committed `url-inventory.csv` copied in:
+
+| Run | Result |
+| --- | --- |
+| 1 | 44 of 44 planned rows on iman.academy: created 44, updated 0, unchanged 0, staff redirects kept 0, failed 0 |
+| 2 | created 0, updated 0, unchanged 44, failed 0 (idempotent) |
+
+`pnpm redirects:check` against `http://app:3000` with the same inventory, 31 seconds after the load (the cache time):
+
+| Measure | Result |
+| --- | --- |
+| Addresses on iman.academy | 114 of 115 rows (the other is the Trust site) |
+| Pass | 7 of 114: the home page (2 rows) and the 5 addresses that redirect to the news listing (4 empty tags, 1 author archive) |
+| Redirect and merge rows | 44 of 44 answer 301 to the inventory's target in one hop; 39 of those targets answer 404, because the stories, listings and merge targets are not on staging yet |
+| Keep rows answering 404 | 68 of 71 (every page not yet migrated) |
+| Redirect table | 48 rows (44 imported, 4 from section 4), 0 with more than one hop |
+
+AC-042: NOT MET, and now only for want of content. Every failure is an address whose page or story has not been imported; none is a missing or wrong redirect. It closes with F-032 (the import), after which the same check is run again.
