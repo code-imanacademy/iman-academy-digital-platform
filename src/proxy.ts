@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:55Z | Version: 3 (2026-09-30T06:25Z: redirects and trailing slashes, F-031, D-083)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T08:55Z | Version: 4 (2026-09-30T07:30Z: absolute Location, as Next's server requires, F-031)
 // Runs before every page. Two jobs:
 // 1. Sends the admin panel's own sign-in, first-user and logout screens to the staff sign-in flow
 //    (F-021, D-034). Payload's password login is disabled, so its screens would be dead ends. This
@@ -49,11 +49,12 @@ export async function proxy(request: NextRequest) {
   const decision = decide(pathname, search, (path) => own?.get(path))
   switch (decision.kind) {
     case 'redirect':
-      // A path target is sent as it is stored: a relative Location keeps the visitor on the host
-      // they asked, whatever address the server sees behind the reverse proxy.
-      return new NextResponse(null, {
+      // Next's server reads a proxy's Location as an absolute URL (a relative one fails with
+      // "Invalid URL", found on staging 2026-09-30) and sends a same-origin one on as a relative
+      // path, so the visitor stays on the host they asked.
+      return NextResponse.redirect(new URL(decision.location, request.url), {
         status: 301,
-        headers: { location: decision.location, 'cache-control': 'no-store' },
+        headers: { 'cache-control': 'no-store' },
       })
     case 'gone':
       return gone(site?.name ?? 'Iman Academy')

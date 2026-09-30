@@ -275,7 +275,9 @@ describe('the proxy (D-083)', () => {
     for (const path of [`${source}/`, source]) {
       const res = await request(path)
       expect(res.status).toBe(301)
-      expect(res.headers.get('location')).toBe('/en/explore/our-journey')
+      // Absolute, on the host asked: Next's server fails on a relative Location from a proxy
+      // (staging, 2026-09-30) and turns a same-origin one into a path itself.
+      expect(res.headers.get('location')).toBe('http://localhost/en/explore/our-journey')
     }
   })
 
