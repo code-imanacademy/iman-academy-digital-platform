@@ -2,11 +2,11 @@
 path: "engineering/decisions-architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 43740
+bytes: 43908
 lines: 300
-commits: 8
+commits: 9
 first_commit: 2026-09-23
-last_commit: "2026-09-30 3c55e53"
+last_commit: "2026-09-30 4b98d99"
 ---
 # decisions-architecture.md
 
@@ -48,6 +48,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|4b98d99]] fix(m1): F-031 redirects give Next an absolute Location (found on staging) (+1 -1)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+15 -0)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+14 -0)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+9 -0)

@@ -2,11 +2,11 @@
 path: "tests/int/redirects.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 11408
-lines: 314
-commits: 2
+bytes: 11597
+lines: 316
+commits: 3
 first_commit: 2026-09-30
-last_commit: "2026-09-30 161e2b3"
+last_commit: "2026-09-30 4b98d99"
 ---
 # redirects.int.test.ts
 
@@ -36,5 +36,6 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|4b98d99]] fix(m1): F-031 redirects give Next an absolute Location (found on staging) (+3 -1)
 - 2026-09-30 [[changes/2026-09|161e2b3]] fix(m1): F-031 review findings (decoded addresses, save lock, unreadable rows) (+23 -0)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+290 -0)

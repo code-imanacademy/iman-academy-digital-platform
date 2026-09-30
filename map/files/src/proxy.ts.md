@@ -2,11 +2,11 @@
 path: "src/proxy.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 3946
-lines: 79
-commits: 2
+bytes: 4038
+lines: 80
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-30 3c55e53"
+last_commit: "2026-09-30 4b98d99"
 ---
 # proxy.ts
 
@@ -36,5 +36,6 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Changes
 
+- 2026-09-30 [[changes/2026-09|4b98d99]] fix(m1): F-031 redirects give Next an absolute Location (found on staging) (+6 -5)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+62 -13)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+29 -0)
