@@ -411,3 +411,14 @@ refs: D-044, D-077, F-023, F-025, F-026, environments.md, R-041
 DECIDED | source: this session on the dev-ahmed PC, 2026-09-28: "send mail to no-reply@iman.academy for testing purposes for now and continue with work" | certainty: high | may be changed by: the owner | 2026-09-28
 The real-inbox halves of AC-036 and R-052 are proved against the Academy's own role mailbox, not a person's address, so staging holds no personal data for them and D-079's two personal-address accounts are not created. Two test staff accounts use Google Workspace plus-addressing on that mailbox: `no-reply+author@iman.academy` (content-contributor on the main site) and `no-reply+reviewer@iman.academy` (content-reviewer and publisher on the main site), both with the Google sign-in method, so no set-password email is sent and neither can sign in. Staging's `EMAIL_ALLOWLIST` must hold both addresses; the owner or Ahmed Azim adds them to the git-ignored `.env` by hand. Mail to them arrives in the `no-reply@iman.academy` inbox, where a person with access to that mailbox confirms arrival. Both accounts are suspended when the check ends. "For now": the owner may later name other test recipients.
 refs: D-079, D-077, D-072, D-044, F-023, F-025, F-026, AC-036, R-052, environments.md
+
+### D-084 | decision | DECIDED | U-005 answered: migrate everything, with the five proposed dispositions approved
+DECIDED | source: this session on the dev-ahmed PC, 2026-09-30, answering U-005 as put in engineering/open-questions/m0-m1.md: "approve all 5" | certainty: high | may be changed by: the owner | 2026-09-30
+U-005 is answered with its recommendation. Every current address is migrated (A-003 becomes the rule, not a default), except as follows:
+  1. Retired: the theme's demo text, the "Short and Sweet Headlines are Best!" headings and the GDST footer text (audit 5.4). This is content, not an address: no page is removed for it.
+  2. Not carried over: the 38 hidden keyword links to "/" on the home page (audit section 12).
+  3. Merged, each with a 301 redirect: /admissions/ into /en/explore/admissions-page/; /extra-curricular-activities-2/ into /extra-curricular-activities/; /our-curriculum-2/ into /en/explore/our-curriculum/.
+  4. The four empty tags are not created on the new site; their addresses redirect (301) to the news listing.
+  5. The PDF application form (Iman-Academy-App-Form.pdf) is kept as a versioned document until Milestone 3 replaces it.
+No page was named as one that should not move. F-005 now records a disposition for every inventory row on this basis: keep, except the three merges and four tag redirects above; it records the approval reference D-084 on each row (MG-019). A later change to one row's disposition needs the owner's approval again.
+refs: U-005, A-003, F-005, F-030, F-031, F-032, F-036, AC-006, AC-042, R-044, R-091, MG-019

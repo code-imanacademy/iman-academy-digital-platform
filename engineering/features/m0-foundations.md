@@ -96,7 +96,7 @@ refs: R-063, R-021, AC-005, U-011
 ```
 
 ```
-F-005 | name: Migration inventory and disposition register | state: Proposed | hold: Needs Decision (U-005)
+F-005 | name: Migration inventory and disposition register | state: Proposed | hold: none (U-005 answered by D-084)
 class: MVP or Version 1 | critical: yes | journey step: J3.1
 source: PRD 7.3, PRD 28; .claude/rules/wordpress-migration.md; reports/audit-2026-09-23.md
 1 user: the owner (decides dispositions), content staff, developers | DECIDED (the rule)
