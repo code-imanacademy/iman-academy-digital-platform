@@ -153,6 +153,8 @@ Deploy log:
 | 2026-09-30 | 161e2b3 (F-031 redirects and its review fixes), on the owner's instruction "go ahead" | 1 new (20260930_065303_redirects), 11 already run | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; 410 and the trailing-slash 200 worked, but every 301 answered 500 ("Invalid URL": Next's server needs an absolute Location from a proxy). Replaced the same day |
 | 2026-09-30 | 4b98d99 (the Location fix) | none, 12 already run | Claude Code session on the dev-ahmed PC | home and admin 200 on 127.0.0.1 and 192.168.1.200; redirects answer 301 in one hop, as reports/verification-2026-09-30.md records |
 | 2026-09-30 | 340ed4c (F-005 slice A, the inventory's dispositions), on the owner's instruction "yes" to continuing with F-005 | none, 12 already run | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; the redirect map loaded from the inventory, 44 rows, as the verification report section 5 records |
+| 2026-09-30 | d65e695 (F-032 slice B, the WordPress loader), on the owner's instruction "keep going" | 1 new (20260930_082815_import_legacy_source) | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; the import run as the verification report section 6 records |
+| 2026-09-30 | 54818bc (F-032 review fixes, F-005 slice B), then 3ac5baa (the page lookup fix) | 1 new (20260930_084102_import_fingerprint), then none | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; 69 pages and 37 stories as drafts, 113 redirects, as the verification report section 6 records |
 
 
 ## Procedures for later

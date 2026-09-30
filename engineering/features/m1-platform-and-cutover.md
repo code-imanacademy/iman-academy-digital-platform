@@ -248,7 +248,7 @@ refs: R-091, R-044, AC-042, A-009
 ```
 
 ```
-F-032 | name: WordPress content migration | state: In progress (slice A, the reader and dry run, built 2026-09-26 on dev-ahmed, D-073; reports/dry-run-wordpress-2026-09-26.md) | hold: none (U-001 answered by D-068)
+F-032 | name: WordPress content migration | state: In progress (slice A, the reader and dry run, built 2026-09-26 on dev-ahmed, D-073; reports/dry-run-wordpress-2026-09-26.md. Slice B, the loader, built 2026-09-30: pnpm wp:import writes categories, tags, stories (28 posts and the 9 old events, D-070) and pages as drafts, keyed by their WordPress source (D-050; legacy key and a fingerprint, so a re-run never overwrites an item a person edited or one in review or published); bodies as one Text block with old-site links pointing at their new addresses; independent review approve with findings, all six fixed; on staging 69 pages and 37 stories as drafts, reports/verification-2026-09-30.md section 6. Not yet: images and galleries (F-020, 471 references), the 10 pages of types not built yet stay draft pages (D-073), publishing through the workflow after content review (A-008), U-103 and U-104) | hold: none (U-001 answered by D-068)
 class: MVP or Version 1 | critical: yes | journey step: J3.2
 source: PRD 28.1; .claude/rules/wordpress-migration.md
 1 user: developers; content staff who review the result | ASSUMED

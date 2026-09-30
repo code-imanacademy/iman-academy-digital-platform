@@ -63,3 +63,24 @@ Candidate 340ed4c (`iadp-app:340ed4c`, `iadp-migrate:340ed4c`), no new migration
 | Redirect table | 48 rows (44 imported, 4 from section 4), 0 with more than one hop |
 
 AC-042: NOT MET, and now only for want of content. Every failure is an address whose page or story has not been imported; none is a missing or wrong redirect. It closes with F-032 (the import), after which the same check is run again.
+
+## 6. The WordPress import into drafts (F-032 slice B) and the full redirect map (F-005 slice B)
+
+Candidates: d65e695 (the loader; 1 new migration, 20260930_082815_import_legacy_source), then 54818bc (the review fixes and F-005 slice B; 1 new migration, 20260930_084102_import_fingerprint), then 3ac5baa (the fix below). Only `content.json` of the import package (public content, D-044) was copied into the worker container for each run, and removed after it. The runs print WordPress ids and codes only.
+
+| Step | Result |
+| --- | --- |
+| Import at d65e695, run 1 | 9 categories and tags, 37 stories and 69 pages created, all drafts; 0 failed; 3 merged pages not imported (2444, 2480, 4332) |
+| Import at d65e695, run 2 | 0 created: 9, 37 and 69 updated (idempotent) |
+| Public view at d65e695 | `/api/stories` and `/api/pages` show 0 imported items to the public; the database holds 69 of 69 pages and 37 of 37 stories as drafts, 6 categories, 3 tags; imported pages answer 404 |
+| Independent review of d65e695 | approve with findings; all six fixed in ac4590e: a re-run never overwrites an item a person edited (fingerprints), a story whose term failed is not written, errors reported by kind only, every category created, missing dates and authors counted |
+| Import at 54818bc, adopting the drafts written before fingerprints | **Finding C**: pages planned fell to 27 of 69; 42 were reported "disposition redirect" and left as they were. The F-005 slice B flat-slug rows carry the id of the page they lead to and replaced the page's own row in the plan's lookup. Fixed in 3ac5baa (page rows only), with a test the old lookup fails |
+| Import at 3ac5baa, adopting | 42 pages updated, 27 pages and 37 stories unchanged, 0 failed |
+| Import at 3ac5baa, plain re-run | 0 written: 69 of 69 pages and 37 of 37 stories unchanged |
+| Conversion notes (whole package) | images waiting for the media library 471; videos shown as links 5; buttons as links 8; links dropped (not a site path or https) 2; accordions flattened 49; stories with no author name 37 (the package has none, D-068) |
+| Redirects from the inventory at 54818bc | 109 of 109 planned rows: 65 created, 44 unchanged, 0 failed |
+| Redirect check, 179 of 180 inventory rows (the other is the Trust site) | pass 15 of 179. Fail 164, every one for a draft: 68 kept pages answer 404 because they are drafts, and 96 redirects answer 301 in one hop to a draft that answers 404. 0 missing or wrong redirects. Redirect table 113 rows, 0 with more than one hop |
+
+**Left out of the inventory, for a decision:** three old post slugs are each recorded on two posts, so the inventory cannot tell which post they lead to: `/1078-2/` (posts 1078 and 2088), `/14-year-old-imanian-enters-a-motorsport-2025-2-2/` (5149, 5160) and `/leading-with-purposemy-leaderrise-2025-experience-2/` (5247, 5252). WordPress sends each to the newer post; doing the same is the recommended default.
+
+AC-042 and AC-016: NOT MET, and only for want of publishing. The content is on staging as drafts, as D-050 requires; it becomes public only through the editorial workflow, after content review (A-008). Once the pages and stories are published, the same check is run again.
