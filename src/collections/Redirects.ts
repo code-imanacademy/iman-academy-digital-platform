@@ -30,6 +30,7 @@ import {
   targetPath,
 } from '../modules/cms/redirect-rules'
 import { getConfig } from '../modules/config/service'
+import { lockItem } from '../modules/workflow/service'
 
 const PERMISSION = 'cms.navigation.manage'
 const AUDITED = ['source', 'target', 'statusCode', 'notes'] as const
@@ -158,6 +159,9 @@ export const Redirects: CollectionConfig = {
           throw refuse('A redirect cannot move to another site.')
         if (req.user && !can(userOf(req), PERMISSION, { site: siteId }))
           throw refuse('Your roles do not cover this site.', 403)
+        // Saves on one site take turns until their transaction ends, so two saves at once cannot
+        // each pass the one-hop checks below and together store a chain (review of 2026-09-30).
+        await lockItem(req, 'redirects-site', siteId)
 
         // The address: normalised, outside the application's own, fixed once saved.
         const source = normalizePath(originalDoc?.source ?? data.source)

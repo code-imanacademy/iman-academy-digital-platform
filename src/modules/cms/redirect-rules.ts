@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T06:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T06:00Z | Version: 2 (2026-09-30T08:10Z: checked after decoding; dot segments refused; review of 2026-09-30)
 // The rules of the redirect table (F-031, R-091, R-044, MG-015, D-083), kept pure so the collection
 // that stores redirects, the proxy that serves them and the checker that tests them share one
 // answer. No database and no Payload here: the proxy loads this file on every public request.
@@ -17,7 +17,9 @@ const RESERVED = /^\/(?:admin|api|staff|_next|next)(?:\/|$)/
  * A request path as the redirect table stores and matches it: no query or fragment, one leading
  * slash, no repeated slashes, no trailing slash except for "/" itself. Old WordPress addresses end
  * in "/" (url-inventory.csv, 115 of 115), so "/our-journey/" and "/our-journey" are one address.
- * Returns null for anything that is not a site path. Pure.
+ * Returns null for anything that is not a site path, including one that holds a space, a
+ * backslash, a control character or a "." or ".." segment once decoded ("/%5Cadmin" is refused
+ * like "/\admin"). Pure.
  */
 export function normalizePath(value: unknown): string | null {
   if (typeof value !== 'string') return null
@@ -30,6 +32,10 @@ export function normalizePath(value: unknown): string | null {
   } catch {
     // A malformed escape is matched as it was sent.
   }
+  // Checked again after decoding, so an escape cannot bring in what the raw form may not hold.
+  if (!path.startsWith('/') || path.startsWith('//') || /[\s\\\u0000-\u001f\u007f]/.test(path))
+    return null
+  if (path.split('/').some((segment) => segment === '.' || segment === '..')) return null
   if (path.length > 1) path = path.replace(/\/+$/, '')
   return path || '/'
 }

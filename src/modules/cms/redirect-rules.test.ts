@@ -1,7 +1,8 @@
 // Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T06:40Z | Version: 1
 // The redirect rules (F-031, R-091, MG-015, D-083): one form per address, no redirect of the
 // platform's own addresses, no target outside the site or the allowed hosts (the open-redirect
-// abuse case, architecture section 9), and the proxy's answer for each kind of request.
+// abuse case, architecture section 9), and the proxy's answer for each kind of request. Tests
+// src/modules/cms/redirect-rules.ts.
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -33,6 +34,13 @@ describe('normalizePath', () => {
 
   it('refuses anything that is not a site path', () => {
     for (const bad of [
+      '/%5Cadmin',
+      '/%5C%5Cevil.example',
+      '/a%0D%0ALocation:%20x',
+      '/a%09b',
+      '/a/../admin',
+      '/./x',
+      '/a/%2E%2E/b',
       'our-journey',
       '//evil.example/x',
       'https://iman.academy/x',

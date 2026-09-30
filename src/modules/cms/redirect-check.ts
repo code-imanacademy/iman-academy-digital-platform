@@ -24,6 +24,8 @@ export interface InventoryRow {
   disposition: Disposition | null
   /** The new address the inventory names for a redirect or merge, if any. */
   target: string | null
+  /** Why the row could not be read, if it could not. */
+  unreadable?: string
 }
 
 export interface ProbeAnswer {
@@ -93,14 +95,20 @@ export function inventoryRows(text: string): InventoryRow[] {
   return rows.map((r) => {
     const raw = (disposition >= 0 ? (r[disposition] ?? '') : '').trim().toLowerCase()
     const to = (target >= 0 ? (r[target] ?? '') : '').trim()
-    const address = new URL(r[url] ?? '')
-    return {
+    const address = URL.parse(r[url] ?? '')
+    const targetUrl = to && !to.startsWith('/') ? URL.parse(to) : null
+    const row: InventoryRow = {
       key: r[key] ?? '',
-      host: address.hostname,
-      path: address.pathname,
+      host: address?.hostname ?? '',
+      path: address?.pathname ?? r[url] ?? '',
       disposition: (DISPOSITIONS as readonly string[]).includes(raw) ? (raw as Disposition) : null,
-      target: to ? (to.startsWith('/') ? to : new URL(to).pathname) : null,
+      target: to ? (to.startsWith('/') ? to : (targetUrl?.pathname ?? to)) : null,
     }
+    // A row that cannot be read is reported as a failure of that row, never a crash of the run.
+    if (!address) row.unreadable = `the address "${r[url] ?? ''}" is not a full URL`
+    else if (to && !to.startsWith('/') && !targetUrl)
+      row.unreadable = `the target "${to}" is not a path or a full URL`
+    return row
   })
 }
 
@@ -120,6 +128,7 @@ const result = (
 
 /** One inventory address against the running site. */
 export async function checkRow(row: InventoryRow, probe: Probe): Promise<RowResult> {
+  if (row.unreadable) return result(row, 'fail', `unreadable inventory row: ${row.unreadable}`)
   if (!row.disposition) return result(row, 'fail', 'no disposition recorded (F-005)')
   if (row.disposition === 'archive')
     return result(row, 'not-checked', 'archive has no rule for its address yet')

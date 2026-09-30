@@ -1,6 +1,6 @@
 // Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T07:15Z | Version: 1
 // The checker's oracle (F-031, AC-042, R-044): each disposition's expected answer, the N of M
-// summary and the never-event count, against a fake site.
+// summary and the never-event count, against a fake site. Tests src/modules/cms/redirect-check.ts.
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -51,6 +51,21 @@ describe('parseCsv and inventoryRows', () => {
         target: null,
       },
     ])
+  })
+
+  it('marks a row it cannot read, and the check fails that row instead of the whole run', async () => {
+    const [bad, badTarget] = inventoryRows(
+      'key,url,disposition,target_url\nx,not a url,keep,\ny,https://iman.academy/y/,redirect,not a url\n',
+    )
+    expect(bad!.unreadable).toMatch(/not a full URL/)
+    expect(badTarget!.unreadable).toMatch(/target/)
+    let asked = 0
+    const result = await checkRow(bad!, async () => {
+      asked++
+      return { status: 200, location: null }
+    })
+    expect(result).toMatchObject({ outcome: 'fail' })
+    expect(asked).toBe(0)
   })
 
   it('reads the disposition and target columns F-005 adds', () => {

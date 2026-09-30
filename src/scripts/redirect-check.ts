@@ -35,7 +35,8 @@ async function probe(path: string): Promise<ProbeAnswer> {
 }
 
 const all = inventoryRows(await readFile(inventoryFile, 'utf8'))
-const rows = all.filter((r) => r.host === host)
+// An unreadable row has no host; it is checked (and fails) rather than silently left out.
+const rows = all.filter((r) => r.host === host || r.unreadable)
 const results: RowResult[] = []
 for (let i = 0; i < rows.length; i += CONCURRENCY) {
   results.push(

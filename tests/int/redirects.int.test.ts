@@ -242,6 +242,29 @@ describe('one hop only (MG-015, AC-042)', () => {
     const gone = await add(publisher, { source: addr('gone'), target: '/en', statusCode: '410' })
     expect(gone.target).toBeNull()
   })
+
+  it('two saves at the same moment cannot together store a chain (review of 2026-09-30)', async () => {
+    const { hopProblems } = await import('../../src/modules/cms/redirect-check')
+    const main = await one('sites', 'main')
+    for (let round = 0; round < 5; round++) {
+      const publisher = await staff('publisher', 'main')
+      const a = addr('race-a')
+      const b = addr('race-b')
+      await Promise.allSettled([
+        add(publisher, { source: a, target: b }),
+        add(publisher, { source: b, target: '/en/explore' }),
+      ])
+      const rows = await payload.find({
+        collection: 'redirects',
+        where: { and: [{ site: { equals: main.id } }, { source: { in: [a, b] } }] },
+        overrideAccess: true,
+      })
+      const table = new Map(
+        rows.docs.map((r) => [r.source, { target: r.target ?? null, status: r.statusCode }]),
+      )
+      expect(hopProblems(table)).toEqual([])
+    }
+  })
 })
 
 describe('the proxy (D-083)', () => {
