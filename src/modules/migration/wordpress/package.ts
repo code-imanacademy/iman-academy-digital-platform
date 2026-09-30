@@ -47,6 +47,8 @@ export interface WpPackage {
   meta: Map<number, Map<string, string[]>>
   /** Post id to the terms it carries. */
   terms: Map<number, WpTerm[]>
+  /** Every term of every taxonomy, used by a post or not (a category's listing exists either way). */
+  allTerms: WpTerm[]
   /** Files under `images/`, relative, with forward slashes (for example `uploads/2020/03/a.jpg`). */
   files: Set<string>
 }
@@ -98,7 +100,13 @@ export function buildPackage(raw: RawContent, files: Iterable<string>): WpPackag
     if (!term) continue
     terms.set(num(r.object_id), [...(terms.get(num(r.object_id)) ?? []), term])
   }
-  return { posts, meta, terms, files: new Set([...files].map((f) => f.replace(/\\/g, '/'))) }
+  return {
+    posts,
+    meta,
+    terms,
+    allTerms: [...taxonomies.values()],
+    files: new Set([...files].map((f) => f.replace(/\\/g, '/'))),
+  }
 }
 
 async function listFiles(root: string): Promise<string[]> {

@@ -6,7 +6,11 @@
 import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
 
 import { userOf } from '../modules/access/payload-access'
-import { legacySourceField, legacySourceIndex } from '../modules/cms/legacy-source'
+import {
+  legacySourceField,
+  legacySourceHashField,
+  legacySourceIndex,
+} from '../modules/cms/legacy-source'
 import { can } from '../modules/access/policy'
 import { PAGE_BLOCKS } from '../modules/cms/blocks'
 import {
@@ -86,6 +90,7 @@ export const Pages: CollectionConfig = {
     },
     workflowStateField,
     legacySourceField,
+    legacySourceHashField,
     {
       name: 'hero',
       type: 'group',

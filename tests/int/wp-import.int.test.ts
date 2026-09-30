@@ -45,7 +45,7 @@ function fixture() {
   const n = randomInt(100_000, 900_000)
   const tag = randomUUID().slice(0, 6)
   const id = { page: n, merged: n + 1, post: n + 2, event: n + 3 }
-  const tt = { cat: n, tag: n + 1, empty: n + 2 }
+  const tt = { cat: n, tag: n + 1, empty: n + 2, unused: n + 3 }
   const post = (
     ID: number,
     post_type: string,
@@ -94,11 +94,13 @@ function fixture() {
       { term_id: tt.cat, name: 'Synthetic news', slug: `news-${tag}` },
       { term_id: tt.tag, name: 'Synthetic sports', slug: `sports-${tag}` },
       { term_id: tt.empty, name: 'Avada', slug: 'avada' },
+      { term_id: tt.unused, name: 'Synthetic unused', slug: `unused-${tag}` },
     ],
     wp_term_taxonomy: [
       { term_taxonomy_id: tt.cat, term_id: tt.cat, taxonomy: 'category', description: '' },
       { term_taxonomy_id: tt.tag, term_id: tt.tag, taxonomy: 'post_tag', description: '' },
       { term_taxonomy_id: tt.empty, term_id: tt.empty, taxonomy: 'post_tag', description: '' },
+      { term_taxonomy_id: tt.unused, term_id: tt.unused, taxonomy: 'category', description: '' },
     ],
     wp_term_relationships: [
       { object_id: id.post, term_taxonomy_id: tt.cat },
@@ -195,15 +197,79 @@ describe('the WordPress loader (F-032 slice B)', () => {
     expect(publicRead.docs).toHaveLength(0)
   })
 
-  it('a second run updates what the first made and adds nothing', async () => {
+  it('creates every category, even one no post uses, since its listing address exists', async () => {
+    const { pkg, inventory, tag } = fixture()
+    await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)
+    const found = await payload.find({
+      collection: 'story-categories',
+      where: { slug: { equals: `unused-${tag}` } },
+      overrideAccess: true,
+    })
+    expect(found.docs).toHaveLength(1)
+  })
+
+  it('a second run with the same source writes nothing and adds nothing', async () => {
     const { pkg, inventory, id } = fixture()
     const plan = buildLoadPlan(pkg, inventory)
     await runLoad(payload, plan, siteId)
     const again = await runLoad(payload, plan, siteId)
-    expect(again.items.pages).toMatchObject({ created: 0, updated: 1 })
-    expect(again.items.stories).toMatchObject({ created: 0, updated: 2 })
-    expect(again.terms.created).toBe(0)
+    expect(again.items.pages).toMatchObject({ created: 0, updated: 0, unchanged: 1 })
+    expect(again.items.stories).toMatchObject({ created: 0, updated: 0, unchanged: 2 })
+    expect(again.terms).toMatchObject({ created: 0, existing: 4 })
     expect(await byKey('stories', `wordpress:post:${id.post}`)).toHaveLength(1)
+  })
+
+  it('a changed source updates an item nobody edited, and leaves one a person edited', async () => {
+    const { pkg, inventory, id } = fixture()
+    await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)
+    // A person edits the page; the story stays as the import left it.
+    const [page] = await byKey('pages', `wordpress:page:${id.page}`)
+    await payload.update({
+      collection: 'pages',
+      id: page!.id,
+      data: { title: 'Edited by staff' },
+      draft: true,
+      overrideAccess: true,
+    })
+    // The source changes for both (as at the content freeze).
+    pkg.posts.get(id.page)!.title = 'Changed at the source'
+    pkg.posts.get(id.post)!.title = 'Changed at the source'
+    const rerun = await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)
+    expect(rerun.items.pages['edited-left']).toBe(1)
+    expect(rerun.items.stories.updated).toBe(1)
+    const [pageAfter] = await byKey('pages', `wordpress:page:${id.page}`)
+    const [storyAfter] = await byKey('stories', `wordpress:post:${id.post}`)
+    expect(pageAfter!.title).toBe('Edited by staff')
+    expect(storyAfter!.title).toBe('Changed at the source')
+  })
+
+  it('leaves an item in review, and fails a story whose category did not load', async () => {
+    const { pkg, inventory, id } = fixture()
+    await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)
+    const [page] = await byKey('pages', `wordpress:page:${id.page}`)
+    await payload.update({
+      collection: 'pages',
+      id: page!.id,
+      data: { workflowState: 'review' } as never,
+      draft: true,
+      overrideAccess: true,
+      context: { [WORKFLOW_CONTEXT]: true },
+    })
+    pkg.posts.get(id.page)!.title = 'Changed again'
+    expect(
+      (await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)).items.pages['in-review-left'],
+    ).toBe(1)
+
+    const fresh = fixture()
+    const plan = buildLoadPlan(fresh.pkg, fresh.inventory)
+    // A category that cannot be saved (too long a name): its stories are not written without it.
+    plan.terms.find((t) => t.collection === 'story-categories')!.data.name = 'x'.repeat(200)
+    const result = await runLoad(payload, plan, siteId)
+    expect(result.terms.failed).toBe(1)
+    expect(result.items.stories.failed).toBe(1)
+    expect(await byKey('stories', `wordpress:post:${fresh.id.post}`)).toHaveLength(0)
+    // The report names fields and kinds, never the rejected text.
+    expect(JSON.stringify(result.attention)).not.toContain('xxxxxxxxxx')
   })
 
   it('never changes a published item, and never takes an address a person already uses', async () => {

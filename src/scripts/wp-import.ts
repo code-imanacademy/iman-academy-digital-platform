@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:35Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:35Z | Version: 2 (2026-09-30T12:10Z: the re-run outcomes of load.ts)
 // pnpm wp:import
 // Loads the WordPress import package (D-068) at IADP_WP_IMPORT_DIR into the main site as drafts
 // (F-032 slice B, D-073, D-050): categories, tags, stories and pages, from the plan
@@ -40,12 +40,12 @@ const result = await runLoad(payload, plan, main.id)
 const count = (c: 'pages' | 'stories') => plan.items.filter((i) => i.collection === c).length
 console.log(`WordPress import into the main site (drafts only), package ${dir}`)
 console.log(
-  `  categories and tags: ${plan.terms.length} planned; created ${result.terms.created}, updated ${result.terms.updated}, failed ${result.terms.failed}`,
+  `  categories and tags: ${plan.terms.length} planned; created ${result.terms.created}, already there ${result.terms.existing}, failed ${result.terms.failed}`,
 )
 for (const c of ['stories', 'pages'] as const) {
   const r = result.items[c]
   console.log(
-    `  ${c}: ${count(c)} planned; created ${r.created}, updated ${r.updated}, published and left ${r['published-left']}, address taken ${r['address-taken']}, failed ${r.failed}`,
+    `  ${c}: ${count(c)} planned; created ${r.created}, updated ${r.updated}, unchanged ${r.unchanged}, left because published ${r['published-left']}, in review ${r['in-review-left']} or edited by staff ${r['edited-left']}, address taken ${r['address-taken']}, failed ${r.failed}`,
   )
 }
 console.log(

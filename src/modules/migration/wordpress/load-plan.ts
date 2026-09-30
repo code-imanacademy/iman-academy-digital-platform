@@ -78,11 +78,9 @@ export function buildLoadPlan(pkg: WpPackage, inventoryCsv: string): LoadPlan {
   for (const post of imported)
     for (const t of pkg.terms.get(post.id) ?? [])
       if (t.taxonomy === 'category' || t.taxonomy === 'post_tag') used.set(t.termTaxonomyId, t)
-  const allTerms = new Map<number, WpTerm>()
-  for (const list of pkg.terms.values()) for (const t of list) allTerms.set(t.termTaxonomyId, t)
 
-  // Every category (all five have listing addresses, D-085); tags only if some item uses them.
-  const categories = [...allTerms.values()].filter((t) => t.taxonomy === 'category')
+  // Every category, used or not (each has a listing address, D-085); tags only if an item uses them.
+  const categories = pkg.allTerms.filter((t) => t.taxonomy === 'category')
   const tags = [...used.values()].filter(
     (t) => t.taxonomy === 'post_tag' && !EMPTY_TAGS.has(t.slug),
   )
@@ -155,14 +153,20 @@ function storyItem(
     .map(termKey)
     .filter((k) => planned.has(k))
   const eventDate = isEvent ? wpDate(pkg.meta.get(post.id)?.get('_EventStartDateUTC')?.[0]) : null
-  const date = eventDate ?? wpDate(post.dateGmt) ?? new Date(0).toISOString()
+  const known = eventDate ?? wpDate(post.dateGmt)
+  const date = known ?? new Date(0).toISOString()
+  const notes: Partial<Record<ConvertNote, number>> = {
+    ...Object.fromEntries(b.ctx.notes),
+    'author-not-imported': 1,
+    ...(known ? {} : { 'date-missing': 1 }),
+  }
   return {
     collection: 'stories',
     key: legacyKey(isEvent ? 'event' : 'post', post.id),
     wpId: post.id,
     outcome: b.outcome,
     flags: b.flags,
-    notes: Object.fromEntries(b.ctx.notes),
+    notes,
     categoryKey,
     tagKeys,
     data: {

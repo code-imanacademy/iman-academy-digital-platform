@@ -16,6 +16,8 @@ export type ConvertNote =
   | 'video-as-link' // a YouTube or Vimeo video, shown as a link until a video block exists
   | 'button-as-link'
   | 'accordion-flattened' // accordion items became headings and paragraphs
+  | 'date-missing' // no event date and no post date: dated 1 January 1970 until someone sets it
+  | 'author-not-imported' // the package holds no author names (D-068): the byline is left empty
 
 export interface ConvertContext {
   /** The old site's host names, whose links become site paths. */

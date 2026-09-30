@@ -167,6 +167,7 @@ export interface Page {
    * The WordPress item this was imported from, if any.
    */
   legacySourceKey?: string | null;
+  legacySourceHash?: string | null;
   hero: {
     /**
      * The one main heading of the page.
@@ -323,6 +324,7 @@ export interface Story {
    * The WordPress item this was imported from, if any.
    */
   legacySourceKey?: string | null;
+  legacySourceHash?: string | null;
   /**
    * The date shown on the story. Listings are newest first by this date.
    */
@@ -968,6 +970,7 @@ export interface PagesSelect<T extends boolean = true> {
   site?: T;
   workflowState?: T;
   legacySourceKey?: T;
+  legacySourceHash?: T;
   hero?:
     | T
     | {
@@ -1047,6 +1050,7 @@ export interface StoriesSelect<T extends boolean = true> {
   site?: T;
   workflowState?: T;
   legacySourceKey?: T;
+  legacySourceHash?: T;
   date?: T;
   authorName?: T;
   category?: T;
