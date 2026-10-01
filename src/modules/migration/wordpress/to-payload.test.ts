@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T11:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T11:00Z | Version: 2 (2026-10-01T08:00Z: Image and Gallery blocks, F-020)
 // The conversion of the reader's blocks into the site's Text block (F-032 slice B, AC-014, AC-044,
 // migration-plan.md 7.4 and 7.5). Tests src/modules/migration/wordpress/to-payload.ts.
 import { describe, expect, it } from 'vitest'
@@ -6,10 +6,19 @@ import { describe, expect, it } from 'vitest'
 import { isSafeHref } from '../../cms/href'
 import { convertContext, rewriteHref, summaryFrom, toLayout } from './to-payload'
 
+// Attachment 1 and uploads/a.jpg are in the package; attachment 9 is not.
+const keyOf = (ref: { attachmentId: number } | { path: string }) =>
+  'attachmentId' in ref
+    ? ref.attachmentId === 9
+      ? null
+      : `wordpress:attachment:${ref.attachmentId}`
+    : `wordpress:file:${ref.path}`
+
 const ctx = () =>
   convertContext(
     ['iman.academy', 'www.iman.academy'],
     new Map([['/old-news', '/en/news-and-stories/stories/news']]),
+    keyOf,
   )
 
 describe('rewriteHref', () => {
@@ -37,7 +46,7 @@ describe('rewriteHref', () => {
 })
 
 describe('toLayout', () => {
-  it('makes one Text block of headings, paragraphs, lists and quotes, with only safe links', () => {
+  it('makes Text blocks of headings, paragraphs, lists and quotes, with only safe links', () => {
     const c = ctx()
     const layout = toLayout(
       [
@@ -65,9 +74,11 @@ describe('toLayout', () => {
       ],
       c,
     )
-    expect(layout).toHaveLength(1)
-    const root = (layout[0] as { content: { root: { children: Record<string, unknown>[] } } })
-      .content.root
+    expect(layout.map((b) => b.blockType)).toEqual(['richText', 'image', 'richText'])
+    expect(layout[1]).toEqual({ blockType: 'image', mediaKey: 'wordpress:attachment:1' })
+    const children = (b: unknown) =>
+      (b as { content: { root: { children: Record<string, unknown>[] } } }).content.root.children
+    const root = { children: [...children(layout[0]), ...children(layout[2])] }
     expect(root.children.map((n) => `${n.type}${n.tag ?? ''}`)).toEqual([
       'headingh2',
       'paragraph',
@@ -96,14 +107,50 @@ describe('toLayout', () => {
     expect(urls.every(isSafeHref)).toBe(true)
     expect(Object.fromEntries(c.notes)).toEqual({
       'link-dropped': 1,
-      'image-deferred': 1,
+      'image-placed': 1,
       'video-as-link': 1,
       'accordion-flattened': 1,
     })
   })
 
-  it('gives nothing for a body with no text', () => {
-    expect(toLayout([{ kind: 'image', image: { path: 'uploads/a.jpg' } }], ctx())).toEqual([])
+  it('gives nothing for a body with nothing in it', () => {
+    expect(toLayout([], ctx())).toEqual([])
+    expect(toLayout([{ kind: 'image', image: { attachmentId: 9 } }], ctx())).toEqual([])
+  })
+
+  it('makes a Gallery block of the images the package holds, and counts the rest', () => {
+    const c = ctx()
+    const layout = toLayout(
+      [
+        {
+          kind: 'gallery',
+          images: [{ attachmentId: 1 }, { attachmentId: 9 }, { path: 'uploads/a.jpg' }],
+        },
+      ],
+      c,
+    )
+    expect(layout).toEqual([
+      {
+        blockType: 'gallery',
+        mediaKeys: ['wordpress:attachment:1', 'wordpress:file:uploads/a.jpg'],
+      },
+    ])
+    expect(Object.fromEntries(c.notes)).toEqual({ 'image-placed': 2, 'image-missing': 1 })
+  })
+
+  it('keeps alternative text found beside an image only when it is real text', () => {
+    const c = ctx()
+    toLayout(
+      [
+        { kind: 'image', image: { attachmentId: 1 }, alt: 'Image' },
+        { kind: 'image', image: { attachmentId: 2 }, alt: 'Students at the science fair' },
+        { kind: 'image', image: { attachmentId: 3 }, alt: 'IMG_2041.jpg' },
+      ],
+      c,
+    )
+    expect(Object.fromEntries(c.alts)).toEqual({
+      'wordpress:attachment:2': 'Students at the science fair',
+    })
   })
 })
 

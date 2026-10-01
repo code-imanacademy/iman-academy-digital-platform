@@ -1,4 +1,4 @@
-# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:45Z | Version: 2 (2026-09-26T16:00Z: staging services, F-003, D-074)
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:45Z | Version: 3 (2026-10-01T09:10Z: the media volume, F-020, D-086)
 # The database for local development (E0, D-043, D-055), and on Ahmed Azim's PC also the staging
 # database (D-065). The image is the official postgres:17, pinned by digest (DP-053). The port is
 # published on 127.0.0.1 only; a PC that must share it adds its own git-ignored
@@ -44,6 +44,10 @@ services:
       LOG_LEVEL: info
       # The address staff open; the PC's own override sets the office-network address.
       SITE_URL_MAIN: ${STAGING_SITE_URL:-http://localhost:3100}
+      # The media library's files until F-006 chooses a store (D-086), on the iadp-media volume.
+      IADP_MEDIA_DIR: /app/media
+    volumes:
+      - iadp-media:/app/media
     ports:
       - '127.0.0.1:3100:3000'
     depends_on:
@@ -55,6 +59,8 @@ services:
     build: { context: ., target: migrate }
     env_file: .env
     environment: *staging-env
+    volumes:
+      - iadp-media:/app/media
     depends_on:
       db: { condition: service_healthy }
 
@@ -69,8 +75,13 @@ services:
     environment:
       <<: *staging-env
       IADP_ROLE: worker
+    volumes:
+      - iadp-media:/app/media
     depends_on:
       db: { condition: service_healthy }
 
 volumes:
   iadp-pgdata:
+  # Staging's media files (F-020, D-086). Not backed up yet, like the database (infrastructure.md
+  # section 10): the import package can recreate the imported ones.
+  iadp-media:

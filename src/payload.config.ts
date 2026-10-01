@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 8 (2026-09-30T06:15Z: redirects, F-031)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 9 (2026-10-01T07:20Z: the media library, F-020)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url'
 import { AuditEvents } from './collections/AuditEvents'
 import { ConfigChanges } from './collections/ConfigChanges'
 import { ConfigValues } from './collections/ConfigValues'
+import { Media } from './collections/Media'
 import { OutboxAttempts } from './collections/OutboxAttempts'
 import { OutboxMessages } from './collections/OutboxMessages'
 import { Pages } from './collections/Pages'
@@ -73,6 +74,7 @@ export default buildConfig({
     Stories,
     StoryCategories,
     StoryTags,
+    Media,
     Redirects,
     Users,
     Roles,

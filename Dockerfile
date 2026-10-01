@@ -1,4 +1,4 @@
-# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T16:00Z | Version: 1
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T16:00Z | Version: 2 (2026-10-01T09:10Z: the media folder, F-020)
 # The application image (F-003, D-074). The build context is filtered by .dockerignore (no secrets,
 # no local state). One tag per commit, two targets:
 #   runtime  the web server (Next.js standalone output), run as the unprivileged node user
@@ -24,6 +24,8 @@ RUN IADP_ENV=local DATABASE_HOST=build DATABASE_NAME=build DATABASE_USER=build \
     AUTH_SECRET=change-me-local-only pnpm build
 
 FROM build AS migrate
+# The media volume mounts here (D-086); a new volume takes this folder's owner, so web can write.
+RUN mkdir -p /app/media && chown node:node /app/media
 CMD ["sh", "-c", "pnpm migrate && pnpm identity:migrate"]
 
 FROM ${NODE_IMAGE} AS runtime
@@ -31,6 +33,7 @@ WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+RUN mkdir -p /app/media && chown node:node /app/media
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

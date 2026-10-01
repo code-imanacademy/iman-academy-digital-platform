@@ -14,3 +14,4 @@ tests
 *.docx
 tsconfig.tsbuildinfo
 docker-compose*.yml
+media

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 3 (2026-09-28T05:15Z: the story list block, F-012)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 4 (2026-10-01T07:45Z: the image and gallery blocks, F-020)
 // The Academy components that render page blocks (F-008, F-010). They use design tokens only
 // (AC-009). Headings inside blocks start at h2, because the hero heading is the page's one h1
 // (R-068, AC-010). Rich text is rendered from its structured form, never as HTML (R-070).
@@ -8,6 +8,7 @@ import { ArrowRight } from 'lucide-react'
 
 import { isSafeHref, sanitizeRichText } from '../../modules/cms/blocks'
 import type { StorySummary } from '../../modules/cms/stories'
+import { MediaImage, visibleMedia } from './media'
 import { Section } from './SiteChrome'
 import { StoryGrid } from './stories'
 
@@ -22,6 +23,8 @@ export type PageBlock =
       href: string
     }
   | { blockType: 'quote'; id?: string | null; quote: string; attribution?: string | null }
+  | { blockType: 'image'; id?: string | null; image: unknown; caption?: string | null }
+  | { blockType: 'gallery'; id?: string | null; heading?: string | null; images?: unknown[] | null }
   | {
       blockType: 'statistics'
       id?: string | null
@@ -101,6 +104,38 @@ function Statistics({ heading, items }: Extract<PageBlock, { blockType: 'statist
   )
 }
 
+function ImageFigure({ image, caption }: Extract<PageBlock, { blockType: 'image' }>) {
+  const media = visibleMedia(image)
+  if (!media) return null
+  return (
+    <Section>
+      <figure className="mx-auto max-w-3xl">
+        <MediaImage media={media} className="h-auto w-full rounded-lg" />
+        {caption && (
+          <figcaption className="mt-2 text-small text-muted-foreground">{caption}</figcaption>
+        )}
+      </figure>
+    </Section>
+  )
+}
+
+function Gallery({ heading, images }: Extract<PageBlock, { blockType: 'gallery' }>) {
+  const shown = (images ?? []).map(visibleMedia).filter((m) => m !== null)
+  if (!shown.length) return null
+  return (
+    <Section>
+      {heading && <h2 className="mb-6 text-h2 font-bold text-primary">{heading}</h2>}
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {shown.map((media) => (
+          <li key={media.id}>
+            <MediaImage media={media} className="aspect-square w-full rounded-lg object-cover" />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
 export function Blocks({ blocks }: { blocks: PageBlock[] }) {
   return (
     <>
@@ -120,6 +155,10 @@ export function Blocks({ blocks }: { blocks: PageBlock[] }) {
             return <CallToAction key={key} {...block} />
           case 'quote':
             return <Quote key={key} {...block} />
+          case 'image':
+            return <ImageFigure key={key} {...block} />
+          case 'gallery':
+            return <Gallery key={key} {...block} />
           case 'statistics':
             return <Statistics key={key} {...block} />
           case 'storyList':

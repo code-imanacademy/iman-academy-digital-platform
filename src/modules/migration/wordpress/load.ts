@@ -1,6 +1,8 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:30Z | Version: 2 (2026-09-30T12:05Z: never overwrites a person's edits; term failures and errors reported safely; review of 2026-09-30)
-// Writes a load plan into the platform (F-032 slice B, D-050, D-073): categories and tags first,
-// then stories and pages, each found again by its legacy source key. Everything is saved as a
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:30Z | Version: 3 (2026-10-01T08:20Z: the media library's records first, and image blocks pointing at them, F-020, D-086)
+// Writes a load plan into the platform (F-032 slice B, D-050, D-073): the media library's images
+// first (F-020, D-086), then categories and tags, then stories and pages, each found again by its
+// legacy source key. An image is created once, from its file in the package, as "not checked
+// yet", so it is not public (D-047); a re-run never replaces it or its file. Everything is saved as a
 // draft through Payload with no signed-in person, so the collections' own hooks run (the workflow
 // guard keeps it a draft, the address rules apply) and nothing is published (R-046).
 // A re-run never replaces a person's work (D-050). After each write the import reads the item back
@@ -13,9 +15,11 @@
 // Nothing here prints or stores page text: errors are reported by kind and field name only
 // (migration-plan.md 7.1).
 import { createHash } from 'node:crypto'
+import path from 'node:path'
 
 import type { Payload } from 'payload'
 
+import { IMPORT_CONTEXT } from '../../cms/media'
 import type { LoadPlan, PlannedItem } from './load-plan'
 
 export type ItemOutcome =
@@ -29,6 +33,7 @@ export type ItemOutcome =
   | 'failed'
 
 export interface LoadResult {
+  media: Record<'created' | 'existing' | 'failed', number>
   terms: Record<'created' | 'existing' | 'failed', number>
   items: Record<'pages' | 'stories', Record<ItemOutcome, number>>
   /** WordPress ids by outcome, for the report (never titles). */
@@ -72,6 +77,8 @@ function storedContent(doc: Record<string, unknown>): unknown {
     slug: doc.slug,
     summary: doc.summary ?? null,
     date: doc.date ?? null,
+    // Only when set, so items fingerprinted before images existed still compare (F-020).
+    ...(doc.featuredImage ? { featuredImage: idOf(doc.featuredImage) } : {}),
     hero: doc.hero ?? null,
     layout: doc.layout ?? [],
     category: idOf(doc.category) ?? null,
@@ -100,6 +107,28 @@ export interface LoadOptions {
    * drafts; otherwise such items are left, as if edited.
    */
   adoptUnmarked?: boolean
+  /** The package's images folder; without it no image is created and image blocks are left out. */
+  imagesDir?: string
+}
+
+/** A planned layout with media keys turned into the records made for them; missing ones dropped. */
+export function resolveMediaKeys(
+  layout: Record<string, unknown>[],
+  mediaIds: ReadonlyMap<string, Id>,
+): Record<string, unknown>[] {
+  const out: Record<string, unknown>[] = []
+  for (const block of layout) {
+    if (typeof block.mediaKey === 'string') {
+      const id = mediaIds.get(block.mediaKey)
+      if (id !== undefined) out.push({ blockType: 'image', image: id })
+    } else if (Array.isArray(block.mediaKeys)) {
+      const ids = (block.mediaKeys as string[])
+        .map((k) => mediaIds.get(k))
+        .filter((id): id is Id => id !== undefined)
+      if (ids.length) out.push({ blockType: 'gallery', images: ids })
+    } else out.push(block)
+  }
+  return out
 }
 
 export async function runLoad(
@@ -109,9 +138,52 @@ export async function runLoad(
   options: LoadOptions = {},
 ): Promise<LoadResult> {
   const result: LoadResult = {
+    media: { created: 0, existing: 0, failed: 0 },
     terms: { created: 0, existing: 0, failed: 0 },
     items: { pages: emptyCounts(), stories: emptyCounts() },
     attention: [],
+  }
+
+  const mediaIds = new Map<string, Id>()
+  for (const m of plan.media) {
+    try {
+      const found = (
+        await payload.find({
+          collection: 'media',
+          where: { and: [{ site: { equals: siteId } }, { legacySourceKey: { equals: m.key } }] },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+        })
+      ).docs[0]
+      if (found) {
+        mediaIds.set(m.key, found.id)
+        result.media.existing++
+      } else if (options.imagesDir) {
+        const made = await payload.create({
+          collection: 'media',
+          data: {
+            site: siteId,
+            alt: m.alt,
+            showsStudent: 'unchecked',
+            legacySourceKey: m.key,
+          } as never,
+          filePath: path.join(options.imagesDir, m.file),
+          overrideAccess: true,
+          context: { [IMPORT_CONTEXT]: true },
+        })
+        mediaIds.set(m.key, made.id)
+        result.media.created++
+      }
+    } catch (error) {
+      result.media.failed++
+      result.attention.push({
+        wpId: m.wpId ?? 0,
+        collection: 'media',
+        outcome: 'failed',
+        detail: `${m.key}: ${safeError(error)}`,
+      })
+    }
   }
 
   const termIds = new Map<string, Id>()
@@ -150,7 +222,7 @@ export async function runLoad(
   }
 
   for (const item of plan.items) {
-    const outcome = await loadItem(payload, item, siteId, termIds, options).catch(
+    const outcome = await loadItem(payload, item, siteId, termIds, mediaIds, options).catch(
       (error: unknown) => ({
         outcome: 'failed' as const,
         detail: safeError(error),
@@ -168,9 +240,15 @@ async function loadItem(
   item: PlannedItem,
   siteId: Id,
   termIds: Map<string, Id>,
+  mediaIds: ReadonlyMap<string, Id>,
   options: LoadOptions,
 ): Promise<{ outcome: ItemOutcome; detail?: string }> {
-  const data: Record<string, unknown> = { ...item.data }
+  const data: Record<string, unknown> = {
+    ...item.data,
+    layout: resolveMediaKeys((item.data.layout ?? []) as Record<string, unknown>[], mediaIds),
+  }
+  if (item.featuredKey && mediaIds.has(item.featuredKey))
+    data.featuredImage = mediaIds.get(item.featuredKey)
   if (item.collection === 'stories') {
     // A story whose category or tag did not load is not written without it (review finding 1).
     const missing = [item.categoryKey, ...(item.tagKeys ?? [])].filter(

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:50Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:50Z | Version: 2 (2026-10-01T09:00Z: the images, F-020, D-086)
 // Integration tests of the WordPress loader against the test database (F-032 slice B: R-092,
 // D-050, D-070, D-073, D-084, D-085). A made-up package, never the real export (R-041): pages keep
 // their inventory address, a merged page is not imported, a post and an old event become stories
@@ -7,6 +7,9 @@
 // changed, and an address a person's page already uses is not taken over.
 // Tests src/modules/migration/wordpress/load.ts and src/modules/migration/wordpress/load-plan.ts.
 import { randomInt, randomUUID } from 'node:crypto'
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
 
 import { getPayload, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -384,5 +387,128 @@ describe('the WordPress loader (F-032 slice B)', () => {
     expect(updated.title).toBe('Edited by staff')
     const [after] = await byKey('pages', `wordpress:page:${id.page}`)
     expect(after!.legacySourceKey).toBe(`wordpress:page:${id.page}`)
+  })
+})
+
+describe('the images of the import (F-020, D-071, D-086)', () => {
+  // A one-pixel PNG, written as the package's files.
+  const PNG = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+    'base64',
+  )
+
+  async function imageFixture() {
+    const n = randomInt(100_000, 900_000)
+    const tag = randomUUID().slice(0, 6)
+    const id = { post: n, attachment: n + 1, logo: n + 2 }
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'iadp-wp-images-'))
+    const files = {
+      attachment: `uploads/2021/05/tree-${tag}.png`,
+      gallery: `gallery/sports/run-${tag}.png`,
+      logo: `uploads/2021/05/logo-${tag}.svg`,
+    }
+    for (const f of Object.values(files)) {
+      await mkdir(path.join(dir, path.dirname(f)), { recursive: true })
+      await writeFile(path.join(dir, f), PNG)
+    }
+    const post = (ID: number, post_type: string, post_name: string, post_content: string) => ({
+      ID,
+      post_type,
+      post_status: post_type === 'attachment' ? 'inherit' : 'publish',
+      post_content,
+      post_parent: 0,
+      post_mime_type: post_type === 'attachment' ? 'image/png' : '',
+      post_title: `Synthetic ${post_type} ${ID}`,
+      post_name,
+      post_excerpt: '',
+      post_date_gmt: '2021-05-04 10:00:00',
+    })
+    const raw = {
+      wp_posts: [
+        post(
+          id.post,
+          'post',
+          `tree-day-${tag}`,
+          `<p>Before the picture.</p><img class="wp-image-${id.attachment}" alt="Pupils planting a tree" src="https://iman.academy/wp-content/${files.attachment}"><p>After it.</p><img src="https://iman.academy/wp-content/${files.gallery}" alt="Image">`,
+        ),
+        post(id.attachment, 'attachment', `tree-${tag}`, ''),
+        post(id.logo, 'attachment', `logo-${tag}`, ''),
+      ],
+      wp_postmeta: [
+        {
+          post_id: id.attachment,
+          meta_key: '_wp_attached_file',
+          meta_value: files.attachment.slice('uploads/'.length),
+        },
+        { post_id: id.attachment, meta_key: '_wp_attachment_image_alt', meta_value: 'Image' },
+        {
+          post_id: id.logo,
+          meta_key: '_wp_attached_file',
+          meta_value: files.logo.slice('uploads/'.length),
+        },
+        { post_id: id.post, meta_key: '_thumbnail_id', meta_value: String(id.attachment) },
+      ],
+    }
+    const inventory = formatCsv([['key', 'type', 'url', 'wp_id', 'disposition']])
+    const pkg = buildPackage(raw as never, Object.values(files))
+    return { pkg, inventory, id, dir, files }
+  }
+
+  it('makes one record per image file, not public, and places them in the story', async () => {
+    const { pkg, inventory, id, dir } = await imageFixture()
+    const plan = buildLoadPlan(pkg, inventory)
+    const keys = plan.media.map((m) => m.key)
+    expect(keys).toContain(`wordpress:attachment:${id.attachment}`)
+    expect(keys.some((k) => k.startsWith('wordpress:file:gallery/sports/run-'))).toBe(true)
+    // The SVG is refused: an SVG can carry script (D-086).
+    expect(keys).not.toContain(`wordpress:attachment:${id.logo}`)
+    expect(plan.mediaSkipped['svg-refused']).toBe(1)
+
+    const result = await runLoad(payload, plan, siteId, { imagesDir: dir })
+    expect(result.media).toEqual({ created: 2, existing: 0, failed: 0 })
+
+    const attachment = (
+      await payload.find({
+        collection: 'media',
+        where: { legacySourceKey: { equals: `wordpress:attachment:${id.attachment}` } },
+        overrideAccess: true,
+      })
+    ).docs[0]!
+    // WordPress said "Image"; the text beside the image in the page is kept instead.
+    expect(attachment).toMatchObject({ alt: 'Pupils planting a tree', showsStudent: 'unchecked' })
+    const publicRead = await payload.find({
+      collection: 'media',
+      where: { id: { equals: attachment.id } },
+      overrideAccess: false,
+    })
+    expect(publicRead.docs).toHaveLength(0)
+
+    const [story] = await byKey('stories', `wordpress:post:${id.post}`)
+    expect(story!.layout!.map((b) => b.blockType)).toEqual([
+      'richText',
+      'image',
+      'richText',
+      'image',
+    ])
+    const image = story!.layout![1] as { image: { id: number } }
+    expect(image.image.id).toBe(attachment.id)
+    expect((story!.featuredImage as { id: number }).id).toBe(attachment.id)
+  })
+
+  it('a second run creates no image again; a run without images first is completed later', async () => {
+    const { pkg, inventory, id, dir } = await imageFixture()
+    const plan = buildLoadPlan(pkg, inventory)
+    // As staging was before F-020: no images folder, so no image and no image blocks.
+    const before = await runLoad(payload, plan, siteId)
+    expect(before.media.created).toBe(0)
+    const [bare] = await byKey('stories', `wordpress:post:${id.post}`)
+    expect(bare!.layout!.map((b) => b.blockType)).toEqual(['richText', 'richText'])
+    // With the images: created, and the untouched story updated to use them.
+    const withImages = await runLoad(payload, plan, siteId, { imagesDir: dir })
+    expect(withImages.media.created).toBe(2)
+    expect(withImages.items.stories.updated).toBe(1)
+    const again = await runLoad(payload, plan, siteId, { imagesDir: dir })
+    expect(again.media).toEqual({ created: 0, existing: 2, failed: 0 })
+    expect(again.items.stories.unchanged).toBe(1)
   })
 })

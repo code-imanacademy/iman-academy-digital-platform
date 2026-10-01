@@ -50,6 +50,8 @@ Thumbs.db
 # Application (F-002): Next.js and TypeScript byproducts, and the local Docker database volume.
 next-env.d.ts
 *.tsbuildinfo
+# The media library's files in local development (F-020, D-086): uploads, never committed.
+media/
 
 # Per-machine Docker Compose additions, such as publishing the local database on the home network
 # for another developer PC (D-062). Never shared: each PC decides its own exposure.

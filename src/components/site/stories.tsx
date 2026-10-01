@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:10Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:10Z | Version: 2 (2026-10-01T07:45Z: the featured image, F-020)
 // The Academy components of news and stories (F-012, D-082; SCR-009, SCR-010, SCR-011): the story
 // card and grid used by listings and the story-list block, page links for long listings, and the
 // article. Design tokens only (AC-009); the title is the page's one h1 and headings below start at
@@ -13,6 +13,7 @@ import {
   tagHref,
   type StorySummary,
 } from '../../modules/cms/stories'
+import { MediaImage, visibleMedia } from './media'
 
 export function StoryCard({
   story,
@@ -22,25 +23,32 @@ export function StoryCard({
   headingLevel?: 2 | 3
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
+  const image = visibleMedia(story.image)
   return (
-    <article className="flex flex-col gap-2 rounded-lg border border-border bg-background p-6 shadow-card">
-      <p className="flex flex-wrap items-center gap-x-3 text-small text-muted-foreground">
-        <time dateTime={story.date}>{formatStoryDate(story.date)}</time>
-        {story.category && (
-          <a
-            className="font-semibold text-secondary underline"
-            href={categoryHref(story.category.slug)}
-          >
-            {story.category.name}
+    <article className="flex w-full flex-col overflow-hidden rounded-lg border border-border bg-background shadow-card">
+      {/* The title says what the story is, so the card's image is decorative. */}
+      {image && (
+        <MediaImage media={image} decorative className="aspect-video w-full object-cover" />
+      )}
+      <div className="flex flex-col gap-2 p-6">
+        <p className="flex flex-wrap items-center gap-x-3 text-small text-muted-foreground">
+          <time dateTime={story.date}>{formatStoryDate(story.date)}</time>
+          {story.category && (
+            <a
+              className="font-semibold text-secondary underline"
+              href={categoryHref(story.category.slug)}
+            >
+              {story.category.name}
+            </a>
+          )}
+        </p>
+        <Heading className="text-h4 font-bold text-primary">
+          <a className="hover:underline" href={storyHref(story.slug)}>
+            {story.title}
           </a>
-        )}
-      </p>
-      <Heading className="text-h4 font-bold text-primary">
-        <a className="hover:underline" href={storyHref(story.slug)}>
-          {story.title}
-        </a>
-      </Heading>
-      <p className="text-muted-foreground">{story.summary}</p>
+        </Heading>
+        <p className="text-muted-foreground">{story.summary}</p>
+      </div>
     </article>
   )
 }

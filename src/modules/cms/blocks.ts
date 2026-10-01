@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 5 (2026-09-28T04:40Z: the story list block and the story body blocks, F-012)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 6 (2026-10-01T07:20Z: the image and gallery blocks, F-020, D-086)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -170,7 +170,43 @@ export const StoryListBlock: Block = {
   ],
 }
 
+/** One image of the media library, of the page's own site (F-020, D-086). */
+export const ImageBlock: Block = {
+  slug: 'image',
+  labels: { singular: 'Image', plural: 'Images' },
+  fields: [
+    { name: 'image', type: 'upload', relationTo: 'media', required: true, filterOptions: ownSite },
+    { name: 'caption', type: 'text', maxLength: 200 },
+  ],
+}
+
+/** Several images shown as a grid (F-020, D-086; galleries as their own type are F-016). */
+export const GalleryBlock: Block = {
+  slug: 'gallery',
+  labels: { singular: 'Gallery', plural: 'Galleries' },
+  fields: [
+    { name: 'heading', type: 'text', maxLength: 80 },
+    {
+      name: 'images',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      required: true,
+      minRows: 1,
+      maxRows: 60,
+      filterOptions: ownSite,
+    },
+  ],
+}
+
 /** The blocks of a story's body: the page blocks without a story list inside a story. */
-export const STORY_BLOCKS: Block[] = [RichTextBlock, CallToActionBlock, QuoteBlock, StatisticsBlock]
+export const STORY_BLOCKS: Block[] = [
+  RichTextBlock,
+  ImageBlock,
+  GalleryBlock,
+  CallToActionBlock,
+  QuoteBlock,
+  StatisticsBlock,
+]
 
 export const PAGE_BLOCKS: Block[] = [...STORY_BLOCKS, StoryListBlock]

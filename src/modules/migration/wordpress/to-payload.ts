@@ -1,17 +1,20 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T09:50Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T09:50Z | Version: 2 (2026-10-01T08:00Z: images and galleries become Image and Gallery blocks, F-020, D-086)
 // The neutral blocks of the reader (slice A) as the site's own blocks (F-032 slice B, D-073,
-// migration-plan.md section 7.5): one Text block of structured rich text, with headings h2 to h4,
-// paragraphs, lists and quotes only (R-070, AC-014). Links follow the rule publishing enforces
-// (a path on this site or an https address, src/modules/cms/href.ts): a link to the old site
-// becomes its path, sent through the redirect map so it points at the new address directly
-// (migration-plan.md 7.4); any other link is dropped and its text kept. Images and galleries wait
-// for the media library (F-020) and are counted, not converted. Pure.
+// migration-plan.md section 7.5): Text blocks of structured rich text, with headings h2 to h4,
+// paragraphs, lists and quotes only (R-070, AC-014), split where the old page had an image or a
+// gallery, which become Image and Gallery blocks (F-020, D-086). An image is named here by its
+// media key; the loader turns the key into the record it made. Links follow the rule publishing
+// enforces (a path on this site or an https address, src/modules/cms/href.ts): a link to the old
+// site becomes its path, sent through the redirect map so it points at the new address directly
+// (migration-plan.md 7.4); any other link is dropped and its text kept. Pure.
 import { normalizePath } from '../../cms/redirect-rules'
-import type { Block, Inline } from './types'
+import { realAltText } from '../../cms/media'
+import type { Block, ImageRef, Inline } from './types'
 
 /** Why an item's converted body differs from its source. Codes only, like the reader's flags. */
 export type ConvertNote =
-  | 'image-deferred' // an image or gallery: added once the media library exists (F-020)
+  | 'image-placed' // an image placed as an Image block, or inside a Gallery block
+  | 'image-missing' // an image the package does not hold, or of a refused type (SVG, HEIC)
   | 'link-dropped' // a link that is not a site path or https (http:, mailto:, tel:): text kept
   | 'video-as-link' // a YouTube or Vimeo video, shown as a link until a video block exists
   | 'button-as-link'
@@ -25,14 +28,24 @@ export interface ConvertContext {
   /** Old path to new path, from the inventory's redirect and merge rows. */
   redirects: ReadonlyMap<string, string>
   notes: Map<ConvertNote, number>
+  /** The media key of an image, or null if the import has no file for it (load-plan.ts). */
+  mediaKey: (ref: ImageRef) => string | null
+  /** Alternative text found beside an image in the old pages, by media key, first one kept. */
+  alts: Map<string, string>
 }
 
 export function convertContext(
   oldHosts: Iterable<string>,
   redirects: ReadonlyMap<string, string>,
+  mediaKey: (ref: ImageRef) => string | null = () => null,
+  alts: Map<string, string> = new Map(),
 ): ConvertContext {
-  return { oldHosts: new Set(oldHosts), redirects, notes: new Map() }
+  return { oldHosts: new Set(oldHosts), redirects, notes: new Map(), mediaKey, alts }
 }
+
+/** A planned Image or Gallery block: media keys, turned into records by the loader. */
+export type PlannedMediaBlock =
+  { blockType: 'image'; mediaKey: string } | { blockType: 'gallery'; mediaKeys: string[] }
 
 const note = (ctx: ConvertContext, code: ConvertNote) =>
   ctx.notes.set(code, (ctx.notes.get(code) ?? 0) + 1)
@@ -106,7 +119,27 @@ const paragraph = (children: Node[], direction: 'ltr' | 'rtl' = 'ltr'): Node => 
   children,
 })
 
-function convert(blocks: Block[], ctx: ConvertContext, out: Node[]): void {
+/** The body in order: rich-text nodes, and the image blocks that break them. */
+type Piece = { node: Node } | { block: PlannedMediaBlock }
+
+function keysOf(refs: ImageRef[], ctx: ConvertContext, alt?: string): string[] {
+  const keys: string[] = []
+  for (const ref of refs) {
+    const key = ctx.mediaKey(ref)
+    if (!key) {
+      note(ctx, 'image-missing')
+      continue
+    }
+    note(ctx, 'image-placed')
+    const real = realAltText(alt)
+    if (real && !ctx.alts.has(key)) ctx.alts.set(key, real)
+    if (!keys.includes(key)) keys.push(key)
+  }
+  return keys
+}
+
+function convert(blocks: Block[], ctx: ConvertContext, pieces: Piece[]): void {
+  const out = { push: (node: Node) => pieces.push({ node }) }
   for (const b of blocks) {
     switch (b.kind) {
       case 'heading': {
@@ -175,23 +208,49 @@ function convert(blocks: Block[], ctx: ConvertContext, out: Node[]): void {
               ...base(),
               children: textNodes([{ text: item.title }], ctx),
             })
-          convert(item.body, ctx, out)
+          convert(item.body, ctx, pieces)
         }
         break
-      case 'image':
-      case 'gallery':
-        note(ctx, 'image-deferred')
+      case 'image': {
+        const [key] = keysOf([b.image], ctx, b.alt)
+        if (key) pieces.push({ block: { blockType: 'image', mediaKey: key } })
         break
+      }
+      case 'gallery': {
+        const keys = keysOf(b.images, ctx)
+        if (keys.length) pieces.push({ block: { blockType: 'gallery', mediaKeys: keys } })
+        break
+      }
     }
   }
 }
 
-/** The body as the layout field of a page or story: one Text block, or nothing if empty. */
+/**
+ * The body as the layout field of a page or story: Text blocks of the text between images, and an
+ * Image or Gallery block for each image or gallery, in the old page's order. Empty if nothing.
+ */
 export function toLayout(blocks: Block[], ctx: ConvertContext): Record<string, unknown>[] {
-  const children: Node[] = []
-  convert(blocks, ctx, children)
-  if (!children.length) return []
-  return [{ blockType: 'richText', content: { root: { type: 'root', ...base(), children } } }]
+  const pieces: Piece[] = []
+  convert(blocks, ctx, pieces)
+  const layout: Record<string, unknown>[] = []
+  let children: Node[] = []
+  const flush = () => {
+    if (children.length)
+      layout.push({
+        blockType: 'richText',
+        content: { root: { type: 'root', ...base(), children } },
+      })
+    children = []
+  }
+  for (const piece of pieces) {
+    if ('node' in piece) children.push(piece.node)
+    else {
+      flush()
+      layout.push(piece.block)
+    }
+  }
+  flush()
+  return layout
 }
 
 /** The plain text of the first paragraphs, for a story's required summary (at most 300). */

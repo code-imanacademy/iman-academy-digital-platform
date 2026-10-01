@@ -1,10 +1,10 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:00Z | Version: 2 (2026-10-01T07:45Z: the featured image on cards, F-020)
 // Reading news and stories for the public site (F-012, R-072, D-082): their addresses, the
 // newest-first listings by category or tag, and the stories a page's story-list block shows. Every
 // read uses the public's access, so only published stories are ever listed (R-046).
 import type { Payload, Where } from 'payload'
 
-import type { Story, StoryCategory, StoryTag } from '../../payload-types'
+import type { Media, Story, StoryCategory, StoryTag } from '../../payload-types'
 
 export const STORIES_BASE = '/en/news-and-stories'
 export const PAGE_SIZE = 12
@@ -18,9 +18,11 @@ type Id = number | string
 const idOf = (v: unknown): Id | null =>
   v == null ? null : typeof v === 'object' ? ((v as { id?: Id }).id ?? null) : (v as Id)
 
-/** A story as a listing shows it: its category populated, nothing else. */
+/** A story as a listing shows it: its category and featured image populated, nothing else. */
 export type StorySummary = Pick<Story, 'id' | 'title' | 'slug' | 'date' | 'summary'> & {
   category: StoryCategory | null
+  /** The featured image as the public may see it: populated, or absent (D-086). */
+  image?: Media | null
 }
 
 const toSummary = (s: Story): StorySummary => ({
@@ -30,6 +32,7 @@ const toSummary = (s: Story): StorySummary => ({
   date: s.date,
   summary: s.summary,
   category: s.category && typeof s.category === 'object' ? s.category : null,
+  image: s.featuredImage && typeof s.featuredImage === 'object' ? s.featuredImage : null,
 })
 
 /** The date as the site shows it, in Sri Lanka's time zone: "28 September 2026". Pure. */

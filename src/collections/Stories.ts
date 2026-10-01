@@ -1,10 +1,10 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:35Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:35Z | Version: 2 (2026-10-01T07:20Z: the featured image and the publish check of its images, F-020, D-086)
 // News and stories (F-012, R-072, D-082): dated, attributed articles with a category, tags, a body
 // built from the approved Academy blocks, and related stories. Each belongs to a site (D-023) and
 // moves through the editorial workflow like a page (F-024), scheduling included (F-025): only the
 // workflow service publishes (R-046). The author is an attribution (a public display name), never
-// an account (migration plan section 7.2). The featured image arrives with the media library
-// (F-020), and the legacy-source columns with the import (F-032, D-050).
+// an account (migration plan section 7.2). The featured image is of the media library (F-020), and
+// publishing is refused while an image it uses is not ready for the public (AC-024, D-086).
 import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
 
 import { userOf } from '../modules/access/payload-access'
@@ -15,6 +15,7 @@ import {
 } from '../modules/cms/legacy-source'
 import { can } from '../modules/access/policy'
 import { STORY_BLOCKS } from '../modules/cms/blocks'
+import { mediaOfOwnSite, mediaReadyToPublish } from '../modules/cms/media'
 import {
   bySite,
   readPublishedOrCovered,
@@ -162,6 +163,16 @@ export const Stories: CollectionConfig = {
       filterOptions: sameSiteOption,
     },
     {
+      name: 'featuredImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        position: 'sidebar',
+        description: 'Shown above the story and on its card in listings.',
+      },
+      filterOptions: sameSiteOption,
+    },
+    {
       name: 'summary',
       type: 'textarea',
       required: true,
@@ -201,6 +212,8 @@ export const Stories: CollectionConfig = {
     beforeChange: [
       workflowGuard('stories', 'Another story on this site uses that address.'),
       sameSite,
+      mediaOfOwnSite,
+      mediaReadyToPublish,
     ],
   },
 }

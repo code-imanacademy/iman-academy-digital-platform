@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 5 (2026-09-26T18:30Z: outbound email settings and the process role, F-026)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 6 (2026-10-01T07:00Z: the media folder, F-020, D-086)
 // Environment values, validated once at start-up (architecture section 3, the system module).
 // Names follow engineering/environments.md sections 4 and 5. Secrets are read here and nowhere
 // else, and a validation error names the key, never its value (R-040).
@@ -37,6 +37,10 @@ const schema = z
     // The process role of the one image (D-026): web serves requests, worker sends the outbox.
     IADP_ROLE: z.enum(['web', 'worker', 'migrate']).default('web'),
     LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+    // Where the media library keeps its files until F-006 chooses a store (D-086): a folder, on
+    // staging a Docker volume shared by web, worker and migrate. Default: media/ in the working
+    // directory.
+    IADP_MEDIA_DIR: z.string().min(1).optional(),
   })
   .superRefine((env, ctx) => {
     // Outside local development and tests, the local placeholders and short secrets are refused.

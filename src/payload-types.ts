@@ -71,6 +71,7 @@ export interface Config {
     stories: Story;
     'story-categories': StoryCategory;
     'story-tags': StoryTag;
+    media: Media;
     redirects: Redirect;
     users: User;
     roles: Role;
@@ -95,6 +96,7 @@ export interface Config {
     stories: StoriesSelect<false> | StoriesSelect<true>;
     'story-categories': StoryCategoriesSelect<false> | StoryCategoriesSelect<true>;
     'story-tags': StoryTagsSelect<false> | StoryTagsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
@@ -198,6 +200,20 @@ export interface Page {
             blockType: 'richText';
           }
         | {
+            image: number | Media;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'image';
+          }
+        | {
+            heading?: string | null;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
             heading: string;
             text?: string | null;
             label: string;
@@ -263,6 +279,47 @@ export interface Site {
   domain?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * An image appears on the public site only once "Shows a student" is answered, and a student image only with a consent reference.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  site: number | Site;
+  /**
+   * What the image shows, for people who cannot see it. Required before the image is published, unless it is decorative.
+   */
+  alt?: string | null;
+  /**
+   * Only decoration: screen readers skip it.
+   */
+  decorative?: boolean | null;
+  /**
+   * Not public until answered. Changing "Yes" needs a publisher.
+   */
+  showsStudent: 'unchecked' | 'no' | 'yes';
+  /**
+   * The consent form version and date, such as "Photo consent v2, 2026-09-01". Never a name. Publishers only.
+   */
+  consentReference?: string | null;
+  /**
+   * The WordPress item this was imported from, if any.
+   */
+  legacySourceKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -336,6 +393,10 @@ export interface Story {
   category?: (number | null) | StoryCategory;
   tags?: (number | StoryTag)[] | null;
   /**
+   * Shown above the story and on its card in listings.
+   */
+  featuredImage?: (number | null) | Media;
+  /**
    * One or two sentences, shown in listings and under the title.
    */
   summary: string;
@@ -360,6 +421,20 @@ export interface Story {
             id?: string | null;
             blockName?: string | null;
             blockType: 'richText';
+          }
+        | {
+            image: number | Media;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'image';
+          }
+        | {
+            heading?: string | null;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
           }
         | {
             heading: string;
@@ -867,6 +942,10 @@ export interface PayloadLockedDocument {
         value: number | StoryTag;
       } | null)
     | ({
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -987,6 +1066,22 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        image?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
         callToAction?:
           | T
           | {
@@ -1055,6 +1150,7 @@ export interface StoriesSelect<T extends boolean = true> {
   authorName?: T;
   category?: T;
   tags?: T;
+  featuredImage?: T;
   summary?: T;
   layout?:
     | T
@@ -1063,6 +1159,22 @@ export interface StoriesSelect<T extends boolean = true> {
           | T
           | {
               content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        image?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
               id?: T;
               blockName?: T;
             };
@@ -1135,6 +1247,29 @@ export interface StoryTagsSelect<T extends boolean = true> {
   legacySourceKey?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  site?: T;
+  alt?: T;
+  decorative?: T;
+  showsStudent?: T;
+  consentReference?: T;
+  legacySourceKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
