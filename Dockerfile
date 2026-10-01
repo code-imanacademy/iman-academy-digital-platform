@@ -35,9 +35,10 @@ COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 # libvips (LGPL-3.0-or-later) is used unmodified through sharp; its licence, versions and the source
 # notice travel with the image (D-087, DPX-7).
-COPY --from=build /app/node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.3.3/node_modules/@img/sharp-libvips-linux-x64/LICENSE ./third-party/libvips-LICENSE
+# The Linux package states its licences in README.md (libvips and each library built into it).
+COPY --from=build /app/node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.3.3/node_modules/@img/sharp-libvips-linux-x64/README.md ./third-party/libvips-README.md
 COPY --from=build /app/node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.3.3/node_modules/@img/sharp-libvips-linux-x64/versions.json ./third-party/libvips-versions.json
-COPY --from=build /app/third-party/libvips-NOTICE.md ./third-party/libvips-NOTICE.md
+COPY --from=build /app/third-party/ ./third-party/
 RUN mkdir -p /app/media && chown node:node /app/media
 USER node
 EXPOSE 3000
