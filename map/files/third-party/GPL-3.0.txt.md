@@ -18,6 +18,7 @@ last_commit: "2026-10-01 998f958"
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (mention, line 47)
 - [[files/third-party/libvips-NOTICE.md.md|third-party/libvips-NOTICE.md]] (mention, line 9)
 
 ## Changes

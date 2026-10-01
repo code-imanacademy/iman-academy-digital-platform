@@ -21,6 +21,7 @@ last_commit: "2026-10-01 998f958"
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 438)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 102)
+- [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (mention, line 47)
 
 ## Changes
 

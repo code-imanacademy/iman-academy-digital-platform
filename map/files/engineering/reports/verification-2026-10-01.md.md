@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-01.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 4140
-lines: 36
-commits: 1
+bytes: 6317
+lines: 50
+commits: 2
 first_commit: 2026-10-01
-last_commit: "2026-10-01 fc3afcb"
+last_commit: "2026-10-01 d367e02"
 ---
 # verification-2026-10-01.md
 
@@ -21,6 +21,9 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not f
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 7)
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (mention, line 14)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (mention, line 14)
+- [[files/third-party/GPL-3.0.txt.md|third-party/GPL-3.0.txt]] (mention, line 47)
+- [[files/third-party/LGPL-3.0.txt.md|third-party/LGPL-3.0.txt]] (mention, line 47)
+- [[files/third-party/libvips-NOTICE.md.md|third-party/libvips-NOTICE.md]] (mention, line 47)
 
 ## Linked from
 
@@ -28,4 +31,5 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not f
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+14 -0)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+35 -0)
