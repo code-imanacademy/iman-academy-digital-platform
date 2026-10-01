@@ -2,11 +2,11 @@
 path: "engineering/migration/url-inventory.csv"
 group: "Migration"
 tags: [area/migration, ext/csv]
-bytes: 47436
-lines: 182
-commits: 3
+bytes: 48391
+lines: 185
+commits: 4
 first_commit: 2026-09-23
-last_commit: "2026-09-30 54818bc"
+last_commit: "2026-10-01 6d436ac"
 ---
 # url-inventory.csv
 
@@ -42,6 +42,7 @@ last_commit: "2026-09-30 54818bc"
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|6d436ac]] fix(m0): F-005 a shared old post slug goes to the older post, as the live site does (A-048) (+3 -0)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (+65 -0)
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+116 -116)
 - 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+116 -0)

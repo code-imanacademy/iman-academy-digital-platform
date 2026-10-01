@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `7acd831` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 291 files, 939 connections between files, 81 commits.
+Built from commit `6d436ac` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 291 files, 940 connections between files, 82 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 36 | 90 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 42 | 364 |
+| [[areas/Engineering records\|Engineering records]] | 42 | 365 |
 | [[areas/Application\|Application]] | 138 | 303 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-01 [[changes/2026-10|6d436ac]] fix(m0): F-005 a shared old post slug goes to the older post, as the live site does (A-048) (5 files)
 - 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (4 files)
 - 2026-09-30 [[changes/2026-09|01dbd85]] fix(m1): F-032 plan finds a page by its own inventory row only (found on staging) (2 files)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (8 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (26 files)
 - 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (2 files)
 - 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (2 files)
-- 2026-09-28 [[changes/2026-09|de2661a]] docs: D-081 mail check on staging, 4 of 4 workflow emails sent to the no-reply test addresses (1 files)
 
 ## Unlinked files
 

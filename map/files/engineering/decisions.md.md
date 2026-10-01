@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 74338
-lines: 430
-commits: 27
+bytes: 75790
+lines: 435
+commits: 28
 first_commit: 2026-09-23
-last_commit: "2026-09-30 340ed4c"
+last_commit: "2026-10-01 6d436ac"
 ---
 # decisions.md
 
@@ -42,6 +42,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 297)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 272)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 267)
+- [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (mention, line 433)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 392)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 266)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 283)
@@ -71,6 +72,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|6d436ac]] fix(m0): F-005 a shared old post slug goes to the older post, as the live site does (A-048) (+5 -0)
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+5 -0)
 - 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (+11 -0)
 - 2026-09-28 [[changes/2026-09|7e8e88b]] docs: record D-081, the staging mail check sends to no-reply@iman.academy (+5 -0)
@@ -80,5 +82,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+10 -0)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (+5 -0)
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (+5 -0)
-- 2026-09-26 [[changes/2026-09|96d589d]] docs: record D-070 and D-071, the owner's answers to U-101 and U-102 (+10 -0)
-- and 17 earlier changes
+- and 18 earlier changes

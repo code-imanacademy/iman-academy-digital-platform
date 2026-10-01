@@ -106,7 +106,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (1 out, 3 in)
 - [[files/src/modules/migration/csv.ts.md|src/modules/migration/csv.ts]] (0 out, 8 in)
 - [[files/src/modules/migration/inventory.ts.md|src/modules/migration/inventory.ts]] (2 out, 5 in)
-- [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (4 out, 2 in)
+- [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (4 out, 3 in)
 - [[files/src/modules/migration/wordpress/cornerstone.ts.md|src/modules/migration/wordpress/cornerstone.ts]] (2 out, 2 in)
 - [[files/src/modules/migration/wordpress/dry-run.ts.md|src/modules/migration/wordpress/dry-run.ts]] (4 out, 2 in)
 - [[files/src/modules/migration/wordpress/fusion.ts.md|src/modules/migration/wordpress/fusion.ts]] (3 out, 2 in)
