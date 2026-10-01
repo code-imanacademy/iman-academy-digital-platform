@@ -266,7 +266,7 @@ refs: R-079, AC-023, U-019
 ```
 
 ```
-F-020 | name: Media library | state: Verified on staging 2026-10-01 (reports/verification-2026-10-01.md) under D-086 (proposed: a disk volume until F-006, no image public until a person says whether it shows a student, consent recorded by publishers, publishing refused while an image is not ready, AC-024); not yet: the CDN and image sizes (F-006), checking the 1,200 imported images (content review) | hold: none
+F-020 | name: Media library | state: Verified on staging 2026-10-01 (reports/verification-2026-10-01.md) under D-086 (proposed: a disk volume until F-006, no image public until a person says whether it shows a student, consent recorded by publishers, publishing refused while an image is not ready, AC-024); WebP copies at four widths since 2026-10-01 (D-087, report section 4); not yet: the CDN (F-006, reports/media-cdn-options-2026-10-01.md), checking the 1,200 imported images (content review) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J1.2, J2.1, J3.2
 source: PRD 9.3, PRD 21.2, PRD 26.2; audit: 863 media items
 1 user: content staff; visitors | ASSUMED

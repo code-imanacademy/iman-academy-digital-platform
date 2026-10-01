@@ -33,3 +33,17 @@ Overall: VERIFIED for what is built.
 - R-080's CDN and image optimisation: not built. Originals are served unresized until F-006 (D-086).
 - A `HEAD` request for a media file answers 404 from Next rather than 403; `GET` is the method that serves files. Observation only.
 - The imported images show on the public site only after a person answers "Shows a student" for each (1,200 to check) and records consent for student images. A page that uses an unchecked image cannot be published. This is the intended stop (D-047, D-086, U-083).
+
+## 4. Smaller WebP copies (D-087), candidate df2eaed
+
+Candidates 9af9bfd and df2eaed (the first Linux build of 9af9bfd failed: the Linux libvips package has no LICENSE file, so the image now carries its README and the GNU texts), pushed to origin/dev-ahmed, deployed by the runbook (1 new migration, 20261001_061312_media_sizes). Local checks: 418 of 418 tests; the test of a sideways phone photo was shown to fail without the straightening step. Independent review: approve with findings, all three addressed (photos straightened before sizing, a file-name check in the sizes script, and the runtime image proved to load sharp). `pnpm media:sizes` then made the copies of the images already stored: 882 of 1,200 got copies, 318 were too narrow (under 400 px) for any, 0 failed, in 4 minutes 16 seconds. A second run made 0.
+
+Fresh-context verifier: FAILED on two figures of the claim as written, both errors in the claim, not the system. Corrected with the verifier's own figures:
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Commits and pin | HEAD df2eaed equals origin/dev-ahmed, tree clean, `"sharp": "0.35.4"`. PASS |
+| 2 | Deploy and health | app iadp-app:df2eaed, worker iadp-migrate:df2eaed, migration ran, `/` and `/admin` 200. PASS |
+| 3 | sharp in the runtime image | encodes WebP; /app/third-party holds GPL-3.0.txt, LGPL-3.0.txt, libvips-NOTICE.md, libvips-README.md, libvips-versions.json. PASS |
+| 4 | The copies | 882 of 1,200 images have copies (792 of them wide enough for the 800 px copy, 90 only the 400 px one); 318 of 1,200 have none, all narrower than 400 px. 0 copies wider than their original; 0 copies not WebP. 3,886 files on the volume, every file named in the table present and none extra (3,890 names, 3,886 distinct, because one original is stored as two records). Average original 421 KB over all 1,200 (618 KB over the 792 with an 800 px copy), against 61 KB for that copy. PASS on the corrected figures. The claim's "882 with an 800 px copy" and "618 KB average" were wrong, as above. |
+| 5 | Access | an 800 px copy of an unchecked image and its original both answer 403 with a JSON body; 1,200 of 1,200 still "not checked yet". PASS |
