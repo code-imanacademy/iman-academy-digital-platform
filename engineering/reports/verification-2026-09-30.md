@@ -83,4 +83,6 @@ Candidates: d65e695 (the loader; 1 new migration, 20260930_082815_import_legacy_
 
 **Left out of the inventory, for a decision:** three old post slugs are each recorded on two posts, so the inventory cannot tell which post they lead to: `/1078-2/` (posts 1078 and 2088), `/14-year-old-imanian-enters-a-motorsport-2025-2-2/` (5149, 5160) and `/leading-with-purposemy-leaderrise-2025-experience-2/` (5247, 5252). WordPress sends each to the newer post; doing the same is the recommended default.
 
+**Correction, 2026-10-01:** the sentence above is wrong. The live site sends two of them to the older post (5149, 5247) and `/1078-2/` to a 404. Each now goes to the older post of its pair (A-048), and the three rows are in the inventory.
+
 AC-042 and AC-016: NOT MET, and only for want of publishing. The content is on staging as drafts, as D-050 requires; it becomes public only through the editorial workflow, after content review (A-008). Once the pages and stories are published, the same check is run again.

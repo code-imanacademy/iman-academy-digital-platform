@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T11:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T11:30Z | Version: 2 (2026-10-01T06:30Z: a shared old slug goes to the oldest post, A-048)
 // The addresses the crawl could not see, from the import package (F-005 slice B, R-064, AC-006;
 // scope.md section 26; ux current-site-audit.md "URL/redirect note"):
 // - flat slugs: WordPress answers "/admissions-page/" with a 301 to "/en/explore/admissions-page/"
@@ -7,7 +7,7 @@
 //   address keeps working). A flat address that is itself an inventory address, or that two pages
 //   would share, is left out and reported.
 // - old post slugs (`_wp_old_slug`): the post's earlier address redirects to its story (D-085).
-//   An old slug two posts share is ambiguous and left out.
+//   An old slug several posts share goes to the oldest of them, as the live site does (A-048).
 // - the nine old events (D-070): "/event/<slug>/" redirects to its news item.
 // - media: attachments the crawl missed become media rows, kept (D-084).
 // Rows are only ever added, keyed so a second run adds nothing. Pure.
@@ -96,22 +96,23 @@ export function legacyAddresses(pkg: WpPackage, inventoryCsv: string): LegacyRes
     for (const old of byKey.get('_wp_old_slug') ?? [])
       if (old && old !== post.name) owners.set(old, [...(owners.get(old) ?? []), postId])
   }
+  // The oldest post first: WordPress answers a shared old slug with the post that held it first
+  // (observed on the live site, 2026-10-01, A-048).
+  const age = (id: number) => pkg.posts.get(id)?.dateGmt || '9999'
   for (const [old, ids] of [...owners].sort(([a], [b]) => a.localeCompare(b))) {
-    if (new Set(ids).size > 1) {
-      result.leftOut.push(
-        `/${old}/: old slug of ${new Set(ids).size} posts (${[...new Set(ids)].join(', ')})`,
-      )
-      continue
-    }
-    const post = pkg.posts.get(ids[0]!)!
+    const shared = [...new Set(ids)].sort((a, b) => age(a).localeCompare(age(b)) || a - b)
+    const post = pkg.posts.get(shared[0]!)!
     add({
       key: `old-slug-${old}`,
       type: 'old-slug',
       path: `/${old}/`,
       wpId: post.id,
       target: `${NEWS}/stories/${post.name}`,
-      approval: 'D-085',
-      note: 'earlier address of the post (_wp_old_slug)',
+      approval: shared.length > 1 ? 'A-048' : 'D-085',
+      note:
+        shared.length > 1
+          ? `earlier address of ${shared.length} posts (${shared.join(', ')}); the oldest, as WordPress does`
+          : 'earlier address of the post (_wp_old_slug)',
     })
   }
 

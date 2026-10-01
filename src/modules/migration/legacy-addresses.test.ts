@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T11:45Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T11:45Z | Version: 2 (2026-10-01T06:30Z: shared old slugs, A-048)
 // The addresses only the export shows (F-005 slice B, R-064, AC-006; D-070, D-084, D-085), on a
 // made-up package. Tests src/modules/migration/legacy-addresses.ts.
 import { describe, expect, it } from 'vitest'
@@ -24,8 +24,9 @@ const post = (ID: number, post_type: string, post_name: string, extra = {}) => (
 const pkg = buildPackage(
   {
     wp_posts: [
-      post(10, 'post', 'e-learning'),
-      post(11, 'post', 'igcse-2020'),
+      // 11 has the higher id but is the older post: the shared old slug goes to it (A-048).
+      post(10, 'post', 'e-learning', { post_date_gmt: '2021-09-29 05:32:00' }),
+      post(11, 'post', 'igcse-2020', { post_date_gmt: '2020-04-24 01:19:03' }),
       post(12, 'post', 'new-name'),
       post(20, 'tribe_events', 'sports-meet-2020'),
       post(30, 'attachment', '', { post_mime_type: 'image/jpeg', post_parent: 10 }),
@@ -86,15 +87,23 @@ describe('legacyAddresses', () => {
     expect(leftOut).toContain('/extra/: already an inventory address')
   })
 
-  it("redirects a post's old slug to its story, but not one two posts share", () => {
+  it("redirects a post's old slug to its story", () => {
     expect(find('/old-name/')).toMatchObject({
       type: 'old-slug',
       target: '/en/news-and-stories/stories/new-name',
       approval: 'D-085',
     })
-    expect(find('/1078-2/')).toBeUndefined()
-    expect(leftOut).toContain('/1078-2/: old slug of 2 posts (10, 11)')
     expect(find('/slide-cloned/')).toBeUndefined()
+  })
+
+  it('sends an old slug two posts share to the older post, as WordPress does (A-048)', () => {
+    expect(find('/1078-2/')).toMatchObject({
+      type: 'old-slug',
+      wpId: 11,
+      target: '/en/news-and-stories/stories/igcse-2020',
+      approval: 'A-048',
+    })
+    expect(leftOut.some((l) => l.startsWith('/1078-2/'))).toBe(false)
   })
 
   it('redirects each old event address to its news item (D-070)', () => {
