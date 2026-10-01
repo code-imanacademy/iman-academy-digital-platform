@@ -30,7 +30,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]] (import, line 8)
 - [[files/src/modules/migration/wordpress/dry-run.ts.md|src/modules/migration/wordpress/dry-run.ts]] (import, line 8)
-- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 15)
+- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 18)
 
 ## Changes
 

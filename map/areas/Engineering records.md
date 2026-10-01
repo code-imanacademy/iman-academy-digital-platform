@@ -7,7 +7,7 @@ tags: [area/engineering, area-index]
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
-- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (13 out, 11 in)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (14 out, 11 in)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (34 out, 14 in)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (7 out, 6 in)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (11 out, 14 in)
@@ -20,7 +20,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (5 out, 1 in)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (2 out, 1 in)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (10 out, 6 in)
-- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (18 out, 9 in)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (18 out, 11 in)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (15 out, 29 in)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (7 out, 1 in)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (4 out, 0 in)

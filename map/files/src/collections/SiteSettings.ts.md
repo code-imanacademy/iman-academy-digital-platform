@@ -26,7 +26,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 20)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 21)
 
 ## Packages imported
 

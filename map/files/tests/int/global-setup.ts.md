@@ -19,7 +19,7 @@ last_commit: "2026-09-24 fda6846"
 ## Linked from
 
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (mention, line 269)
-- [[files/tests/int/test-env.ts.md|tests/int/test-env.ts]] (import, line 4)
+- [[files/tests/int/test-env.ts.md|tests/int/test-env.ts]] (import, line 7)
 
 ## Packages imported
 

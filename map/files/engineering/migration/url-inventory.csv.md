@@ -38,7 +38,7 @@ last_commit: "2026-10-01 6d436ac"
 - [[files/src/scripts/inventory-from-package.ts.md|src/scripts/inventory-from-package.ts]] (mention, line 6)
 - [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (mention, line 5)
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (mention, line 9)
-- [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (mention, line 6)
+- [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (mention, line 7)
 
 ## Changes
 

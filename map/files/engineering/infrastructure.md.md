@@ -39,6 +39,8 @@ Screens: [[screens/Media library (SCR-052)|Media library]], [[screens/Migration 
 
 ## Linked from
 
+- [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 85)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 304)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 202)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 8)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 8)

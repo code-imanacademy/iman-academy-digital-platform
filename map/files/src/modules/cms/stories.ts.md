@@ -2,11 +2,11 @@
 path: "src/modules/cms/stories.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4958
-lines: 140
-commits: 1
+bytes: 5237
+lines: 143
+commits: 2
 first_commit: 2026-09-28
-last_commit: "2026-09-28 a23f1ee"
+last_commit: "2026-10-01 fd74262"
 ---
 # stories.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-28 a23f1ee"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Content list (SCR-048)|Content list]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Content list (SCR-048)|Content list]], [[screens/Media library (SCR-052)|Media library]]
 
 ## Links to
 
@@ -23,7 +23,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 ## Linked from
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 14)
-- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 10)
+- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 11)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 10)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (import, line 15)
 
@@ -33,4 +33,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+6 -3)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+139 -0)

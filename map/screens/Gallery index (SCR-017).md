@@ -29,6 +29,7 @@ Users: Public visitor, Prospective parent.
 Features: F-016.
 
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-016)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-016)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-016)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-016)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-016)
@@ -42,3 +43,4 @@ Features: F-016.
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-016)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-016)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-016)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-016)

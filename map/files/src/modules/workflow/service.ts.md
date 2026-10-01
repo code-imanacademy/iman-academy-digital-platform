@@ -28,16 +28,18 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 98)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 33)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 4)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (import, line 8)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 18)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 15)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 34)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 35)
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (import, line 9)
+- [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (import, line 14)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 11)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 12)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (import, line 13)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (import, line 10)
-- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 19)
+- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 22)
 
 ## Packages imported
 

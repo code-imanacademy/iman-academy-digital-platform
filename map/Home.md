@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `6d436ac` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 291 files, 940 connections between files, 82 commits.
+Built from commit `fd74262` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 298 files, 967 connections between files, 83 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 36 | 90 |
+| [[areas/Tests\|Tests]] | 38 | 95 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 42 | 365 |
-| [[areas/Application\|Application]] | 138 | 303 |
+| [[areas/Engineering records\|Engineering records]] | 42 | 366 |
+| [[areas/Application\|Application]] | 143 | 323 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
-| [[areas/Delivery\|Delivery]] | 2 | 5 |
+| [[areas/Delivery\|Delivery]] | 2 | 6 |
 | [[areas/Other\|Other]] | 14 | 41 |
 
 ## Recent changes
 
+- 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (31 files)
 - 2026-10-01 [[changes/2026-10|6d436ac]] fix(m0): F-005 a shared old post slug goes to the older post, as the live site does (A-048) (5 files)
 - 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (4 files)
 - 2026-09-30 [[changes/2026-09|01dbd85]] fix(m1): F-032 plan finds a page by its own inventory row only (found on staging) (2 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (6 files)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (26 files)
 - 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (2 files)
-- 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (2 files)
 
 ## Unlinked files
 
@@ -190,6 +190,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260930_065303_redirects.json.md|src/migrations/20260930_065303_redirects.json]]
 - [[files/src/migrations/20260930_082815_import_legacy_source.json.md|src/migrations/20260930_082815_import_legacy_source.json]]
 - [[files/src/migrations/20260930_084102_import_fingerprint.json.md|src/migrations/20260930_084102_import_fingerprint.json]]
+- [[files/src/migrations/20261001_052734_media_library.json.md|src/migrations/20261001_052734_media_library.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

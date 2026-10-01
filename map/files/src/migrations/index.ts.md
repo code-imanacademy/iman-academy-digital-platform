@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 3649
-lines: 88
-commits: 12
+bytes: 3901
+lines: 94
+commits: 13
 first_commit: 2026-09-24
-last_commit: "2026-09-30 ac4590e"
+last_commit: "2026-10-01 fd74262"
 ---
 # index.ts
 
@@ -28,6 +28,7 @@ last_commit: "2026-09-30 ac4590e"
 - [[files/src/migrations/20260930_065303_redirects.ts.md|src/migrations/20260930_065303_redirects.ts]] (import, line 12)
 - [[files/src/migrations/20260930_082815_import_legacy_source.ts.md|src/migrations/20260930_082815_import_legacy_source.ts]] (import, line 13)
 - [[files/src/migrations/20260930_084102_import_fingerprint.ts.md|src/migrations/20260930_084102_import_fingerprint.ts]] (import, line 14)
+- [[files/src/migrations/20261001_052734_media_library.ts.md|src/migrations/20261001_052734_media_library.ts]] (import, line 15)
 
 ## Linked from
 
@@ -35,6 +36,7 @@ last_commit: "2026-09-30 ac4590e"
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+7 -1)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+7 -1)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+7 -1)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+7 -1)
@@ -44,5 +46,4 @@ last_commit: "2026-09-30 ac4590e"
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+7 -1)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+7 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+13 -1)
-- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+7 -1)
-- and 2 earlier changes
+- and 3 earlier changes

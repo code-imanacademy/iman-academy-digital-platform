@@ -22,7 +22,7 @@ last_commit: "2026-09-24 fda6846"
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 15)
 - [[files/src/migrations/20260924_082217_roles_sites_audit.ts.md|src/migrations/20260924_082217_roles_sites_audit.ts]] (import, line 3)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 17)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 27)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 28)
 - [[files/src/scripts/create-staff-account.ts.md|src/scripts/create-staff-account.ts]] (import, line 10)
 
 ## Packages imported

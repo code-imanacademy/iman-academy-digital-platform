@@ -23,7 +23,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Linked from
 
-- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 11)
+- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 12)
 - [[files/src/app/(frontend)/not-found.tsx.md|src/app/(frontend)/not-found.tsx]] (import, line 8)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (import, line 7)
 

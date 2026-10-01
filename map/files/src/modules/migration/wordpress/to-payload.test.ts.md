@@ -2,11 +2,11 @@
 path: "src/modules/migration/wordpress/to-payload.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 4299
-lines: 122
-commits: 1
+bytes: 6023
+lines: 169
+commits: 2
 first_commit: 2026-09-30
-last_commit: "2026-09-30 d65e695"
+last_commit: "2026-10-01 fd74262"
 ---
 # to-payload.test.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-30 d65e695"
 
 ## Screens and workflows
 
-Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
+Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Links to
 
@@ -32,4 +32,5 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+55 -8)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+121 -0)

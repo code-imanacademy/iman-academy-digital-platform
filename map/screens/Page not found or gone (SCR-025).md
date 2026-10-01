@@ -56,7 +56,6 @@ Features: F-031, F-030.
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-031)
 - [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (F-031)
 - [[files/src/payload-types.ts.md|src/payload-types.ts]] (F-031)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-031)
 - [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (F-031)
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (F-031)
 - [[files/tests/int/redirects.int.test.ts.md|tests/int/redirects.int.test.ts]] (F-031)

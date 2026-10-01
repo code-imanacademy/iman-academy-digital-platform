@@ -27,12 +27,12 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 - [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (import, line 15)
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]] (import, line 7)
 - [[files/src/modules/migration/wordpress/dry-run.ts.md|src/modules/migration/wordpress/dry-run.ts]] (import, line 6)
-- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 13)
+- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 16)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (import, line 8)
 - [[files/src/scripts/inventory-from-package.ts.md|src/scripts/inventory-from-package.ts]] (import, line 16)
 - [[files/src/scripts/wp-import-dry-run.ts.md|src/scripts/wp-import-dry-run.ts]] (import, line 13)
-- [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (import, line 15)
-- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 18)
+- [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (import, line 17)
+- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 21)
 
 ## Changes
 

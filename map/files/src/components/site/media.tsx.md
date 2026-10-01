@@ -1,0 +1,32 @@
+---
+path: "src/components/site/media.tsx"
+group: "Application"
+tags: [area/application, ext/tsx]
+bytes: 1873
+lines: 51
+commits: 1
+first_commit: 2026-10-01
+last_commit: "2026-10-01 fd74262"
+---
+# media.tsx
+
+`src/components/site/media.tsx` in **Application**. [Open the file](../../../../../src/components/site/media.tsx).
+
+## Screens and workflows
+
+Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media library (SCR-052)|Media library]]
+
+## Links to
+
+- none
+
+## Linked from
+
+- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 9)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 11)
+- [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 17)
+- [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (import, line 16)
+
+## Changes
+
+- 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+50 -0)
