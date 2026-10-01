@@ -45,6 +45,7 @@ Features: F-031, F-030.
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-031)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-030)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-031)
+- [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (F-031)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-031)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (F-031)
 - [[files/src/migrations/20260930_065303_redirects.ts.md|src/migrations/20260930_065303_redirects.ts]] (F-031)

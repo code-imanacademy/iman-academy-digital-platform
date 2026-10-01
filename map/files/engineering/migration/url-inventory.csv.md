@@ -25,6 +25,7 @@ last_commit: "2026-10-01 6d436ac"
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 327)
 - [[files/engineering/migration/ATTRIBUTION.md.md|engineering/migration/ATTRIBUTION.md]] (mention, line 12)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (mention, line 202)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 134)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 104)
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (mention, line 105)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (mention, line 54)

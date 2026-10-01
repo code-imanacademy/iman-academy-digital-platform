@@ -29,7 +29,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Linked from
 
-- none
+- [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (mention, line 14)
 
 ## Packages imported
 

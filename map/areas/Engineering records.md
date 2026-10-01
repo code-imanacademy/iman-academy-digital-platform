@@ -3,7 +3,7 @@ tags: [area/engineering, area-index]
 ---
 # Engineering records
 
-42 files.
+43 files.
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
@@ -25,7 +25,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (7 out, 1 in)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (4 out, 0 in)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (5 out, 0 in)
-- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (11 out, 9 in)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (12 out, 9 in)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (5 out, 0 in)
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (4 out, 0 in)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (3 out, 1 in)
@@ -38,8 +38,9 @@ tags: [area/engineering, area-index]
 - [[files/engineering/reports/verification-2026-09-27.md.md|engineering/reports/verification-2026-09-27.md]] (4 out, 0 in)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (5 out, 0 in)
 - [[files/engineering/reports/verification-2026-09-30.md.md|engineering/reports/verification-2026-09-30.md]] (2 out, 0 in)
+- [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (3 out, 0 in)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (5 out, 0 in)
-- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (7 out, 4 in)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (7 out, 5 in)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (3 out, 0 in)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (3 out, 0 in)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (4 out, 0 in)
