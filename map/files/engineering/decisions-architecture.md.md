@@ -2,11 +2,11 @@
 path: "engineering/decisions-architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 49121
+bytes: 49336
 lines: 316
-commits: 10
+commits: 11
 first_commit: 2026-09-23
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # decisions-architecture.md
 
@@ -49,6 +49,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+1 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+16 -0)
 - 2026-09-30 [[changes/2026-09|4b98d99]] fix(m1): F-031 redirects give Next an absolute Location (found on staging) (+1 -1)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+15 -0)
@@ -58,4 +59,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+52 -0)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+62 -1)
-- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+137 -0)
+- and 1 earlier changes

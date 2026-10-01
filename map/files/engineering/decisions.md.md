@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 78220
-lines: 445
-commits: 30
+bytes: 79745
+lines: 450
+commits: 31
 first_commit: 2026-09-23
-last_commit: "2026-10-01 37f90e6"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # decisions.md
 
@@ -73,6 +73,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+5 -0)
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+5 -0)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+5 -0)
 - 2026-10-01 [[changes/2026-10|6d436ac]] fix(m0): F-005 a shared old post slug goes to the older post, as the live site does (A-048) (+5 -0)
@@ -82,5 +83,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-27 [[changes/2026-09|d7da9aa]] docs: record D-079, two real-address test staff accounts for the staging check (+5 -0)
 - 2026-09-26 [[changes/2026-09|41cb122]] docs: record D-077, SMTP with an app password for no-reply@iman.academy (+5 -0)
 - 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (+5 -0)
-- 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+10 -0)
-- and 20 earlier changes
+- and 21 earlier changes

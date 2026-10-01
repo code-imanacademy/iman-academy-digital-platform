@@ -2,11 +2,11 @@
 path: "src/modules/workflow/collection.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7958
-lines: 204
-commits: 2
+bytes: 8234
+lines: 210
+commits: 3
 first_commit: 2026-09-28
-last_commit: "2026-09-28 0cdf059"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # collection.ts
 
@@ -20,9 +20,10 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (mention, line 5)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 16)
-- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 17)
-- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 19)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 18)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 18)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (import, line 17)
+- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 20)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 19)
 
 ## Linked from
 
@@ -31,5 +32,6 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+9 -3)
 - 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+3 -2)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+202 -0)

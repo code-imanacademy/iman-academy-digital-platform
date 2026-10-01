@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 40920
+bytes: 41051
 lines: 1692
-commits: 14
+commits: 15
 first_commit: 2026-09-24
-last_commit: "2026-10-01 02eced9"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # payload-types.ts
 
@@ -29,6 +29,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+2 -2)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+78 -0)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+135 -0)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+4 -0)
@@ -38,5 +39,4 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+152 -0)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+61 -0)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+72 -0)
-- 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+112 -0)
-- and 4 earlier changes
+- and 5 earlier changes

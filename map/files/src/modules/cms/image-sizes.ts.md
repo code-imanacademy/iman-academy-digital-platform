@@ -24,7 +24,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 27)
 - [[files/src/scripts/media-sizes.ts.md|src/scripts/media-sizes.ts]] (import, line 11)
-- [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (import, line 366)
+- [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (import, line 413)
 
 ## Packages imported
 

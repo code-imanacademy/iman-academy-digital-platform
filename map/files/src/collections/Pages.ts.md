@@ -2,11 +2,11 @@
 path: "src/collections/Pages.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4897
-lines: 130
-commits: 8
+bytes: 4788
+lines: 128
+commits: 9
 first_commit: 2026-09-24
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # Pages.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-01 fd74262"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
 
 ## Links to
 
@@ -36,6 +36,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+2 -4)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+5 -1)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+6 -1)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+3 -1)

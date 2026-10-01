@@ -2,11 +2,11 @@
 path: "src/modules/workflow/admin/WorkflowPanel.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 9515
-lines: 275
-commits: 2
+bytes: 10248
+lines: 289
+commits: 3
 first_commit: 2026-09-24
-last_commit: "2026-09-27 68eb888"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # WorkflowPanel.tsx
 
@@ -33,5 +33,6 @@ Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and 
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+15 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+144 -3)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+133 -0)

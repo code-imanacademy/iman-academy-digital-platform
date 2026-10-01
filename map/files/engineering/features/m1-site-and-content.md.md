@@ -2,11 +2,11 @@
 path: "engineering/features/m1-site-and-content.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 21170
+bytes: 21251
 lines: 288
-commits: 14
+commits: 15
 first_commit: 2026-09-23
-last_commit: "2026-10-01 d367e02"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # m1-site-and-content.md
 
@@ -38,6 +38,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+1 -1)
 - 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+1 -1)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+1 -1)
 - 2026-09-28 [[changes/2026-09|cb9cf26]] docs: correct the F-012 test counts (+1 -1)
@@ -47,5 +48,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-28 [[changes/2026-09|363dd6f]] docs: F-009 menu checked by hand in a browser; design changes deferred (+1 -1)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (+1 -1)
 - 2026-09-27 [[changes/2026-09|b00190f]] docs: F-009 review findings fixed (+1 -1)
-- 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+1 -1)
-- and 4 earlier changes
+- and 5 earlier changes

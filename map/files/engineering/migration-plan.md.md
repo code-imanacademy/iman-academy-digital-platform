@@ -2,11 +2,11 @@
 path: "engineering/migration-plan.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 71855
+bytes: 71912
 lines: 576
-commits: 2
+commits: 3
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # migration-plan.md
 
@@ -68,5 +68,6 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+1 -1)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+178 -97)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+494 -0)

@@ -2,11 +2,11 @@
 path: "engineering/test-strategy.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 48499
+bytes: 48594
 lines: 294
-commits: 3
+commits: 4
 first_commit: 2026-09-23
-last_commit: "2026-09-23 bfa44f1"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # test-strategy.md
 
@@ -31,6 +31,7 @@ Screens: [[screens/Site search results (no workflow yet) (SCR-024)|Site search r
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 - [[files/engineering/ux/baseline/gallery-1440.png.md|engineering/ux/baseline/gallery-1440.png]] (mention, line 283)
 - [[files/engineering/ux/baseline/home-1440.png.md|engineering/ux/baseline/home-1440.png]] (mention, line 283)
+- [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (mention, line 141)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 27)
 - [[files/tools/project-map/build.test.mjs.md|tools/project-map/build.test.mjs]] (mention, line 8)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 229)
@@ -51,6 +52,7 @@ Screens: [[screens/Site search results (no workflow yet) (SCR-024)|Site search r
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+1 -1)
 - 2026-09-23 [[changes/2026-09|bfa44f1]] feat: organise the project map by screens and workflows, and drop the spec-id notes (+1 -1)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+108 -49)
 - 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+234 -0)

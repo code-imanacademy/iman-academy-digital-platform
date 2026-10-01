@@ -24,7 +24,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 9)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 11)
-- [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 17)
+- [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 11)
 - [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (import, line 16)
 
 ## Changes

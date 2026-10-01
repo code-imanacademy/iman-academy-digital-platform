@@ -2,11 +2,11 @@
 path: "src/collections/Stories.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7170
-lines: 220
-commits: 4
+bytes: 7099
+lines: 219
+commits: 5
 first_commit: 2026-09-28
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-01 3bee8f6"
 ---
 # Stories.ts
 
@@ -33,6 +33,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+3 -4)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+16 -3)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+6 -1)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+3 -1)

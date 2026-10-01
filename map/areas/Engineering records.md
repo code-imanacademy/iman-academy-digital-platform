@@ -48,4 +48,4 @@ tags: [area/engineering, area-index]
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (4 out, 0 in)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (6 out, 24 in)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (11 out, 9 in)
-- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (16 out, 9 in)
+- [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (17 out, 9 in)
