@@ -2,11 +2,11 @@
 path: "engineering/features/m0-foundations.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 13436
+bytes: 13590
 lines: 161
-commits: 8
+commits: 9
 first_commit: 2026-09-23
-last_commit: "2026-09-30 54818bc"
+last_commit: "2026-10-01 37f90e6"
 ---
 # m0-foundations.md
 
@@ -37,6 +37,7 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+1 -1)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (+1 -1)
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+1 -1)
 - 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (+1 -1)
