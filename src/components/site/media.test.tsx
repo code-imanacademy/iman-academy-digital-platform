@@ -143,3 +143,44 @@ describe('rendering images (D-086)', () => {
     expect(html.match(/<h2/g)).toHaveLength(1)
   })
 })
+
+describe('smaller copies by srcset (D-087)', () => {
+  it('offers every copy with its width, and the largest copy as src', () => {
+    const html = renderToStaticMarkup(
+      <Blocks
+        blocks={[
+          {
+            blockType: 'image',
+            image: {
+              id: 3,
+              filename: 'field.png',
+              alt: 'A field',
+              width: 1000,
+              height: 500,
+              sizes: {
+                card: { filename: 'field-800x400.webp', width: 800 },
+                thumbnail: { filename: 'field-400x200.webp', width: 400 },
+                medium: { filename: null, width: null },
+              },
+            },
+          },
+        ]}
+      />,
+    )
+    expect(html).toContain(
+      'srcSet="/api/media/file/field-400x200.webp 400w, /api/media/file/field-800x400.webp 800w"',
+    )
+    expect(html).toContain('src="/api/media/file/field-800x400.webp"')
+    expect(html).toContain('sizes="')
+  })
+
+  it('an image too small for copies is served as it is, without srcset', () => {
+    const html = renderToStaticMarkup(
+      <Blocks
+        blocks={[{ blockType: 'image', image: { id: 4, filename: 'icon.png', alt: 'Icon' } }]}
+      />,
+    )
+    expect(html).toContain('src="/api/media/file/icon.png"')
+    expect(html).not.toContain('srcSet')
+  })
+})

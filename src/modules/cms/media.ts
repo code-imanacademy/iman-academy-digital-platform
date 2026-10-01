@@ -153,6 +153,9 @@ export const mediaReadyToPublish: CollectionBeforeChangeHook = async ({ data, re
 /** Set by the WordPress import (F-032), the one writer of media that runs with no signed-in person. */
 export const IMPORT_CONTEXT = 'iadpWordPressImport'
 
+/** Set by `pnpm media:sizes`, which only adds the smaller copies of images stored before them. */
+export const SIZES_CONTEXT = 'iadpMediaSizes'
+
 /**
  * An item uses only images of its own site (D-023), checked on the server on every save that names
  * images: the editor's picker shows only them, but the API does not go through the picker

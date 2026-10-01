@@ -99,7 +99,7 @@ Columns: the DP- id and key; purpose and need; scope; licence as published; the 
 | DP-009 npm:@payloadcms/plugin-multi-tenant | sites as tenants selected by hostname (D-023; A-042) | production | MIT | npm @payloadcms/plugin-multi-tenant@3.90.1 | first published 2025-01-09; not attested | proposed |
 | DP-010 npm:@payloadcms/plugin-form-builder | form definitions store, if slice S4 confirms it (D-030, A-041) | production | MIT | npm @payloadcms/plugin-form-builder@3.90.1 | not attested | proposed, conditional on A-041 |
 | DP-011 npm:graphql | a required peer of Payload even with GraphQL disabled | production | MIT | npm graphql@17.0.2 | latest 17.0.2, 2026-07-03; attested. Payload declares `^16.8.1`, so the pin is a 16.x release; its licence is re-read at that version in F-002 | proposed |
-| DP-012 npm:sharp | image resizing and re-encoding of uploads (architecture section 9) | production | Apache-2.0; its prebuilt native library `@img/sharp-libvips-*` is LGPL-3.0-or-later | npm sharp@0.35.4; npm @img/sharp-libvips-linux-x64@1.3.3 | latest 0.35.4, 2026-08-26; 1 publisher; attested; no install script in the latest release | proposed; accepted only through DPX-7, separately from DPX-4 |
+| DP-012 npm:sharp | image resizing and re-encoding of uploads (architecture section 9) | production | Apache-2.0; its prebuilt native library `@img/sharp-libvips-*` is LGPL-3.0-or-later | npm sharp@0.35.4; npm @img/sharp-libvips-linux-x64@1.3.3 | latest 0.35.4, 2026-08-26; 1 publisher; attested; no install script in the latest release | accepted by D-087 (2026-10-01), pinned 0.35.4; licence and source notice in the image (third-party/libvips-NOTICE.md) |
 
 ### Identity (D-017, D-034)
 

@@ -8,7 +8,7 @@ import { ArrowRight } from 'lucide-react'
 
 import { isSafeHref, sanitizeRichText } from '../../modules/cms/blocks'
 import type { StorySummary } from '../../modules/cms/stories'
-import { MediaImage, visibleMedia } from './media'
+import { MediaImage, SIZES, visibleMedia } from './media'
 import { Section } from './SiteChrome'
 import { StoryGrid } from './stories'
 
@@ -128,7 +128,11 @@ function Gallery({ heading, images }: Extract<PageBlock, { blockType: 'gallery' 
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {shown.map((media) => (
           <li key={media.id}>
-            <MediaImage media={media} className="aspect-square w-full rounded-lg object-cover" />
+            <MediaImage
+              media={media}
+              sizes={SIZES.gallery}
+              className="aspect-square w-full rounded-lg object-cover"
+            />
           </li>
         ))}
       </ul>

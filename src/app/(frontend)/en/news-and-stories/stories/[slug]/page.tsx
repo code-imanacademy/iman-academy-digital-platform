@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 
 import { Blocks, type PageBlock } from '../../../../../../components/site/blocks'
 import { Section, SiteFooter, SiteHeader } from '../../../../../../components/site/SiteChrome'
-import { MediaImage, visibleMedia } from '../../../../../../components/site/media'
+import { MediaImage, SIZES, visibleMedia } from '../../../../../../components/site/media'
 import { StoryGrid, StoryHeader, StoryTags } from '../../../../../../components/site/stories'
 import { findStory } from '../../../../../../modules/cms/stories'
 import { publicContext } from '../../../../../../modules/cms/public-context'
@@ -51,7 +51,11 @@ export default async function StoryPage({ params }: Props) {
           />
           {featured && (
             <Section>
-              <MediaImage media={featured} className="mx-auto h-auto w-full max-w-4xl rounded-lg" />
+              <MediaImage
+                media={featured}
+                sizes={SIZES.featured}
+                className="mx-auto h-auto w-full max-w-4xl rounded-lg"
+              />
             </Section>
           )}
           <Blocks blocks={(story.layout ?? []) as PageBlock[]} />

@@ -13,7 +13,7 @@ import {
   tagHref,
   type StorySummary,
 } from '../../modules/cms/stories'
-import { MediaImage, visibleMedia } from './media'
+import { MediaImage, SIZES, visibleMedia } from './media'
 
 export function StoryCard({
   story,
@@ -28,7 +28,12 @@ export function StoryCard({
     <article className="flex w-full flex-col overflow-hidden rounded-lg border border-border bg-background shadow-card">
       {/* The title says what the story is, so the card's image is decorative. */}
       {image && (
-        <MediaImage media={image} decorative className="aspect-video w-full object-cover" />
+        <MediaImage
+          media={image}
+          decorative
+          sizes={SIZES.card}
+          className="aspect-video w-full object-cover"
+        />
       )}
       <div className="flex flex-col gap-2 p-6">
         <p className="flex flex-wrap items-center gap-x-3 text-small text-muted-foreground">

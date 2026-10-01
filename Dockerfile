@@ -1,4 +1,4 @@
-# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T16:00Z | Version: 2 (2026-10-01T09:10Z: the media folder, F-020)
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T16:00Z | Version: 3 (2026-10-01T10:00Z: the libvips licence and notice, D-087)
 # The application image (F-003, D-074). The build context is filtered by .dockerignore (no secrets,
 # no local state). One tag per commit, two targets:
 #   runtime  the web server (Next.js standalone output), run as the unprivileged node user
@@ -33,6 +33,11 @@ WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+# libvips (LGPL-3.0-or-later) is used unmodified through sharp; its licence, versions and the source
+# notice travel with the image (D-087, DPX-7).
+COPY --from=build /app/node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.3.3/node_modules/@img/sharp-libvips-linux-x64/LICENSE ./third-party/libvips-LICENSE
+COPY --from=build /app/node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.3.3/node_modules/@img/sharp-libvips-linux-x64/versions.json ./third-party/libvips-versions.json
+COPY --from=build /app/third-party/libvips-NOTICE.md ./third-party/libvips-NOTICE.md
 RUN mkdir -p /app/media && chown node:node /app/media
 USER node
 EXPOSE 3000

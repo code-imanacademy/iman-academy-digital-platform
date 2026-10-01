@@ -34,6 +34,7 @@
     "demo:home": "payload run src/scripts/demo-home.ts",
     "wp:dry-run": "payload run src/scripts/wp-import-dry-run.ts",
     "wp:import": "payload run src/scripts/wp-import.ts",
+    "media:sizes": "payload run src/scripts/media-sizes.ts",
     "redirects:check": "payload run src/scripts/redirect-check.ts",
     "redirects:load": "payload run src/scripts/redirects-load.ts",
     "inventory:dispose": "payload run src/scripts/inventory-dispose.ts",
@@ -55,6 +56,7 @@
     "pg": "8.20.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "sharp": "0.35.4",
     "zod": "4.6.5"
   },
   "devDependencies": {

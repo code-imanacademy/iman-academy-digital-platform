@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 9 (2026-10-01T07:20Z: the media library, F-020)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 10 (2026-10-01T10:15Z: sharp for the media library's image sizes, D-087)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
@@ -6,6 +6,7 @@ import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig, createLocalReq } from 'payload'
+import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { AuditEvents } from './collections/AuditEvents'
@@ -125,6 +126,8 @@ export default buildConfig({
     disable: true,
   },
   secret: env.PAYLOAD_SECRET,
+  // Image sizes of the media library (F-020, D-087).
+  sharp,
   serverURL: env.SITE_URL_MAIN,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

@@ -1,9 +1,10 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:10Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:10Z | Version: 3 (2026-10-01T11:00Z: phone photos straightened before sizing, review of 2026-10-01)
 // The media library (F-020, D-086, R-080; SCR-052): one record per image, of one site (D-023),
 // with its alternative text and whether it shows a student. The files sit in IADP_MEDIA_DIR until
 // F-006 chooses a store. Payload checks this collection's read access on every file request, so
 // an image the public may not see is refused by the server, not hidden by the page (R-045, D-047).
-// A file is never replaced or deleted: a new file is a new record (D-022).
+// A file is never replaced or deleted: a new file is a new record (D-022). Every image also gets
+// smaller WebP copies (src/modules/cms/image-sizes.ts, D-087), served by the same checked route.
 import path from 'node:path'
 
 import {
@@ -11,17 +12,26 @@ import {
   type Access,
   type CollectionAfterChangeHook,
   type CollectionBeforeChangeHook,
+  type CollectionBeforeOperationHook,
   type CollectionConfig,
   type FieldAccess,
   type TextField,
   type Where,
 } from 'payload'
+import sharp from 'sharp'
 
 import { userOf } from '../modules/access/payload-access'
 import { can } from '../modules/access/policy'
 import { changedFields, recordAudit } from '../modules/audit/audit'
 import { legacySourceField, legacySourceIndex } from '../modules/cms/legacy-source'
-import { IMPORT_CONTEXT, MEDIA_TYPES, PUBLIC_MEDIA, SHOWS_STUDENT } from '../modules/cms/media'
+import { payloadImageSizes } from '../modules/cms/image-sizes'
+import {
+  IMPORT_CONTEXT,
+  MEDIA_TYPES,
+  PUBLIC_MEDIA,
+  SHOWS_STUDENT,
+  SIZES_CONTEXT,
+} from '../modules/cms/media'
 import { getEnv } from '../modules/system/env'
 import { STAFF_CONTENT, bySite } from '../modules/workflow/collection'
 
@@ -61,6 +71,15 @@ const guard: CollectionBeforeChangeHook = async ({
   // Only the import (F-032) runs with no signed-in person, and it says so (review finding 2);
   // any other write without a person is refused below, since no one's roles cover it.
   if (!req.user && context[IMPORT_CONTEXT] === true) return data
+  // `pnpm media:sizes` adds the copies of an image stored before them, and nothing else.
+  if (!req.user && context[SIZES_CONTEXT] === true) {
+    // Payload hands this hook the whole record, so the rule is on values: nothing but sizes changes.
+    const same = (k: string) =>
+      JSON.stringify(data[k] ?? null) === JSON.stringify(originalDoc?.[k] ?? null)
+    if (operation !== 'update' || Object.keys(data).some((k) => k !== 'sizes' && !same(k)))
+      throw new APIError('Only image sizes may be added this way.', 400, null, true)
+    return data
+  }
   const site = siteOf(data.site ?? originalDoc?.site)
   if (!can(userOf(req), 'cms.media.manage', { site }))
     throw new APIError('Your roles do not cover this site.', 403, null, true)
@@ -104,6 +123,23 @@ const audit: CollectionAfterChangeHook = async ({ doc, previousDoc, operation, r
   return doc
 }
 
+/**
+ * A phone photo stored sideways with a rotation flag is turned upright before Payload measures it.
+ * Payload decides which copies to skip from the unrotated size, so a portrait photo could otherwise
+ * get a copy wider than itself (review of 2026-10-01, finding 1). Rotating also drops the photo's
+ * metadata, such as where it was taken.
+ */
+const straighten: CollectionBeforeOperationHook = async ({ args, operation, req }) => {
+  const file = req.file
+  if (operation !== 'create' || !file) return args
+  const input = file.tempFilePath || file.data
+  const { orientation } = await sharp(input).metadata()
+  if (!orientation || orientation === 1) return args
+  const data = await sharp(input).rotate().toBuffer()
+  req.file = { ...file, data, size: data.length, tempFilePath: undefined }
+  return args
+}
+
 const importedFrom = legacySourceField as TextField
 
 export const mediaDir = () => getEnv().IADP_MEDIA_DIR ?? path.resolve(process.cwd(), 'media')
@@ -120,6 +156,8 @@ export const Media: CollectionConfig = {
   upload: {
     staticDir: mediaDir(),
     mimeTypes: MEDIA_TYPES,
+    imageSizes: payloadImageSizes,
+    adminThumbnail: 'thumbnail',
     // No server-side fetch of a file from a URL (D-086).
     pasteURL: false,
     // No shared cache keeps an image after it is withdrawn (D-047), until a CDN arrives (U-094).
@@ -189,6 +227,7 @@ export const Media: CollectionConfig = {
     { ...importedFrom, access: { ...importedFrom.access, read: staffOnly } },
   ],
   hooks: {
+    beforeOperation: [straighten],
     beforeChange: [guard],
     afterChange: [audit],
   },
