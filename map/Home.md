@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `02eced9` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 305 files, 983 connections between files, 85 commits.
+Built from commit `998f958` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 307 files, 985 connections between files, 86 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -146,10 +146,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
-| [[areas/Other\|Other]] | 15 | 42 |
+| [[areas/Other\|Other]] | 17 | 44 |
 
 ## Recent changes
 
+- 2026-10-01 [[changes/2026-10|998f958]] fix(m1): D-087 the image carries libvips' README and the GNU texts (the Linux package has no LICENSE file) (4 files)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (22 files)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (5 files)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (31 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (22 files)
 - 2026-09-28 [[changes/2026-09|cb9cf26]] docs: correct the F-012 test counts (2 files)
 - 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (4 files)
-- 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (6 files)
 
 ## Unlinked files
 
