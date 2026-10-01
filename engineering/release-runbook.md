@@ -131,6 +131,7 @@ Deploy a commit:
 4. Migrate: `IADP_IMAGE_TAG=<tag> docker compose --profile staging run --rm migrate`. It runs the Payload migrations, then the identity tables.
 5. Start: `IADP_IMAGE_TAG=<tag> docker compose --profile staging up -d app worker`. The worker sends the outbox (F-026); after adding or changing the mail settings in `.env`, restart both.
 6. Check: `curl -s -o /dev/null -w '%{http_code}' http://192.168.1.200:3100/` and `/admin` both give 200, and `docker compose --profile staging logs app --tail 30` shows "Ready" and no error. Write the tag and the date in the deploy log below.
+7. Only when a release changes the import (F-032, F-020): run it in a one-off container with the package mounted read-only, never copied: `docker compose --profile staging run --rm -v "<package>\content.json:/import/content.json:ro" -v "<package>\images:/import/images:ro" -v "<repo>\engineering\migration\url-inventory.csv:/import/url-inventory.csv:ro" -e IADP_WP_IMPORT_DIR=/import -e IADP_INVENTORY=/import/url-inventory.csv migrate pnpm wp:import` (in Git Bash, set `MSYS_NO_PATHCONV=1`). The media files land on the `iadp-media` volume, which web, worker and migrate share (D-086). `pnpm redirects:load` runs the same way with the inventory mounted.
 
 Roll back:
 
@@ -155,6 +156,7 @@ Deploy log:
 | 2026-09-30 | 340ed4c (F-005 slice A, the inventory's dispositions), on the owner's instruction "yes" to continuing with F-005 | none, 12 already run | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; the redirect map loaded from the inventory, 44 rows, as the verification report section 5 records |
 | 2026-09-30 | d65e695 (F-032 slice B, the WordPress loader), on the owner's instruction "keep going" | 1 new (20260930_082815_import_legacy_source) | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; the import run as the verification report section 6 records |
 | 2026-09-30 | 54818bc (F-032 review fixes, F-005 slice B), then 3ac5baa (the page lookup fix) | 1 new (20260930_084102_import_fingerprint), then none | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; 69 pages and 37 stories as drafts, 113 redirects, as the verification report section 6 records |
+| 2026-10-01 | 522a08e (F-020 media library, A-048), on the owner's "do what you recommend" | 1 new (20261001_052734_media_library), proved up, down and up on a copy first | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; 1,200 images imported, not public; 3 redirects added, as reports/verification-2026-10-01.md records |
 
 
 ## Procedures for later
