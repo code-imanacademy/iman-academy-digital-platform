@@ -158,6 +158,7 @@ Deploy log:
 | 2026-09-30 | 54818bc (F-032 review fixes, F-005 slice B), then 3ac5baa (the page lookup fix) | 1 new (20260930_084102_import_fingerprint), then none | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; 69 pages and 37 stories as drafts, 113 redirects, as the verification report section 6 records |
 | 2026-10-01 | 522a08e (F-020 media library, A-048), on the owner's "do what you recommend" | 1 new (20261001_052734_media_library), proved up, down and up on a copy first | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; 1,200 images imported, not public; 3 redirects added, as reports/verification-2026-10-01.md records |
 | 2026-10-01 | df2eaed (WebP copies, D-087; 9af9bfd failed to build and was not deployed) | 1 new (20261001_061312_media_sizes) | Claude Code session on the dev-ahmed PC | home and admin 200; `pnpm media:sizes`: copies for 882 of 1,200 images, 0 failed, as the verification report section 4 records |
+| 2026-10-01 | 7917777 (D-089: pages publish while images wait; publishers answer), on the owner's choice of the two recommended options | none | Claude Code session on the dev-ahmed PC | home, admin and /api/media 200; the public sees 0 of 1,200 images, as before (verification report section 5) |
 
 
 ## Procedures for later
