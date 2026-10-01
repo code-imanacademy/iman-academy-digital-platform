@@ -27,7 +27,7 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 19)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 20)
 
 ## Changes
 

@@ -21,6 +21,7 @@ Imported by:
 - [[files/src/migrations/20260930_082815_import_legacy_source.ts.md|src/migrations/20260930_082815_import_legacy_source.ts]]
 - [[files/src/migrations/20260930_084102_import_fingerprint.ts.md|src/migrations/20260930_084102_import_fingerprint.ts]]
 - [[files/src/migrations/20261001_052734_media_library.ts.md|src/migrations/20261001_052734_media_library.ts]]
+- [[files/src/migrations/20261001_061312_media_sizes.ts.md|src/migrations/20261001_061312_media_sizes.ts]]
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]]
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]]
 - [[files/src/payload.config.ts.md|src/payload.config.ts]]

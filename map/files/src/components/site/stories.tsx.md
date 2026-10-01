@@ -2,11 +2,11 @@
 path: "src/components/site/stories.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 5607
-lines: 181
-commits: 2
+bytes: 5681
+lines: 186
+commits: 3
 first_commit: 2026-09-28
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-01 02eced9"
 ---
 # stories.tsx
 
@@ -33,5 +33,6 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+7 -2)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+26 -18)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+172 -0)

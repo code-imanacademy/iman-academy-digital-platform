@@ -3,7 +3,7 @@ tags: [area/application, area-index]
 ---
 # Application
 
-143 files.
+147 files.
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (5 out, 1 in)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (1 out, 0 in)
@@ -29,7 +29,7 @@ tags: [area/application, area-index]
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (2 out, 1 in)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (5 out, 2 in)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (4 out, 1 in)
-- [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (7 out, 1 in)
+- [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (7 out, 3 in)
 - [[files/src/collections/OutboxAttempts.ts.md|src/collections/OutboxAttempts.ts]] (1 out, 1 in)
 - [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (2 out, 1 in)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (4 out, 4 in)
@@ -79,7 +79,9 @@ tags: [area/application, area-index]
 - [[files/src/migrations/20260930_084102_import_fingerprint.ts.md|src/migrations/20260930_084102_import_fingerprint.ts]] (0 out, 1 in)
 - [[files/src/migrations/20261001_052734_media_library.json.md|src/migrations/20261001_052734_media_library.json]] (0 out, 0 in)
 - [[files/src/migrations/20261001_052734_media_library.ts.md|src/migrations/20261001_052734_media_library.ts]] (0 out, 1 in)
-- [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (15 out, 1 in)
+- [[files/src/migrations/20261001_061312_media_sizes.json.md|src/migrations/20261001_061312_media_sizes.json]] (0 out, 0 in)
+- [[files/src/migrations/20261001_061312_media_sizes.ts.md|src/migrations/20261001_061312_media_sizes.ts]] (0 out, 1 in)
+- [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (16 out, 1 in)
 - [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (1 out, 6 in)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (2 out, 19 in)
 - [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (0 out, 7 in)
@@ -88,8 +90,9 @@ tags: [area/application, area-index]
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (0 out, 18 in)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (1 out, 8 in)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (1 out, 5 in)
+- [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]] (0 out, 3 in)
 - [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (1 out, 3 in)
-- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (1 out, 7 in)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (1 out, 8 in)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (2 out, 3 in)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (3 out, 2 in)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (2 out, 4 in)
@@ -143,6 +146,7 @@ tags: [area/application, area-index]
 - [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (4 out, 1 in)
 - [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (4 out, 1 in)
 - [[files/src/scripts/inventory-from-package.ts.md|src/scripts/inventory-from-package.ts]] (4 out, 1 in)
+- [[files/src/scripts/media-sizes.ts.md|src/scripts/media-sizes.ts]] (3 out, 1 in)
 - [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (3 out, 1 in)
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (3 out, 1 in)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (3 out, 5 in)

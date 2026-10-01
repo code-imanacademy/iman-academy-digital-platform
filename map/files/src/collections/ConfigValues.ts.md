@@ -25,7 +25,7 @@ Screens: [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending co
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 13)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 14)
 
 ## Packages imported
 

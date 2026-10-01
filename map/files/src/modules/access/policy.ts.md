@@ -25,7 +25,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
 - [[files/src/app/(frontend)/staff/security/page.tsx.md|src/app/(frontend)/staff/security/page.tsx]] (import, line 12)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 17)
-- [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 21)
+- [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 24)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 14)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 10)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 22)

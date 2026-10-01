@@ -3,13 +3,13 @@ tags: [area/engineering, area-index]
 ---
 # Engineering records
 
-43 files.
+44 files.
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (14 out, 11 in)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (34 out, 14 in)
-- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (7 out, 6 in)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (35 out, 14 in)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (8 out, 6 in)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (11 out, 14 in)
 - [[files/engineering/features.md.md|engineering/features.md]] (7 out, 9 in)
 - [[files/engineering/features/cross-cutting.md.md|engineering/features/cross-cutting.md]] (2 out, 1 in)
@@ -20,7 +20,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (5 out, 1 in)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (2 out, 1 in)
 - [[files/engineering/flags.md.md|engineering/flags.md]] (10 out, 6 in)
-- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (18 out, 11 in)
+- [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (18 out, 12 in)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (15 out, 29 in)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (7 out, 1 in)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (4 out, 0 in)
@@ -30,6 +30,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (4 out, 0 in)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (3 out, 1 in)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (2 out, 0 in)
+- [[files/engineering/reports/media-cdn-options-2026-10-01.md.md|engineering/reports/media-cdn-options-2026-10-01.md]] (1 out, 0 in)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (5 out, 0 in)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (8 out, 1 in)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (17 out, 0 in)

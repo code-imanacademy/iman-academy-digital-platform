@@ -24,7 +24,7 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Linked from
 
-- [[files/package.json.md|package.json]] (mention, line 38)
+- [[files/package.json.md|package.json]] (mention, line 39)
 
 ## Packages imported
 

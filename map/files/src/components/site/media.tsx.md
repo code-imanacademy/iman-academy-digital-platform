@@ -2,11 +2,11 @@
 path: "src/components/site/media.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 1873
-lines: 51
-commits: 1
+bytes: 3290
+lines: 84
+commits: 2
 first_commit: 2026-10-01
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-01 02eced9"
 ---
 # media.tsx
 
@@ -29,4 +29,5 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+39 -6)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+50 -0)

@@ -22,7 +22,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Linked from
 
-- [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 23)
+- [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 26)
 - [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]] (import, line 10)
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 13)
 

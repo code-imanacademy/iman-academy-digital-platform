@@ -2,11 +2,11 @@
 path: "src/components/site/blocks.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 6462
-lines: 180
-commits: 3
+bytes: 6545
+lines: 184
+commits: 4
 first_commit: 2026-09-24
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-01 02eced9"
 ---
 # blocks.tsx
 
@@ -41,6 +41,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+6 -2)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+40 -1)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+19 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+122 -0)

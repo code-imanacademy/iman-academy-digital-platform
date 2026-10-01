@@ -46,6 +46,7 @@ Screens: [[screens/Media library (SCR-052)|Media library]], [[screens/Migration 
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 8)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 75)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
+- [[files/engineering/reports/media-cdn-options-2026-10-01.md.md|engineering/reports/media-cdn-options-2026-10-01.md]] (mention, line 55)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 13)
 - [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (mention, line 16)

@@ -2,11 +2,11 @@
 path: "tests/int/media.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 10578
-lines: 317
-commits: 1
+bytes: 14926
+lines: 434
+commits: 2
 first_commit: 2026-10-01
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-01 02eced9"
 ---
 # media.int.test.ts
 
@@ -18,6 +18,9 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Links to
 
+- [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 367)
+- [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]] (import, line 366)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (import, line 346)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 17)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 14)
 
@@ -29,8 +32,10 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 - [[packages/@payload-config|@payload-config]]
 - [[packages/payload|payload]]
+- [[packages/sharp|sharp]]
 - [[packages/vitest|vitest]]
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+117 -0)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+316 -0)
