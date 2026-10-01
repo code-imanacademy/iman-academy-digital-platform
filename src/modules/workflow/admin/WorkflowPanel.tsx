@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:15Z | Version: 2 (2026-09-27T09:50Z: scheduled publish and unpublish, F-025)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:15Z | Version: 3 (2026-10-01T12:05Z: images that will not show yet, D-089)
 // The workflow panel of the admin panel (F-024). It stands where Payload's Publish button was: it
 // shows the item's workflow state, the steps this person may take (decided on the server by the
 // workflow engine), a comment box for returns, the item's history (AC-033), and its scheduled
@@ -15,6 +15,8 @@ interface Status {
   isPublic: boolean
   orphaned: boolean
   requiredApprovals: number
+  /** Images this version uses that the public will not see yet (D-089). */
+  imagesNotShown?: Array<{ id: number | string; issue: string }>
   transitions: Array<{ key: string; label: string; requiresComment: boolean }>
   history: Array<{
     occurredAt: string
@@ -106,6 +108,18 @@ export function WorkflowPanel() {
       <strong>Workflow: {status.stateLabel}</strong>
       {status.isPublic && status.state !== 'published' && (
         <p style={{ margin: 0 }}>The last published version is still public.</p>
+      )}
+      {(status.imagesNotShown?.length ?? 0) > 0 && (
+        <p style={{ margin: 0 }}>
+          {status.imagesNotShown!.length === 1
+            ? '1 image'
+            : `${status.imagesNotShown!.length} images`}{' '}
+          on this item will not show on the public site yet (
+          {status.imagesNotShown!.length === 1 ? 'image' : 'images'}{' '}
+          {status.imagesNotShown!.map((i) => i.id).join(', ')}). Each appears by itself once it has
+          alternative text and a publisher has answered &quot;Shows a student&quot; in the media
+          library.
+        </p>
       )}
       {status.orphaned && (
         <p role="alert" style={{ margin: 0 }}>

@@ -1,10 +1,10 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T08:45Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T08:45Z | Version: 2 (2026-10-01T12:15Z: pages publish and unready images stay hidden; only publishers answer, D-089)
 // Integration tests of the media library against the test database (F-020: R-080, AC-024, D-086,
-// D-047; U-083's recommendation). The public reads an image only once a person has said whether it
-// shows a student, and a student image only with a consent reference; consent is recorded by a
-// publisher of the image's site and audited; a file is never replaced or deleted; publishing a
-// story whose image is not ready is refused, naming the image. Synthetic accounts and a generated
-// one-pixel image (R-041).
+// D-047, D-089). The public reads an image only once it has alternative text and a publisher has
+// said whether it shows a student, and a student image only with a consent reference; that answer
+// and consent are a publisher's, audited; a file is never replaced or deleted; a story publishes
+// while its images wait, and an image not ready stays off the public page until it is. Synthetic
+// accounts and a generated one-pixel image (R-041).
 import { randomUUID } from 'node:crypto'
 
 import { createLocalReq, getPayload, type Payload } from 'payload'
@@ -82,7 +82,8 @@ let main: number
 beforeAll(async () => {
   contributor = await staff(['content-contributor'], 'main')
   reviewer = await staff(['content-reviewer'], 'main')
-  publisher = await staff(['publisher', 'content-contributor'], 'main')
+  // The shipped publisher role alone, which holds no media permission (review finding 2).
+  publisher = await staff(['publisher'], 'main')
   trustContributor = await staff(['trust-content-editor'], 'trust')
   main = (await one('sites', 'main')).id as number
 })
@@ -95,6 +96,18 @@ async function upload(data: Record<string, unknown> = {}, user: Staff = contribu
     file: file(),
     overrideAccess: false,
     user,
+  })
+}
+
+/** As in the library: a contributor uploads, then a publisher answers "shows a student" (D-089). */
+async function answered(answer: Record<string, unknown>, data: Record<string, unknown> = {}) {
+  const image = await upload(data)
+  return payload.update({
+    collection: 'media',
+    id: image.id,
+    data: answer,
+    overrideAccess: false,
+    user: publisher,
   })
 }
 
@@ -116,8 +129,8 @@ describe('who sees an image (D-086, D-047)', () => {
     expect(await publicRead(image.id)).toBeNull()
   })
 
-  it('once a person says it shows no student, the public reads it, without consent fields', async () => {
-    const image = await upload({ showsStudent: 'no' })
+  it('once a publisher says it shows no student, the public reads it, without consent fields', async () => {
+    const image = await answered({ showsStudent: 'no' })
     const seen = await publicRead(image.id)
     expect(seen?.id).toBe(image.id)
     expect(seen).not.toHaveProperty('showsStudent')
@@ -125,7 +138,7 @@ describe('who sees an image (D-086, D-047)', () => {
   })
 
   it('a student image is public only with a consent reference', async () => {
-    const image = await upload({ showsStudent: 'yes' })
+    const image = await answered({ showsStudent: 'yes' })
     expect(await publicRead(image.id)).toBeNull()
     await payload.update({
       collection: 'media',
@@ -151,12 +164,13 @@ describe('who sees an image (D-086, D-047)', () => {
   })
 })
 
-describe('consent is a publisher decision, audited (D-086, U-083)', () => {
-  it('a contributor cannot record a consent, or say a student image is not one', async () => {
+describe('the student answer and consent are a publisher decision, audited (D-086, D-089)', () => {
+  it('a contributor cannot answer "shows a student" either way, or record a consent', async () => {
+    await expect(upload({ showsStudent: 'no' })).rejects.toThrow(/Only a publisher/)
     await expect(
       upload({ showsStudent: 'yes', consentReference: 'Photo consent v2, 2026-09-01' }),
     ).rejects.toThrow(/Only a publisher/)
-    const image = await upload({ showsStudent: 'yes' })
+    const image = await upload()
     await expect(
       payload.update({
         collection: 'media',
@@ -169,7 +183,7 @@ describe('consent is a publisher decision, audited (D-086, U-083)', () => {
   })
 
   it("a publisher's consent change writes an audit event without the reference's text", async () => {
-    const image = await upload({ showsStudent: 'yes' })
+    const image = await answered({ showsStudent: 'yes' })
     await payload.update({
       collection: 'media',
       id: image.id,
@@ -216,7 +230,7 @@ describe('a file is never replaced or deleted (D-022)', () => {
   })
 })
 
-describe('publishing with images (AC-024, U-083)', () => {
+describe('publishing with images (D-089)', () => {
   async function storyWith(imageId: number) {
     return payload.create({
       collection: 'stories',
@@ -246,38 +260,71 @@ describe('publishing with images (AC-024, U-083)', () => {
     return step(publisher, id, 'publish')
   }
 
-  it('is refused while an image is not checked, naming it, and the story stays unpublished', async () => {
+  const publicStory = async (id: number) =>
+    (
+      await payload.find({
+        collection: 'stories',
+        where: { id: { equals: id } },
+        depth: 1,
+        overrideAccess: false,
+      })
+    ).docs[0]!
+
+  const populated = (v: unknown) => typeof v === 'object' && v !== null
+
+  it('publishes with an unchecked image, which the public page leaves out until a publisher checks it', async () => {
     const image = await upload()
     const story = await storyWith(image.id)
-    await expect(toPublish(story.id)).rejects.toThrow(
-      new RegExp(`image ${image.id} is not yet checked`),
-    )
-    const after = await payload.findByID({
-      collection: 'stories',
-      id: story.id,
-      overrideAccess: true,
-    })
-    expect(after._status).not.toBe('published')
-  })
-
-  it('is refused for an image with no alternative text that is not decorative', async () => {
-    const image = await upload({ alt: '', showsStudent: 'no' })
-    const story = await storyWith(image.id)
-    await expect(toPublish(story.id)).rejects.toThrow(/no alternative text/)
-  })
-
-  it('goes ahead once every image is ready, and the public page gets the image', async () => {
-    const image = await upload({ showsStudent: 'no' })
-    const story = await storyWith(image.id)
     await toPublish(story.id)
-    const published = await payload.find({
-      collection: 'stories',
-      where: { id: { equals: story.id } },
-      depth: 1,
+    const before = await publicStory(story.id)
+    expect(before._status).toBe('published')
+    expect(populated(before.featuredImage)).toBe(false)
+    expect(populated((before.layout![0] as { image: unknown }).image)).toBe(false)
+    // The publisher checks it; the live story shows it with no new publishing step.
+    await payload.update({
+      collection: 'media',
+      id: image.id,
+      data: { showsStudent: 'no' },
       overrideAccess: false,
+      user: publisher,
     })
-    const doc = published.docs[0]!
-    expect(typeof doc.featuredImage === 'object' && doc.featuredImage?.id).toBe(image.id)
+    const after = await publicStory(story.id)
+    expect(populated(after.featuredImage)).toBe(true)
+    expect(populated((after.layout![0] as { image: unknown }).image)).toBe(true)
+  })
+
+  it('a checked image without alternative text stays out until it has some (AC-024)', async () => {
+    const image = await upload({ alt: '  ' })
+    expect(image.alt).toBeNull()
+    await payload.update({
+      collection: 'media',
+      id: image.id,
+      data: { showsStudent: 'no' },
+      overrideAccess: false,
+      user: publisher,
+    })
+    expect(await publicRead(image.id)).toBeNull()
+    await payload.update({
+      collection: 'media',
+      id: image.id,
+      data: { alt: 'Pupils planting trees' },
+      overrideAccess: false,
+      user: contributor,
+    })
+    expect((await publicRead(image.id))?.id).toBe(image.id)
+  })
+
+  it('the workflow panel learns which images will not show yet, and why', async () => {
+    const { imagesNotShown } = await import('../../src/modules/cms/media')
+    const waiting = await upload()
+    const ready = await answered({ showsStudent: 'no' })
+    const story = await storyWith(waiting.id)
+    const req = await createLocalReq({ user: contributor as never }, payload)
+    const doc = {
+      ...story,
+      layout: [...(story.layout ?? []), { blockType: 'image', image: ready.id }],
+    }
+    expect(await imagesNotShown(req, doc)).toEqual([{ id: waiting.id, issue: 'not-checked' }])
   })
 })
 
@@ -429,5 +476,25 @@ describe('phone photos (review of 2026-10-01)', () => {
     const sizes = image.sizes as Record<string, { width?: number | null }>
     expect(sizes.medium?.width).toBe(1200)
     expect(sizes.large?.width ?? null).toBeNull()
+  })
+})
+
+describe('empty texts (review of D-089, finding 1)', () => {
+  it('an empty consent or alt text written past the save hooks still keeps an image private', async () => {
+    const image = await answered({ showsStudent: 'yes', consentReference: 'Photo consent v2' })
+    expect((await publicRead(image.id))?.id).toBe(image.id)
+    // As a row from before the trimming, or a direct write: empty, not null.
+    await payload.db.updateOne({
+      collection: 'media',
+      id: image.id,
+      data: { consentReference: '' },
+    })
+    expect(await publicRead(image.id)).toBeNull()
+    await payload.db.updateOne({
+      collection: 'media',
+      id: image.id,
+      data: { consentReference: 'Photo consent v2', alt: '' },
+    })
+    expect(await publicRead(image.id)).toBeNull()
   })
 })

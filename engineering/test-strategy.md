@@ -138,7 +138,7 @@ Columns: the level that proves it; the tool class; the environment; whether the 
 | AC-021 | component | component runner | E0 | yes | no purchase or download control in Milestone 1 |
 | AC-022 | integration and API | runner | E0 | yes | previous version kept and listed; the public link stable |
 | AC-023 | component and end-to-end | DOM assertions | E0 | yes | lang="ar", dir="rtl", the Arabic font token; English keeps lang="en" |
-| AC-024 | integration | runner | E0 | yes | save refused with the alt-text message |
+| AC-024 | integration | runner | E0 | yes | as amended by D-089: the content publishes and the image is refused to the public until it has alt text (tests/int/media.int.test.ts) |
 | AC-025 | integration of `can()`; end-to-end with the test identity strategy | runner, browser runner | E0, E1 (E1 per D-044: public content only, synthetic for the rest) | yes | real-system part by eng-verify |
 | AC-026 | API and security | runner | E0 | yes | privileged roles per A-006 |
 | AC-027 | integration and API | runner | E0 | yes | R-043 test |

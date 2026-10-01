@@ -1,11 +1,10 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 1
-// The rules of the media library (F-020, D-086, R-080, AC-024; U-083's recommendation): which
-// images the public may see, which alternative text is real, and whether content may be published
-// with the images it uses. A person decides whether an image shows a student; until then it is
-// never public (D-047, D-050). Pure, except the publish check, which reads the images it names.
-import { APIError, type CollectionBeforeChangeHook, type Where } from 'payload'
-
-import { WORKFLOW_CONTEXT } from '../workflow/service'
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 2 (2026-10-01T12:00Z: pages publish and unready images stay hidden, D-089)
+// The rules of the media library (F-020, D-086, D-089, R-080, AC-024): which images are ready for
+// the public, and which alternative text is real. An image is ready once it has alternative text
+// (or is marked decorative) and a publisher has said whether it shows a student, with a consent
+// reference for a student. Until then it is never public (D-047, D-050), and a published page
+// simply leaves it out; it appears by itself once ready (D-089). Pure, except imagesNotShown.
+import { APIError, type CollectionBeforeChangeHook, type PayloadRequest, type Where } from 'payload'
 
 /** The accepted file types. SVG can carry script and HEIC does not show in browsers (D-086). */
 export const MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
@@ -19,11 +18,25 @@ export const SHOWS_STUDENT = [
 
 export type ShowsStudent = (typeof SHOWS_STUDENT)[number]['value']
 
-/** The images the public may see: checked, and a student image only with a consent reference. */
+/**
+ * The images the public may see: with alternative text or marked decorative (AC-024), and checked,
+ * a student image only with a consent reference (D-086, D-089). `exists` is "not null" in
+ * Postgres, so an empty text is refused here as well, not only trimmed away on save (review of
+ * 2026-10-01, D-089 finding 1).
+ */
+const filled = (field: string): Where => ({
+  and: [{ [field]: { exists: true } }, { [field]: { not_equals: '' } }],
+})
+
 export const PUBLIC_MEDIA: Where = {
-  or: [
-    { showsStudent: { equals: 'no' } },
-    { and: [{ showsStudent: { equals: 'yes' } }, { consentReference: { exists: true } }] },
+  and: [
+    { or: [{ decorative: { equals: true } }, filled('alt')] },
+    {
+      or: [
+        { showsStudent: { equals: 'no' } },
+        { and: [{ showsStudent: { equals: 'yes' } }, filled('consentReference')] },
+      ],
+    },
   ],
 }
 
@@ -37,7 +50,7 @@ export interface MediaLike {
 
 /** The same rule as PUBLIC_MEDIA, for one record. */
 export function isPublicMedia(m: MediaLike): boolean {
-  return m.showsStudent === 'no' || (m.showsStudent === 'yes' && !!m.consentReference?.trim())
+  return mediaIssue(m) === null
 }
 
 /**
@@ -57,7 +70,7 @@ export function realAltText(value: unknown): string | null {
 
 export type MediaIssue = 'missing' | 'no-alt' | 'not-checked' | 'no-consent'
 
-/** Why an image cannot appear in published content, or null when it can (AC-024, U-083). */
+/** Why an image is not shown to the public yet, or null when it is ready (AC-024, D-089). */
 export function mediaIssue(m: MediaLike | null | undefined): MediaIssue | null {
   if (!m) return 'missing'
   if (!m.decorative && !m.alt?.trim()) return 'no-alt'
@@ -92,47 +105,16 @@ export function mediaIdsOf(doc: {
   return ids
 }
 
-/** What is wrong, said of one image and of several. */
-const ISSUE_TEXT: Record<MediaIssue, [string, string]> = {
-  missing: ['no longer exists', 'no longer exist'],
-  'no-alt': [
-    'has no alternative text (or the decorative mark)',
-    'have no alternative text (or the decorative mark)',
-  ],
-  'not-checked': [
-    'is not yet checked for whether it shows a student',
-    'are not yet checked for whether they show a student',
-  ],
-  'no-consent': [
-    'shows a student and has no consent reference',
-    'show a student and have no consent reference',
-  ],
-}
-
-/** The refusal message: what is wrong, with the image numbers of each kind. Pure. */
-export function publishRefusal(
-  issues: { id: number | string; issue: MediaIssue }[],
-): string | null {
-  if (!issues.length) return null
-  const parts = (Object.keys(ISSUE_TEXT) as MediaIssue[])
-    .map((kind) => {
-      const ids = issues.filter((i) => i.issue === kind).map((i) => i.id)
-      if (!ids.length) return null
-      const [one, many] = ISSUE_TEXT[kind]
-      return ids.length === 1 ? `image ${ids[0]} ${one}` : `images ${ids.join(', ')} ${many}`
-    })
-    .filter(Boolean)
-  return `This cannot be published yet: ${parts.join('; ')}. Fix them in the media library.`
-}
-
 /**
- * On publishing through the workflow (the only way to publish, R-046): refused while any image the
- * item uses is not ready for the public, naming which (AC-024, U-083).
+ * The images an item uses that the public does not see yet (D-089), for the workflow panel: the
+ * item publishes anyway, and each appears once it is ready in the media library.
  */
-export const mediaReadyToPublish: CollectionBeforeChangeHook = async ({ data, req, context }) => {
-  if (context[WORKFLOW_CONTEXT] !== true || data._status !== 'published') return data
-  const ids = mediaIdsOf(data)
-  if (!ids.length) return data
+export async function imagesNotShown(
+  req: PayloadRequest,
+  doc: { layout?: unknown; featuredImage?: unknown },
+): Promise<{ id: number | string; issue: MediaIssue }[]> {
+  const ids = mediaIdsOf(doc)
+  if (!ids.length) return []
   const found = await req.payload.find({
     collection: 'media',
     where: { id: { in: ids } },
@@ -142,12 +124,9 @@ export const mediaReadyToPublish: CollectionBeforeChangeHook = async ({ data, re
     req,
   })
   const byId = new Map(found.docs.map((d) => [String(d.id), d as unknown as MediaLike]))
-  const issues = ids
+  return ids
     .map((id) => ({ id, issue: mediaIssue(byId.get(String(id))) }))
     .filter((i): i is { id: number | string; issue: MediaIssue } => i.issue !== null)
-  const refusal = publishRefusal(issues)
-  if (refusal) throw new APIError(refusal, 400, null, true)
-  return data
 }
 
 /** Set by the WordPress import (F-032), the one writer of media that runs with no signed-in person. */

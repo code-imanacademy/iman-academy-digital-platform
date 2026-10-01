@@ -281,7 +281,7 @@ export interface Site {
   createdAt: string;
 }
 /**
- * An image appears on the public site only once "Shows a student" is answered, and a student image only with a consent reference.
+ * An image appears on the public site only once it has alternative text (or is decorative) and a publisher has answered "Shows a student"; a student image also needs a consent reference. Until then, pages that use it are published without it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -298,7 +298,7 @@ export interface Media {
    */
   decorative?: boolean | null;
   /**
-   * Not public until answered. Changing "Yes" needs a publisher.
+   * Not public until a publisher answers this, and the image has alternative text.
    */
   showsStudent: 'unchecked' | 'no' | 'yes';
   /**

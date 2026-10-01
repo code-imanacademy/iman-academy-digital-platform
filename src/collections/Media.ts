@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:10Z | Version: 3 (2026-10-01T11:00Z: phone photos straightened before sizing, review of 2026-10-01)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:10Z | Version: 4 (2026-10-01T12:00Z: only a publisher answers "shows a student", D-089)
 // The media library (F-020, D-086, R-080; SCR-052): one record per image, of one site (D-023),
 // with its alternative text and whether it shows a student. The files sit in IADP_MEDIA_DIR until
 // F-006 chooses a store. Payload checks this collection's read access on every file request, so
@@ -61,6 +61,8 @@ const guard: CollectionBeforeChangeHook = async ({
 }) => {
   if (typeof data.consentReference === 'string')
     data.consentReference = data.consentReference.trim() || null
+  // An empty text is no text, so the public rule (alt text present) cannot be met by spaces.
+  if (typeof data.alt === 'string') data.alt = data.alt.trim() || null
   if (operation === 'update' && req.file)
     throw new APIError(
       'A file is never replaced. Upload the new image as a new item.',
@@ -81,20 +83,23 @@ const guard: CollectionBeforeChangeHook = async ({
     return data
   }
   const site = siteOf(data.site ?? originalDoc?.site)
-  if (!can(userOf(req), 'cms.media.manage', { site }))
-    throw new APIError('Your roles do not cover this site.', 403, null, true)
-  // Publishers decide what goes public (D-086): recording or removing a consent, and saying a
-  // student image is not one, need the publish permission of the image's site.
+  const user = userOf(req)
+  const mayEdit =
+    can(user, 'cms.media.manage', { site }) ||
+    (operation === 'update' && can(user, 'cms.content.publish', { site }))
+  if (!mayEdit) throw new APIError('Your roles do not cover this site.', 403, null, true)
+  // Publishers decide what goes public (D-086, D-089): answering "shows a student", which puts a
+  // ready image on live pages at once, and recording or removing a consent, need the publish
+  // permission of the image's site. Contributors upload and describe; the answer starts unchecked.
   const consentChanged =
     (data.consentReference ?? null) !== (originalDoc?.consentReference ?? null) &&
     data.consentReference !== undefined
-  const leftYes =
-    originalDoc?.showsStudent === 'yes' &&
+  const answerChanged =
     data.showsStudent !== undefined &&
-    data.showsStudent !== 'yes'
-  if ((consentChanged || leftYes) && !can(userOf(req), 'cms.content.publish', { site }))
+    data.showsStudent !== (originalDoc?.showsStudent ?? 'unchecked')
+  if ((consentChanged || answerChanged) && !can(userOf(req), 'cms.content.publish', { site }))
     throw new APIError(
-      'Only a publisher of this site can record a consent or change a student image.',
+      'Only a publisher of this site can say whether an image shows a student, or record a consent.',
       403,
       null,
       true,
@@ -151,7 +156,7 @@ export const Media: CollectionConfig = {
     useAsTitle: 'filename',
     defaultColumns: ['filename', 'alt', 'showsStudent', 'site', 'updatedAt'],
     description:
-      'An image appears on the public site only once "Shows a student" is answered, and a student image only with a consent reference.',
+      'An image appears on the public site only once it has alternative text (or is decorative) and a publisher has answered "Shows a student"; a student image also needs a consent reference. Until then, pages that use it are published without it.',
   },
   upload: {
     staticDir: mediaDir(),
@@ -171,7 +176,14 @@ export const Media: CollectionConfig = {
   access: {
     read: readMedia,
     create: ({ req }) => can(userOf(req), 'cms.media.manage'),
-    update: ({ req }) => bySite(userOf(req), 'cms.media.manage'),
+    // Media managers describe images; publishers answer "shows a student" and record consent
+    // (D-089), so either may edit an image of a site their role covers (review finding 2).
+    update: ({ req }) => {
+      const reach = ['cms.media.manage', 'cms.content.publish'].map((p) => bySite(userOf(req), p))
+      if (reach.includes(true)) return true
+      const limited = reach.filter((r): r is Where => typeof r === 'object')
+      return limited.length ? { or: limited } : false
+    },
     // Never deleted (D-022): an image used by old versions of a page stays available to them.
     delete: () => false,
   },
@@ -209,7 +221,8 @@ export const Media: CollectionConfig = {
       access: { read: staffOnly },
       admin: {
         position: 'sidebar',
-        description: 'Not public until answered. Changing "Yes" needs a publisher.',
+        description:
+          'Not public until a publisher answers this, and the image has alternative text.',
       },
     },
     {

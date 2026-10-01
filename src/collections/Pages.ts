@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 7 (2026-10-01T07:20Z: the publish check of its images, F-020, D-086)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-01T12:00Z: images of its own site only; unready images are hidden, not refused, D-089)
 // Pages built from the approved Academy blocks (F-010, R-070, AC-014), each belonging to a site
 // (D-023) and moved through the editorial workflow (F-024). Only the workflow service publishes:
 // any other attempt to publish, through the admin panel, the API or code, is refused (R-046).
@@ -13,7 +13,7 @@ import {
 } from '../modules/cms/legacy-source'
 import { can } from '../modules/access/policy'
 import { PAGE_BLOCKS } from '../modules/cms/blocks'
-import { mediaOfOwnSite, mediaReadyToPublish } from '../modules/cms/media'
+import { mediaOfOwnSite } from '../modules/cms/media'
 import {
   bySite,
   readPublishedOrCovered,
@@ -121,9 +121,7 @@ export const Pages: CollectionConfig = {
     beforeChange: [
       notReserved,
       workflowGuard('pages', 'Another page on this site uses that address.'),
-      // Publishing is refused while an image the page uses is not ready (AC-024, D-086).
       mediaOfOwnSite,
-      mediaReadyToPublish,
     ],
   },
 }

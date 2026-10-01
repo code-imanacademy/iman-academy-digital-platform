@@ -1,18 +1,12 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T08:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T08:30Z | Version: 2 (2026-10-01T12:10Z: ready means alt text too; no publish refusal, D-089)
 // The media library's rules and rendering (F-020, D-086, R-080, AC-024; U-083's recommendation):
-// which images the public may see, which alternative text is real, the publish refusal, and that
+// which images the public may see, which alternative text is real, and that
 // a page renders only the images the public's read returned. Tests src/modules/cms/media.ts and
 // src/components/site/media.tsx with the image and gallery blocks of blocks.tsx.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import {
-  isPublicMedia,
-  mediaIdsOf,
-  mediaIssue,
-  publishRefusal,
-  realAltText,
-} from '../../modules/cms/media'
+import { isPublicMedia, mediaIdsOf, mediaIssue, realAltText } from '../../modules/cms/media'
 import { Blocks } from './blocks'
 import { visibleMedia } from './media'
 
@@ -24,8 +18,11 @@ const ready = {
 }
 
 describe('which images the public may see (D-086, D-047)', () => {
-  it('only checked ones, and a student image only with a consent reference', () => {
-    expect(isPublicMedia({ id: 1, showsStudent: 'no' })).toBe(true)
+  it('only checked ones with alternative text, a student image only with a consent reference', () => {
+    expect(isPublicMedia({ id: 1, alt: 'A field', showsStudent: 'no' })).toBe(true)
+    expect(isPublicMedia({ id: 1, decorative: true, showsStudent: 'no' })).toBe(true)
+    // Checked but not described: not shown until it has alternative text (AC-024, D-089).
+    expect(isPublicMedia({ id: 1, showsStudent: 'no' })).toBe(false)
     expect(isPublicMedia(ready)).toBe(true)
     expect(isPublicMedia({ id: 1, showsStudent: 'yes' })).toBe(false)
     expect(isPublicMedia({ id: 1, showsStudent: 'yes', consentReference: '  ' })).toBe(false)
@@ -60,7 +57,7 @@ describe('realAltText', () => {
   })
 })
 
-describe('publishing with images (AC-024, U-083)', () => {
+describe('what keeps an image from the public (AC-024, D-089)', () => {
   it('names the first thing wrong with an image, or nothing when it is ready', () => {
     expect(mediaIssue(ready)).toBeNull()
     expect(mediaIssue({ id: 2, decorative: true, showsStudent: 'no' })).toBeNull()
@@ -82,19 +79,6 @@ describe('publishing with images (AC-024, U-083)', () => {
       }),
     ).toEqual([3, 4, 5, 6])
     expect(mediaIdsOf({})).toEqual([])
-  })
-
-  it('refuses with what is wrong and which images, and says nothing when all are ready', () => {
-    expect(publishRefusal([])).toBeNull()
-    expect(
-      publishRefusal([
-        { id: 4, issue: 'no-alt' },
-        { id: 5, issue: 'no-alt' },
-        { id: 7, issue: 'not-checked' },
-      ]),
-    ).toBe(
-      'This cannot be published yet: images 4, 5 have no alternative text (or the decorative mark); image 7 is not yet checked for whether it shows a student. Fix them in the media library.',
-    )
   })
 })
 

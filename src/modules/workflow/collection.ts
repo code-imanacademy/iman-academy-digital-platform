@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 2 (2026-09-28T06:40Z: the step endpoint answers an unreadable item like the others, F-012 review)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 3 (2026-10-01T12:05Z: the panel learns which images will not show yet, D-089)
 // What every workflow-managed collection shares (F-024, F-025, D-082): who reads it, its workflow
 // and schedule endpoints, and the guard that keeps publishing inside the workflow service (R-046).
 // Pages and stories use this one module, so the rule cannot drift between them. Moved out of
@@ -14,6 +14,7 @@ import {
 } from 'payload'
 
 import { userOf } from '../access/payload-access'
+import { imagesNotShown } from '../cms/media'
 import { can, sitesFor } from '../access/policy'
 import { WORKFLOW_CONTEXT, applyTransition, lockItem, workflowStatus } from './service'
 import { scheduleStep, schedulesOf, type Direction } from './schedule'
@@ -70,8 +71,13 @@ export function workflowEndpoints(collection: CollectionSlug): Endpoint[] {
         if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
         const id = req.routeParams?.id as string
         try {
-          await readable(req, collection, id)
-          return Response.json(await workflowStatus(req, collection, id))
+          const item = await readable(req, collection, id)
+          // The images of this version the public will not see yet (D-089): ids and reasons only.
+          const notShown = await imagesNotShown(req, item as never)
+          return Response.json({
+            ...(await workflowStatus(req, collection, id)),
+            imagesNotShown: notShown,
+          })
         } catch (error) {
           return errorResponse(error)
         }
