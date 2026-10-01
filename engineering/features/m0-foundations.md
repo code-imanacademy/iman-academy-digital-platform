@@ -117,7 +117,7 @@ refs: R-064, AC-006, U-001, U-005
 ```
 
 ```
-F-006 | name: Public media storage and CDN | state: Proposed | hold: none
+F-006 | name: Public media storage and CDN | state: Deferred to before cutover by the owner (D-088, 2026-10-01): no purchase during development; options and recommendation in reports/media-cdn-options-2026-10-01.md | hold: none
 class: MVP or Version 1 (platform) | critical: no | journey step: prerequisite of F-020
 source: PRD 6, PRD 21.2, PRD 31 (Milestone 0 proof of concept), PRD 34
 1 user: visitors (fast images); content staff (uploads) | ASSUMED
