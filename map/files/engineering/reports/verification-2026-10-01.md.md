@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-01.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 6317
-lines: 50
-commits: 2
+bytes: 7406
+lines: 54
+commits: 3
 first_commit: 2026-10-01
-last_commit: "2026-10-01 d367e02"
+last_commit: "2026-10-01 0ba56b9"
 ---
 # verification-2026-10-01.md
 
@@ -31,5 +31,6 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not f
 
 ## Changes
 
+- 2026-10-01 [[changes/2026-10|0ba56b9]] docs: D-089 on staging (7917777) (+4 -0)
 - 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+14 -0)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+35 -0)
