@@ -16,7 +16,7 @@ The index of every feature, and the ordered DEPENDENCY_GRAPH (feature to feature
 | F- | Name | Milestone | Class | State | Hold | Critical | Structural | Domains touched | Record |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | F-001 | Project map | M0 | MVP or Version 1 (platform) | Implemented (built in WF-001, awaiting verification) | none | no | n/a | none | [m0-foundations.md](features/m0-foundations.md) |
-| F-002 | Repository, local development and continuous integration | M0 | MVP or Version 1 (platform) | Implemented (2026-09-24, awaiting verification) | none | yes | n/a | data, delivery, dependency | [m0-foundations.md](features/m0-foundations.md) |
+| F-002 | Repository, local development and continuous integration | M0 | MVP or Version 1 (platform) | Verified (2026-10-03, reports/verification-2026-10-03.md; the GitHub Actions part of AC-002 waits for DS-4) | none | yes | n/a | data, delivery, dependency | [m0-foundations.md](features/m0-foundations.md) |
 | F-003 | Staging and production environments, deployment and rollback | M0 | MVP or Version 1 (platform) | In progress (staging on the dev-ahmed PC, D-074, D-075) | none | yes | n/a | data, delivery, dependency, observability | [m0-foundations.md](features/m0-foundations.md) |
 | F-004 | Backups and restore | M0 | MVP or Version 1 (platform) | Proposed | none | yes | n/a | data, delivery, observability | [m0-foundations.md](features/m0-foundations.md) |
 | F-005 | Migration inventory and disposition register | M0 | MVP or Version 1 | Slices A and B built; AC-006 passes (2026-09-30: 1,044 of 1,044 rows; media 863 of 863; MG-019 table not yet) | none (U-005 answered by D-084) | yes | n/a | data | [m0-foundations.md](features/m0-foundations.md) |

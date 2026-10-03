@@ -42,8 +42,19 @@ Committed content only and no rebuild on checkout are what the owner decided in 
 
 ## 3. F-002 repository and CI (AC-004 and the local CI of D-043)
 
-Pending: the fresh-context verifier is running.
+Fresh-context verifier: VERIFIED. Re-run at HEAD 54820ff, after the section 1 commit landed during the check.
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | `pnpm ci:local` | lint, typecheck and format clean; 418 of 418 tests (33 of 33 files). PASS |
+| 2 | Pre-push hook | `core.hooksPath` is `.githooks`; `.githooks/pre-push:7` runs `tools/ci/local-ci.mjs --pre-push`, which returns 1 on any failed stage (lines 195-197, 204; established by reading). Run end to end: map-tests 20 of 20, map-fresh 473 notes match, secrets nothing found, application passed. PASS |
+| 3 | AC-004 secret scan | the scanner's built-in patterns (gitleaks is not installed, so this is what runs) over 182 of 182 commits reachable from HEAD (185 in the repository; the other 3 are only on main or dev-azim): 0 findings. An independent grep for key, token and connection-string shapes: 0 real credentials; the 3 connection-string matches are test fixtures with made-up passwords, the one the scanner sees is in tools/ci/secret-allowlist.txt. PASS |
+| 4 | Local development | the db container is healthy; src/modules/system/env.ts validates the environment with Zod and names keys, never values. `docker compose up` was not run, because the same container serves staging on this PC. PASS |
+| 5 | No tracked secret | `.env` is ignored (`.gitignore:5`) and not tracked; the only matching tracked files are `.env.example`, the allow-list and their map notes. PASS |
+
+Not claimed: the GitHub Actions half of AC-002 (a failing pull request blocked from merging) waits for DS-4.
 
 ## 4. For the owner
 
+- F-002 is verified except the GitHub Actions half of AC-002 (DS-4).
 - AC-001: reword it to the map as built (committed content, a note per file, screens and workflows instead of spec-id notes, byte-identical rebuilds), with a D- recording the screens-and-workflows change. Until then F-001 stays "Implemented, awaiting verification".
