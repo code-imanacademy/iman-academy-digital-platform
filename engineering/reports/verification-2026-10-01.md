@@ -51,3 +51,16 @@ Fresh-context verifier: FAILED on two figures of the claim as written, both erro
 ## 5. Pages publish while their images wait (D-089), candidate 7917777
 
 The owner chose to publish pages before their images are checked (D-089). Section 3's line "AC-024 ... refusal naming the image" no longer describes the behaviour: content publishes and each image not ready is kept off the public site until it is. Local checks: 418 of 418 tests, including tests/int/media.int.test.ts: an unchecked image is left out of a published story and appears once a publisher answers, with no new publishing step; a checked image without alternative text stays out until it has some; the shipped publisher role alone may answer and record consent; an empty text written past the save hooks still keeps an image private (shown to fail without the fix). Independent review: approve with findings, all fixed. Staging check (self, not fresh-context): deployed with no migration; `/`, `/admin` and `/api/media` 200; public `totalDocs` 0 of 1,200; 0 rows with an empty alt text or consent reference. The workflow panel's message was not checked in a browser; it is checked with the content review.
+
+Fresh-context verifier (2026-10-03): VERIFIED, every figure reproduced.
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Commit and scope | 3bee8f6 on origin/dev-ahmed, tree clean; exactly the 15 files claimed (220 insertions, 154 deletions). PASS |
+| 2 | Tests | 418 of 418 (33 of 33 files). The four behaviours each have a test in tests/int/media.int.test.ts (lines 168, 275, 296, 483). The public read filter is server-side: `PUBLIC_MEDIA` in src/modules/cms/media.ts, applied by the Media collection's read access. PASS |
+| 3 | Staging image | app iadp-app:7917777, worker iadp-migrate:7917777, no migration run. PASS |
+| 4 | Health | `/`, `/admin`, `/api/media` 200. PASS |
+| 5 | Public media | public `totalDocs` 0 against 1,200 rows. PASS |
+| 6 | Empty texts | 0 of 1,200 rows with an empty alt text, 0 with an empty consent reference. PASS |
+
+Finding, not in the candidate: this PC's git-ignored `.env` had `LOG_LEVEL=debu`, which the environment schema rejects, so a plain `pnpm test` failed 14 files; the verifier reran with the value overridden. The `.env` line was corrected to `debug` the same day. Not checked here: the workflow panel's message in a browser, which waits for the content review.
