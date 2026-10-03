@@ -43,6 +43,17 @@ describe('the AC-041 check', () => {
     ])
   })
 
+  it('the home address with or without its final slash is one canonical URL, a different path is not', () => {
+    const home = (href: string) =>
+      head(
+        `<title>T</title><meta name="description" content="D"/><link rel="canonical" href="${href}"/>`,
+      )
+    expect(auditHead(home('https://iman.academy'), 'https://iman.academy/').problems).toEqual([])
+    expect(
+      auditHead(home('https://iman.academy/a'), 'https://iman.academy/').problems,
+    ).toHaveLength(1)
+  })
+
   it('an Open Graph description does not count as the meta description', () => {
     const html = head(
       `<title>T</title><meta property="og:description" content="D"/><link rel="canonical" href="${URL_A}"/>`,

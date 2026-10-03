@@ -132,6 +132,7 @@ Deploy a commit:
 5. Start: `IADP_IMAGE_TAG=<tag> docker compose --profile staging up -d app worker`. The worker sends the outbox (F-026); after adding or changing the mail settings in `.env`, restart both.
 6. Check: `curl -s -o /dev/null -w '%{http_code}' http://192.168.1.200:3100/` and `/admin` both give 200, and `docker compose --profile staging logs app --tail 30` shows "Ready" and no error. Write the tag and the date in the deploy log below.
 7. Only when a release changes the import (F-032, F-020): run it in a one-off container with the package mounted read-only, never copied: `docker compose --profile staging run --rm -v "<package>\content.json:/import/content.json:ro" -v "<package>\images:/import/images:ro" -v "<repo>\engineering\migration\url-inventory.csv:/import/url-inventory.csv:ro" -e IADP_WP_IMPORT_DIR=/import -e IADP_INVENTORY=/import/url-inventory.csv migrate pnpm wp:import` (in Git Bash, set `MSYS_NO_PATHCONV=1`). The media files land on the `iadp-media` volume, which web, worker and migrate share (D-086). `pnpm redirects:load` runs the same way with the inventory mounted. After a release that changes the image sizes (D-087), run `pnpm media:sizes` in the same kind of one-off container (no mounts needed); it only adds missing copies.
+8. The SEO check of AC-041 (F-030), after any release that changes pages, stories or their metadata, and after content is published: `docker compose --profile staging run --rm -e IADP_SEO_BASE=http://app:3000 -e SITE_URL_MAIN=<the app's SITE_URL_MAIN> migrate pnpm seo:check`. The app's address comes from `docker-compose.override.yml`, which the migrate container does not read; without it every address reports as missing. It reads only, and exits 1 unless it passes.
 
 Roll back:
 
@@ -159,6 +160,7 @@ Deploy log:
 | 2026-10-01 | 522a08e (F-020 media library, A-048), on the owner's "do what you recommend" | 1 new (20261001_052734_media_library), proved up, down and up on a copy first | Claude Code session on the dev-ahmed PC | home and admin 200 on both addresses; 1,200 images imported, not public; 3 redirects added, as reports/verification-2026-10-01.md records |
 | 2026-10-01 | df2eaed (WebP copies, D-087; 9af9bfd failed to build and was not deployed) | 1 new (20261001_061312_media_sizes) | Claude Code session on the dev-ahmed PC | home and admin 200; `pnpm media:sizes`: copies for 882 of 1,200 images, 0 failed, as the verification report section 4 records |
 | 2026-10-01 | 7917777 (D-089: pages publish while images wait; publishers answer), on the owner's choice of the two recommended options | none | Claude Code session on the dev-ahmed PC | home, admin and /api/media 200; the public sees 0 of 1,200 images, as before (verification report section 5) |
+| 2026-10-03 | 1380f7c (F-030 slice 1: canonical, previews, structured data, sitemap, robots; the review fixes) | none | Claude Code session on the dev-ahmed PC | home, admin, /sitemap.xml, /robots.txt 200; robots.txt `Disallow: /`; AC-041 PASS on the 5 published items (verification-2026-10-03 section 4) |
 
 
 ## Procedures for later

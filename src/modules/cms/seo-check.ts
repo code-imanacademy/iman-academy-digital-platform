@@ -43,9 +43,21 @@ export function auditHead(html: string, expectedCanonical: string): PageFindings
   if (!title) problems.push('no title')
   if (!description) problems.push('no meta description')
   if (!canonical) problems.push('no canonical URL')
-  else if (canonical !== expectedCanonical)
+  else if (sameUrl(canonical) !== sameUrl(expectedCanonical))
     problems.push(`canonical is ${canonical}, expected ${expectedCanonical}`)
   return { title, description, canonical, problems }
+}
+
+/**
+ * A URL in one spelling, so "https://x" and "https://x/" (one address; Next writes the home
+ * page's canonical without the slash) compare equal, and an unparsable one compares as itself.
+ */
+function sameUrl(url: string): string {
+  try {
+    return new URL(url).href
+  } catch {
+    return url
+  }
 }
 
 /** The published addresses missing from the sitemap, and the listed ones that are not published. */

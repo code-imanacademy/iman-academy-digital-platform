@@ -25,6 +25,8 @@ The release runbook (N4, known gaps) said the six S1 migrations (20260924_*) cou
 
 Checks on the two changed files: prettier passes; `pnpm typecheck` passes; eslint ignores src/migrations by configuration.
 
+Fresh-context verifier, on its own scratch database `iadp_verify_mig` (dropped afterwards): VERIFIED, every figure reproduced. Commit 2844758 changes only the two down() bodies (both up() bodies byte-identical before and after); 16 of 16 up; 16 rolled back one at a time, each in its own batch; the synthetic administrator's flag read `t` after 20260924_082217_roles_sites_audit; 0 tables and 0 enum types after the last; 16 of 16 up again; after `identity:migrate` and one Payload start the schema equals `iadp_staging` once the two `\restrict` token lines are set aside (4,758 of 4,758 lines identical). The staging containers were untouched throughout.
+
 ## 2. F-001 project map (AC-001), fresh-context verifier
 
 Run in a throwaway local clone, deleted afterwards.
@@ -54,7 +56,23 @@ Fresh-context verifier: VERIFIED. Re-run at HEAD 54820ff, after the section 1 co
 
 Not claimed: the GitHub Actions half of AC-002 (a failing pull request blocked from merging) waits for DS-4.
 
-## 4. For the owner
+## 4. F-030 slice 1 on staging, candidate 1380f7c
+
+Built in b6bf72d, review fixes in 8652c60 (A-049). Local checks: lint, typecheck, format; 441 of 441 tests, 23 of them new (src/modules/cms/seo.test.ts, src/modules/cms/seo-check.test.ts, tests/int/sitemap.int.test.ts). The noindex-outside-production tests and the published-only sitemap tests were shown to fail with the rule broken (7 of 18 failed), then passed with it restored. Independent review (fresh context): needs changes, one should-fix: a missing address described itself as the home page, with a canonical to "/" and, in production, index; now it carries no canonical or robots of its own and the layout's noindex applies. Two hardening notes also taken: the check reads terms of its own site only, and robots.txt records the longest-match rule. The image built for b6bf72d and 1380f7c; deployed with no migration.
+
+| # | Check on staging | Result |
+| --- | --- | --- |
+| 1 | Health | `/`, `/admin`, `/sitemap.xml`, `/robots.txt` 200; app iadp-app:1380f7c, worker iadp-migrate:1380f7c. PASS |
+| 2 | Staging is not indexed | robots.txt is `User-Agent: *` `Disallow: /`; every page carries `noindex, nofollow`. PASS |
+| 3 | Sitemap | 5 addresses: the 5 published items (1 page, 2 stories, 1 category, 1 tag, all synthetic from the F-012 check); none of the 74 draft pages or 38 draft stories. PASS |
+| 4 | A story's head | title, description (its summary), canonical, Open Graph (type article, site name, locale), Twitter card, and Article and BreadcrumbList structured data. PASS |
+| 5 | A missing address | 404, `noindex`, no canonical. PASS |
+| 6 | Old Yoast sitemaps | `/sitemap_index.xml` and `/post-sitemap.xml` each answer one 301 to `/sitemap.xml`. PASS |
+| 7 | AC-041, `pnpm seo:check` | pages with a title, meta description and canonical URL 5 of 5; published addresses in the sitemap 5 of 5; listed but not published 0 of 5; listed twice 0. AC-041: PASS. The first run reported every address missing: the migrate container reads `SITE_URL_MAIN` from `.env` (localhost), not the app's override, so the run passes the app's address (release-runbook N4 step 8). |
+
+Found on staging: Next writes the home page's canonical without its final slash (`http://192.168.1.200:3100`) while the sitemap lists `…:3100/`, one address in two spellings; the check now compares them as one (a test shown to fail without it). No home page is published on staging yet, so the home page was not part of the check. AC-041 holds for staging's 5 published items only: it is to be re-run once the content review publishes the 106 migrated drafts. The home page shows no description because staging's site settings have no default description; a page without its own description, introduction or summary will fail the check until one is set.
+
+## 5. For the owner
 
 - F-002 is verified except the GitHub Actions half of AC-002 (DS-4).
 - AC-001: reword it to the map as built (committed content, a note per file, screens and workflows instead of spec-id notes, byte-identical rebuilds), with a D- recording the screens-and-workflows change. Until then F-001 stays "Implemented, awaiting verification".
