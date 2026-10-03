@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 49675
+bytes: 49911
 lines: 416
-commits: 16
+commits: 17
 first_commit: 2026-09-23
-last_commit: "2026-10-01 0ba56b9"
+last_commit: "2026-10-03 2844758"
 ---
 # release-runbook.md
 
@@ -45,6 +45,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (+1 -1)
 - 2026-10-01 [[changes/2026-10|0ba56b9]] docs: D-089 on staging (7917777) (+1 -0)
 - 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+2 -1)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+2 -0)
@@ -54,5 +55,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 - 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (+1 -0)
 - 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (+1 -0)
 - 2026-09-27 [[changes/2026-09|97adfb7]] docs: log the staging mail configuration and its check (+1 -0)
-- 2026-09-27 [[changes/2026-09|121a400]] docs: log the F-025 staging deploy (cf363b6) (+1 -0)
-- and 6 earlier changes
+- and 7 earlier changes

@@ -3,7 +3,7 @@ tags: [area/engineering, area-index]
 ---
 # Engineering records
 
-44 files.
+45 files.
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
@@ -40,8 +40,9 @@ tags: [area/engineering, area-index]
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (5 out, 0 in)
 - [[files/engineering/reports/verification-2026-09-30.md.md|engineering/reports/verification-2026-09-30.md]] (2 out, 0 in)
 - [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (7 out, 0 in)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (5 out, 0 in)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (5 out, 0 in)
-- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (7 out, 5 in)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (7 out, 6 in)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (3 out, 0 in)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (3 out, 0 in)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (4 out, 0 in)

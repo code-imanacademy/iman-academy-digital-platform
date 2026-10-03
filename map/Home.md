@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `81d7969` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 307 files, 990 connections between files, 91 commits.
+Built from commit `2844758` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 308 files, 995 connections between files, 92 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 38 | 98 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 44 | 378 |
+| [[areas/Engineering records\|Engineering records]] | 45 | 383 |
 | [[areas/Application\|Application]] | 147 | 327 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (4 files)
 - 2026-10-03 [[changes/2026-10|81d7969]] docs: D-089 verified on staging by a fresh-context verifier (7917777) (1 files)
 - 2026-10-01 [[changes/2026-10|0ba56b9]] docs: D-089 on staging (7917777) (2 files)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (15 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-30 [[changes/2026-09|8d59e00]] docs: F-005 redirect map loaded on staging at 340ed4c (44 of 44 in one hop; AC-042 waits for content) (2 files)
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (15 files)
 - 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (3 files)
-- 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (4 files)
 
 ## Unlinked files
 

@@ -25,6 +25,7 @@ last_commit: "2026-09-23 9e2fcc2"
 ## Linked from
 
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 33)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 34)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 229)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 86)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (mention, line 24)
