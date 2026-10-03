@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 28198
+bytes: 28359
 lines: 233
-commits: 27
+commits: 28
 first_commit: 2026-09-23
-last_commit: "2026-10-03 a1ffb1b"
+last_commit: "2026-10-03 b6bf72d"
 ---
 # features.md
 
@@ -40,6 +40,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -1)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (+1 -1)
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+1 -1)
 - 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+1 -1)
@@ -49,5 +50,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+1 -1)
 - 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (+1 -1)
 - 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (+1 -1)
-- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+1 -1)
-- and 17 earlier changes
+- and 18 earlier changes

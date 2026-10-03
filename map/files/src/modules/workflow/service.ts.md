@@ -36,6 +36,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (import, line 14)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 11)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 12)
+- [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (import, line 12)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (import, line 13)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (import, line 10)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 22)

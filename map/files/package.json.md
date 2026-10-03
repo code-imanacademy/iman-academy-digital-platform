@@ -2,11 +2,11 @@
 path: "package.json"
 group: "Other"
 tags: [area/other, ext/json]
-bytes: 2896
-lines: 79
-commits: 11
+bytes: 2953
+lines: 80
+commits: 12
 first_commit: 2026-09-24
-last_commit: "2026-10-01 02eced9"
+last_commit: "2026-10-03 b6bf72d"
 ---
 # package.json
 
@@ -18,13 +18,14 @@ last_commit: "2026-10-01 02eced9"
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (mention, line 34)
 - [[files/src/scripts/grant-role.ts.md|src/scripts/grant-role.ts]] (mention, line 33)
 - [[files/src/scripts/identity-migrate.ts.md|src/scripts/identity-migrate.ts]] (mention, line 31)
-- [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (mention, line 41)
-- [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (mention, line 40)
-- [[files/src/scripts/inventory-from-package.ts.md|src/scripts/inventory-from-package.ts]] (mention, line 42)
+- [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (mention, line 42)
+- [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (mention, line 41)
+- [[files/src/scripts/inventory-from-package.ts.md|src/scripts/inventory-from-package.ts]] (mention, line 43)
 - [[files/src/scripts/media-sizes.ts.md|src/scripts/media-sizes.ts]] (mention, line 37)
 - [[files/src/scripts/redirect-check.ts.md|src/scripts/redirect-check.ts]] (mention, line 38)
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (mention, line 39)
-- [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (mention, line 43)
+- [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (mention, line 40)
+- [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (mention, line 44)
 - [[files/src/scripts/wp-import-dry-run.ts.md|src/scripts/wp-import-dry-run.ts]] (mention, line 35)
 - [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (mention, line 36)
 
@@ -40,6 +41,7 @@ last_commit: "2026-10-01 02eced9"
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -0)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+2 -0)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (+1 -0)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+1 -0)
@@ -49,5 +51,4 @@ last_commit: "2026-10-01 02eced9"
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (+2 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+4 -1)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+2 -1)
-- 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+7 -1)
-- and 1 earlier changes
+- and 2 earlier changes

@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 79745
-lines: 450
-commits: 31
+bytes: 81053
+lines: 455
+commits: 32
 first_commit: 2026-09-23
-last_commit: "2026-10-01 3bee8f6"
+last_commit: "2026-10-03 b6bf72d"
 ---
 # decisions.md
 
@@ -30,6 +30,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 337)
 - [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 163)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (mention, line 416)
+- [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 437)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 226)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 217)
 - [[files/engineering/ux/baseline/gallery-1440.png.md|engineering/ux/baseline/gallery-1440.png]] (mention, line 216)
@@ -45,7 +46,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (mention, line 433)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 392)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 266)
-- [[files/third-party/libvips-NOTICE.md.md|third-party/libvips-NOTICE.md]] (mention, line 438)
+- [[files/third-party/libvips-NOTICE.md.md|third-party/libvips-NOTICE.md]] (mention, line 443)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 283)
 - [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 282)
 - [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (mention, line 361)
@@ -73,6 +74,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+5 -0)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+5 -0)
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+5 -0)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+5 -0)
@@ -82,5 +84,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-28 [[changes/2026-09|7e8e88b]] docs: record D-081, the staging mail check sends to no-reply@iman.academy (+5 -0)
 - 2026-09-27 [[changes/2026-09|d7da9aa]] docs: record D-079, two real-address test staff accounts for the staging check (+5 -0)
 - 2026-09-26 [[changes/2026-09|41cb122]] docs: record D-077, SMTP with an app password for no-reply@iman.academy (+5 -0)
-- 2026-09-26 [[changes/2026-09|7a59b8b]] docs: close slice S1 on what exists (D-076); name .dockerignore in the Dockerfile (+5 -0)
-- and 21 earlier changes
+- and 22 earlier changes

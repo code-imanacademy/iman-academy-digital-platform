@@ -2,11 +2,11 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 35740
+bytes: 36236
 lines: 377
-commits: 20
+commits: 21
 first_commit: 2026-09-23
-last_commit: "2026-10-01 fc3afcb"
+last_commit: "2026-10-03 b6bf72d"
 ---
 # m1-platform-and-cutover.md
 
@@ -49,6 +49,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (mention, line 120)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (mention, line 98)
 - [[files/src/proxy.ts.md|src/proxy.ts]] (mention, line 230)
+- [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (mention, line 209)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (mention, line 120)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (mention, line 55)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 33)
@@ -62,6 +63,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -1)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+1 -1)
 - 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (+1 -1)
 - 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (+1 -1)
@@ -71,5 +73,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+1 -1)
 - 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (+3 -3)
 - 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (+1 -1)
-- 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+3 -2)
-- and 10 earlier changes
+- and 11 earlier changes

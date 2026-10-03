@@ -58,7 +58,6 @@ Features: F-016, F-020.
 - [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (F-020)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-016)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-016)
-- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (F-020)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (F-020)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-020)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-020)

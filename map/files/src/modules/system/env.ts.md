@@ -27,9 +27,14 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact an
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 124)
 - [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 52)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 27)
+- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 26)
 - [[files/src/app/(frontend)/staff/sign-in/page.tsx.md|src/app/(frontend)/staff/sign-in/page.tsx]] (import, line 5)
+- [[files/src/app/robots.ts.md|src/app/robots.ts]] (import, line 11)
+- [[files/src/app/sitemap.ts.md|src/app/sitemap.ts]] (import, line 11)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 35)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (import, line 10)
+- [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (import, line 7)
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 20)
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (import, line 5)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 8)
@@ -38,6 +43,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact an
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (import, line 5)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 13)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 37)
+- [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (import, line 16)
 
 ## Packages imported
 
