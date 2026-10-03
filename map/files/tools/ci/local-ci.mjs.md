@@ -28,7 +28,7 @@ last_commit: "2026-09-24 1487b4e"
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 53)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 76)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 66)
-- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 50)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 52)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 461)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 27)
 - [[files/README.md.md|README.md]] (mention, line 61)

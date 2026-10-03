@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `8652c60` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 318 files, 1027 connections between files, 95 commits.
+Built from commit `9d1731e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 318 files, 1030 connections between files, 96 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 41 | 102 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 45 | 389 |
+| [[areas/Engineering records\|Engineering records]] | 45 | 392 |
 | [[areas/Application\|Application]] | 154 | 347 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-03 [[changes/2026-10|9d1731e]] fix(m1): F-030 the AC-041 check treats the home address with or without its slash as one; on staging (1380f7c) (4 files)
 - 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (3 files)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (20 files)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (8 files)
 - 2026-09-30 [[changes/2026-09|da92eb9]] fix(m1): F-032 import can adopt drafts written before fingerprints, on request (3 files)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (13 files)
-- 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (16 files)
 
 ## Unlinked files
 
@@ -192,7 +192,6 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260930_084102_import_fingerprint.json.md|src/migrations/20260930_084102_import_fingerprint.json]]
 - [[files/src/migrations/20261001_052734_media_library.json.md|src/migrations/20261001_052734_media_library.json]]
 - [[files/src/migrations/20261001_061312_media_sizes.json.md|src/migrations/20261001_061312_media_sizes.json]]
-- [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

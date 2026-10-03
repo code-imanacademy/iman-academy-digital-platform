@@ -24,7 +24,7 @@ last_commit: "2026-09-23 bfa44f1"
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 99)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 83)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 29)
-- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 39)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 41)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 23)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 12)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 55)

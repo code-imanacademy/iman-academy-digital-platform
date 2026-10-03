@@ -55,6 +55,7 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-009, F-012)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-008)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (F-012)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-010)
 - [[files/src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx]] (F-012)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (F-012)

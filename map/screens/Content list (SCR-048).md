@@ -54,6 +54,7 @@ Features: F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037.
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-037)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-016)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-012)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (F-012)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-037)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-037)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-016)

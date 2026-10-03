@@ -21,7 +21,7 @@ last_commit: "2026-09-24 1487b4e"
 ## Linked from
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 282)
-- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 51)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 53)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 43)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (link, line 26)
 

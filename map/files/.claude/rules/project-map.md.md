@@ -22,7 +22,7 @@ last_commit: "2026-09-23 bfa44f1"
 
 ## Linked from
 
-- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 41)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 43)
 
 ## Changes
 

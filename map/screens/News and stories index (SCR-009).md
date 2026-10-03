@@ -45,6 +45,7 @@ Features: F-012, F-013.
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-013)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-012)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-012)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (F-012)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-012)
 - [[files/src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx]] (F-012)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (F-012)
