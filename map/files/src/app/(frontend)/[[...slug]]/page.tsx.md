@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/[[...slug]]/page.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 4908
-lines: 134
-commits: 4
+bytes: 5191
+lines: 138
+commits: 5
 first_commit: 2026-09-24
-last_commit: "2026-10-03 b6bf72d"
+last_commit: "2026-10-03 8652c60"
 ---
 # page.tsx
 
@@ -38,6 +38,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (+4 -0)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+51 -6)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+8 -2)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+30 -20)

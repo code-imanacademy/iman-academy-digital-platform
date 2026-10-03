@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `b6bf72d` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 318 files, 1027 connections between files, 94 commits.
+Built from commit `8652c60` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 318 files, 1027 connections between files, 95 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (3 files)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (20 files)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (3 files)
 - 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (4 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-09-30 [[changes/2026-09|da92eb9]] fix(m1): F-032 import can adopt drafts written before fingerprints, on request (3 files)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (13 files)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (16 files)
-- 2026-09-30 [[changes/2026-09|8d59e00]] docs: F-005 redirect map loaded on staging at 340ed4c (44 of 44 in one hop; AC-042 waits for content) (2 files)
 
 ## Unlinked files
 

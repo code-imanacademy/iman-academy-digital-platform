@@ -2,11 +2,11 @@
 path: "src/modules/cms/seo.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 8610
-lines: 237
-commits: 1
+bytes: 8724
+lines: 238
+commits: 2
 first_commit: 2026-10-03
-last_commit: "2026-10-03 b6bf72d"
+last_commit: "2026-10-03 8652c60"
 ---
 # seo.ts
 
@@ -35,4 +35,5 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (+2 -1)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+236 -0)
