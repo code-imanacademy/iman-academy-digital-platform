@@ -26,6 +26,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact an
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 162)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 124)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 52)
 - [[files/src/app/(frontend)/staff/sign-in/page.tsx.md|src/app/(frontend)/staff/sign-in/page.tsx]] (import, line 5)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 35)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (import, line 10)

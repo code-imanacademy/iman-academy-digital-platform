@@ -6,7 +6,7 @@ tags: [area/other, area-index]
 17 files.
 
 - [[files/.dockerignore.md|.dockerignore]] (0 out, 0 in)
-- [[files/.env.example.md|.env.example]] (2 out, 5 in)
+- [[files/.env.example.md|.env.example]] (2 out, 6 in)
 - [[files/.gitattributes.md|.gitattributes]] (1 out, 0 in)
 - [[files/.gitignore.md|.gitignore]] (2 out, 0 in)
 - [[files/.prettierignore.md|.prettierignore]] (0 out, 1 in)
