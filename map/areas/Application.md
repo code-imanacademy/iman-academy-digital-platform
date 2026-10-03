@@ -92,7 +92,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (1 out, 5 in)
 - [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]] (0 out, 3 in)
 - [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (1 out, 3 in)
-- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (0 out, 9 in)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (0 out, 10 in)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (2 out, 3 in)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (3 out, 2 in)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (2 out, 4 in)

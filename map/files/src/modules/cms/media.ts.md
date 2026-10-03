@@ -22,6 +22,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (mention, line 60)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 16)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 18)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 9)

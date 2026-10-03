@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-01.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 7406
-lines: 54
-commits: 3
+bytes: 8617
+lines: 67
+commits: 4
 first_commit: 2026-10-01
-last_commit: "2026-10-01 0ba56b9"
+last_commit: "2026-10-03 81d7969"
 ---
 # verification-2026-10-01.md
 
@@ -19,6 +19,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not f
 ## Links to
 
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 7)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (mention, line 60)
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (mention, line 14)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (mention, line 14)
 - [[files/third-party/GPL-3.0.txt.md|third-party/GPL-3.0.txt]] (mention, line 47)
@@ -31,6 +32,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not f
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|81d7969]] docs: D-089 verified on staging by a fresh-context verifier (7917777) (+13 -0)
 - 2026-10-01 [[changes/2026-10|0ba56b9]] docs: D-089 on staging (7917777) (+4 -0)
 - 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+14 -0)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+35 -0)
