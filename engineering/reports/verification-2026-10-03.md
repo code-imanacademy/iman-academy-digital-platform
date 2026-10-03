@@ -72,7 +72,10 @@ Built in b6bf72d, review fixes in 8652c60 (A-049). Local checks: lint, typecheck
 
 Found on staging: Next writes the home page's canonical without its final slash (`http://192.168.1.200:3100`) while the sitemap lists `…:3100/`, one address in two spellings; the check now compares them as one (a test shown to fail without it). No home page is published on staging yet, so the home page was not part of the check. AC-041 holds for staging's 5 published items only: it is to be re-run once the content review publishes the 106 migrated drafts. The home page shows no description because staging's site settings have no default description; a page without its own description, introduction or summary will fail the check until one is set.
 
+Fresh-context verifier at 8adab24: VERIFIED, all ten claims reproduced. 442 of 442 tests (36 files), lint, typecheck and format clean; staging on 1380f7c with the four addresses 200; robots.txt disallow-all and noindex on pages; the sitemap's 5 entries equal the database's published set (pages: 1 published of 75; stories: 2 published of 40; the one category and one tag both carried by them); a story's canonical equals its sitemap address, with Open Graph, Twitter and Article and BreadcrumbList data; a missing address 404 with noindex and no canonical; each old Yoast sitemap one 301; `pnpm seo:check` run by the runbook command: AC-041 PASS; `GET /api/media` totalDocs 0 of 1,200, and no sitemap page references `/api/media/file/`. Note: a 404 carries the noindex tag twice (Next's own and the layout's), identical, harmless.
+
 ## 5. For the owner
 
+- F-030 slice 1 is verified on staging; AC-041 is to be re-run after the content review publishes the migrated drafts, and staging needs a default site description (site settings) so a page with none of its own still has one.
 - F-002 is verified except the GitHub Actions half of AC-002 (DS-4).
 - AC-001: reword it to the map as built (committed content, a note per file, screens and workflows instead of spec-id notes, byte-identical rebuilds), with a D- recording the screens-and-workflows change. Until then F-001 stays "Implemented, awaiting verification".
