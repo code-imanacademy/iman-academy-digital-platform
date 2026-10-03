@@ -1,15 +1,29 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:25Z | Version: 2 (2026-10-01T07:45Z: the featured image, F-020)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:25Z | Version: 3 (2026-10-03T11:45Z: canonical, social preview and structured data, F-030)
 // A story article (F-012, SCR-011, D-082): the published story of the request's site at this
 // address, read with the public's access (R-046), with its body blocks, tags and related stories.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Blocks, type PageBlock } from '../../../../../../components/site/blocks'
+import { JsonLd } from '../../../../../../components/site/JsonLd'
 import { Section, SiteFooter, SiteHeader } from '../../../../../../components/site/SiteChrome'
-import { MediaImage, SIZES, visibleMedia } from '../../../../../../components/site/media'
+import { MediaImage, SIZES, mediaSrc, visibleMedia } from '../../../../../../components/site/media'
 import { StoryGrid, StoryHeader, StoryTags } from '../../../../../../components/site/stories'
-import { findStory } from '../../../../../../modules/cms/stories'
+import {
+  articleLd,
+  breadcrumbLd,
+  describe,
+  pageMetadata,
+  siteOrigin,
+} from '../../../../../../modules/cms/seo'
+import {
+  STORIES_BASE,
+  categoryHref,
+  findStory,
+  storyHref,
+} from '../../../../../../modules/cms/stories'
 import { publicContext } from '../../../../../../modules/cms/public-context'
+import { getEnv } from '../../../../../../modules/system/env'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,13 +37,27 @@ async function load(params: Props['params']) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { found, suffix } = await load(params)
+  const { site, found, suffix } = await load(params)
   if (!found) return { title: suffix }
   const { story } = found
-  return {
+  const featured = visibleMedia(story.featuredImage)
+  return pageMetadata({
+    site,
     title: story.seo?.metaTitle || `${story.title} | ${suffix}`,
-    description: story.seo?.metaDescription || story.summary,
-  }
+    description: describe(story.seo?.metaDescription, story.summary),
+    path: storyHref(story.slug),
+    type: 'article',
+    image: featured
+      ? {
+          url: mediaSrc(featured),
+          width: featured.width,
+          height: featured.height,
+          alt: featured.alt,
+        }
+      : null,
+    publishedTime: story.date,
+    modifiedTime: story.updatedAt,
+  })
 }
 
 export default async function StoryPage({ params }: Props) {
@@ -37,8 +65,28 @@ export default async function StoryPage({ params }: Props) {
   if (!site || !found) notFound()
   const { story, category, tags, related } = found
   const featured = visibleMedia(story.featuredImage)
+  const origin = siteOrigin(site, getEnv().SITE_URL_MAIN)
   return (
     <>
+      <JsonLd
+        data={[
+          articleLd(origin, {
+            path: storyHref(story.slug),
+            headline: story.title,
+            description: describe(story.summary),
+            image: featured ? mediaSrc(featured) : null,
+            datePublished: story.date,
+            dateModified: story.updatedAt,
+            authorName: story.authorName,
+          }),
+          breadcrumbLd(origin, [
+            { name: site.name, path: '/' },
+            { name: 'News and stories', path: STORIES_BASE },
+            ...(category ? [{ name: category.name, path: categoryHref(category.slug) }] : []),
+            { name: story.title, path: storyHref(story.slug) },
+          ]),
+        ]}
+      />
       <SiteHeader siteName={site.name} settings={settings} />
       <main id="main">
         <article>

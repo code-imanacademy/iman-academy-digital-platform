@@ -1,10 +1,11 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T05:30Z | Version: 2 (2026-10-03T11:50Z: canonical and social preview per page of the listing, F-030)
 // A category or tag listing (F-012, R-072, D-082): the published stories of one category or tag of
 // the request's site, newest first, 12 to a page. Shared by the two listing routes.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { publicContext } from '../../modules/cms/public-context'
+import { describe, pageMetadata } from '../../modules/cms/seo'
 import {
   PAGE_SIZE,
   categoryHref,
@@ -38,13 +39,22 @@ async function load(kind: ListingKind, slug: string, page: number) {
   return { ...context, term, listing }
 }
 
-export async function listingMetadata(kind: ListingKind, slug: string): Promise<Metadata> {
-  const { term, suffix } = await load(kind, slug, 1)
+export async function listingMetadata(
+  kind: ListingKind,
+  slug: string,
+  pageParam?: unknown,
+): Promise<Metadata> {
+  const page = pageNumber(pageParam)
+  const { site, term, suffix } = await load(kind, slug, page)
   if (!term) return { title: suffix }
-  return {
-    title: `${term.name} | News and stories | ${suffix}`,
-    description: term.description || `Stories about ${term.name} from ${suffix}.`,
-  }
+  const href = (kind === 'category' ? categoryHref : tagHref)(term.slug)
+  return pageMetadata({
+    site,
+    title: `${term.name}${page > 1 ? ` (page ${page})` : ''} | News and stories | ${suffix}`,
+    description: describe(term.description, `Stories about ${term.name} from ${suffix}.`),
+    // Each later page is its own address, not a copy of the first (A-049).
+    path: page > 1 ? `${href}?page=${page}` : href,
+  })
 }
 
 export async function StoryListing({

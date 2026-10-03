@@ -37,6 +37,7 @@
     "media:sizes": "payload run src/scripts/media-sizes.ts",
     "redirects:check": "payload run src/scripts/redirect-check.ts",
     "redirects:load": "payload run src/scripts/redirects-load.ts",
+    "seo:check": "payload run src/scripts/seo-check.ts",
     "inventory:dispose": "payload run src/scripts/inventory-dispose.ts",
     "inventory:check": "payload run src/scripts/inventory-check.ts",
     "inventory:from-package": "payload run src/scripts/inventory-from-package.ts",

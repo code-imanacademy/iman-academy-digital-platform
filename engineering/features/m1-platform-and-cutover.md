@@ -206,7 +206,7 @@ refs: R-089, AC-040, U-022
 ```
 
 ```
-F-030 | name: SEO: metadata, sitemap and structured data | state: Proposed | hold: none
+F-030 | name: SEO: metadata, sitemap and structured data | state: Implemented, slice 1 (2026-10-03 on dev-ahmed, A-049: every public page carries a canonical URL, a description with fallbacks, robots by environment and an Open Graph and Twitter preview; structured data for the organisation, website, breadcrumbs and articles; /sitemap.xml and /robots.txt per site; the old Yoast sitemaps redirect; AC-041 checked by `pnpm seo:check`, src/scripts/seo-check.ts. Next slice: the 21 Yoast descriptions and titles carried by the import; search-console monitoring at cutover) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J1.1 (discovery by search), J3.3
 source: PRD 24.2, PRD 31 (SEO named in Milestone 1); audit section 7 (93 of 114 pages lack a meta description)
 1 user: prospective parents arriving from search | ASSUMED

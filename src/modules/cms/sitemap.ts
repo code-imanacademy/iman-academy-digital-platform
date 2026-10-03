@@ -1,0 +1,89 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-03T12:00Z | Version: 1
+// The XML sitemap of a site (F-030, R-090, AC-041): every published page and story, and every
+// category and tag with at least one published story. Read with the public's access, so a draft,
+// an archived item or another site's content is never listed (R-046).
+import type { Payload } from 'payload'
+
+import { absoluteUrl, pagePath } from './seo'
+import { categoryHref, storyHref, tagHref } from './stories'
+
+type Id = number | string
+
+export type SitemapEntry = { url: string; lastModified?: string }
+
+const idOf = (v: unknown): Id | null =>
+  v == null ? null : typeof v === 'object' ? ((v as { id?: Id }).id ?? null) : (v as Id)
+
+/** The published addresses of a site, as absolute URLs on its origin. */
+export async function sitemapEntries(
+  payload: Payload,
+  site: Id,
+  origin: string,
+): Promise<SitemapEntry[]> {
+  const [pages, stories] = await Promise.all([
+    payload.find({
+      collection: 'pages',
+      where: { site: { equals: site } },
+      pagination: false,
+      depth: 0,
+      select: { slug: true, updatedAt: true },
+      sort: 'slug',
+      overrideAccess: false,
+    }),
+    payload.find({
+      collection: 'stories',
+      where: { site: { equals: site } },
+      pagination: false,
+      depth: 0,
+      select: { slug: true, updatedAt: true, category: true, tags: true },
+      sort: ['-date', '-id'],
+      overrideAccess: false,
+    }),
+  ])
+
+  // A term is listed only while it has a published story: an empty listing is not a page to index.
+  const categoryIds = new Set<Id>()
+  const tagIds = new Set<Id>()
+  for (const s of stories.docs) {
+    const c = idOf(s.category)
+    if (c != null) categoryIds.add(c)
+    for (const t of s.tags ?? []) {
+      const id = idOf(t)
+      if (id != null) tagIds.add(id)
+    }
+  }
+  const terms = async (collection: 'story-categories' | 'story-tags', ids: Set<Id>) =>
+    ids.size
+      ? (
+          await payload.find({
+            collection,
+            where: { and: [{ site: { equals: site } }, { id: { in: [...ids] } }] },
+            pagination: false,
+            depth: 0,
+            select: { slug: true, updatedAt: true },
+            sort: 'slug',
+            overrideAccess: false,
+          })
+        ).docs
+      : []
+  const [categories, tags] = await Promise.all([
+    terms('story-categories', categoryIds),
+    terms('story-tags', tagIds),
+  ])
+
+  return [
+    ...pages.docs.map((p) => ({
+      url: absoluteUrl(origin, pagePath(p.slug)),
+      lastModified: p.updatedAt,
+    })),
+    ...stories.docs.map((s) => ({
+      url: absoluteUrl(origin, storyHref(s.slug)),
+      lastModified: s.updatedAt,
+    })),
+    ...categories.map((c) => ({
+      url: absoluteUrl(origin, categoryHref(c.slug)),
+      lastModified: c.updatedAt,
+    })),
+    ...tags.map((t) => ({ url: absoluteUrl(origin, tagHref(t.slug)), lastModified: t.updatedAt })),
+  ]
+}

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 3 (2026-09-28T05:40Z: story-list blocks get their stories before rendering, F-012)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 4 (2026-10-03T11:40Z: canonical, social preview and structured data, F-030)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 import config from '@payload-config'
@@ -8,10 +8,23 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
 import { Blocks, Hero, type PageBlock } from '../../../components/site/blocks'
+import { JsonLd } from '../../../components/site/JsonLd'
 import { SiteFooter, SiteHeader } from '../../../components/site/SiteChrome'
+import {
+  ancestorSlugs,
+  breadcrumbLd,
+  describe,
+  organisationLd,
+  pageCrumbs,
+  pageMetadata,
+  pagePath,
+  siteOrigin,
+  websiteLd,
+} from '../../../modules/cms/seo'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
 import { publishedSettings } from '../../../modules/cms/site-settings'
 import { withStoryLists } from '../../../modules/cms/stories'
+import { getEnv } from '../../../modules/system/env'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,14 +46,35 @@ async function load(params: Props['params']) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
   const { site, page, settings } = await load(params)
   const suffix = settings?.seo?.titleSuffix || site?.name || 'Iman Academy'
-  const fallback = settings?.seo?.defaultDescription || undefined
-  if (!page) return { title: suffix, description: fallback }
-  return {
-    title: page.seo?.metaTitle || `${page.title} | ${suffix}`,
-    description: page.seo?.metaDescription || page.hero?.intro || fallback,
+  const fallback = settings?.seo?.defaultDescription
+  if (!page) {
+    return pageMetadata({ site, title: suffix, description: describe(fallback), path: '/' })
   }
+  return pageMetadata({
+    site,
+    title: page.seo?.metaTitle || (page.slug === 'home' ? suffix : `${page.title} | ${suffix}`),
+    description: describe(page.seo?.metaDescription, page.hero?.intro, fallback),
+    path: pagePath(slugForPath(slug)),
+  })
+}
+
+/** The titles of a nested page's published ancestors, by slug, for its breadcrumb trail. */
+async function ancestorTitles(siteId: number | string, slug: string) {
+  const slugs = ancestorSlugs(slug)
+  if (!slugs.length) return new Map<string, string>()
+  const payload = await getPayload({ config })
+  const found = await payload.find({
+    collection: 'pages',
+    where: { and: [{ site: { equals: siteId } }, { slug: { in: slugs } }] },
+    limit: slugs.length,
+    depth: 0,
+    select: { slug: true, title: true },
+    overrideAccess: false,
+  })
+  return new Map(found.docs.map((d) => [d.slug, d.title]))
 }
 
 export default async function PublicPage({ params }: Props) {
@@ -75,8 +109,19 @@ export default async function PublicPage({ params }: Props) {
     site.id,
     (page.layout ?? []) as PageBlock[],
   )
+  const origin = siteOrigin(site, getEnv().SITE_URL_MAIN)
+  const structured =
+    page.slug === 'home'
+      ? [organisationLd(site, origin), websiteLd(site, origin)]
+      : [
+          breadcrumbLd(
+            origin,
+            pageCrumbs(page.slug, page.title, await ancestorTitles(site.id, page.slug), site.name),
+          ),
+        ]
   return (
     <>
+      <JsonLd data={structured} />
       <SiteHeader siteName={site.name} settings={settings} />
       <main id="main">
         <Hero heading={page.hero.heading} intro={page.hero.intro} />
