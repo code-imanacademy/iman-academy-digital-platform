@@ -28,7 +28,8 @@ export function robotsRules(origin: string, env: { IADP_ENV: string }): Metadata
       {
         userAgent: '*',
         allow: ['/', '/api/media/file/'],
-        // Trailing slashes keep a page such as /administration-office crawlable.
+        // Crawlers apply the longest matching rule (RFC 9309), so "Allow: /" does not open the
+        // disallowed paths. Trailing slashes keep a page such as /administration-office crawlable.
         disallow: ['/admin/', '/api/', '/staff/', '/next/'],
       },
     ],

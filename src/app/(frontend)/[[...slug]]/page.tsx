@@ -51,6 +51,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const suffix = settings?.seo?.titleSuffix || site?.name || 'Iman Academy'
   const fallback = settings?.seo?.defaultDescription
   if (!page) {
+    // An address with no page is a 404: no canonical and no robots of its own, so the layout's
+    // noindex applies (review finding). Only the bare home address, before a home page is
+    // published, is described as the home page.
+    if (slug?.length) return { title: suffix }
     return pageMetadata({ site, title: suffix, description: describe(fallback), path: '/' })
   }
   return pageMetadata({

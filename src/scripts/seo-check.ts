@@ -74,7 +74,7 @@ const terms = async (collection: 'story-categories' | 'story-tags', ids: Set<Id>
     ? (
         await payload.find({
           collection,
-          where: { id: { in: [...ids] } },
+          where: { and: [{ site: { equals: site.id } }, { id: { in: [...ids] } }] },
           pagination: false,
           depth: 0,
           overrideAccess: true,
