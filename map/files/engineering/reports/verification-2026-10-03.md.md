@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-03.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 9866
-lines: 79
-commits: 3
+bytes: 10925
+lines: 82
+commits: 4
 first_commit: 2026-10-03
-last_commit: "2026-10-03 9d1731e"
+last_commit: "2026-10-03 491d1ad"
 ---
 # verification-2026-10-03.md
 
@@ -37,6 +37,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (+3 -0)
 - 2026-10-03 [[changes/2026-10|9d1731e]] fix(m1): F-030 the AC-041 check treats the home address with or without its slash as one; on staging (1380f7c) (+19 -1)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (+12 -1)
 - 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (+49 -0)
