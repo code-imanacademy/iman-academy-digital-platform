@@ -281,8 +281,20 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  // Reordered by hand: the generated order dropped the tables first, which removes the foreign keys
+  // that point at them, and then failed to drop those keys. Proved up, down and up on a scratch
+  // database (2026-10-03).
   await db.execute(sql`
-   ALTER TABLE "pages_blocks_rich_text" DISABLE ROW LEVEL SECURITY;
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_pages_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_workflows_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_workflow_events_fk";
+  DROP INDEX "payload_locked_documents_rels_pages_id_idx";
+  DROP INDEX "payload_locked_documents_rels_workflows_id_idx";
+  DROP INDEX "payload_locked_documents_rels_workflow_events_id_idx";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "pages_id";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "workflows_id";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "workflow_events_id";
+  ALTER TABLE "pages_blocks_rich_text" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "pages_blocks_call_to_action" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "pages_blocks_quote" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "pages_blocks_statistics_items" DISABLE ROW LEVEL SECURITY;
@@ -316,18 +328,6 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "workflows" CASCADE;
   DROP TABLE "workflows_texts" CASCADE;
   DROP TABLE "workflow_events" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_pages_fk";
-  
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_workflows_fk";
-  
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_workflow_events_fk";
-  
-  DROP INDEX "payload_locked_documents_rels_pages_id_idx";
-  DROP INDEX "payload_locked_documents_rels_workflows_id_idx";
-  DROP INDEX "payload_locked_documents_rels_workflow_events_id_idx";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "pages_id";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "workflows_id";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "workflow_events_id";
   DROP TYPE "public"."enum_pages_status";
   DROP TYPE "public"."enum__pages_v_version_status";
   DROP TYPE "public"."enum_workflows_states_phase";

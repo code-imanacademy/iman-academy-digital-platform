@@ -113,29 +113,30 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  // Reordered by hand: the generated order dropped the tables first, which removes the foreign keys
+  // that point at them, and then failed to drop those keys. The interim flag (A-045) is restored
+  // from the system administrator role before the roles go, so no account loses administration in
+  // the move back either. Proved up, down and up on a scratch database (2026-10-03).
   await db.execute(sql`
-   ALTER TABLE "users_roles" DISABLE ROW LEVEL SECURITY;
-  ALTER TABLE "roles_permissions" DISABLE ROW LEVEL SECURITY;
-  ALTER TABLE "roles" DISABLE ROW LEVEL SECURITY;
-  ALTER TABLE "sites" DISABLE ROW LEVEL SECURITY;
-  ALTER TABLE "audit_events" DISABLE ROW LEVEL SECURITY;
+  ALTER TABLE "users" ADD COLUMN "system_administrator" boolean DEFAULT false;
+  UPDATE "users" u SET "system_administrator" = true
+  WHERE EXISTS (
+    SELECT 1 FROM "users_roles" ur JOIN "roles" r ON r."id" = ur."role_id"
+    WHERE ur."_parent_id" = u."id" AND r."key" = 'system-administrator'
+  );
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_roles_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_sites_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_audit_events_fk";
+  DROP INDEX "payload_locked_documents_rels_roles_id_idx";
+  DROP INDEX "payload_locked_documents_rels_sites_id_idx";
+  DROP INDEX "payload_locked_documents_rels_audit_events_id_idx";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "roles_id";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "sites_id";
+  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "audit_events_id";
   DROP TABLE "users_roles" CASCADE;
   DROP TABLE "roles_permissions" CASCADE;
   DROP TABLE "roles" CASCADE;
   DROP TABLE "sites" CASCADE;
   DROP TABLE "audit_events" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_roles_fk";
-  
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_sites_fk";
-  
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_audit_events_fk";
-  
-  DROP INDEX "payload_locked_documents_rels_roles_id_idx";
-  DROP INDEX "payload_locked_documents_rels_sites_id_idx";
-  DROP INDEX "payload_locked_documents_rels_audit_events_id_idx";
-  ALTER TABLE "users" ADD COLUMN "system_administrator" boolean DEFAULT false;
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "roles_id";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "sites_id";
-  ALTER TABLE "payload_locked_documents_rels" DROP COLUMN "audit_events_id";
   DROP TYPE "public"."enum_roles_permissions";`)
 }
