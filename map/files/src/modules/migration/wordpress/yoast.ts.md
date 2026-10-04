@@ -26,6 +26,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 458)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 209)
+- [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (mention, line 14)
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 22)
 - [[files/src/modules/migration/wordpress/yoast.test.ts.md|src/modules/migration/wordpress/yoast.test.ts]] (import, line 8)
 

@@ -52,6 +52,7 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (F-036)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (F-032)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-032)
+- [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-032)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-032)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (F-032)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (F-005)

@@ -72,6 +72,7 @@ Features: F-012, F-019, F-030.
 - [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]] (F-012, F-030)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (F-012, F-030)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)
+- [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-030)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-019)
 - [[files/next.config.ts.md|next.config.ts]] (F-030)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-030)

@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 50689
-lines: 418
-commits: 18
+bytes: 51037
+lines: 419
+commits: 19
 first_commit: 2026-09-23
-last_commit: "2026-10-03 9d1731e"
+last_commit: "2026-10-04 f0c2adf"
 ---
 # release-runbook.md
 
@@ -45,6 +45,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (+1 -0)
 - 2026-10-03 [[changes/2026-10|9d1731e]] fix(m1): F-030 the AC-041 check treats the home address with or without its slash as one; on staging (1380f7c) (+2 -0)
 - 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (+1 -1)
 - 2026-10-01 [[changes/2026-10|0ba56b9]] docs: D-089 on staging (7917777) (+1 -0)
@@ -54,5 +55,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-30 [[changes/2026-09|8d59e00]] docs: F-005 redirect map loaded on staging at 340ed4c (44 of 44 in one hop; AC-042 waits for content) (+1 -0)
 - 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (+2 -0)
 - 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (+1 -0)
-- 2026-09-28 [[changes/2026-09|82b5233]] docs: F-009 verified on staging at c9ab568 (AC-012, AC-013), deploy logged (+1 -0)
-- and 8 earlier changes
+- and 9 earlier changes

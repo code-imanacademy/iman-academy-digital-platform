@@ -39,6 +39,7 @@ Features: F-013, F-030.
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-030)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-030)
 - [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (F-030)
+- [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-030)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-030)
 - [[files/next.config.ts.md|next.config.ts]] (F-030)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-030)
