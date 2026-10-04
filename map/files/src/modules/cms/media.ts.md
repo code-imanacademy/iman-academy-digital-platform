@@ -26,7 +26,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 16)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 18)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 9)
-- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 21)
+- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 23)
 - [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (import, line 22)
 - [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (import, line 11)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 17)

@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 28412
+bytes: 28505
 lines: 233
-commits: 29
+commits: 30
 first_commit: 2026-09-23
-last_commit: "2026-10-03 491d1ad"
+last_commit: "2026-10-04 db2cdf8"
 ---
 # features.md
 
@@ -40,6 +40,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (+1 -1)
 - 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (+1 -1)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -1)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (+1 -1)
@@ -49,5 +50,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (+1 -1)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (+1 -1)
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+1 -1)
-- 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (+1 -1)
-- and 19 earlier changes
+- and 20 earlier changes

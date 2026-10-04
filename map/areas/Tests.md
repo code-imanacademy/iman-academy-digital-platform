@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-41 files.
+42 files.
 
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (3 out, 0 in)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
@@ -23,6 +23,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]] (4 out, 0 in)
 - [[files/src/modules/migration/wordpress/html.test.ts.md|src/modules/migration/wordpress/html.test.ts]] (2 out, 0 in)
 - [[files/src/modules/migration/wordpress/to-payload.test.ts.md|src/modules/migration/wordpress/to-payload.test.ts]] (3 out, 0 in)
+- [[files/src/modules/migration/wordpress/yoast.test.ts.md|src/modules/migration/wordpress/yoast.test.ts]] (2 out, 0 in)
 - [[files/src/modules/notify/notify.test.ts.md|src/modules/notify/notify.test.ts]] (4 out, 0 in)
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (1 out, 1 in)
 - [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (0 out, 1 in)

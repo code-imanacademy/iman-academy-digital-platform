@@ -2,11 +2,11 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 36289
+bytes: 36725
 lines: 377
-commits: 22
+commits: 23
 first_commit: 2026-09-23
-last_commit: "2026-10-03 491d1ad"
+last_commit: "2026-10-04 db2cdf8"
 ---
 # m1-platform-and-cutover.md
 
@@ -41,6 +41,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 33)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 33)
 - [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (mention, line 145)
+- [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (mention, line 209)
 - [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]] (mention, line 120)
 - [[files/src/modules/workflow/admin/WorkQueue.tsx.md|src/modules/workflow/admin/WorkQueue.tsx]] (mention, line 120)
 - [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (mention, line 98)
@@ -63,6 +64,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (+1 -1)
 - 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (+1 -1)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -1)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+1 -1)
@@ -72,5 +74,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+1 -1)
 - 2026-09-28 [[changes/2026-09|112a681]] docs: 4 of 4 workflow emails received, the real-inbox halves of AC-036 and R-052 pass (D-081) (+3 -3)
 - 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+1 -1)
-- 2026-09-27 [[changes/2026-09|8db765a]] docs: staging verification of F-023, F-025 and F-026 (2026-09-27) (+3 -3)
-- and 12 earlier changes
+- and 13 earlier changes

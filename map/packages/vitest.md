@@ -24,6 +24,7 @@ Imported by:
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]]
 - [[files/src/modules/migration/wordpress/html.test.ts.md|src/modules/migration/wordpress/html.test.ts]]
 - [[files/src/modules/migration/wordpress/to-payload.test.ts.md|src/modules/migration/wordpress/to-payload.test.ts]]
+- [[files/src/modules/migration/wordpress/yoast.test.ts.md|src/modules/migration/wordpress/yoast.test.ts]]
 - [[files/src/modules/notify/notify.test.ts.md|src/modules/notify/notify.test.ts]]
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]]
 - [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]]

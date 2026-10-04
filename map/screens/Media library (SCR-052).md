@@ -73,7 +73,6 @@ Features: F-020, F-016, F-006.
 - [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]] (F-020)
 - [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (F-020)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (F-020)
-- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (F-020)
 - [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (F-020)
 - [[files/src/modules/migration/wordpress/to-payload.test.ts.md|src/modules/migration/wordpress/to-payload.test.ts]] (F-020)
 - [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (F-020)

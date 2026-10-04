@@ -27,6 +27,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 - [[files/src/components/site/JsonLd.tsx.md|src/components/site/JsonLd.tsx]] (import, line 4)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (import, line 8)
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (import, line 7)
+- [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (import, line 9)
 - [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (import, line 14)
 
 ## Packages imported

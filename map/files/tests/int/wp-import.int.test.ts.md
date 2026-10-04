@@ -2,11 +2,11 @@
 path: "tests/int/wp-import.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 20428
-lines: 515
-commits: 5
+bytes: 22720
+lines: 563
+commits: 6
 first_commit: 2026-09-30
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-04 db2cdf8"
 ---
 # wp-import.int.test.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-01 fd74262"
 
 ## Screens and workflows
 
-Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]]
+Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Links to
 
@@ -39,6 +39,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Changes
 
+- 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (+49 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+127 -1)
 - 2026-09-30 [[changes/2026-09|01dbd85]] fix(m1): F-032 plan finds a page by its own inventory row only (found on staging) (+10 -0)
 - 2026-09-30 [[changes/2026-09|da92eb9]] fix(m1): F-032 import can adopt drafts written before fingerprints, on request (+23 -0)
