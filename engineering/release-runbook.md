@@ -161,6 +161,7 @@ Deploy log:
 | 2026-10-01 | df2eaed (WebP copies, D-087; 9af9bfd failed to build and was not deployed) | 1 new (20261001_061312_media_sizes) | Claude Code session on the dev-ahmed PC | home and admin 200; `pnpm media:sizes`: copies for 882 of 1,200 images, 0 failed, as the verification report section 4 records |
 | 2026-10-01 | 7917777 (D-089: pages publish while images wait; publishers answer), on the owner's choice of the two recommended options | none | Claude Code session on the dev-ahmed PC | home, admin and /api/media 200; the public sees 0 of 1,200 images, as before (verification report section 5) |
 | 2026-10-03 | 1380f7c (F-030 slice 1: canonical, previews, structured data, sitemap, robots; the review fixes) | none | Claude Code session on the dev-ahmed PC | home, admin, /sitemap.xml, /robots.txt 200; robots.txt `Disallow: /`; AC-041 PASS on the 5 published items (verification-2026-10-03 section 4) |
+| 2026-10-04 | f802023 (F-030 slice 2: the Yoast search text carried by the import, D-090), on the owner's "yes" | none, 16 already run | Claude Code session on the dev-ahmed PC | home, admin, /sitemap.xml, /robots.txt 200; the import updated 20 drafts (15 pages, 5 stories) and left 86 unchanged; AC-041 PASS (verification-2026-10-04 section 1) |
 
 
 ## Procedures for later
