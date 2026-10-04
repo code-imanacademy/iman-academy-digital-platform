@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:50Z | Version: 2 (2026-10-01T09:00Z: the images, F-020, D-086)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:50Z | Version: 3 (2026-10-04T10:00Z: the old search title and description, F-030, D-090)
 // Integration tests of the WordPress loader against the test database (F-032 slice B: R-092,
 // D-050, D-070, D-073, D-084, D-085). A made-up package, never the real export (R-041): pages keep
 // their inventory address, a merged page is not imported, a post and an old event become stories
@@ -277,6 +277,54 @@ describe('the WordPress loader (F-032 slice B)', () => {
     const [after] = await byKey('stories', `wordpress:post:${id.post}`)
     expect(after!.title).toBe('Changed at the source')
     expect((await runLoad(payload, plan, siteId)).items.stories.unchanged).toBe(2)
+  })
+
+  it("brings the old site's search title and description into drafts imported without them, and keeps a person's own (D-090)", async () => {
+    const { pkg, inventory, id } = fixture()
+    // As on staging: imported before the search text was carried.
+    await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)
+    const yoast = (postId: number, entries: Record<string, string>) =>
+      pkg.meta.set(
+        postId,
+        new Map([
+          ...(pkg.meta.get(postId) ?? new Map()),
+          ...Object.entries(entries).map(([k, v]) => [k, [v]] as [string, string[]]),
+        ]),
+      )
+    yoast(id.page, { _yoast_wpseo_metadesc: 'A synthetic page description.' })
+    yoast(id.post, {
+      _yoast_wpseo_metadesc: 'A synthetic story description.',
+      _yoast_wpseo_title: 'Synthetic sports day',
+    })
+    const plan = buildLoadPlan(pkg, inventory)
+    expect(plan.items.find((i) => i.wpId === id.page)!.notes).toMatchObject({
+      'seo-description-carried': 1,
+    })
+    const rerun = await runLoad(payload, plan, siteId)
+    expect(rerun.items.pages).toMatchObject({ updated: 1, 'edited-left': 0 })
+    expect(rerun.items.stories).toMatchObject({ updated: 1, unchanged: 1 })
+    const [page] = await byKey('pages', `wordpress:page:${id.page}`)
+    const [story] = await byKey('stories', `wordpress:post:${id.post}`)
+    expect(page!.seo).toMatchObject({ metaDescription: 'A synthetic page description.' })
+    expect(story!.seo).toEqual({
+      metaTitle: 'Synthetic sports day',
+      metaDescription: 'A synthetic story description.',
+    })
+    expect((await runLoad(payload, plan, siteId)).items.pages.unchanged).toBe(1)
+
+    // A person rewrites the page's description; a later source change leaves it.
+    await payload.update({
+      collection: 'pages',
+      id: page!.id,
+      data: { seo: { metaDescription: 'Written by staff.' } },
+      draft: true,
+      overrideAccess: true,
+    })
+    yoast(id.page, { _yoast_wpseo_metadesc: 'Changed at the source.' })
+    const later = await runLoad(payload, buildLoadPlan(pkg, inventory), siteId)
+    expect(later.items.pages['edited-left']).toBe(1)
+    const [kept] = await byKey('pages', `wordpress:page:${id.page}`)
+    expect(kept!.seo?.metaDescription).toBe('Written by staff.')
   })
 
   it('leaves an item in review, and fails a story whose category did not load', async () => {

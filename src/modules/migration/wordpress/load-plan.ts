@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:10Z | Version: 2 (2026-10-01T08:10Z: the media library's records, F-020, D-071, D-086)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:10Z | Version: 3 (2026-10-04T10:00Z: the old site's search title and description, F-030, D-090)
 // What the loader writes (F-032 slice B, D-073, D-050, D-070, D-084, D-085): from the import
 // package and the migration inventory, one planned record per category, tag, story and page, each
 // keyed by its WordPress source. Pages keep their inventory address (A-009); a page whose address
@@ -7,6 +7,7 @@
 // date). Empty tags are not created (D-084). Everything is a draft (D-050). Every image file of
 // the package becomes one media record (D-071, D-086), keyed by its attachment or, for the gallery
 // and slider files no attachment registers, by its path; SVG and HEIC are left out and counted.
+// The search title and description written in Yoast become the item's own (D-090, yoast.ts).
 // Pure: the plan carries titles and text for the database only; its report holds ids and codes
 // (migration-plan.md 7.1).
 import { normalizePath } from '../../cms/redirect-rules'
@@ -18,6 +19,7 @@ import { ImageResolver, metaValue } from './package'
 import { isImported, readItem, type ItemResult } from './read'
 import { convertContext, summaryFrom, toLayout, type ConvertNote } from './to-payload'
 import type { ImageRef } from './types'
+import { carriedSeo, type YoastNote } from './yoast'
 import { realAltText } from '../../cms/media'
 
 /** D-070's archive category for the old events: a default name, changeable by a publisher. */
@@ -40,7 +42,7 @@ export interface PlannedItem {
   wpId: number
   outcome: ItemResult['outcome']
   flags: string[]
-  notes: Partial<Record<ConvertNote, number>>
+  notes: Partial<Record<ConvertNote | YoastNote, number>>
   data: Record<string, unknown>
   /** For stories: the keys of their category and tags, resolved to ids when loading. */
   categoryKey?: string
@@ -216,7 +218,7 @@ export function buildLoadPlan(pkg: WpPackage, inventoryCsv: string): LoadPlan {
       if (featuredKey) story.featuredKey = featuredKey
       plan.items.push(story)
     } else {
-      const page = pageItem(post, byWpId.get(post.id), base)
+      const page = pageItem(pkg, post, byWpId.get(post.id), base)
       if ('reason' in page) plan.skipped.push({ wpId: post.id, reason: page.reason })
       else plan.items.push(page)
     }
@@ -225,6 +227,8 @@ export function buildLoadPlan(pkg: WpPackage, inventoryCsv: string): LoadPlan {
   for (const m of plan.media) m.alt ??= alts.get(m.key) ?? null
   return plan
 }
+
+const countNotes = (codes: YoastNote[]) => Object.fromEntries(codes.map((c) => [c, 1]))
 
 type Base = {
   wpId: number
@@ -258,8 +262,11 @@ function storyItem(
   const eventDate = isEvent ? wpDate(pkg.meta.get(post.id)?.get('_EventStartDateUTC')?.[0]) : null
   const known = eventDate ?? wpDate(post.dateGmt)
   const date = known ?? new Date(0).toISOString()
-  const notes: Partial<Record<ConvertNote, number>> = {
+  const title = post.title.trim() || `Untitled ${post.id}`
+  const { seo, notes: seoNotes } = carriedSeo(pkg, post.id, title)
+  const notes: Partial<Record<ConvertNote | YoastNote, number>> = {
     ...Object.fromEntries(b.ctx.notes),
+    ...countNotes(seoNotes),
     'author-not-imported': 1,
     ...(known ? {} : { 'date-missing': 1 }),
   }
@@ -273,16 +280,18 @@ function storyItem(
     categoryKey,
     tagKeys,
     data: {
-      title: post.title.trim() || `Untitled ${post.id}`,
+      title,
       slug: post.name,
       date,
       summary: summaryFrom(post.excerpt, read.blocks, post.title),
       layout: b.layout,
+      ...(seo ? { seo } : {}),
     },
   }
 }
 
 function pageItem(
+  pkg: WpPackage,
   post: WpPost,
   row: Record<string, string> | undefined,
   b: Base,
@@ -294,13 +303,15 @@ function pageItem(
   if (!path) return { reason: 'unreadable address' }
   const slug = path === '/' ? 'home' : path.slice(1)
   const title = post.title.trim() || `Untitled ${post.id}`
+  const { seo, notes } = carriedSeo(pkg, post.id, title)
   return {
     collection: 'pages',
     key: legacyKey('page', post.id),
     wpId: post.id,
     outcome: b.outcome,
     flags: b.flags,
-    notes: Object.fromEntries(b.ctx.notes),
-    data: { title, slug, hero: { heading: title }, layout: b.layout },
+    notes: { ...Object.fromEntries(b.ctx.notes), ...countNotes(notes) },
+    // Only when carried, so an item with none keeps its source fingerprint (load.ts).
+    data: { title, slug, hero: { heading: title }, layout: b.layout, ...(seo ? { seo } : {}) },
   }
 }

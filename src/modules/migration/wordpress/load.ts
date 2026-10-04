@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:30Z | Version: 3 (2026-10-01T08:20Z: the media library's records first, and image blocks pointing at them, F-020, D-086)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:30Z | Version: 4 (2026-10-04T10:00Z: the search fields join the fingerprint once set, F-030, D-090)
 // Writes a load plan into the platform (F-032 slice B, D-050, D-073): the media library's images
 // first (F-020, D-086), then categories and tags, then stories and pages, each found again by its
 // legacy source key. An image is created once, from its file in the package, as "not checked
@@ -72,6 +72,7 @@ const hash = (value: unknown) =>
 /** The fields the import writes, as stored: the same shape on every read, so a hash compares. */
 function storedContent(doc: Record<string, unknown>): unknown {
   const idOf = (v: unknown) => (v && typeof v === 'object' ? (v as { id?: unknown }).id : v)
+  const seo = doc.seo as { metaTitle?: string | null; metaDescription?: string | null } | undefined
   return {
     title: doc.title,
     slug: doc.slug,
@@ -79,6 +80,10 @@ function storedContent(doc: Record<string, unknown>): unknown {
     date: doc.date ?? null,
     // Only when set, so items fingerprinted before images existed still compare (F-020).
     ...(doc.featuredImage ? { featuredImage: idOf(doc.featuredImage) } : {}),
+    // Likewise the search fields (D-090): once either is set, by the import or a person, they count.
+    ...(seo?.metaTitle || seo?.metaDescription
+      ? { seo: { metaTitle: seo.metaTitle ?? null, metaDescription: seo.metaDescription ?? null } }
+      : {}),
     hero: doc.hero ?? null,
     layout: doc.layout ?? [],
     category: idOf(doc.category) ?? null,
