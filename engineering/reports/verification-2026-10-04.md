@@ -24,6 +24,8 @@ Package figures (2026-09-24, counts only): 20 Yoast descriptions (15 pages, 5 po
 
 Not checked: how a carried description reads on a public page, since every imported item is still a draft; it will show once the content review publishes them, and AC-041 is re-run then.
 
+Fresh-context verifier at cc317f8: VERIFIED, all seven claims reproduced. db2cdf8 changes only the five named files in src/ and tests/ (with the three engineering records); f0c2adf and the map commits touch only engineering/ and map/. `pnpm run ci:local`: 448 of 448 tests (37 files), lint, typecheck and format clean; the 6 new tests confirmed by counting the diff (5 in yoast.test.ts, 10 to 11 in wp-import.int.test.ts), not by re-running the suite at the parent commit. Staging on f802023 with the four addresses 200; the database figures of check 3 exactly; AC-041 PASS by the runbook command; the package's 20 descriptions and 5 titles; and, in the code, no `seo` key in an item's planned data without Yoast text, and the search fields in the fingerprint only once set.
+
 ## 2. For the owner
 
 - 9 of the 20 carried descriptions were longer than 160 characters and now end in an ellipsis; the content review (U-020) should rewrite them rather than publish them cut.
