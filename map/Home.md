@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `f0c2adf` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 321 files, 1044 connections between files, 99 commits.
+Built from commit `bd6dda7` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 321 files, 1044 connections between files, 100 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (3 files)
 - 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (4 files)
 - 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (8 files)
 - 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (31 files)
 - 2026-10-01 [[changes/2026-10|6d436ac]] fix(m0): F-005 a shared old post slug goes to the older post, as the live site does (A-048) (5 files)
 - 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (4 files)
-- 2026-09-30 [[changes/2026-09|01dbd85]] fix(m1): F-032 plan finds a page by its own inventory row only (found on staging) (2 files)
 
 ## Unlinked files
 

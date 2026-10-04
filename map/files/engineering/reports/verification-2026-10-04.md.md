@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-04.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 2908
-lines: 30
-commits: 1
+bytes: 3684
+lines: 32
+commits: 2
 first_commit: 2026-10-04
-last_commit: "2026-10-04 f0c2adf"
+last_commit: "2026-10-04 bd6dda7"
 ---
 # verification-2026-10-04.md
 
@@ -30,4 +30,5 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 ## Changes
 
+- 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (+2 -0)
 - 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (+29 -0)
