@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 4 (2026-10-01T07:45Z: the image and gallery blocks, F-020)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 5 (2026-10-05: the form block, F-028)
 // The Academy components that render page blocks (F-008, F-010). They use design tokens only
 // (AC-009). Headings inside blocks start at h2, because the hero heading is the page's one h1
 // (R-068, AC-010). Rich text is rendered from its structured form, never as HTML (R-070).
@@ -7,7 +7,11 @@ import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical
 import { ArrowRight } from 'lucide-react'
 
 import { isSafeHref, sanitizeRichText } from '../../modules/cms/blocks'
+import { renderToken } from '../../modules/cms/form-guard'
+import type { FormFieldDefinition } from '../../modules/cms/forms'
 import type { StorySummary } from '../../modules/cms/stories'
+import { getEnv } from '../../modules/system/env'
+import { EnquiryForm } from './EnquiryForm'
 import { MediaImage, SIZES, visibleMedia } from './media'
 import { Section } from './SiteChrome'
 import { StoryGrid } from './stories'
@@ -38,6 +42,7 @@ export type PageBlock =
       // Attached by the page before rendering (withStoryLists); the block reads nothing itself.
       stories?: StorySummary[]
     }
+  | { blockType: 'form'; id?: string | null; form: unknown }
 
 export function Hero({ heading, intro }: { heading: string; intro?: string | null }) {
   return (
@@ -140,6 +145,45 @@ function Gallery({ heading, images }: Extract<PageBlock, { blockType: 'gallery' 
   )
 }
 
+interface FormDoc {
+  id: number
+  title: string
+  status?: string | null
+  intro?: string | null
+  formFields?: FormFieldDefinition[] | null
+  privacyNotice: string
+}
+
+/**
+ * The form a block places, when the public may see it: read with the public's access, a closed
+ * form is not populated, so it is left out (D-092). The token marks when the form was shown.
+ */
+function FormSection({ form }: { form: unknown }) {
+  if (!form || typeof form !== 'object') return null
+  const doc = form as FormDoc
+  if (doc.status !== 'open' || !doc.formFields?.length) return null
+  return (
+    <Section>
+      <EnquiryForm
+        form={{
+          id: doc.id,
+          title: doc.title,
+          intro: doc.intro,
+          privacyNotice: doc.privacyNotice,
+          fields: doc.formFields.map(({ name, label, type, required, maxLength }) => ({
+            name,
+            label,
+            type,
+            required,
+            maxLength,
+          })),
+          token: renderToken(getEnv().PAYLOAD_SECRET, doc.id),
+        }}
+      />
+    </Section>
+  )
+}
+
 export function Blocks({ blocks }: { blocks: PageBlock[] }) {
   return (
     <>
@@ -174,6 +218,8 @@ export function Blocks({ blocks }: { blocks: PageBlock[] }) {
                 <StoryGrid stories={block.stories ?? []} headingLevel={block.heading ? 3 : 2} />
               </Section>
             )
+          case 'form':
+            return <FormSection key={key} form={block.form} />
           default:
             return null
         }

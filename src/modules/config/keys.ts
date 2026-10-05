@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T17:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T17:00Z | Version: 2 (2026-10-05: the forms rate limit, F-028, AC-039)
 // The configuration keys of the platform (F-023, D-020, R-083). A key is declared here, in code,
 // with its type, its default, the explanation of its impact that an administrator reads before
 // saving, and whether a change needs a second administrator's approval. Its value is data, changed
@@ -79,6 +79,20 @@ export const CONFIG_KEYS = {
       )
       .nullable(),
     defaultValue: null,
+  }),
+  'forms.rate-limit-per-hour': define({
+    label: 'Forms: submissions an hour from one visitor',
+    impact:
+      "How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through.",
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'whole-number',
+    schema: z
+      .number({ error: 'Enter a whole number, for example 5.' })
+      .int('Enter a whole number, for example 5.')
+      .min(1, 'Use at least 1.')
+      .max(100, 'Use at most 100.'),
+    defaultValue: 5,
   }),
 } as const
 

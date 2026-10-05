@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 6 (2026-10-01T07:20Z: the image and gallery blocks, F-020, D-086)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 7 (2026-10-05: the form block, F-028, D-092)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -199,6 +199,22 @@ export const GalleryBlock: Block = {
   ],
 }
 
+/** One public form of the page's own site, such as the contact and enquiry form (F-028, D-092). */
+export const FormBlock: Block = {
+  slug: 'form',
+  labels: { singular: 'Form', plural: 'Forms' },
+  fields: [
+    {
+      name: 'form',
+      type: 'relationship',
+      relationTo: 'forms',
+      required: true,
+      filterOptions: ownSite,
+      admin: { description: 'A closed form is not shown.' },
+    },
+  ],
+}
+
 /** The blocks of a story's body: the page blocks without a story list inside a story. */
 export const STORY_BLOCKS: Block[] = [
   RichTextBlock,
@@ -209,4 +225,5 @@ export const STORY_BLOCKS: Block[] = [
   StatisticsBlock,
 ]
 
-export const PAGE_BLOCKS: Block[] = [...STORY_BLOCKS, StoryListBlock]
+// Forms only on pages: a story is news, not a place to collect personal data.
+export const PAGE_BLOCKS: Block[] = [...STORY_BLOCKS, StoryListBlock, FormBlock]

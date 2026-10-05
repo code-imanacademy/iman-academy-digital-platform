@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 2 (2026-10-05: a new enquiry, F-028)
 // Email templates (F-026, D-025, AC-036). Each has a key and a version; the outbox records which
 // version rendered a message. They live in code for Milestone 1; staff-editable templates
 // (MG-008 notification_template) can replace this list without changing the outbox. Plain text
@@ -96,6 +96,19 @@ ${direction === 'unpublish' ? 'The item is still public. Unpublish it from its w
     runAt: string
     reason: string
   }>,
+  // No personal data (D-092): the person handling it reads the enquiry in the admin panel.
+  'forms.submission-received': {
+    version: 1,
+    render: ({ form, site, link }: { form: string; site: string; link: string }) => ({
+      subject: `New enquiry: ${form}`,
+      text: `A new enquiry was sent through the ${form} form on the ${site} website.
+
+Read it and mark it handled here (sign-in needed):
+${link}
+
+It is also in the work queue on the admin dashboard of everyone who handles enquiries.${footer}`,
+    }),
+  } satisfies Template<{ form: string; site: string; link: string }>,
 } as const
 
 export type TemplateKey = keyof typeof TEMPLATES

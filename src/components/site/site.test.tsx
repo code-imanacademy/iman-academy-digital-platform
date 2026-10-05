@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 4 (2026-10-01T08:30Z: the image and gallery blocks join the approved set, F-020, D-086)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 5 (2026-10-05: the form block joins the approved set, F-028, D-092)
 // Checks of the Academy components and tokens (F-008, F-010): exactly one h1 on a page (AC-010,
 // R-068), only the approved blocks and no raw HTML, CSS or style field (AC-014, R-070), safe links,
 // and WCAG 2.2 AA contrast for every text and background pair the components use (AC-011, R-023).
@@ -70,6 +70,8 @@ describe('only the approved blocks, and no raw HTML or styling (AC-014)', () => 
       'statistics',
       // The story list of F-012 (D-082): a list of published stories, no free content.
       'storyList',
+      // A form of the page's own site (F-028, D-092): a picked form, nothing else.
+      'form',
     ])
   })
 

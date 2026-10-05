@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:10Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:10Z | Version: 2 (2026-10-05: forms and the enquiry compartment, F-028, D-092)
 // The permission vocabulary of the platform (F-022, D-018). Codes are declared here, in code, so a
 // check can never name a permission that does not exist. Which codes a role holds is data that
 // authorised administrators edit without a code change (R-082). Admissions, fundraising, shop,
@@ -30,6 +30,13 @@ export const PERMISSIONS = {
   'cms.content.publish': { label: 'Publish, schedule and unpublish content', privileged: true },
   'cms.navigation.manage': { label: 'Change menus and redirects', privileged: true },
   'cms.media.manage': { label: 'Upload and edit media', privileged: false },
+  'cms.forms.manage': {
+    label: 'Create and change forms: their fields, mailbox and privacy notice',
+    privileged: true,
+  },
+  // The enquiry compartment (D-092): the public's names, addresses and messages. No content, Trust
+  // or shop role holds it.
+  'enquiries.handle': { label: 'Read enquiries and mark them handled', privileged: true },
 } as const satisfies Record<string, PermissionDefinition>
 
 export type Permission = keyof typeof PERMISSIONS
@@ -83,8 +90,14 @@ export const DEFAULT_ROLES: ReadonlyArray<{
   {
     key: 'publisher',
     name: 'Publisher',
-    description: 'Publishes and schedules reviewed content, and changes menus and redirects.',
-    permissions: ['cms.content.review', 'cms.content.publish', 'cms.navigation.manage'],
+    description:
+      'Publishes and schedules reviewed content, and changes menus, redirects and forms.',
+    permissions: [
+      'cms.content.review',
+      'cms.content.publish',
+      'cms.navigation.manage',
+      'cms.forms.manage',
+    ],
     locked: false,
   },
   {
@@ -92,6 +105,13 @@ export const DEFAULT_ROLES: ReadonlyArray<{
     name: 'Trust content editor',
     description: 'Drafts content and uploads media. Assign it for the Trust site.',
     permissions: ['cms.content.create', 'cms.content.edit', 'cms.media.manage'],
+    locked: false,
+  },
+  {
+    key: 'enquiry-handler',
+    name: 'Enquiry handler',
+    description: "Reads the enquiries sent through the site's forms and marks them handled.",
+    permissions: ['enquiries.handle'],
     locked: false,
   },
 ]

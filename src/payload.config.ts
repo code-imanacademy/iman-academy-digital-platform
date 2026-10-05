@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 10 (2026-10-01T10:15Z: sharp for the media library's image sizes, D-087)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 11 (2026-10-05: forms and enquiries, F-028, D-092)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
@@ -12,6 +12,8 @@ import { fileURLToPath } from 'url'
 import { AuditEvents } from './collections/AuditEvents'
 import { ConfigChanges } from './collections/ConfigChanges'
 import { ConfigValues } from './collections/ConfigValues'
+import { FormSubmissions } from './collections/FormSubmissions'
+import { Forms } from './collections/Forms'
 import { Media } from './collections/Media'
 import { OutboxAttempts } from './collections/OutboxAttempts'
 import { OutboxMessages } from './collections/OutboxMessages'
@@ -29,6 +31,7 @@ import { Workflows } from './collections/Workflows'
 import { ensureAccessDefaults } from './modules/access/defaults'
 import { installAdministrationGuard } from './modules/access/protection'
 import { installAuditProtection, registerAuditWriter } from './modules/audit/audit'
+import { newEnquiriesFor } from './modules/cms/enquiries'
 import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
@@ -66,6 +69,8 @@ export default buildConfig({
           ...(await workQueue(req.payload, user as never)),
           // Scheduled steps that did not happen, until a publisher dismisses them (F-025, R-052).
           failedSchedules: await failedSchedulesFor(req.payload, user as never),
+          // New enquiries of the forms this person's role handles (F-028, AC-038).
+          enquiries: await newEnquiriesFor(req.payload, user as never),
         })
       },
     },
@@ -77,6 +82,8 @@ export default buildConfig({
     StoryTags,
     Media,
     Redirects,
+    Forms,
+    FormSubmissions,
     Users,
     Roles,
     Sites,

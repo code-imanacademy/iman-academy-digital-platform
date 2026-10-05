@@ -14,6 +14,7 @@ import * as migration_20260930_082815_import_legacy_source from './20260930_0828
 import * as migration_20260930_084102_import_fingerprint from './20260930_084102_import_fingerprint';
 import * as migration_20261001_052734_media_library from './20261001_052734_media_library';
 import * as migration_20261001_061312_media_sizes from './20261001_061312_media_sizes';
+import * as migration_20261005_125735_forms from './20261005_125735_forms';
 
 export const migrations = [
   {
@@ -94,6 +95,11 @@ export const migrations = [
   {
     up: migration_20261001_061312_media_sizes.up,
     down: migration_20261001_061312_media_sizes.down,
-    name: '20261001_061312_media_sizes'
+    name: '20261001_061312_media_sizes',
+  },
+  {
+    up: migration_20261005_125735_forms.up,
+    down: migration_20261005_125735_forms.down,
+    name: '20261005_125735_forms'
   },
 ];

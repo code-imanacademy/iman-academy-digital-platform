@@ -73,6 +73,8 @@ export interface Config {
     'story-tags': StoryTag;
     media: Media;
     redirects: Redirect;
+    forms: Form;
+    'form-submissions': FormSubmission;
     users: User;
     roles: Role;
     sites: Site;
@@ -98,6 +100,8 @@ export interface Config {
     'story-tags': StoryTagsSelect<false> | StoryTagsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    forms: FormsSelect<false> | FormsSelect<true>;
+    'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
     sites: SitesSelect<false> | SitesSelect<true>;
@@ -252,6 +256,15 @@ export interface Page {
             blockName?: string | null;
             blockType: 'storyList';
           }
+        | {
+            /**
+             * A closed form is not shown.
+             */
+            form: number | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
       )[]
     | null;
   seo?: {
@@ -392,6 +405,99 @@ export interface StoryTag {
    * The WordPress item this was imported from, if any.
    */
   legacySourceKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The forms visitors fill in, such as the contact and enquiry form. Place one on a page with the Form block. Forms are never deleted: close one to stop it taking submissions.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms".
+ */
+export interface Form {
+  id: number;
+  title: string;
+  /**
+   * A short name for the form, unique on its site, such as "enquiry". Lower case letters, digits and hyphens.
+   */
+  key: string;
+  status: 'open' | 'closed';
+  site: number | Site;
+  /**
+   * Shown above the fields. Optional.
+   */
+  intro?: string | null;
+  formFields: {
+    label: string;
+    /**
+     * Stored with each answer, such as "email". Lower case, unique.
+     */
+    name: string;
+    type: 'text' | 'email' | 'tel' | 'textarea';
+    required?: boolean | null;
+    /**
+     * In characters. Empty uses the type’s own limit.
+     */
+    maxLength?: number | null;
+    id?: string | null;
+  }[];
+  /**
+   * Shown to the visitor in place of the form once it is sent.
+   */
+  confirmation: string;
+  /**
+   * Shown with the form: what is collected, why, and who reads it. Changing it raises the notice version that each new submission records.
+   */
+  privacyNotice: string;
+  /**
+   * Raised when the notice changes.
+   */
+  noticeVersion?: number | null;
+  /**
+   * Submissions appear in the work queue of people with this role who may handle enquiries for the site.
+   */
+  handlerRole: number | Role;
+  /**
+   * A role address such as admissions@iman.academy, never a personal inbox. It is told that an enquiry arrived, not what it says.
+   */
+  mailbox: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles".
+ */
+export interface Role {
+  id: number;
+  /**
+   * Short fixed identifier, such as "publisher".
+   */
+  key: string;
+  name: string;
+  description?: string | null;
+  permissions?:
+    | (
+        | 'identity.users.manage'
+        | 'identity.second-factor.reset'
+        | 'access.roles.manage'
+        | 'access.sites.manage'
+        | 'audit.read'
+        | 'config.manage'
+        | 'cms.content.create'
+        | 'cms.content.edit'
+        | 'cms.content.review'
+        | 'cms.content.publish'
+        | 'cms.navigation.manage'
+        | 'cms.media.manage'
+        | 'cms.forms.manage'
+        | 'enquiries.handle'
+      )[]
+    | null;
+  /**
+   * A locked role keeps its key and permissions and cannot be deleted.
+   */
+  locked?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -574,37 +680,29 @@ export interface User {
   collection: 'users';
 }
 /**
+ * What visitors sent through the site’s forms, newest first. Open one to read it, reply from your own mailbox, then mark it handled.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "roles".
+ * via the `definition` "form-submissions".
  */
-export interface Role {
+export interface FormSubmission {
   id: number;
-  /**
-   * Short fixed identifier, such as "publisher".
-   */
-  key: string;
-  name: string;
-  description?: string | null;
-  permissions?:
-    | (
-        | 'identity.users.manage'
-        | 'identity.second-factor.reset'
-        | 'access.roles.manage'
-        | 'access.sites.manage'
-        | 'audit.read'
-        | 'config.manage'
-        | 'cms.content.create'
-        | 'cms.content.edit'
-        | 'cms.content.review'
-        | 'cms.content.publish'
-        | 'cms.navigation.manage'
-        | 'cms.media.manage'
-      )[]
+  formTitle: string;
+  answers?:
+    | {
+        label: string;
+        name: string;
+        value?: string | null;
+        id?: string | null;
+      }[]
     | null;
-  /**
-   * A locked role keeps its key and permissions and cannot be deleted.
-   */
-  locked?: boolean | null;
+  status: 'new' | 'handled';
+  handledBy?: (number | null) | User;
+  handledAt?: string | null;
+  form: number | Form;
+  site: number | Site;
+  noticeVersion: number;
+  sourceHash: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -728,7 +826,9 @@ export interface Workflow {
       | 'cms.content.review'
       | 'cms.content.publish'
       | 'cms.navigation.manage'
-      | 'cms.media.manage';
+      | 'cms.media.manage'
+      | 'cms.forms.manage'
+      | 'enquiries.handle';
     /**
      * Counts as a review towards the required approvals.
      */
@@ -799,13 +899,14 @@ export interface PublishSchedule {
 export interface ConfigChange {
   id: number;
   /**
-   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites.
+   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites. | Forms: submissions an hour from one visitor: How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through.
    */
   key:
     | 'site.operations-link.url'
     | 'site.operations-link.label'
     | 'notifications.review-reminder-hours'
-    | 'redirects.allowed-hosts';
+    | 'redirects.allowed-hosts'
+    | 'forms.rate-limit-per-hour';
   /**
    * Empty: every site. Only keys that allow it may be set for one site.
    */
@@ -846,7 +947,8 @@ export interface ConfigValue {
     | 'site.operations-link.url'
     | 'site.operations-link.label'
     | 'notifications.review-reminder-hours'
-    | 'redirects.allowed-hosts';
+    | 'redirects.allowed-hosts'
+    | 'forms.rate-limit-per-hour';
   site?: (number | null) | Site;
   value?:
     | {
@@ -982,6 +1084,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'redirects';
         value: number | Redirect;
+      } | null)
+    | ({
+        relationTo: 'forms';
+        value: number | Form;
+      } | null)
+    | ({
+        relationTo: 'form-submissions';
+        value: number | FormSubmission;
       } | null)
     | ({
         relationTo: 'users';
@@ -1155,6 +1265,13 @@ export interface PagesSelect<T extends boolean = true> {
               category?: T;
               tag?: T;
               count?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              form?: T;
               id?: T;
               blockName?: T;
             };
@@ -1362,6 +1479,58 @@ export interface RedirectsSelect<T extends boolean = true> {
   inventoryKey?: T;
   createdBy?: T;
   notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms_select".
+ */
+export interface FormsSelect<T extends boolean = true> {
+  title?: T;
+  key?: T;
+  status?: T;
+  site?: T;
+  intro?: T;
+  formFields?:
+    | T
+    | {
+        label?: T;
+        name?: T;
+        type?: T;
+        required?: T;
+        maxLength?: T;
+        id?: T;
+      };
+  confirmation?: T;
+  privacyNotice?: T;
+  noticeVersion?: T;
+  handlerRole?: T;
+  mailbox?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions_select".
+ */
+export interface FormSubmissionsSelect<T extends boolean = true> {
+  formTitle?: T;
+  answers?:
+    | T
+    | {
+        label?: T;
+        name?: T;
+        value?: T;
+        id?: T;
+      };
+  status?: T;
+  handledBy?: T;
+  handledAt?: T;
+  form?: T;
+  site?: T;
+  noticeVersion?: T;
+  sourceHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }

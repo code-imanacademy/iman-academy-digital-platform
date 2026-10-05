@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T19:00Z | Version: 2 (2026-09-27T09:55Z: scheduled steps that did not happen, F-025)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T19:00Z | Version: 3 (2026-10-05: new enquiries, F-028)
 // The work queue on the admin dashboard (F-026, AC-036, AC-033): drafts waiting for this person's
 // review, their own drafts returned with a comment, and, for publishers, scheduled steps that did
 // not happen, until a publisher dismisses them in the item's workflow panel (F-025, R-052). It only shows what the server says
@@ -44,6 +44,7 @@ export function WorkQueue() {
     toReview: Item[]
     returned: Item[]
     failedSchedules?: Item[]
+    enquiries?: Item[]
   } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -69,6 +70,12 @@ export function WorkQueue() {
           <List items={queue.toReview} empty="Nothing is waiting for your review." />
           <h3>Returned to you ({queue.returned.length})</h3>
           <List items={queue.returned} empty="None of your drafts has been returned." />
+          {(queue.enquiries?.length ?? 0) > 0 && (
+            <>
+              <h3>New enquiries ({queue.enquiries!.length})</h3>
+              <List items={queue.enquiries!} empty="" />
+            </>
+          )}
           {(queue.failedSchedules?.length ?? 0) > 0 && (
             <>
               <h3>Scheduled steps that did not happen ({queue.failedSchedules!.length})</h3>
