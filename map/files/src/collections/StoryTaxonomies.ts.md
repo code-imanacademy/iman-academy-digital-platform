@@ -25,7 +25,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 24)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 26)
 
 ## Packages imported
 

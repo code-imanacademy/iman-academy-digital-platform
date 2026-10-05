@@ -26,7 +26,7 @@ Screens: [[screens/Content editor (SCR-049)|Content editor]], [[screens/Publishi
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 120)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 21)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 19)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 21)
 
 ## Packages imported
 

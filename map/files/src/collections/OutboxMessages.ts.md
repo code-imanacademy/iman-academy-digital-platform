@@ -23,7 +23,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 17)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 19)
 
 ## Packages imported
 

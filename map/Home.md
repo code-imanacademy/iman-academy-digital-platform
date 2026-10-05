@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `fc83ae8` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 322 files, 1057 connections between files, 102 commits.
+Built from commit `912c00c` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 334 files, 1092 connections between files, 103 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 42 | 104 |
+| [[areas/Tests\|Tests]] | 44 | 111 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 47 | 412 |
-| [[areas/Application\|Application]] | 155 | 352 |
+| [[areas/Application\|Application]] | 165 | 380 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (24 files)
 - 2026-10-05 [[changes/2026-10|fc83ae8]] docs: F-001 verified by a fresh-context verifier against the reworded AC-001 (fb25bee) (3 files)
 - 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (3 files)
 - 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-01 [[changes/2026-10|998f958]] fix(m1): D-087 the image carries libvips' README and the GNU texts (the Linux package has no LICENSE file) (4 files)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (22 files)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (5 files)
-- 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (31 files)
 
 ## Unlinked files
 
@@ -192,6 +192,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20260930_084102_import_fingerprint.json.md|src/migrations/20260930_084102_import_fingerprint.json]]
 - [[files/src/migrations/20261001_052734_media_library.json.md|src/migrations/20261001_052734_media_library.json]]
 - [[files/src/migrations/20261001_061312_media_sizes.json.md|src/migrations/20261001_061312_media_sizes.json]]
+- [[files/src/migrations/20261005_125735_forms.json.md|src/migrations/20261005_125735_forms.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

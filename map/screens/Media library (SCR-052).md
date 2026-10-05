@@ -63,7 +63,6 @@ Features: F-020, F-016, F-006.
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-016)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-016)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-020)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-020)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (F-020)
 - [[files/src/components/site/media.tsx.md|src/components/site/media.tsx]] (F-020)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-020)

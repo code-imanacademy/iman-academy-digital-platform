@@ -29,6 +29,7 @@ Users: Public visitor.
 Features: F-035.
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (F-035)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-035)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-035)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-035)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-035)

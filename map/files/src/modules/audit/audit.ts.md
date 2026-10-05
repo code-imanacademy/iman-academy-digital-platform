@@ -24,6 +24,8 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (import, line 9)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 18)
+- [[files/src/collections/Forms.ts.md|src/collections/Forms.ts]] (import, line 12)
+- [[files/src/collections/FormSubmissions.ts.md|src/collections/FormSubmissions.ts]] (import, line 11)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 25)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 23)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 10)
@@ -38,7 +40,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 - [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (import, line 15)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 23)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 18)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 31)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 33)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (import, line 252)
 
 ## Packages imported
