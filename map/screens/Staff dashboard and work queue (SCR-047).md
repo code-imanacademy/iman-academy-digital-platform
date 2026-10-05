@@ -58,6 +58,7 @@ Features: F-026, F-024, F-033.
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-026)
 - [[files/engineering/reports/verification-2026-09-27.md.md|engineering/reports/verification-2026-09-27.md]] (F-026)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-026)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (F-026)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-024)
 - [[files/src/collections/OutboxAttempts.ts.md|src/collections/OutboxAttempts.ts]] (F-026)
 - [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (F-026)

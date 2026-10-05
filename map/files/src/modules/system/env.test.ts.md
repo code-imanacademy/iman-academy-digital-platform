@@ -22,6 +22,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 33)
 - [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 9)
 
 ## Packages imported

@@ -2,11 +2,11 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 36885
+bytes: 36999
 lines: 377
-commits: 25
+commits: 26
 first_commit: 2026-09-23
-last_commit: "2026-10-04 bd6dda7"
+last_commit: "2026-10-05 d8909ac"
 ---
 # m1-platform-and-cutover.md
 
@@ -64,6 +64,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (+1 -1)
 - 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (+1 -1)
 - 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (+1 -1)
 - 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (+1 -1)
@@ -73,5 +74,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (+1 -1)
 - 2026-09-30 [[changes/2026-09|0ecd07d]] docs: F-031 slice 1 verified on staging at 4b98d99; AC-042 waits for F-005 and F-032 (+1 -1)
 - 2026-09-30 [[changes/2026-09|161e2b3]] fix(m1): F-031 review findings (decoded addresses, save lock, unreadable rows) (+1 -1)
-- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+1 -1)
-- and 15 earlier changes
+- and 16 earlier changes

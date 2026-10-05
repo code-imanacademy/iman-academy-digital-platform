@@ -36,6 +36,7 @@ Features: F-028, F-026.
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-028, F-026)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-028, F-026)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-028, F-026)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (F-028, F-026)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-028, F-026)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-028, F-026)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-028, F-026)

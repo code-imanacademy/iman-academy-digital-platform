@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `1a5247f` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 334 files, 1093 connections between files, 105 commits.
+Built from commit `d8909ac` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 334 files, 1096 connections between files, 106 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 44 | 112 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 47 | 412 |
+| [[areas/Engineering records\|Engineering records]] | 47 | 415 |
 | [[areas/Application\|Application]] | 165 | 380 |
 | [[areas/Tools\|Tools]] | 14 | 41 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (3 files)
 - 2026-10-05 [[changes/2026-10|1a5247f]] fix(m1): F-028 re-review and staging findings: restore target names its proxy header; plain message for a missing field (6 files)
 - 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (11 files)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (24 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (15 files)
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (3 files)
 - 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (4 files)
-- 2026-10-01 [[changes/2026-10|998f958]] fix(m1): D-087 the image carries libvips' README and the GNU texts (the Linux package has no LICENSE file) (4 files)
 
 ## Unlinked files
 

@@ -33,6 +33,7 @@ Features: F-028, F-026, F-035.
 - [[files/engineering/features.md.md|engineering/features.md]] (F-028, F-026, F-035)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-028, F-026, F-035)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-028, F-026, F-035)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (F-028, F-026, F-035)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-028, F-026, F-035)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-028, F-026, F-035)
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (F-028, F-035)
