@@ -163,7 +163,7 @@ refs: R-087, AC-037
 ```
 
 ```
-F-028 | name: Enquiry and contact forms | state: Proposed | hold: Needs Decision (U-007, U-015)
+F-028 | name: Enquiry and contact forms | state: Slice 1 on staging (2026-10-05, d1c8cc4, reports/verification-2026-10-05.md section 2; D-092, A-050) | hold: Needs Decision for production (U-007, U-008, U-013)
 class: MVP or Version 1 | critical: yes | journey step: J1.4
 source: PRD 11.1 step 5 (enquiry), PRD 23, PRD 26.1; audit 5.1 (Contact Form 7 installed, fields not observable)
 1 user: prospective parents and the public; the staff role that answers | ASSUMED

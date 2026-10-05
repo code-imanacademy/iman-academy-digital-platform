@@ -1,11 +1,11 @@
-# Verification report: F-001 project map against the reworded AC-001
+# Verification report: F-001 project map against the reworded AC-001; F-028 slice 1 enquiry forms on staging
 
 ```
 schema: 1
 version: 1
 status: proposed 2026-10-05
-based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-060, AC-001); DECISIONS D-091, D-042, D-010
-refs: F-001, AC-001, R-060, D-091, D-042, D-010, D-052
+based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-060, AC-001, R-088, AC-038, AC-039); DECISIONS D-091, D-042, D-010, D-092, A-050
+refs: F-001, AC-001, R-060, D-091, D-042, D-010, D-052, F-028, R-088, R-054, AC-038, AC-039, D-092, A-050, U-007, U-008, U-013, U-094
 supersedes: none
 ```
 
@@ -27,3 +27,29 @@ Fresh-context verifier at fb25bee, in a throwaway clone: VERIFIED.
 Not checked: the Obsidian canvases beyond what build.test.mjs exercises; the 1,048 connections one by one (counts from the tool's summary, two spot-checked); graph.json (D-052, outside AC-001).
 
 AC-001: PASS. F-001: Verified.
+
+## 2. F-028 slice 1, enquiry and contact forms, candidate d1c8cc4
+
+Built in 912c00c (D-092, A-050), with the review fixes e42c945 (finding 1, HIGH: the rate limit trusted a header the visitor can forge; now only the header the environment names, `IADP_CLIENT_IP_HEADER`, default `none`) and 1a5247f (re-review, MEDIUM: the restore target also refuses `none`; staging finding: a required field left out of the request said "Invalid input"). Review finding 2 (LOW, open forms of every site listed by the public REST API) is accepted in D-092. Local checks: lint, typecheck, format; 476 of 476 tests (39 files), 28 of them new (src/modules/cms/forms.test.ts 16; tests/int/forms.int.test.ts 11; src/modules/system/env.test.ts 1). The AC-039 integration test failed with the limit disabled (`expected 200 to be 429`), then passed with it restored. No new package.
+
+Deployed to staging as 34aeb59 with 1 new migration (20261005_125735_forms; 17 of 17 run), then as d1c8cc4 with none. Setup by engineering/work/verify-f028/zz-f028-setup.ts (git-ignored), run in the worker container: an administrator step added `cms.forms.manage` to the existing publisher role (an existing role keeps its permissions until an administrator edits it); the synthetic publisher made the form "Contact us" (key verify-enquiry, id 1) with today's four Contact Form 7 fields (A-050), a mailbox of enquiries-synth@example.test, the Enquiry handler role, and a placeholder notice marked as one; a synthetic enquiry handler was created; the synthetic author, reviewer and publisher published the page /verify-0510-contact (id 76) holding the form, through the workflow. Synthetic values only; staging has no proxy in front, so it runs with `IADP_CLIENT_IP_HEADER=none`.
+
+| # | Check on staging | Result |
+| --- | --- | --- |
+| 1 | Health | `/`, `/admin`, `/sitemap.xml`, `/robots.txt`, `/verify-0510-contact` 200; app iadp-app:d1c8cc4 Ready, worker iadp-migrate:d1c8cc4. PASS |
+| 2 | The page | the four labels, the placeholder notice, "How we use your details" and the hidden field are in the HTML; the mailbox is not (0 matches). PASS |
+| 3 | A valid submission over HTTP | 200 with the form's confirmation text. PASS |
+| 4 | Refusals | missing and malformed values 400 with a message per field (after 1a5247f: "Enter your name.", "Enter an email address, such as name@example.com.", "Enter message."); an extra field 400; an unknown form 404; GET 405. PASS |
+| 5 | Bot traps | the hidden field filled, a token used under 3 seconds after the page was shown, and a forged token: each answered 200 with the confirmation, and none stored. PASS |
+| 6 | AC-039 on staging | 5 valid submissions accepted, the 4 later ones each with a different forged X-Real-IP; the 6th refused 429 with nothing stored. A forged header gives no fresh allowance. Staging cannot show "another source unaffected" without a proxy; tests/int/forms.int.test.ts shows it with the header trusted. PASS (with that scope) |
+| 7 | The database | 5 submissions of 5 accepted sends, each with the 4 fields, notice version 1, a 64-character source hash, all one source; nothing from checks 4 and 5. PASS |
+| 8 | AC-038, stored and queued | 5 of 5 outbox messages to enquiries-synth@example.test, template forms.submission-received, subject "New enquiry: Contact us", each linking to its submission, with no answer in subject or body (tests/int/forms.int.test.ts). The worker attempted each: `blocked`, `not-on-allowlist`, as staging allows only listed recipients. PASS for queueing; delivery to a real mailbox NOT RUN |
+| 9 | AC-038, the work queue and the compartment | the handler's queue lists 5 of 5 new; the publisher's lists 0; the handler reads 5, the publisher is refused (Forbidden). PASS |
+
+AC-039: PASS (automated, and the forged-header half on staging). AC-038: PASS for stored, queued and in the role's queue; two parts NOT RUN: the email reaching a real mailbox (staging's allowlist and no real address, as for F-026), and the confirmation seen in a real browser (no browser driver on this PC, and the hour's allowance on staging was spent by check 6; the API returns the confirmation and the component renders it in place).
+
+## 3. For the owner
+
+- F-028 is on staging and cannot go to production until three answers: the real mailbox for enquiries (U-007; recommended a role address such as admissions@iman.academy), the privacy notice text (U-008, F-035), and the data-protection obligations with how long enquiries are kept (U-013). Production also needs the proxy to set the visitor's address (DS-2, F-003): the application refuses to start without it.
+- Defaults taken (A-050, D-092), each yours to change: the email says an enquiry arrived and links to it, without the message; the visitor gets an on-screen confirmation, not an email; bot checks need no outside provider (U-094 stays open); 5 submissions an hour per visitor.
+- Existing publisher roles need `cms.forms.manage` added by an administrator before publishers can edit forms; new installations get it by default.
