@@ -2,11 +2,11 @@
 path: "src/modules/system/env.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5825
-lines: 120
-commits: 6
+bytes: 5936
+lines: 123
+commits: 7
 first_commit: 2026-09-24
-last_commit: "2026-10-05 e42c945"
+last_commit: "2026-10-05 1a5247f"
 ---
 # env.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Links to
 
-- [[files/.env.example.md|.env.example]] (mention, line 96)
+- [[files/.env.example.md|.env.example]] (mention, line 99)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 3)
 
 ## Linked from
@@ -54,6 +54,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|1a5247f]] fix(m1): F-028 re-review and staging findings: restore target names its proxy header; plain message for a missing field (+7 -4)
 - 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+14 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+5 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+14 -1)

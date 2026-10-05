@@ -2,11 +2,11 @@
 path: "engineering/environments.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 25611
+bytes: 25633
 lines: 193
-commits: 6
+commits: 7
 first_commit: 2026-09-23
-last_commit: "2026-10-05 e42c945"
+last_commit: "2026-10-05 1a5247f"
 ---
 # environments.md
 
@@ -49,6 +49,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|1a5247f]] fix(m1): F-028 re-review and staging findings: restore target names its proxy header; plain message for a missing field (+1 -1)
 - 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+1 -0)
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (+1 -1)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+1 -0)

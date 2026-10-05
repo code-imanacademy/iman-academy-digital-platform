@@ -2,11 +2,11 @@
 path: "src/modules/cms/forms.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4026
-lines: 102
-commits: 1
+bytes: 4304
+lines: 109
+commits: 2
 first_commit: 2026-10-05
-last_commit: "2026-10-05 912c00c"
+last_commit: "2026-10-05 1a5247f"
 ---
 # forms.ts
 
@@ -35,4 +35,5 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|1a5247f]] fix(m1): F-028 re-review and staging findings: restore target names its proxy header; plain message for a missing field (+9 -2)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+101 -0)
