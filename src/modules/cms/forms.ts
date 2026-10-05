@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-05T09:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-05T09:00Z | Version: 2 (2026-10-05: a missing required field gets its plain message)
 // Public forms (F-028, R-088, D-092): the rules shared by the browser and the server. A form's
 // fields are data that staff configure; this turns them into one Zod schema, so the browser and
 // the server validate with the same rules (D-002). Pure and browser-safe: the bot traps and the
@@ -48,7 +48,14 @@ function fieldSchema(field: FormFieldDefinition) {
       'Enter a telephone number, such as 071 999 2020.',
     )
   }
-  if (field.required) return z.string().trim().min(1, `Enter ${label.toLowerCase()}.`).pipe(text)
+  // A required field left out of the request entirely reads like one left empty (staging check of
+  // 2026-10-05: it said "Invalid input").
+  if (field.required)
+    return z
+      .string({ error: `Enter ${label.toLowerCase()}.` })
+      .trim()
+      .min(1, `Enter ${label.toLowerCase()}.`)
+      .pipe(text)
   // An optional field left empty is stored as empty, not checked against its type.
   return z
     .string({ error: `Enter ${label.toLowerCase()} as text.` })

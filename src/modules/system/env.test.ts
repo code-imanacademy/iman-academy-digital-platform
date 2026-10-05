@@ -62,6 +62,9 @@ describe('parseEnv', () => {
       AUTH_SECRET: strong,
     }
     expect(() => parseEnv(production)).toThrow(/IADP_CLIENT_IP_HEADER/)
+    expect(() => parseEnv({ ...production, IADP_ENV: 'restore-target' })).toThrow(
+      /IADP_CLIENT_IP_HEADER/,
+    )
     expect(() => parseEnv({ ...production, IADP_CLIENT_IP_HEADER: 'x-client-ip' })).toThrow(
       /IADP_CLIENT_IP_HEADER/,
     )

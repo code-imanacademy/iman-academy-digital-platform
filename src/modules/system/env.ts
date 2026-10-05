@@ -62,13 +62,16 @@ const schema = z
       })
     }
     if (env.IADP_ENV === 'local' || env.IADP_ENV === 'test') return
-    // In production the form rate limit must tell visitors apart, behind the proxy that sets the
-    // header (review of 2026-10-05, finding 1).
-    if (env.IADP_ENV === 'production' && env.IADP_CLIENT_IP_HEADER === 'none') {
+    // In production, and the restore target treated like it (environments.md), the form rate limit
+    // must tell visitors apart, behind the proxy that sets the header (reviews of 2026-10-05).
+    if (
+      (env.IADP_ENV === 'production' || env.IADP_ENV === 'restore-target') &&
+      env.IADP_CLIENT_IP_HEADER === 'none'
+    ) {
       ctx.addIssue({
         code: 'custom',
         path: ['IADP_CLIENT_IP_HEADER'],
-        message: 'IADP_CLIENT_IP_HEADER must name the header the proxy sets in production',
+        message: `IADP_CLIENT_IP_HEADER must name the header the proxy sets in ${env.IADP_ENV}`,
       })
     }
     if (!env.SITE_URL_MAIN) {

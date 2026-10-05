@@ -28,10 +28,14 @@ describe('validateValues', () => {
     expect(r).toEqual({ ok: true, values: { ...good, name: 'Test Parent' } })
   })
 
-  it('names each missing required field', () => {
-    const r = validateValues(FIELDS, { phone: '' })
+  it('names each missing required field, in words, whether empty or left out', () => {
+    const r = validateValues(FIELDS, { name: '', phone: '' })
     expect(r.ok).toBe(false)
-    if (!r.ok) expect(Object.keys(r.errors).sort()).toEqual(['email', 'message', 'name'])
+    if (!r.ok) {
+      expect(Object.keys(r.errors).sort()).toEqual(['email', 'message', 'name'])
+      expect(r.errors.name).toBe('Enter your name.')
+      expect(r.errors.message).toBe('Enter message.')
+    }
   })
 
   it('refuses a malformed email and telephone number', () => {
