@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 28910
+bytes: 29003
 lines: 233
-commits: 34
+commits: 35
 first_commit: 2026-09-23
-last_commit: "2026-10-05 d8909ac"
+last_commit: "2026-10-05 81e7b3e"
 ---
 # features.md
 
@@ -40,6 +40,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|81e7b3e]] docs: F-028 fresh-context verification: all reproduced except the staging database figures (checks 7 to 9) (+1 -1)
 - 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (+1 -1)
 - 2026-10-05 [[changes/2026-10|fc83ae8]] docs: F-001 verified by a fresh-context verifier against the reworded AC-001 (fb25bee) (+1 -1)
 - 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (+1 -1)
@@ -49,5 +50,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -1)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (+1 -1)
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+1 -1)
-- 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+1 -1)
-- and 24 earlier changes
+- and 25 earlier changes

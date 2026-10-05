@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-05.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 7336
-lines: 56
-commits: 2
+bytes: 8539
+lines: 58
+commits: 3
 first_commit: 2026-10-05
-last_commit: "2026-10-05 d8909ac"
+last_commit: "2026-10-05 81e7b3e"
 ---
 # verification-2026-10-05.md
 
@@ -18,10 +18,12 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Links to
 
+- [[files/.env.example.md|.env.example]] (mention, line 51)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 14)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 14)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 7)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 22)
+- [[files/package.json.md|package.json]] (mention, line 51)
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (mention, line 23)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (mention, line 23)
 - [[files/src/modules/cms/forms.test.ts.md|src/modules/cms/forms.test.ts]] (mention, line 33)
@@ -37,5 +39,6 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|81e7b3e]] docs: F-028 fresh-context verification: all reproduced except the staging database figures (checks 7 to 9) (+2 -0)
 - 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (+29 -3)
 - 2026-10-05 [[changes/2026-10|fc83ae8]] docs: F-001 verified by a fresh-context verifier against the reworded AC-001 (fb25bee) (+29 -0)
