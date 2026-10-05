@@ -72,7 +72,8 @@ export async function submitForm(
     body: { ok: true as const, confirmation: form.confirmation },
   }
 
-  const secret = getEnv().PAYLOAD_SECRET
+  const env = getEnv()
+  const secret = env.PAYLOAD_SECRET
   const trap = checkTraps(
     secret,
     { formId: form.id, token: body.token, honeypot: body[HONEYPOT_FIELD] },
@@ -85,7 +86,7 @@ export async function submitForm(
   const checked = validateValues(fields, body.values)
   if (!checked.ok) return { status: 400, body: { ok: false, errors: checked.errors } }
 
-  const hash = sourceHash(secret, sourceAddress(input.headers))
+  const hash = sourceHash(secret, sourceAddress(input.headers, env.IADP_CLIENT_IP_HEADER))
   const limit = await getConfig(payload, 'forms.rate-limit-per-hour', { site: site.id })
 
   const req = await createLocalReq({}, payload)

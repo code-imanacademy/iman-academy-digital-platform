@@ -14,6 +14,10 @@ import { renderToken } from '../../src/modules/cms/form-guard'
 import { HONEYPOT_FIELD } from '../../src/modules/cms/forms'
 import { getEnv } from '../../src/modules/system/env'
 
+// As behind the production proxy, which sets X-Real-IP on every request, so each test's address is
+// its own source. Without it every request is one source (form-guard.test in forms.test.ts).
+process.env.IADP_CLIENT_IP_HEADER = 'x-real-ip'
+
 let payload: Payload
 let submitForm: typeof import('../../src/modules/cms/form-submit').submitForm
 let newEnquiriesFor: typeof import('../../src/modules/cms/enquiries').newEnquiriesFor

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 6 (2026-10-01T07:00Z: the media folder, F-020, D-086)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 7 (2026-10-05: the trusted client-address header, F-028 review)
 // Environment values, validated once at start-up (architecture section 3, the system module).
 // Names follow engineering/environments.md sections 4 and 5. Secrets are read here and nowhere
 // else, and a validation error names the key, never its value (R-040).
@@ -41,6 +41,10 @@ const schema = z
     // staging a Docker volume shared by web, worker and migrate. Default: media/ in the working
     // directory.
     IADP_MEDIA_DIR: z.string().min(1).optional(),
+    // Which request header carries the visitor's address, as set by the one proxy in front (F-028,
+    // D-092, AC-039). Name one only where that proxy overwrites it on every request: anything a
+    // visitor can send directly is forgeable. 'none': every request counts as one source.
+    IADP_CLIENT_IP_HEADER: z.enum(['none', 'x-real-ip', 'x-forwarded-for']).default('none'),
   })
   .superRefine((env, ctx) => {
     // Outside local development and tests, the local placeholders and short secrets are refused.
@@ -58,6 +62,15 @@ const schema = z
       })
     }
     if (env.IADP_ENV === 'local' || env.IADP_ENV === 'test') return
+    // In production the form rate limit must tell visitors apart, behind the proxy that sets the
+    // header (review of 2026-10-05, finding 1).
+    if (env.IADP_ENV === 'production' && env.IADP_CLIENT_IP_HEADER === 'none') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['IADP_CLIENT_IP_HEADER'],
+        message: 'IADP_CLIENT_IP_HEADER must name the header the proxy sets in production',
+      })
+    }
     if (!env.SITE_URL_MAIN) {
       ctx.addIssue({
         code: 'custom',

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 2 (2026-10-05: the client-address header in the base environment, F-028)
 // Unit tests of the email channel's rules and the outbox retry schedule (F-026; D-025, D-077,
 // R-052; environments.md section 1).
 import { describe, expect, it } from 'vitest'
@@ -22,6 +22,8 @@ const base = {
   PAYLOAD_SECRET: 'y'.repeat(40),
   AUTH_SECRET: 'z'.repeat(40),
   SITE_URL_MAIN: 'http://staging.example.test',
+  // Production names the proxy's client-address header (F-028); harmless elsewhere.
+  IADP_CLIENT_IP_HEADER: 'x-real-ip',
 }
 const env = (over: Record<string, string>) => parseEnv({ ...base, ...over })
 

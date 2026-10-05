@@ -48,20 +48,30 @@ export function checkTraps(
 
 // --- The source of a submission, for the rate limit (AC-039). ---
 
+export type ClientAddressHeader = 'none' | 'x-real-ip' | 'x-forwarded-for'
+
 /**
- * The visitor's address as the proxy saw it: X-Real-IP, otherwise the last X-Forwarded-For entry
- * (the one the one proxy in front, Traefik, adds; earlier entries are whatever the client sent).
- * Without either, every request shares one source, so the limit still holds.
+ * The visitor's address, read only from the header the environment names (IADP_CLIENT_IP_HEADER):
+ * one the proxy in front overwrites on every request, so a visitor cannot choose it. For
+ * X-Forwarded-For, the last entry, the one that proxy added. With 'none', or the header missing,
+ * every request shares one source: the limit then holds for everyone together, never for nobody
+ * (review of 2026-10-05, finding 1).
  */
-export function sourceAddress(headers: { get(name: string): string | null }): string {
-  const real = headers.get('x-real-ip')?.trim()
-  if (real) return real
-  const forwarded = headers
-    .get('x-forwarded-for')
-    ?.split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)
-  return forwarded?.at(-1) ?? 'unknown'
+export function sourceAddress(
+  headers: { get(name: string): string | null },
+  header: ClientAddressHeader,
+): string {
+  if (header === 'none') return 'unknown'
+  const value = headers.get(header)
+  const address =
+    header === 'x-real-ip'
+      ? value?.trim()
+      : value
+          ?.split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .at(-1)
+  return address || 'unknown'
 }
 
 /** A keyed hash of the address: the same source gives the same hash; the address is never kept. */

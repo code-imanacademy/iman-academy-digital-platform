@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 3 (2026-09-24T10:40Z: SITE_URL_MAIN rule, RV-7)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 4 (2026-10-05: the client-address header in production, F-028 review)
 // Unit tests for the environment validation (F-002; R-040: no secret value in an error).
 import { describe, expect, it } from 'vitest'
 
@@ -45,8 +45,26 @@ describe('parseEnv', () => {
         DB_APP_PASSWORD: strong,
         PAYLOAD_SECRET: strong,
         AUTH_SECRET: strong,
+        IADP_CLIENT_IP_HEADER: 'x-real-ip',
       }),
     ).not.toThrow()
+  })
+
+  it('requires production to name the header its proxy sets, and trusts none by default', () => {
+    expect(parseEnv(local).IADP_CLIENT_IP_HEADER).toBe('none')
+    const strong = 'x'.repeat(40)
+    const production = {
+      ...local,
+      IADP_ENV: 'production',
+      SITE_URL_MAIN: 'https://iman.academy',
+      DB_APP_PASSWORD: strong,
+      PAYLOAD_SECRET: strong,
+      AUTH_SECRET: strong,
+    }
+    expect(() => parseEnv(production)).toThrow(/IADP_CLIENT_IP_HEADER/)
+    expect(() => parseEnv({ ...production, IADP_CLIENT_IP_HEADER: 'x-client-ip' })).toThrow(
+      /IADP_CLIENT_IP_HEADER/,
+    )
   })
 
   it('requires SITE_URL_MAIN outside local development and tests', () => {

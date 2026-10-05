@@ -119,22 +119,26 @@ describe('checkTraps', () => {
 })
 
 describe('the source of a submission', () => {
-  const headers = (h: Record<string, string>) => new Headers(h)
-
-  it('prefers the proxy’s X-Real-IP', () => {
-    expect(
-      sourceAddress(headers({ 'x-real-ip': '203.0.113.9', 'x-forwarded-for': '1.1.1.1' })),
-    ).toBe('203.0.113.9')
+  const sent = new Headers({
+    'x-real-ip': '203.0.113.9',
+    'x-forwarded-for': '1.1.1.1, 203.0.113.7',
   })
 
-  it('otherwise takes the last forwarded entry, the one the proxy added', () => {
-    expect(sourceAddress(headers({ 'x-forwarded-for': '1.1.1.1, 203.0.113.9' }))).toBe(
-      '203.0.113.9',
+  it('trusts no header unless the environment names one, so a forged one changes nothing', () => {
+    expect(sourceAddress(sent, 'none')).toBe('unknown')
+    expect(sourceAddress(new Headers({ 'x-real-ip': '198.51.100.4' }), 'none')).toBe('unknown')
+  })
+
+  it('reads only the named header: X-Real-IP, or the last X-Forwarded-For entry', () => {
+    expect(sourceAddress(sent, 'x-real-ip')).toBe('203.0.113.9')
+    expect(sourceAddress(sent, 'x-forwarded-for')).toBe('203.0.113.7')
+  })
+
+  it('puts a request without the named header into the one shared source', () => {
+    expect(sourceAddress(new Headers({}), 'x-real-ip')).toBe('unknown')
+    expect(sourceAddress(new Headers({ 'x-real-ip': '1.1.1.1' }), 'x-forwarded-for')).toBe(
+      'unknown',
     )
-  })
-
-  it('puts requests with neither into one shared source', () => {
-    expect(sourceAddress(headers({}))).toBe('unknown')
   })
 
   it('hashes an address the same way each time, without keeping it', () => {
