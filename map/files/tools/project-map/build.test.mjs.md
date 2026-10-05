@@ -18,6 +18,7 @@ last_commit: "2026-09-23 bfa44f1"
 
 ## Linked from
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 464)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 82)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 37)
 - [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (mention, line 36)

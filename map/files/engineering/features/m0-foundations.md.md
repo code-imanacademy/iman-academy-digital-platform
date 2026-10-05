@@ -2,11 +2,11 @@
 path: "engineering/features/m0-foundations.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 13628
+bytes: 13783
 lines: 161
-commits: 10
+commits: 11
 first_commit: 2026-09-23
-last_commit: "2026-10-03 a1ffb1b"
+last_commit: "2026-10-05 09ec356"
 ---
 # m0-foundations.md
 
@@ -37,6 +37,7 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (+6 -6)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (+1 -1)
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+1 -1)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (+1 -1)
@@ -46,4 +47,4 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 - 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (+1 -1)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -1)
 - 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+1 -1)
-- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+160 -0)
+- and 1 earlier changes

@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 82720
-lines: 460
-commits: 33
+bytes: 83994
+lines: 465
+commits: 34
 first_commit: 2026-09-23
-last_commit: "2026-10-04 db2cdf8"
+last_commit: "2026-10-05 09ec356"
 ---
 # decisions.md
 
@@ -19,6 +19,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 ## Links to
 
 - [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 146)
+- [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (mention, line 463)
 - [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 336)
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 197)
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 225)
@@ -35,6 +36,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 217)
 - [[files/engineering/ux/baseline/gallery-1440.png.md|engineering/ux/baseline/gallery-1440.png]] (mention, line 216)
 - [[files/engineering/ux/baseline/home-1440.png.md|engineering/ux/baseline/home-1440.png]] (mention, line 216)
+- [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 463)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 241)
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 21)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (mention, line 226)
@@ -53,6 +55,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (mention, line 361)
 - [[files/tools/db/README.md.md|tools/db/README.md]] (mention, line 392)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 99)
+- [[files/tools/project-map/build.test.mjs.md|tools/project-map/build.test.mjs]] (mention, line 464)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 196)
 
@@ -75,6 +78,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (+5 -0)
 - 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (+5 -0)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+5 -0)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+5 -0)
@@ -84,5 +88,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+5 -0)
 - 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (+11 -0)
 - 2026-09-28 [[changes/2026-09|7e8e88b]] docs: record D-081, the staging mail check sends to no-reply@iman.academy (+5 -0)
-- 2026-09-27 [[changes/2026-09|d7da9aa]] docs: record D-079, two real-address test staff accounts for the staging check (+5 -0)
-- and 23 earlier changes
+- and 24 earlier changes
