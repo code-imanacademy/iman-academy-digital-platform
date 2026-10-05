@@ -12,7 +12,7 @@ writer: eng-scope (INTENDED facet)
 Milestone 0 is discovery and technical setup (PRD 31): the build-ready foundation. These are platform features: they carry AC- ids so their completion can be verified, and each is a prerequisite of Version 1. Form: `templates/feature-record.md` of eng-scope. Tags: DECIDED rests on a D-; ASSUMED rests on the owner's documents until the scope approval D-; UNKNOWN carries a U-.
 
 ```
-F-001 | name: Project map | state: Implemented (built in WF-001, awaiting verification) | hold: none
+F-001 | name: Project map | state: Verified (2026-10-05, reports/verification-2026-10-05.md; AC-001 reworded in D-091) | hold: none
 class: MVP or Version 1 (platform) | critical: no | journey step: none; required by a constraint (R-009)
 source: the owner, this session, D-010
 1 user: the owner, Ahmed Azim and every agent session working in the repository | DECIDED
