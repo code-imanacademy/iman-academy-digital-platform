@@ -17,10 +17,10 @@ class: MVP or Version 1 (platform) | critical: no | journey step: none; required
 source: the owner, this session, D-010
 1 user: the owner, Ahmed Azim and every agent session working in the repository | DECIDED
 2 problem: files, records and decisions lose their connections as a project grows, and nobody sees what changed where | DECIDED (D-010)
-3 value: every file, its connections, its spec ids and its history visible in one Obsidian vault from day one | DECIDED
-4 trigger: any git commit, merge, checkout or rebase, or a manual build | ASSUMED (A-002)
-5 workflow: git hook or manual run, then build, then map/ is rewritten, then the owner opens it in Obsidian | ASSUMED (A-002)
-6 expected result: map/Home.md, one note per file and per id, monthly change logs and a mind-map canvas, rebuilt identically each run | DECIDED
+3 value: the screens and workflows, and beneath them every file, its connections and its history, visible in one Obsidian vault from day one | DECIDED (D-091)
+4 trigger: any git commit, merge or rebase, or a manual build; never checkout | DECIDED (D-042)
+5 workflow: git hook or manual run, then build from the committed content, then map/ is rewritten and committed as a separate map-only commit, then the owner opens it in Obsidian | DECIDED (D-042)
+6 expected result: map/Home.md, one note per screen, workflow and committed file, monthly change logs and a mind-map canvas, rebuilt identically each run | DECIDED (D-091)
 7 dependencies: none (it is the first slice)
   domains touched: data: none, the map is generated and not stored | delivery: none, local hooks only, searched 1 of 1 hook folder | dependency: none, Node built-ins only | observability: none | rollout: none
 8 business rules: R-009, R-060 | DECIDED
@@ -28,8 +28,8 @@ source: the owner, this session, D-010
 10 MVP status: Version 1 platform feature, because R-009 requires it from day one | DECIDED
 11 future status: not deferred. Later: a CI check that the build succeeds, and code-import resolution for TypeScript path aliases once the application exists
 12 risk: low; a wrong connection misleads a reader but loses nothing | ASSUMED
-13 uncertainty: A-002 (generated and not committed)
-refs: R-009, R-060, AC-001, D-010, A-002
+13 uncertainty: none (A-002 superseded by D-042)
+refs: R-009, R-060, AC-001, D-010, D-042, D-091, A-002
 ```
 
 ```
