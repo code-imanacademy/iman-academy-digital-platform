@@ -72,7 +72,6 @@ Features: F-016, F-020.
 - [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (F-020)
 - [[files/src/modules/migration/wordpress/to-payload.test.ts.md|src/modules/migration/wordpress/to-payload.test.ts]] (F-020)
 - [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (F-020)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (F-020)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-020)
 - [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (F-020)
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (F-020)

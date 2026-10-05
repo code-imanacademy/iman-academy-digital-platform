@@ -2,11 +2,11 @@
 path: "src/modules/cms/forms.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 5490
-lines: 148
-commits: 1
+bytes: 5790
+lines: 152
+commits: 2
 first_commit: 2026-10-05
-last_commit: "2026-10-05 912c00c"
+last_commit: "2026-10-05 e42c945"
 ---
 # forms.test.ts
 
@@ -22,7 +22,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
-- none
+- [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (mention, line 18)
 
 ## Packages imported
 
@@ -30,4 +30,5 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+15 -11)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+147 -0)

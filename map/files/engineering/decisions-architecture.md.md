@@ -2,11 +2,11 @@
 path: "engineering/decisions-architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 55557
-lines: 333
-commits: 12
+bytes: 56474
+lines: 334
+commits: 13
 first_commit: 2026-09-23
-last_commit: "2026-10-05 912c00c"
+last_commit: "2026-10-05 e42c945"
 ---
 # decisions-architecture.md
 
@@ -49,6 +49,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+2 -1)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+17 -0)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+1 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+16 -0)
@@ -58,5 +59,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+9 -0)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+11 -0)
 - 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+52 -0)
-- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+1 -1)
-- and 2 earlier changes
+- and 3 earlier changes

@@ -2,11 +2,11 @@
 path: "engineering/environments.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 25077
-lines: 192
-commits: 5
+bytes: 25611
+lines: 193
+commits: 6
 first_commit: 2026-09-23
-last_commit: "2026-09-26 fd182e4"
+last_commit: "2026-10-05 e42c945"
 ---
 # environments.md
 
@@ -14,7 +14,7 @@ last_commit: "2026-09-26 fd182e4"
 
 ## Screens and workflows
 
-Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Media library (SCR-052)|Media library]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]]
+Screens: [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]]
 
 ## Links to
 
@@ -49,6 +49,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+1 -0)
 - 2026-09-26 [[changes/2026-09|fd182e4]] docs: record the sending mailbox no-reply@iman.academy (D-072, refines D-063) (+1 -1)
 - 2026-09-24 [[changes/2026-09|dcf55a7]] feat(m1): staff sign-in with a required second factor (F-021, slice S1 part 1) (+1 -0)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -0)

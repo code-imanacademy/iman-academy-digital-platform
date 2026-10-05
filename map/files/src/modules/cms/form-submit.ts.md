@@ -2,11 +2,11 @@
 path: "src/modules/cms/form-submit.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5317
-lines: 143
-commits: 1
+bytes: 5362
+lines: 144
+commits: 2
 first_commit: 2026-10-05
-last_commit: "2026-10-05 912c00c"
+last_commit: "2026-10-05 e42c945"
 ---
 # form-submit.ts
 
@@ -31,8 +31,9 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 - [[files/src/app/(frontend)/api/submit-form/route.ts.md|src/app/(frontend)/api/submit-form/route.ts]] (import, line 8)
 - [[files/src/collections/FormSubmissions.ts.md|src/collections/FormSubmissions.ts]] (mention, line 3)
-- [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (import, line 18)
+- [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (import, line 22)
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+3 -2)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+142 -0)

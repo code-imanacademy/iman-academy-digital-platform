@@ -2,11 +2,11 @@
 path: "src/modules/system/env.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5013
-lines: 107
-commits: 5
+bytes: 5825
+lines: 120
+commits: 6
 first_commit: 2026-09-24
-last_commit: "2026-10-01 fd74262"
+last_commit: "2026-10-05 e42c945"
 ---
 # env.ts
 
@@ -14,11 +14,11 @@ last_commit: "2026-10-01 fd74262"
 
 ## Screens and workflows
 
-Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+Screens: [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
-- [[files/.env.example.md|.env.example]] (mention, line 83)
+- [[files/.env.example.md|.env.example]] (mention, line 96)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 3)
 
 ## Linked from
@@ -54,6 +54,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact an
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+14 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+5 -1)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+14 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+4 -2)
