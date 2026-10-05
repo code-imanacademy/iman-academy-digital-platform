@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 28565
+bytes: 28614
 lines: 233
-commits: 32
+commits: 33
 first_commit: 2026-09-23
-last_commit: "2026-10-04 bd6dda7"
+last_commit: "2026-10-05 fc83ae8"
 ---
 # features.md
 
@@ -40,6 +40,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|fc83ae8]] docs: F-001 verified by a fresh-context verifier against the reworded AC-001 (fb25bee) (+1 -1)
 - 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (+1 -1)
 - 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (+1 -1)
 - 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (+1 -1)
@@ -49,5 +50,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+1 -1)
 - 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+1 -1)
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+2 -2)
-- 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (+1 -1)
-- and 22 earlier changes
+- and 23 earlier changes

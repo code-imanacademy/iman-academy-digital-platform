@@ -2,11 +2,11 @@
 path: "engineering/features/m0-foundations.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 13783
+bytes: 13814
 lines: 161
-commits: 11
+commits: 12
 first_commit: 2026-09-23
-last_commit: "2026-10-05 09ec356"
+last_commit: "2026-10-05 fc83ae8"
 ---
 # m0-foundations.md
 
@@ -34,9 +34,11 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 
 - [[files/engineering/features.md.md|engineering/features.md]] (link, line 18)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 14)
 
 ## Changes
 
+- 2026-10-05 [[changes/2026-10|fc83ae8]] docs: F-001 verified by a fresh-context verifier against the reworded AC-001 (fb25bee) (+1 -1)
 - 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (+6 -6)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (+1 -1)
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+1 -1)
@@ -46,5 +48,4 @@ Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/
 - 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+1 -1)
 - 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (+1 -1)
 - 2026-09-24 [[changes/2026-09|0204a45]] feat(m0): scaffold the application (F-002) and record D-053 to D-055 (+1 -1)
-- 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+1 -1)
-- and 1 earlier changes
+- and 2 earlier changes

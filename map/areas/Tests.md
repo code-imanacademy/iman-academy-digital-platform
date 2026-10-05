@@ -45,5 +45,5 @@ tags: [area/tests, area-index]
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (2 out, 1 in)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (8 out, 2 in)
 - [[files/tools/ci/local-ci.test.mjs.md|tools/ci/local-ci.test.mjs]] (1 out, 3 in)
-- [[files/tools/project-map/build.test.mjs.md|tools/project-map/build.test.mjs]] (0 out, 10 in)
+- [[files/tools/project-map/build.test.mjs.md|tools/project-map/build.test.mjs]] (0 out, 11 in)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (7 out, 5 in)

@@ -23,6 +23,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 23)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 12)
 
 ## Packages imported

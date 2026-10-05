@@ -23,6 +23,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 23)
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (import, line 8)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 16)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 7)

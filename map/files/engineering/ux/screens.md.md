@@ -27,6 +27,7 @@ last_commit: "2026-09-24 fda6846"
 - [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (mention, line 7)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 463)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (mention, line 36)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 22)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 23)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 10)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (link, line 7)

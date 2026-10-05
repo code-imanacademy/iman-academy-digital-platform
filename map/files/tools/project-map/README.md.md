@@ -34,6 +34,7 @@ Workflows: [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospec
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 68)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 23)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 45)
 
 ## Changes
