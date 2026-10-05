@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `81e7b3e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 334 files, 1098 connections between files, 107 commits.
+Built from commit `0c7806c` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 334 files, 1099 connections between files, 108 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -143,13 +143,14 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 47 | 417 |
 | [[areas/Application\|Application]] | 165 | 380 |
-| [[areas/Tools\|Tools]] | 14 | 41 |
+| [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
 | [[areas/Other\|Other]] | 17 | 46 |
 
 ## Recent changes
 
+- 2026-10-05 [[changes/2026-10|0c7806c]] chore(ci): allow-list the made-up HMAC key of the F-028 form-token unit tests (D-061) (1 files)
 - 2026-10-05 [[changes/2026-10|81e7b3e]] docs: F-028 fresh-context verification: all reproduced except the staging database figures (checks 7 to 9) (2 files)
 - 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (3 files)
 - 2026-10-05 [[changes/2026-10|1a5247f]] fix(m1): F-028 re-review and staging findings: restore target names its proxy header; plain message for a missing field (6 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-03 [[changes/2026-10|81d7969]] docs: D-089 verified on staging by a fresh-context verifier (7917777) (1 files)
 - 2026-10-01 [[changes/2026-10|0ba56b9]] docs: D-089 on staging (7917777) (2 files)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (15 files)
-- 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (3 files)
 
 ## Unlinked files
 

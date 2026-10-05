@@ -24,6 +24,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 - [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 33)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (mention, line 18)
+- [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 11)
 
 ## Packages imported
 

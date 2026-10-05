@@ -89,3 +89,4 @@ Features: F-028, F-026.
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (F-028)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (F-026)
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (F-026)
+- [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (F-028)

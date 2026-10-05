@@ -79,3 +79,4 @@ Features: F-011, F-010, F-028.
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-028)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (F-028)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)
+- [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (F-028)

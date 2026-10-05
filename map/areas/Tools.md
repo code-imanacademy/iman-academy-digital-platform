@@ -12,7 +12,7 @@ tags: [area/tools, area-index]
 - [[files/.githooks/update-map.md|.githooks/update-map]] (0 out, 1 in)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (6 out, 13 in)
 - [[files/tools/ci/README.md.md|tools/ci/README.md]] (9 out, 2 in)
-- [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (3 out, 4 in)
+- [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (4 out, 4 in)
 - [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (2 out, 3 in)
 - [[files/tools/db/README.md.md|tools/db/README.md]] (2 out, 3 in)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (0 out, 14 in)

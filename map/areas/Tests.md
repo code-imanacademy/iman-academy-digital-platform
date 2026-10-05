@@ -10,7 +10,7 @@ tags: [area/tests, area-index]
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 2 in)
 - [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (1 out, 1 in)
-- [[files/src/modules/cms/forms.test.ts.md|src/modules/cms/forms.test.ts]] (1 out, 2 in)
+- [[files/src/modules/cms/forms.test.ts.md|src/modules/cms/forms.test.ts]] (1 out, 3 in)
 - [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]] (2 out, 0 in)
 - [[files/src/modules/cms/redirect-rules.test.ts.md|src/modules/cms/redirect-rules.test.ts]] (1 out, 0 in)
 - [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (1 out, 1 in)
