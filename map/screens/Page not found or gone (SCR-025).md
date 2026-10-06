@@ -71,8 +71,6 @@ Features: F-031, F-030.
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-031)
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (F-030)
 - [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (F-031)
-- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (F-030)
-- [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (F-030)
 - [[files/src/modules/migration/wordpress/yoast.test.ts.md|src/modules/migration/wordpress/yoast.test.ts]] (F-030)
 - [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (F-030)
 - [[files/src/payload-types.ts.md|src/payload-types.ts]] (F-031)

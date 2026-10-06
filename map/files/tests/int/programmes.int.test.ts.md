@@ -1,0 +1,42 @@
+---
+path: "tests/int/programmes.int.test.ts"
+group: "Tests"
+tags: [area/tests, ext/ts]
+bytes: 12137
+lines: 336
+commits: 1
+first_commit: 2026-10-06
+last_commit: "2026-10-06 4aea09e"
+---
+# programmes.int.test.ts
+
+`tests/int/programmes.int.test.ts` in **Tests**. [Open the file](../../../../tests/int/programmes.int.test.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Content list (SCR-048)|Content list]]
+
+## Links to
+
+- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 21)
+- [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 24)
+- [[files/src/modules/migration/csv.ts.md|src/modules/migration/csv.ts]] (import, line 13)
+- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 14)
+- [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (import, line 15)
+- [[files/src/modules/migration/wordpress/package.ts.md|src/modules/migration/wordpress/package.ts]] (import, line 16)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 20)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (import, line 17)
+
+## Linked from
+
+- none
+
+## Packages imported
+
+- [[packages/@payload-config|@payload-config]]
+- [[packages/payload|payload]]
+- [[packages/vitest|vitest]]
+
+## Changes
+
+- 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+335 -0)

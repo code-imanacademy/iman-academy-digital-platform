@@ -24,7 +24,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 ## Linked from
 
 - [[files/src/modules/migration/inventory.test.ts.md|src/modules/migration/inventory.test.ts]] (mention, line 3)
-- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 16)
+- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 18)
 - [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (import, line 8)
 - [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (import, line 10)
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]] (import, line 16)

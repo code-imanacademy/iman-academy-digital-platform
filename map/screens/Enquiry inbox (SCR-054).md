@@ -68,7 +68,6 @@ Features: F-028, F-026.
 - [[files/src/collections/Forms.ts.md|src/collections/Forms.ts]] (F-028)
 - [[files/src/collections/OutboxAttempts.ts.md|src/collections/OutboxAttempts.ts]] (F-026)
 - [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (F-026)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-028)
 - [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (F-028)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-028)
 - [[files/src/migrations/20260926_174752_outbox.ts.md|src/migrations/20260926_174752_outbox.ts]] (F-026)

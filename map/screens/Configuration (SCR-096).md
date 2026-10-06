@@ -52,7 +52,6 @@ Features: F-023, F-033.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-023)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-023)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-023)
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-033)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (F-023)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (F-023)
 - [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (F-033)

@@ -2,11 +2,11 @@
 path: "src/collections/Pages.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4788
-lines: 128
-commits: 9
+bytes: 4993
+lines: 132
+commits: 10
 first_commit: 2026-09-24
-last_commit: "2026-10-01 3bee8f6"
+last_commit: "2026-10-06 4aea09e"
 ---
 # Pages.ts
 
@@ -18,10 +18,11 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Links to
 
-- [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 8)
-- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 14)
-- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 15)
-- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (import, line 16)
+- [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 9)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 15)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 16)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (import, line 17)
+- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 18)
 
 ## Linked from
 
@@ -36,6 +37,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+6 -2)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+2 -4)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+5 -1)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+6 -1)

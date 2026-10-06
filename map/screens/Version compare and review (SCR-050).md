@@ -50,6 +50,7 @@ Features: F-024, F-027.
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-027)
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (F-027)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-024)
+- [[files/src/collections/People.ts.md|src/collections/People.ts]] (F-024)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-024)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (F-024)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (F-024)

@@ -23,6 +23,8 @@ Imported by:
 - [[files/src/migrations/20261001_052734_media_library.ts.md|src/migrations/20261001_052734_media_library.ts]]
 - [[files/src/migrations/20261001_061312_media_sizes.ts.md|src/migrations/20261001_061312_media_sizes.ts]]
 - [[files/src/migrations/20261005_125735_forms.ts.md|src/migrations/20261005_125735_forms.ts]]
+- [[files/src/migrations/20261006_092209_programmes.ts.md|src/migrations/20261006_092209_programmes.ts]]
+- [[files/src/migrations/20261006_123915_people.ts.md|src/migrations/20261006_123915_people.ts]]
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]]
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]]
 - [[files/src/payload.config.ts.md|src/payload.config.ts]]

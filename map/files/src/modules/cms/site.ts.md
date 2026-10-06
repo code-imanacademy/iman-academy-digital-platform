@@ -19,7 +19,7 @@ last_commit: "2026-09-24 a148fab"
 ## Linked from
 
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 76)
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 25)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 28)
 - [[files/src/app/robots.ts.md|src/app/robots.ts]] (import, line 10)
 - [[files/src/app/sitemap.ts.md|src/app/sitemap.ts]] (import, line 9)
 - [[files/src/modules/cms/form-submit.ts.md|src/modules/cms/form-submit.ts]] (import, line 24)

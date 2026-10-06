@@ -54,7 +54,6 @@ Features: F-009, F-033, F-037.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-037)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-037)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-033)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (F-009)
 - [[files/src/components/site/SiteNavigation.tsx.md|src/components/site/SiteNavigation.tsx]] (F-009)
 - [[files/src/migrations/20260927_073722_site_settings.ts.md|src/migrations/20260927_073722_site_settings.ts]] (F-009)

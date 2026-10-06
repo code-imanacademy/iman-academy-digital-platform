@@ -60,4 +60,3 @@ Features: F-012, F-013.
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-012)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (F-012)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (F-012)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-012)

@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/[[...slug]]/page.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 5520
-lines: 147
-commits: 6
+bytes: 5941
+lines: 156
+commits: 7
 first_commit: 2026-09-24
-last_commit: "2026-10-06 9070faf"
+last_commit: "2026-10-06 4aea09e"
 ---
 # page.tsx
 
@@ -14,18 +14,21 @@ last_commit: "2026-10-06 9070faf"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Configuration (SCR-096)|Configuration]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
 
 ## Links to
 
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 10)
 - [[files/src/components/site/JsonLd.tsx.md|src/components/site/JsonLd.tsx]] (import, line 11)
-- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 12)
-- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (import, line 24)
-- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 26)
-- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (import, line 25)
-- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 27)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 28)
+- [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 12)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 13)
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (import, line 25)
+- [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 26)
+- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 27)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 29)
+- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (import, line 28)
+- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 30)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 31)
 
 ## Linked from
 
@@ -39,6 +42,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+13 -4)
 - 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+15 -6)
 - 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (+4 -0)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+51 -6)

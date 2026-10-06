@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 45601
-lines: 1861
-commits: 16
+bytes: 49352
+lines: 2021
+commits: 17
 first_commit: 2026-09-24
-last_commit: "2026-10-05 912c00c"
+last_commit: "2026-10-06 4aea09e"
 ---
 # payload-types.ts
 
@@ -23,12 +23,17 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 ## Linked from
 
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
+- [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 10)
+- [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 9)
+- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 9)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 140)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 142)
+- [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 17)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 17)
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+160 -0)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+200 -31)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+2 -2)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+78 -0)
@@ -38,5 +43,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+61 -3)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+254 -0)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+152 -0)
-- 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+61 -0)
-- and 6 earlier changes
+- and 7 earlier changes

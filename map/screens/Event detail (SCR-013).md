@@ -54,8 +54,6 @@ Features: F-013, F-030.
 - [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-030)
 - [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (F-030)
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (F-030)
-- [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (F-030)
-- [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (F-030)
 - [[files/src/modules/migration/wordpress/yoast.test.ts.md|src/modules/migration/wordpress/yoast.test.ts]] (F-030)
 - [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (F-030)
 - [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (F-030)
