@@ -130,15 +130,16 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   ALTER TABLE "forms" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "form_submissions_answers" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "form_submissions" DISABLE ROW LEVEL SECURITY;
+  -- The foreign keys into these tables first, while the tables exist (found 2026-10-06).
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_forms_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_form_submissions_fk";
   DROP TABLE "pages_blocks_form" CASCADE;
   DROP TABLE "_pages_v_blocks_form" CASCADE;
   DROP TABLE "forms_form_fields" CASCADE;
   DROP TABLE "forms" CASCADE;
   DROP TABLE "form_submissions_answers" CASCADE;
   DROP TABLE "form_submissions" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_forms_fk";
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_form_submissions_fk";
   
   ALTER TABLE "roles_permissions" ALTER COLUMN "value" SET DATA TYPE text;
   -- Roles lose the two permissions this migration added, so the narrower type accepts every row.
