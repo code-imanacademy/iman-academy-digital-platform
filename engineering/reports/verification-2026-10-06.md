@@ -1,11 +1,11 @@
-# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes and F-014 people profiles on staging
+# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes, F-014 people profiles and F-018 documents on staging
 
 ```
 schema: 1
 version: 1
 status: proposed 2026-10-06
-based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, D-073, D-068
-refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013
+based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018, R-078, AC-022); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, A-054, D-073, D-068
+refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013, F-018, R-078, AC-022, A-054, U-005
 supersedes: none
 ```
 
@@ -60,11 +60,26 @@ Migration proof on a scratch database with the iadp-migrate:db2c081 image (dropp
 
 Fresh-context verifier at 798061f: the substance VERIFIED, two items marked FAILED for this session's own errors, not the work. Reproduced: lint and format clean; `pnpm run test` 514 of 514 (44 files); the 32 new tests by count (9, 10, 4, 9), all new since a9a8e84; no package or lockfile change; both new migrations additive, with the conditional grant as described; the forms and people down() drop their foreign keys before their tables; ROLES_2026_09_24 word for word the roles of fda6846; staging at db2c081 with every address, text, count and refusal of checks 1 and 4 to 6; A-052 and A-053 as the code does. FAILED: (1) `pnpm run ci:local` stopped at typecheck because this session had begun F-018 in the same folder (four new, untracked files not yet registered) while the verifier ran: run the verifier on a clean tree; (2) this section first cited the map commits 19aa4b2 and db2c081 for the two fixes; the fixes are 012fe47 and 37d4e56, corrected above. Not reproduced: the scratch-database proof, the import figures and the rows behind the setup script.
 
-## 4. For the owner
+## 4. F-018 documents and downloads, candidate 7098613
+
+Built in the F-018 commit before 7098613 (A-054) with one additive migration, 20261006_132249_documents, whose down() drops the foreign keys into its tables first. Independent review: approve with findings, none HIGH. Taken: a failure looking up a document's file is raised and logged, no longer answered as a plain 404; a test that staff of another site cannot add a version. Left to staging (checks 5 and 6): whether the public can reach a version through the API, its file address, or a document's `current` and `history`. Noted, not changed: the categories and the PDF-only rule are code (A-054), and a document whose site is changed keeps a current file that then answers 404 until staff choose another. Local checks: lint, typecheck, format; 527 of 527 tests (46 files), 13 new (documents.test.tsx 3, documents.int.test.ts 10; one message expectation in stories.int.test.ts updated). With the published-only read and the current-file rule switched off, the AC-022 test and the publish test failed, then passed restored. Migration proof on a scratch database with iadp-migrate:7098613 (dropped afterwards): 20 of 20 up from empty, 20 rolled back one at a time to 0 tables and 0 enum types, 20 of 20 up again.
+
+| # | Check on staging | Result |
+| --- | --- | --- |
+| 1 | Deploy (runbook N4) | 1 new migration, 19 already run; `/`, `/admin`, `/verify-0510-contact`, `/verify-0610-programme`, `/verify-0610-people`, `/sitemap.xml`, `/robots.txt`, `/admin/collections/documents` 200; `/en/documents/no-such-doc` and an unknown page 404; app iadp-app:7098613, worker iadp-migrate:7098613. PASS |
+| 2 | Version one | engineering/work/verify-f018/zz-f018-setup.ts (git-ignored), in the worker, as the synthetic author, reviewer and publisher: the document verify-0610-document with a synthetic PDF as version one, published. `/en/documents/verify-0610-document` 200, application/pdf, the body of version one; `content-disposition: inline; filename="verify-0610-document.pdf"`; `cache-control: public, max-age=0, must-revalidate`. PASS |
+| 3 | AC-022 | version two uploaded and made current in a draft: the address still served version one. Published through the workflow: the address served version two. Both versions kept and listed for the author (2 of 2). PASS |
+| 4 | The document list | /verify-0610-documents (a page with a Document list of Forms) links the document at its address with "In effect from" and "(PDF)" for screen readers. PASS |
+| 5 | The versions, anonymously | `/api/document-files`, `/api/document-files/1`, `/api/document-files/file/verify-version-one.pdf`, `/api/document-files/file/verify-version-two.pdf`, `/api/document-files/versions`: 403 each. PASS |
+| 6 | The document, anonymously | `/api/documents/1?depth=2` and the list: `current` is the version's id only (2), never the file or its name; no history. PASS |
+| 7 | Clean-up | the script removed from the worker (14 scripts). The synthetic document and page stay on staging as test content. PASS |
+
+## 5. For the owner
 
 - AC-045: PASS on staging, except the click in a real browser.
 - Programmes (F-011): the four programme pages are now programmes, waiting for their facts. Staff fill in the age or year range, a curriculum summary and the call to action during the content review; a programme cannot be published without them. The Early Years text states "Ages 2-5"; the others need the Academy's own words.
 - People (F-014): every profile starts hidden. Before anyone is shown, someone must confirm the person agrees (U-013 is still open). The Our Educators and Board of Directors pages are rebuilt by hand from their imported drafts, one profile per person.
+- Documents (F-018): a document keeps one address while its file changes; every uploaded version is kept. The PDF application form from the old site is not uploaded yet: say whether it stays in use until online admissions (U-005).
 - Two older defects were fixed today: a fresh database (production, restore rehearsals) could not be built since 5 October, and the forms release could not be rolled back.
 - U-010 is still yours: the real address of the operations application, the words of the link, and who it is for. Until you give them, no link shows anywhere; staging is cleared back to that state.
 - The link is in the footer, not the header (A-051); say if you want it more visible.

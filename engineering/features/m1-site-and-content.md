@@ -224,7 +224,7 @@ refs: R-077, AC-021
 ```
 
 ```
-F-018 | name: Documents and downloads library | state: Proposed | hold: none
+F-018 | name: Documents and downloads library | state: On staging (2026-10-06, 7098613, A-054; AC-022 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.3 (admissions documents), J3.2
 source: PRD 9.1, PRD 3.3; audit 5.2 (one PDF application form linked)
 1 user: parents; staff | ASSUMED
@@ -241,7 +241,7 @@ source: PRD 9.1, PRD 3.3; audit 5.2 (one PDF application form linked)
 11 future status: structural: the file-reference model carries versions and storage zones for the private admissions documents of Milestone 3 (do not preclude)
 12 risk: low | ASSUMED
 13 uncertainty: whether the PDF application form stays in use until Milestone 3 (U-005)
-refs: R-078, AC-022
+refs: R-078, AC-022, A-054
 ```
 
 ```
