@@ -55,6 +55,7 @@ Features: F-039, F-024, F-037.
 - [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (F-024)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-024)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (F-024)
+- [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (F-024)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (F-037)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-024)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (F-024)

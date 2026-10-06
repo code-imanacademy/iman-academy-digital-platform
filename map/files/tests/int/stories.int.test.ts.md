@@ -2,11 +2,11 @@
 path: "tests/int/stories.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 12336
+bytes: 12349
 lines: 358
-commits: 4
+commits: 5
 first_commit: 2026-09-28
-last_commit: "2026-10-06 0c56ca3"
+last_commit: "2026-10-06 978435d"
 ---
 # stories.int.test.ts
 
@@ -36,6 +36,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+1 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+1 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+1 -1)
 - 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+32 -0)

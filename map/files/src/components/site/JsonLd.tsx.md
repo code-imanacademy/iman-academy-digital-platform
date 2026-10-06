@@ -24,6 +24,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 11)
 - [[files/src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx]] (import, line 10)
+- [[files/src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx]] (import, line 9)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 8)
 
 ## Changes

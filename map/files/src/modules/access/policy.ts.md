@@ -33,6 +33,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 24)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 15)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 11)
+- [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 10)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 10)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 22)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 10)

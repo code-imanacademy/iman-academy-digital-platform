@@ -37,6 +37,7 @@ Imported by:
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]]
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]]
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]]
+- [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]]
 - [[files/tests/int/redirects.int.test.ts.md|tests/int/redirects.int.test.ts]]
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]]
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]]

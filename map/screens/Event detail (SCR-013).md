@@ -61,6 +61,7 @@ Features: F-013, F-030.
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-013)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (F-030)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-013)
+- [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (F-030)
 - [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (F-030)
 - [[files/src/modules/cms/seo-check.ts.md|src/modules/cms/seo-check.ts]] (F-030)
 - [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-030)

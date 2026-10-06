@@ -86,6 +86,7 @@ Features: F-012, F-019, F-030.
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-012)
 - [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (F-030)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-012)
+- [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (F-030)
 - [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (F-030)
 - [[files/src/modules/cms/seo-check.ts.md|src/modules/cms/seo-check.ts]] (F-030)
 - [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-030)

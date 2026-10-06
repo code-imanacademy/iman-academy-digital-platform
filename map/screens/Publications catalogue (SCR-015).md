@@ -28,8 +28,23 @@ Users: Public visitor.
 
 Features: F-017.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (names this screen) (F-017)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (names this screen) (F-017)
+- [[files/src/components/site/publications.tsx.md|src/components/site/publications.tsx]] (names this screen) (F-017)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (names this screen) (F-017)
+- [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (names this screen) (F-017)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-017)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-017)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-017)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-017)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-017)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-017)
+- [[files/src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx]] (F-017)
+- [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (F-017)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-017)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-017)
+- [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (F-017)
+- [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (F-017)
+- [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (F-017)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-017)
+- [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]] (F-017)

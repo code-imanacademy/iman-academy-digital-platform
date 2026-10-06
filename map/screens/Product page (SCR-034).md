@@ -40,3 +40,5 @@ Features: F-045, F-047.
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-045)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-045)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-045)
+- [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (F-045)
+- [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (F-045)

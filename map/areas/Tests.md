@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-53 files.
+55 files.
 
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (3 out, 0 in)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
@@ -16,6 +16,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/programmes.test.tsx.md|src/modules/cms/programmes.test.tsx]] (2 out, 1 in)
+- [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (3 out, 0 in)
 - [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]] (2 out, 0 in)
 - [[files/src/modules/cms/redirect-rules.test.ts.md|src/modules/cms/redirect-rules.test.ts]] (1 out, 0 in)
 - [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (1 out, 1 in)
@@ -47,6 +48,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (1 out, 2 in)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (8 out, 1 in)
+- [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]] (4 out, 0 in)
 - [[files/tests/int/redirects.int.test.ts.md|tests/int/redirects.int.test.ts]] (4 out, 0 in)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (2 out, 0 in)

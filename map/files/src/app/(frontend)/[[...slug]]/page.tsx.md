@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/[[...slug]]/page.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 6636
-lines: 163
-commits: 9
+bytes: 6784
+lines: 165
+commits: 10
 first_commit: 2026-09-24
-last_commit: "2026-10-06 0c56ca3"
+last_commit: "2026-10-06 978435d"
 ---
 # page.tsx
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-06 0c56ca3"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
 
 ## Links to
 
@@ -25,12 +25,13 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/cms/documents.ts.md|src/modules/cms/documents.ts]] (import, line 26)
 - [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 27)
 - [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (import, line 25)
-- [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 28)
-- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 29)
-- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 31)
-- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (import, line 30)
-- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 32)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 33)
+- [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 29)
+- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 30)
+- [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 28)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 32)
+- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (import, line 31)
+- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 33)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 34)
 
 ## Linked from
 
@@ -44,6 +45,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+3 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+16 -14)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+9 -4)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+13 -4)

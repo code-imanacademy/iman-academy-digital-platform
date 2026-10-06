@@ -15,3 +15,4 @@ Imported by:
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]]
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]]
 - [[files/src/modules/cms/programmes.test.tsx.md|src/modules/cms/programmes.test.tsx]]
+- [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]]

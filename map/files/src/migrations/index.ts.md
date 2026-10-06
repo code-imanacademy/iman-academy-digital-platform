@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5258
-lines: 130
-commits: 18
+bytes: 5505
+lines: 136
+commits: 19
 first_commit: 2026-09-24
-last_commit: "2026-10-06 0c56ca3"
+last_commit: "2026-10-06 978435d"
 ---
 # index.ts
 
@@ -35,6 +35,7 @@ last_commit: "2026-10-06 0c56ca3"
 - [[files/src/migrations/20261006_123915_people.ts.md|src/migrations/20261006_123915_people.ts]] (import, line 19)
 - [[files/src/migrations/20261006_132249_documents.ts.md|src/migrations/20261006_132249_documents.ts]] (import, line 20)
 - [[files/src/migrations/20261006_162810_events.ts.md|src/migrations/20261006_162810_events.ts]] (import, line 21)
+- [[files/src/migrations/20261006_165857_publications.ts.md|src/migrations/20261006_165857_publications.ts]] (import, line 22)
 
 ## Linked from
 
@@ -42,6 +43,7 @@ last_commit: "2026-10-06 0c56ca3"
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+7 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+7 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+7 -1)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+13 -1)
@@ -51,5 +53,4 @@ last_commit: "2026-10-06 0c56ca3"
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+7 -1)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+7 -1)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+7 -1)
-- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+7 -1)
-- and 8 earlier changes
+- and 9 earlier changes

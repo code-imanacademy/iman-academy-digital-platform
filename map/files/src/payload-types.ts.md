@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 58336
-lines: 2388
-commits: 19
+bytes: 63370
+lines: 2601
+commits: 20
 first_commit: 2026-09-24
-last_commit: "2026-10-06 0c56ca3"
+last_commit: "2026-10-06 978435d"
 ---
 # payload-types.ts
 
@@ -25,18 +25,22 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
 - [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 9)
 - [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 10)
+- [[files/src/components/site/publications.tsx.md|src/components/site/publications.tsx]] (import, line 7)
 - [[files/src/modules/cms/documents.ts.md|src/modules/cms/documents.ts]] (import, line 13)
 - [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (import, line 9)
 - [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 9)
 - [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 9)
 - [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 9)
+- [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (import, line 9)
+- [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 9)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 149)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 151)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 17)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 17)
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+213 -0)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+229 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+139 -1)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+160 -0)
@@ -46,5 +50,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+135 -0)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+4 -0)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+20 -0)
-- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+61 -3)
-- and 9 earlier changes
+- and 10 earlier changes

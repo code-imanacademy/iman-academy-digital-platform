@@ -2,11 +2,11 @@
 path: "tests/int/events.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 8163
+bytes: 8176
 lines: 239
-commits: 1
+commits: 2
 first_commit: 2026-10-06
-last_commit: "2026-10-06 0c56ca3"
+last_commit: "2026-10-06 978435d"
 ---
 # events.int.test.ts
 
@@ -35,4 +35,5 @@ Screens: [[screens/News and stories index (SCR-009)|News and stories index]], [[
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+1 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+238 -0)
