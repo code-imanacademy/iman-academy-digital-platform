@@ -3,8 +3,9 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-55 files.
+56 files.
 
+- [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (2 out, 0 in)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (3 out, 0 in)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 3 in)

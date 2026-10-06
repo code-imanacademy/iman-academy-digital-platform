@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5505
-lines: 136
-commits: 19
+bytes: 5747
+lines: 142
+commits: 20
 first_commit: 2026-09-24
-last_commit: "2026-10-06 978435d"
+last_commit: "2026-10-06 07b70e9"
 ---
 # index.ts
 
@@ -36,6 +36,7 @@ last_commit: "2026-10-06 978435d"
 - [[files/src/migrations/20261006_132249_documents.ts.md|src/migrations/20261006_132249_documents.ts]] (import, line 20)
 - [[files/src/migrations/20261006_162810_events.ts.md|src/migrations/20261006_162810_events.ts]] (import, line 21)
 - [[files/src/migrations/20261006_165857_publications.ts.md|src/migrations/20261006_165857_publications.ts]] (import, line 22)
+- [[files/src/migrations/20261006_172213_arabic_text.ts.md|src/migrations/20261006_172213_arabic_text.ts]] (import, line 23)
 
 ## Linked from
 
@@ -43,6 +44,7 @@ last_commit: "2026-10-06 978435d"
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+7 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+7 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+7 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+7 -1)
@@ -52,5 +54,4 @@ last_commit: "2026-10-06 978435d"
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+7 -1)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+7 -1)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+7 -1)
-- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+7 -1)
-- and 9 earlier changes
+- and 10 earlier changes

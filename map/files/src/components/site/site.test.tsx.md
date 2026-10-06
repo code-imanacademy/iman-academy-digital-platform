@@ -2,11 +2,11 @@
 path: "src/components/site/site.test.tsx"
 group: "Tests"
 tags: [area/tests, ext/tsx]
-bytes: 9992
-lines: 296
-commits: 9
+bytes: 10154
+lines: 299
+commits: 10
 first_commit: 2026-09-24
-last_commit: "2026-10-06 978435d"
+last_commit: "2026-10-06 07b70e9"
 ---
 # site.test.tsx
 
@@ -18,7 +18,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Links to
 
-- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 139)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 142)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 12)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 11)
 
@@ -35,6 +35,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+4 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+3 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+3 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+3 -1)

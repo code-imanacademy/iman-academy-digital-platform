@@ -2,11 +2,11 @@
 path: "src/modules/cms/blocks.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 10495
-lines: 316
-commits: 10
+bytes: 12104
+lines: 362
+commits: 11
 first_commit: 2026-09-24
-last_commit: "2026-10-06 978435d"
+last_commit: "2026-10-06 07b70e9"
 ---
 # blocks.ts
 
@@ -41,6 +41,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+47 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+9 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+30 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+18 -1)
@@ -50,4 +51,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+14 -2)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+28 -2)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+5 -11)
-- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+144 -0)
+- and 1 earlier changes

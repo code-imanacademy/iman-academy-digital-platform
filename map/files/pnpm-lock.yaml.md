@@ -2,11 +2,11 @@
 path: "pnpm-lock.yaml"
 group: "Other"
 tags: [area/other, ext/yaml]
-bytes: 222132
-lines: 6552
-commits: 5
+bytes: 223020
+lines: 6576
+commits: 6
 first_commit: 2026-09-24
-last_commit: "2026-10-01 02eced9"
+last_commit: "2026-10-06 07b70e9"
 ---
 # pnpm-lock.yaml
 
@@ -23,6 +23,7 @@ last_commit: "2026-10-01 02eced9"
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+24 -0)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+4 -3)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+20 -0)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+20 -0)

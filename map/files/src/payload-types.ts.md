@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 63370
-lines: 2601
-commits: 20
+bytes: 66466
+lines: 2701
+commits: 21
 first_commit: 2026-09-24
-last_commit: "2026-10-06 978435d"
+last_commit: "2026-10-06 07b70e9"
 ---
 # payload-types.ts
 
@@ -40,6 +40,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+100 -0)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+213 -0)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+229 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+139 -1)
@@ -49,5 +50,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+78 -0)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+135 -0)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+4 -0)
-- 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+20 -0)
-- and 10 earlier changes
+- and 11 earlier changes

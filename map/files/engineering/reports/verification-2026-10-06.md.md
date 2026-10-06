@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-06.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 20616
+bytes: 20586
 lines: 114
-commits: 9
+commits: 10
 first_commit: 2026-10-06
-last_commit: "2026-10-06 22c3bab"
+last_commit: "2026-10-06 07b70e9"
 ---
 # verification-2026-10-06.md
 
@@ -46,6 +46,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+1 -1)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+17 -4)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+19 -4)
 - 2026-10-06 [[changes/2026-10|d02b58e]] docs: cite the F-018 commit by its id (+1 -1)

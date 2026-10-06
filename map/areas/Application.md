@@ -3,7 +3,7 @@ tags: [area/application, area-index]
 ---
 # Application
 
-194 files.
+196 files.
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (14 out, 1 in)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (1 out, 0 in)
@@ -14,7 +14,7 @@ tags: [area/application, area-index]
 - [[files/src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx]] (8 out, 0 in)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (7 out, 0 in)
 - [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]] (1 out, 0 in)
-- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (1 out, 7 in)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (1 out, 8 in)
 - [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]] (1 out, 0 in)
 - [[files/src/app/(frontend)/not-found.tsx.md|src/app/(frontend)/not-found.tsx]] (2 out, 0 in)
 - [[files/src/app/(frontend)/staff/reset-password/page.tsx.md|src/app/(frontend)/staff/reset-password/page.tsx]] (2 out, 0 in)
@@ -56,7 +56,7 @@ tags: [area/application, area-index]
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (6 out, 4 in)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (3 out, 3 in)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (3 out, 2 in)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (19 out, 9 in)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (19 out, 10 in)
 - [[files/src/components/site/documents.tsx.md|src/components/site/documents.tsx]] (2 out, 2 in)
 - [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (1 out, 1 in)
 - [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (3 out, 3 in)
@@ -113,7 +113,9 @@ tags: [area/application, area-index]
 - [[files/src/migrations/20261006_162810_events.ts.md|src/migrations/20261006_162810_events.ts]] (0 out, 1 in)
 - [[files/src/migrations/20261006_165857_publications.json.md|src/migrations/20261006_165857_publications.json]] (0 out, 0 in)
 - [[files/src/migrations/20261006_165857_publications.ts.md|src/migrations/20261006_165857_publications.ts]] (0 out, 1 in)
-- [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (22 out, 1 in)
+- [[files/src/migrations/20261006_172213_arabic_text.json.md|src/migrations/20261006_172213_arabic_text.json]] (0 out, 0 in)
+- [[files/src/migrations/20261006_172213_arabic_text.ts.md|src/migrations/20261006_172213_arabic_text.ts]] (0 out, 1 in)
+- [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (23 out, 1 in)
 - [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (1 out, 6 in)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (2 out, 27 in)
 - [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (0 out, 8 in)

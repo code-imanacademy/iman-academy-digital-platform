@@ -62,7 +62,6 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx]] (F-012)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (F-012)
 - [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]] (F-012)
-- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (F-008)
 - [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]] (F-008)
 - [[files/src/app/(frontend)/staff/ui.tsx.md|src/app/(frontend)/staff/ui.tsx]] (F-008)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (F-009)

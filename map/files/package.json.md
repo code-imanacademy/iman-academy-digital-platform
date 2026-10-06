@@ -2,11 +2,11 @@
 path: "package.json"
 group: "Other"
 tags: [area/other, ext/json]
-bytes: 2953
-lines: 80
-commits: 12
+bytes: 3088
+lines: 83
+commits: 13
 first_commit: 2026-09-24
-last_commit: "2026-10-03 b6bf72d"
+last_commit: "2026-10-06 07b70e9"
 ---
 # package.json
 
@@ -42,6 +42,7 @@ last_commit: "2026-10-03 b6bf72d"
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+3 -0)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -0)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+2 -0)
 - 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (+1 -0)
@@ -51,5 +52,4 @@ last_commit: "2026-10-03 b6bf72d"
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+3 -1)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (+2 -1)
 - 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+4 -1)
-- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+2 -1)
-- and 2 earlier changes
+- and 3 earlier changes

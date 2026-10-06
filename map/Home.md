@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `22c3bab` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 375 files, 1268 connections between files, 124 commits.
+Built from commit `07b70e9` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 378 files, 1271 connections between files, 125 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 55 | 150 |
+| [[areas/Tests\|Tests]] | 56 | 152 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 48 | 439 |
-| [[areas/Application\|Application]] | 194 | 489 |
+| [[areas/Application\|Application]] | 196 | 490 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (15 files)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (4 files)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (22 files)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (4 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-05 [[changes/2026-10|0c7806c]] chore(ci): allow-list the made-up HMAC key of the F-028 form-token unit tests (D-061) (1 files)
 - 2026-10-05 [[changes/2026-10|81e7b3e]] docs: F-028 fresh-context verification: all reproduced except the staging database figures (checks 7 to 9) (2 files)
 - 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (3 files)
-- 2026-10-05 [[changes/2026-10|1a5247f]] fix(m1): F-028 re-review and staging findings: restore target names its proxy header; plain message for a missing field (6 files)
 
 ## Unlinked files
 
@@ -198,6 +198,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20261006_132249_documents.json.md|src/migrations/20261006_132249_documents.json]]
 - [[files/src/migrations/20261006_162810_events.json.md|src/migrations/20261006_162810_events.json]]
 - [[files/src/migrations/20261006_165857_publications.json.md|src/migrations/20261006_165857_publications.json]]
+- [[files/src/migrations/20261006_172213_arabic_text.json.md|src/migrations/20261006_172213_arabic_text.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references
