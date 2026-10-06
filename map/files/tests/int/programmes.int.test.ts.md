@@ -29,7 +29,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Pro
 
 ## Linked from
 
-- none
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (mention, line 42)
 
 ## Packages imported
 
