@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NotFound() {
-  const { site, settings } = await publicContext()
+  const { site, settings, operationsLink } = await publicContext()
   const siteName = site?.name ?? 'Iman Academy'
   return (
     <>
@@ -34,7 +34,7 @@ export default async function NotFound() {
           or use the menu above.
         </p>
       </main>
-      <SiteFooter siteName={siteName} settings={settings} />
+      <SiteFooter siteName={siteName} settings={settings} operationsLink={operationsLink} />
     </>
   )
 }

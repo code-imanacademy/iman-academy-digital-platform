@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function StoryPage({ params }: Props) {
-  const { site, settings, found } = await load(params)
+  const { site, settings, operationsLink, found } = await load(params)
   if (!site || !found) notFound()
   const { story, category, tags, related } = found
   const featured = visibleMedia(story.featuredImage)
@@ -116,7 +116,7 @@ export default async function StoryPage({ params }: Props) {
           </Section>
         )}
       </main>
-      <SiteFooter siteName={site.name} settings={settings} />
+      <SiteFooter siteName={site.name} settings={settings} operationsLink={operationsLink} />
     </>
   )
 }

@@ -1,6 +1,6 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T17:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T17:00Z | Version: 2 (2026-10-06: the operations link, F-033, AC-045)
 // Integration tests of the configuration service against the test database (F-023: AC-030,
-// AC-031, R-083, R-048; D-049). Synthetic accounts (R-041).
+// AC-031, R-083, R-048; D-049; F-033: AC-045). Synthetic accounts (R-041).
 import { randomUUID } from 'node:crypto'
 
 import { getPayload, type Payload } from 'payload'
@@ -244,6 +244,39 @@ describe('configuration service', () => {
       const sites = new Set(seen.docs.map((d) => (d as { site?: number | null }).site ?? null))
       expect(sites.has(main.id)).toBe(false)
     }
+  })
+
+  it('moves the operations link to a new target with no deployment (AC-045)', async () => {
+    const { operationsLink } = await import('../../src/modules/cms/operations-link')
+    const first = await staff(['system-administrator'])
+    const second = await staff(['system-administrator'])
+    const main = await one('sites', 'main')
+    const setUrl = async (url: string) => {
+      const change = await propose(first, {
+        key: 'site.operations-link.url',
+        value: url,
+        site: main.id,
+      })
+      await payload.update({
+        collection: 'config-changes',
+        id: change.id,
+        data: { status: 'applied' },
+        user: second,
+        overrideAccess: false,
+      })
+      clearConfigCache()
+    }
+    await propose(first, {
+      key: 'site.operations-link.label',
+      value: 'School portal',
+      site: main.id,
+    })
+    const a = `https://ops-a-${randomUUID().slice(0, 8)}.example.org/`
+    const b = `https://ops-b-${randomUUID().slice(0, 8)}.example.org/`
+    await setUrl(a)
+    expect(await operationsLink(payload, main.id)).toEqual({ href: a, label: 'School portal' })
+    await setUrl(b)
+    expect(await operationsLink(payload, main.id)).toEqual({ href: b, label: 'School portal' })
   })
 
   it('keeps the value history append-only in the database (D-049)', async () => {

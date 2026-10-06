@@ -1,12 +1,14 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 2 (2026-09-27T13:05Z: menu, footer and banner from the site settings, F-009)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 3 (2026-10-06T06:10Z: the operations application link, F-033)
 // The site header and footer (F-008, F-009). Both are drawn from the site's published settings
 // (src/modules/cms/site-settings.ts): the banner, the four-section menu with the visible
 // Admissions call to action beside it (D-057), and the footer with the Academy's address, section
 // phone numbers and links (AC-013). With no settings published, a site still gets its name and
 // the copyright line. Every stored link is checked again here: one that is not safe renders as "#".
+// The footer's last line carries the one operations application link when one is configured (F-033).
 import type { ReactNode } from 'react'
 
 import { isSafeHref } from '../../modules/cms/href'
+import type { OperationsLink } from '../../modules/cms/operations-link'
 import { bannerIsLive, telHref, type SiteSettingsData } from '../../modules/cms/site-settings'
 import { SiteNavigation } from './SiteNavigation'
 
@@ -66,9 +68,11 @@ export function SiteHeader({
 export function SiteFooter({
   siteName,
   settings,
+  operationsLink,
 }: {
   siteName: string
   settings?: SiteSettingsData | null
+  operationsLink?: OperationsLink | null
 }) {
   const footer = settings?.footer
   return (
@@ -122,8 +126,19 @@ export function SiteFooter({
           </div>
         ) : null}
       </div>
-      <div className="mx-auto max-w-(--container-max) px-[5vw] pb-10 text-small">
-        © {new Date().getFullYear()} {siteName}
+      <div className="mx-auto flex max-w-(--container-max) flex-wrap items-center justify-between gap-4 px-[5vw] pb-10 text-small">
+        <span>
+          © {new Date().getFullYear()} {siteName}
+        </span>
+        {operationsLink && (
+          <a
+            className="inline-block rounded-full border border-current px-4 py-2 font-bold"
+            href={safe(operationsLink.href)}
+            rel="noopener"
+          >
+            {operationsLink.label}
+          </a>
+        )}
       </div>
     </footer>
   )

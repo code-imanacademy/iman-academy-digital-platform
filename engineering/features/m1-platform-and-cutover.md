@@ -269,7 +269,7 @@ refs: R-092, AC-043, AC-044, U-001, U-005
 ```
 
 ```
-F-033 | name: Operations application link | state: Proposed | hold: none
+F-033 | name: Operations application link | state: Built (2026-10-06, A-051; staging check of AC-045 not yet run) | hold: none
 class: MVP or Version 1 | critical: no | journey step: named in PRD 31 Milestone 1
 source: PRD 20, PRD 31; D-006
 1 user: staff and, where the Academy decides, parents | ASSUMED
@@ -286,7 +286,7 @@ source: PRD 20, PRD 31; D-006
 11 future status: SSO or handoff is F-078, a separate approved scope
 12 risk: drift: any request to show operations data here is out of scope (R-007) | DECIDED
 13 uncertainty: U-010
-refs: R-093, R-007, AC-045, U-010
+refs: R-093, R-007, AC-045, U-010, A-051
 ```
 
 ```

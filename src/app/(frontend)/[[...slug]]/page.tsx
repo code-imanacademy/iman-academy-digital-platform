@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 4 (2026-10-03T11:40Z: canonical, social preview and structured data, F-030)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 5 (2026-10-06T06:10Z: the operations application link in the footer, F-033)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 import config from '@payload-config'
@@ -21,6 +21,7 @@ import {
   siteOrigin,
   websiteLd,
 } from '../../../modules/cms/seo'
+import { operationsLink } from '../../../modules/cms/operations-link'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
 import { publishedSettings } from '../../../modules/cms/site-settings'
 import { withStoryLists } from '../../../modules/cms/stories'
@@ -34,7 +35,7 @@ async function load(params: Props['params']) {
   const { slug } = await params
   const payload = await getPayload({ config })
   const site = await siteForHost(payload, (await headers()).get('host'))
-  if (!site) return { site: null, page: null, settings: null }
+  if (!site) return { site: null, page: null, settings: null, operationsLink: null }
   const found = await payload.find({
     collection: 'pages',
     where: { and: [{ site: { equals: site.id } }, { slug: { equals: slugForPath(slug) } }] },
@@ -42,7 +43,11 @@ async function load(params: Props['params']) {
     depth: 1,
     overrideAccess: false,
   })
-  return { site, page: found.docs[0] ?? null, settings: await publishedSettings(payload, site.id) }
+  const [settings, opsLink] = await Promise.all([
+    publishedSettings(payload, site.id),
+    operationsLink(payload, site.id),
+  ])
+  return { site, page: found.docs[0] ?? null, settings, operationsLink: opsLink }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -83,7 +88,7 @@ async function ancestorTitles(siteId: number | string, slug: string) {
 
 export default async function PublicPage({ params }: Props) {
   const { slug } = await params
-  const { site, page, settings } = await load(params)
+  const { site, page, settings, operationsLink: opsLink } = await load(params)
   if (!page || !site) {
     if (!slug?.length) {
       return (
@@ -102,7 +107,11 @@ export default async function PublicPage({ params }: Props) {
               .
             </p>
           </main>
-          <SiteFooter siteName={site?.name ?? 'Iman Academy'} settings={settings} />
+          <SiteFooter
+            siteName={site?.name ?? 'Iman Academy'}
+            settings={settings}
+            operationsLink={opsLink}
+          />
         </>
       )
     }
@@ -131,7 +140,7 @@ export default async function PublicPage({ params }: Props) {
         <Hero heading={page.hero.heading} intro={page.hero.intro} />
         <Blocks blocks={blocks} />
       </main>
-      <SiteFooter siteName={site.name} settings={settings} />
+      <SiteFooter siteName={site.name} settings={settings} operationsLink={opsLink} />
     </>
   )
 }

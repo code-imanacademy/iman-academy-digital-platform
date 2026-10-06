@@ -67,7 +67,7 @@ export async function StoryListing({
   page: unknown
 }) {
   const page = pageNumber(pageParam)
-  const { site, settings, term, listing } = await load(kind, slug, page)
+  const { site, settings, operationsLink, term, listing } = await load(kind, slug, page)
   if (!site || !term || !listing) notFound()
   // A page past the end is not a page (a stale link after stories were archived).
   if (page > 1 && page > listing.totalPages) notFound()
@@ -82,7 +82,7 @@ export async function StoryListing({
           <Pagination base={base} page={listing.page} totalPages={listing.totalPages} />
         </Section>
       </main>
-      <SiteFooter siteName={site.name} settings={settings} />
+      <SiteFooter siteName={site.name} settings={settings} operationsLink={operationsLink} />
     </>
   )
 }
