@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme list and people list blocks, F-011, F-014)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people and document list blocks, F-011, F-014, F-018)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -22,6 +22,7 @@ import {
 import type { Block, TextFieldSingleValidation } from 'payload'
 
 import { isSafeHref } from './href'
+import { DOCUMENT_CATEGORIES } from './documents'
 import { PEOPLE_LISTS } from './people'
 
 /** The only formatting editors get. Headings start at h2: the page title is the one h1 (R-068). */
@@ -196,6 +197,21 @@ export const PeopleListBlock: Block = {
   ],
 }
 
+/** The site's listed, published documents, optionally of one category (F-018, SCR-021). */
+export const DocumentListBlock: Block = {
+  slug: 'documentList',
+  labels: { singular: 'Document list', plural: 'Document lists' },
+  fields: [
+    { name: 'heading', type: 'text', maxLength: 80 },
+    {
+      name: 'category',
+      type: 'select',
+      options: DOCUMENT_CATEGORIES.map((c) => ({ ...c })),
+      admin: { description: 'Empty: every listed document of the site.' },
+    },
+  ],
+}
+
 /** One image of the media library, of the page's own site (F-020, D-086). */
 export const ImageBlock: Block = {
   slug: 'image',
@@ -257,5 +273,6 @@ export const PAGE_BLOCKS: Block[] = [
   StoryListBlock,
   ProgrammeListBlock,
   PeopleListBlock,
+  DocumentListBlock,
   FormBlock,
 ]

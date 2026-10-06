@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: programme facts, programme lists and people lists, F-011, F-014)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: programme facts and programme, people and document lists, F-011, F-014, F-018)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 import config from '@payload-config'
@@ -23,6 +23,7 @@ import {
   websiteLd,
 } from '../../../modules/cms/seo'
 import { operationsLink } from '../../../modules/cms/operations-link'
+import { withDocumentLists } from '../../../modules/cms/documents'
 import { withPeopleLists } from '../../../modules/cms/people'
 import { withProgrammeLists } from '../../../modules/cms/programmes'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
@@ -121,13 +122,17 @@ export default async function PublicPage({ params }: Props) {
     notFound()
   }
   const payload = await getPayload({ config })
-  const blocks = await withPeopleLists(
+  const blocks = await withDocumentLists(
     payload,
     site.id,
-    await withProgrammeLists(
+    await withPeopleLists(
       payload,
       site.id,
-      await withStoryLists(payload, site.id, (page.layout ?? []) as PageBlock[]),
+      await withProgrammeLists(
+        payload,
+        site.id,
+        await withStoryLists(payload, site.id, (page.layout ?? []) as PageBlock[]),
+      ),
     ),
   )
   const origin = siteOrigin(site, getEnv().SITE_URL_MAIN)

@@ -22,6 +22,8 @@ import { PublishSchedules } from './collections/PublishSchedules'
 import { Redirects } from './collections/Redirects'
 import { Roles } from './collections/Roles'
 import { SiteSettings } from './collections/SiteSettings'
+import { DocumentFiles } from './collections/DocumentFiles'
+import { Documents } from './collections/Documents'
 import { People } from './collections/People'
 import { Stories } from './collections/Stories'
 import { StoryCategories, StoryTags } from './collections/StoryTaxonomies'
@@ -98,6 +100,9 @@ export default buildConfig({
     OutboxMessages,
     OutboxAttempts,
     AuditEvents,
+    // Last, so the database's generated index names of earlier collections stay as they are.
+    Documents,
+    DocumentFiles,
   ],
   // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
   // rule that one active system administrator always remains (F-022).

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 9 (2026-10-06: the programme kind and its facts, F-011, A-052)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 10 (2026-10-06: the programme kind and its facts, F-011, A-052; document addresses reserved, F-018)
 // Pages built from the approved Academy blocks (F-010, R-070, AC-014), each belonging to a site
 // (D-023) and moved through the editorial workflow (F-024). Only the workflow service publishes:
 // any other attempt to publish, through the admin panel, the API or code, is refused (R-046).
@@ -25,13 +25,19 @@ import {
   workflowStateField,
 } from '../modules/workflow/collection'
 
-// Addresses the news and stories routes own (D-082): a page there would never be shown.
-const RESERVED = /^en\/news-and-stories\/(?:stories|category|tag)(?:\/|$)/
+// Addresses the news and stories routes own (D-082) and the document addresses (F-018): a page
+// there would never be shown. /en/documents itself stays a page, the documents list (SCR-021).
+const RESERVED = /^en\/(?:news-and-stories\/(?:stories|category|tag)(?:\/|$)|documents\/)/
 
 // Field validators do not run on draft saves, so the hook refuses it on every save.
 const notReserved: CollectionBeforeChangeHook = ({ data }) => {
   if (typeof data.slug === 'string' && RESERVED.test(data.slug))
-    throw new APIError('That address belongs to the story pages. Choose another.', 400, null, true)
+    throw new APIError(
+      'That address belongs to the story or document pages. Choose another.',
+      400,
+      null,
+      true,
+    )
   return data
 }
 
@@ -81,7 +87,7 @@ export const Pages: CollectionConfig = {
         typeof value !== 'string' || !SLUG.test(value)
           ? 'Use lower-case words joined by hyphens, with / between levels.'
           : RESERVED.test(value)
-            ? 'That address belongs to the story pages. Choose another.'
+            ? 'That address belongs to the story or document pages. Choose another.'
             : true,
     },
     {

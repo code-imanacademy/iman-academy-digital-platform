@@ -88,12 +88,18 @@ export interface Config {
     'outbox-messages': OutboxMessage;
     'outbox-attempts': OutboxAttempt;
     'audit-events': AuditEvent;
+    documents: Document;
+    'document-files': DocumentFile;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    documents: {
+      history: 'document-files';
+    };
+  };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     stories: StoriesSelect<false> | StoriesSelect<true>;
@@ -116,6 +122,8 @@ export interface Config {
     'outbox-messages': OutboxMessagesSelect<false> | OutboxMessagesSelect<true>;
     'outbox-attempts': OutboxAttemptsSelect<false> | OutboxAttemptsSelect<true>;
     'audit-events': AuditEventsSelect<false> | AuditEventsSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    'document-files': DocumentFilesSelect<false> | DocumentFilesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -312,6 +320,16 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'peopleList';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Empty: every listed document of the site.
+             */
+            category?: ('admissions' | 'policies' | 'forms' | 'other') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'documentList';
           }
         | {
             /**
@@ -1138,6 +1156,71 @@ export interface AuditEvent {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  title: string;
+  /**
+   * The document's address after /en/documents/, such as "admission-form". It never changes once published.
+   */
+  slug: string;
+  site: number | Site;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  category: 'admissions' | 'policies' | 'forms' | 'other';
+  visibility: 'listed' | 'unlisted';
+  /**
+   * The date the current version applies from.
+   */
+  effectiveDate?: string | null;
+  summary?: string | null;
+  /**
+   * The version the public address serves once published. Upload a new version under Document versions first.
+   */
+  current?: (number | null) | DocumentFile;
+  /**
+   * Every file ever uploaded for this document, newest first.
+   */
+  history?: {
+    docs?: (number | DocumentFile)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Every uploaded file is kept. To change a document, upload a new version here, then choose it as the current file on the document and publish the document.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-files".
+ */
+export interface DocumentFile {
+  id: number;
+  document: number | Document;
+  site: number | Site;
+  /**
+   * Such as "2027 fees". Shown to staff in the history.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1243,6 +1326,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'audit-events';
         value: number | AuditEvent;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: number | Document;
+      } | null)
+    | ({
+        relationTo: 'document-files';
+        value: number | DocumentFile;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1405,6 +1496,14 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               list?: T;
+              id?: T;
+              blockName?: T;
+            };
+        documentList?:
+          | T
+          | {
+              heading?: T;
+              category?: T;
               id?: T;
               blockName?: T;
             };
@@ -1956,6 +2055,45 @@ export interface AuditEventsSelect<T extends boolean = true> {
   site?: T;
   before?: T;
   after?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  site?: T;
+  workflowState?: T;
+  category?: T;
+  visibility?: T;
+  effectiveDate?: T;
+  summary?: T;
+  current?: T;
+  history?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "document-files_select".
+ */
+export interface DocumentFilesSelect<T extends boolean = true> {
+  document?: T;
+  site?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

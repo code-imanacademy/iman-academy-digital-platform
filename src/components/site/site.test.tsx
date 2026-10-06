@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 6 (2026-10-06: the programme and people lists join the approved set, F-011, F-014)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 6 (2026-10-06: the programme, people and document lists join the approved set, F-011, F-014, F-018)
 // Checks of the Academy components and tokens (F-008, F-010): exactly one h1 on a page (AC-010,
 // R-068), only the approved blocks and no raw HTML, CSS or style field (AC-014, R-070), safe links,
 // and WCAG 2.2 AA contrast for every text and background pair the components use (AC-011, R-023).
@@ -74,6 +74,8 @@ describe('only the approved blocks, and no raw HTML or styling (AC-014)', () => 
       'programmeList',
       // The people list of F-014: the shown profiles of one named list, nothing else.
       'peopleList',
+      // The document list of F-018: the listed documents, optionally of one category.
+      'documentList',
       // A form of the page's own site (F-028, D-092): a picked form, nothing else.
       'form',
     ])

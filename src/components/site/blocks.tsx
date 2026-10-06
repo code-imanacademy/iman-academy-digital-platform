@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: the programme list and people list blocks, F-011, F-014)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: the programme, people and document list blocks, F-011, F-014, F-018)
 // The Academy components that render page blocks (F-008, F-010). They use design tokens only
 // (AC-009). Headings inside blocks start at h2, because the hero heading is the page's one h1
 // (R-068, AC-010). Rich text is rendered from its structured form, never as HTML (R-070).
@@ -9,12 +9,14 @@ import { ArrowRight } from 'lucide-react'
 import { isSafeHref, sanitizeRichText } from '../../modules/cms/blocks'
 import { renderToken } from '../../modules/cms/form-guard'
 import type { FormFieldDefinition } from '../../modules/cms/forms'
+import type { DocumentSummary } from '../../modules/cms/documents'
 import type { PersonSummary } from '../../modules/cms/people'
 import type { ProgrammeSummary } from '../../modules/cms/programmes'
 import type { StorySummary } from '../../modules/cms/stories'
 import { getEnv } from '../../modules/system/env'
 import { EnquiryForm } from './EnquiryForm'
 import { MediaImage, SIZES, visibleMedia } from './media'
+import { DocumentList } from './documents'
 import { PeopleGrid } from './people'
 import { ProgrammeGrid } from './programmes'
 import { Section } from './SiteChrome'
@@ -59,6 +61,13 @@ export type PageBlock =
       heading?: string | null
       // Attached by the page before rendering (withPeopleLists): shown profiles only (AC-018).
       people?: PersonSummary[]
+    }
+  | {
+      blockType: 'documentList'
+      id?: string | null
+      heading?: string | null
+      // Attached by the page before rendering (withDocumentLists).
+      documents?: DocumentSummary[]
     }
   | { blockType: 'form'; id?: string | null; form: unknown }
 
@@ -255,6 +264,18 @@ export function Blocks({ blocks }: { blocks: PageBlock[] }) {
                   <h2 className="mb-6 text-h2 font-bold text-primary">{block.heading}</h2>
                 )}
                 <PeopleGrid people={block.people ?? []} headingLevel={block.heading ? 3 : 2} />
+              </Section>
+            )
+          case 'documentList':
+            return (
+              <Section key={key}>
+                {block.heading && (
+                  <h2 className="mb-6 text-h2 font-bold text-primary">{block.heading}</h2>
+                )}
+                <DocumentList
+                  documents={block.documents ?? []}
+                  headingLevel={block.heading ? 3 : 2}
+                />
               </Section>
             )
           case 'form':

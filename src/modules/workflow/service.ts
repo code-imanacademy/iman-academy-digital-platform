@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:05Z | Version: 6 (2026-10-06: people profiles follow the editorial workflow, F-014)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:05Z | Version: 6 (2026-10-06: people profiles and documents follow the editorial workflow, F-014, F-018)
 // The workflow service (F-024, D-019): the only code that moves content between workflow states and
 // the only code that publishes (R-046). Each step is decided by the engine against the definition
 // in force now, then recorded in the workflow history and the audit log, and applied to the item,
@@ -34,6 +34,7 @@ export const WORKFLOW_OF: Partial<Record<CollectionSlug, string>> = {
   pages: 'editorial',
   stories: 'editorial',
   people: 'editorial',
+  documents: 'editorial',
 }
 
 /** Set on the request context by this service, and only by it, when it changes an item. */

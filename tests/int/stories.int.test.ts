@@ -210,7 +210,7 @@ describe('the story routes own their addresses (D-082, review finding)', () => {
           overrideAccess: false,
           user: author,
         }),
-      ).rejects.toThrow(/belongs to the story pages/)
+      ).rejects.toThrow(/belongs to the story or document pages/)
     }
   })
 
