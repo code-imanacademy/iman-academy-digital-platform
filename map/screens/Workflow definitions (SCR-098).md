@@ -45,6 +45,7 @@ Features: F-024, F-023.
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-024)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-023)
 - [[files/engineering/reports/verification-2026-09-27.md.md|engineering/reports/verification-2026-09-27.md]] (F-023)
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (F-023)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-023)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (F-023)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (F-023)

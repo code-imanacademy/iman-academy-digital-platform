@@ -45,6 +45,7 @@ Features: F-023, F-027.
 - [[files/engineering/features/cross-cutting.md.md|engineering/features/cross-cutting.md]] (F-027)
 - [[files/engineering/reports/verification-2026-09-27.md.md|engineering/reports/verification-2026-09-27.md]] (F-023)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-027)
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (F-023)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-023)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-027)
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (F-027)

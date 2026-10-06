@@ -35,6 +35,7 @@ Features: F-023, F-033.
 - [[files/engineering/features.md.md|engineering/features.md]] (F-023, F-033)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-023, F-033)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-023, F-033)
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (F-023, F-033)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-023, F-033)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-023, F-033)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-023, F-033)
