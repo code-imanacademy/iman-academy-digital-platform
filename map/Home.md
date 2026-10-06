@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `4aea09e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 350 files, 1160 connections between files, 113 commits.
+Built from commit `012fe47` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 350 files, 1161 connections between files, 114 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -142,7 +142,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 48 | 427 |
-| [[areas/Application\|Application]] | 175 | 413 |
+| [[areas/Application\|Application]] | 175 | 414 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-06 [[changes/2026-10|012fe47]] fix(m1): a database builds from empty again: the roles migration seeds the roles of 2026-09-24 (3 files)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (27 files)
 - 2026-10-06 [[changes/2026-10|3e4fddd]] docs: F-033 verified by a fresh-context verifier at b194020, except the staging A-to-B change (1 files)
 - 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (4 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (3 files)
 - 2026-10-03 [[changes/2026-10|9d1731e]] fix(m1): F-030 the AC-041 check treats the home address with or without its slash as one; on staging (1380f7c) (4 files)
 - 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (3 files)
-- 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (20 files)
 
 ## Unlinked files
 

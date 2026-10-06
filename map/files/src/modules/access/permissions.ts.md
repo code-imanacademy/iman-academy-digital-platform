@@ -25,6 +25,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 9)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 9)
+- [[files/src/migrations/20261006_092209_programmes.ts.md|src/migrations/20261006_092209_programmes.ts]] (mention, line 78)
 - [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 7)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 7)
 - [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 7)

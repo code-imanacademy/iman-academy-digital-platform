@@ -60,6 +60,8 @@ Features: F-010, F-018, F-028.
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-010)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-010)
 - [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (F-028)
+- [[files/src/migrations/20260924_082217_roles_sites_audit.ts.md|src/migrations/20260924_082217_roles_sites_audit.ts]] (F-028)
+- [[files/src/migrations/20261006_092209_programmes.ts.md|src/migrations/20261006_092209_programmes.ts]] (F-028)
 - [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (F-028)
 - [[files/src/modules/cms/enquiries.ts.md|src/modules/cms/enquiries.ts]] (F-028)
 - [[files/src/modules/cms/form-guard.ts.md|src/modules/cms/form-guard.ts]] (F-028)

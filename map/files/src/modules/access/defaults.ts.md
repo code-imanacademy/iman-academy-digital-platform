@@ -2,11 +2,11 @@
 path: "src/modules/access/defaults.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 1831
-lines: 56
-commits: 1
+bytes: 2153
+lines: 62
+commits: 2
 first_commit: 2026-09-24
-last_commit: "2026-09-24 fda6846"
+last_commit: "2026-10-06 012fe47"
 ---
 # defaults.ts
 
@@ -31,4 +31,5 @@ last_commit: "2026-09-24 fda6846"
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|012fe47]] fix(m1): a database builds from empty again: the roles migration seeds the roles of 2026-09-24 (+9 -3)
 - 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+55 -0)
