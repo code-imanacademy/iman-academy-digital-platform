@@ -203,7 +203,7 @@ refs: R-076, R-047, AC-020, U-083
 ```
 
 ```
-F-017 | name: Publications catalogue | state: Proposed | hold: none
+F-017 | name: Publications catalogue | state: On staging (2026-10-06, 53cdf41, A-056; AC-021 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J3.2 (a publications page exists)
 source: PRD 9.1, PRD 18
 1 user: parents, the community | ASSUMED
@@ -220,7 +220,7 @@ source: PRD 9.1, PRD 18
 11 future status: structural: a publication can later link to a product and a protected download (do not preclude)
 12 risk: low | ASSUMED
 13 uncertainty: none open
-refs: R-077, AC-021
+refs: R-077, AC-021, A-056
 ```
 
 ```

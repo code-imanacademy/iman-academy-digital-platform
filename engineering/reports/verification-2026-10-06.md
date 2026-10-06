@@ -1,11 +1,11 @@
-# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes, F-014 people profiles, F-018 documents and F-013 events on staging
+# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes, F-014 people profiles, F-018 documents, F-013 events and F-017 publications on staging
 
 ```
 schema: 1
 version: 1
 status: proposed 2026-10-06
-based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018, R-078, AC-022, R-073, AC-017); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, A-054, A-055, D-073, D-068, D-070
-refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013, F-018, R-078, AC-022, A-054, U-005, F-013, R-073, AC-017, A-055
+based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018, R-078, AC-022, R-073, AC-017, R-077, AC-021); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, A-054, A-055, A-056, D-073, D-068, D-070
+refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013, F-018, R-078, AC-022, A-054, U-005, F-013, R-073, AC-017, A-055, F-017, R-077, AC-021, A-056
 supersedes: none
 ```
 
@@ -88,13 +88,26 @@ Built in 0c56ca3 (A-055) with one additive migration, 20261006_162810_events, wh
 | 6 | The other lists, now loaded at once | /verify-0610-programmes, /verify-0610-people and /verify-0610-documents still show their synthetic programme, shown profile and document. PASS |
 | 7 | Clean-up | the script removed from the worker (14 scripts). The synthetic events and page stay as test content. PASS |
 
-## 6. For the owner
+## 6. F-017 publications catalogue, candidate 53cdf41
+
+Built in 978435d (A-056) with one additive migration, 20261006_165857_publications, whose down() drops the foreign key into its tables first. Independent review: approve, no findings to fix; one note, kept as built: the Publication list block has no count, unlike the story and event lists, because the catalogue is small and the list shows it whole (up to 48). Local checks: lint, typecheck, format; 557 of 557 tests (50 files), 12 new (publications.test.tsx 7, publications.int.test.ts 6, less one renamed expectation). With the ISBN check switched off, two tests failed, then passed restored. Migration proof on a scratch database with iadp-migrate:53cdf41 (dropped afterwards): 22 of 22 up from empty, 22 rolled back one at a time to 0 tables and 0 enum types, 22 of 22 up again.
+
+| # | Check on staging | Result |
+| --- | --- | --- |
+| 1 | Deploy (runbook N4) | 1 new migration, 21 already run; `/`, `/admin`, `/verify-0610-events`, `/verify-0610-programmes`, `/verify-0610-documents`, `/sitemap.xml`, `/admin/collections/publications` 200; an unknown publication address 404. PASS |
+| 2 | An invalid ISBN | engineering/work/verify-f017/zz-f017-setup.ts (git-ignored), in the worker, as the synthetic author: 978-0-306-40615-8 refused ("That is not a valid ISBN..."); its address 404. PASS |
+| 3 | AC-021 | a synthetic publication with ISBN 978-0-306-40615-7, published through the workflow, stored as 9780306406157. Its page: one h1; the title, authors, "Second edition", 2024 and the ISBN shown; schema.org Book data; inside the page's main content, no buy, basket, cart, download, price or "add to" text and no button. PASS |
+| 4 | List and sitemap | /verify-0610-publications links it once; the sitemap lists it. PASS |
+| 5 | Clean-up | the script removed from the worker (14 scripts). The synthetic publication and page stay as test content. PASS |
+
+## 7. For the owner
 
 - AC-045: PASS on staging, except the click in a real browser.
 - Programmes (F-011): the four programme pages are now programmes, waiting for their facts. Staff fill in the age or year range, a curriculum summary and the call to action during the content review; a programme cannot be published without them. The Early Years text states "Ages 2-5"; the others need the Academy's own words.
 - People (F-014): every profile starts hidden. Before anyone is shown, someone must confirm the person agrees (U-013 is still open). The Our Educators and Board of Directors pages are rebuilt by hand from their imported drafts, one profile per person.
 - Documents (F-018): a document keeps one address while its file changes; every uploaded version is kept. The PDF application form from the old site is not uploaded yet: say whether it stays in use until online admissions (U-005).
 - Events (F-013): the events page (/en/news-and-stories/events) is the imported draft; staff give it an Event list block, and events then leave the upcoming list on their own when they end. Registration happens wherever the event's link leads; the platform takes none.
+- Publications (F-017): the catalogue page (/en/news-and-stories/publications) is the imported draft; staff give it a Publication list block and enter each book once. Nothing is for sale or download until the Milestone 2 shop.
 - Two older defects were fixed today: a fresh database (production, restore rehearsals) could not be built since 5 October, and the forms release could not be rolled back.
 - U-010 is still yours: the real address of the operations application, the words of the link, and who it is for. Until you give them, no link shows anywhere; staging is cleared back to that state.
 - The link is in the footer, not the header (A-051); say if you want it more visible.
