@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 30124
+bytes: 30285
 lines: 233
-commits: 41
+commits: 42
 first_commit: 2026-09-23
-last_commit: "2026-10-06 22c3bab"
+last_commit: "2026-10-06 2c0d67f"
 ---
 # features.md
 
@@ -40,6 +40,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+1 -1)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+1 -1)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+1 -1)
 - 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+1 -1)
@@ -49,5 +50,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-05 [[changes/2026-10|81e7b3e]] docs: F-028 fresh-context verification: all reproduced except the staging database figures (checks 7 to 9) (+1 -1)
 - 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (+1 -1)
 - 2026-10-05 [[changes/2026-10|fc83ae8]] docs: F-001 verified by a fresh-context verifier against the reworded AC-001 (fb25bee) (+1 -1)
-- 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (+1 -1)
-- and 31 earlier changes
+- and 32 earlier changes

@@ -2,11 +2,11 @@
 path: "engineering/features/m1-site-and-content.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 21576
+bytes: 21627
 lines: 288
-commits: 19
+commits: 20
 first_commit: 2026-09-23
-last_commit: "2026-10-06 22c3bab"
+last_commit: "2026-10-06 2c0d67f"
 ---
 # m1-site-and-content.md
 
@@ -38,6 +38,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+2 -2)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+2 -2)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+2 -2)
 - 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+2 -2)
@@ -47,5 +48,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+1 -1)
 - 2026-09-28 [[changes/2026-09|cb9cf26]] docs: correct the F-012 test counts (+1 -1)
 - 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (+1 -1)
-- 2026-09-28 [[changes/2026-09|0cdf059]] fix(m1): F-012 review findings (reserved addresses, site-limited pickers, step endpoint) (+1 -1)
-- and 9 earlier changes
+- and 10 earlier changes

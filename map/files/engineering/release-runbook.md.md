@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 53799
-lines: 425
-commits: 24
+bytes: 54217
+lines: 426
+commits: 25
 first_commit: 2026-09-23
-last_commit: "2026-10-06 22c3bab"
+last_commit: "2026-10-06 2c0d67f"
 ---
 # release-runbook.md
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-06 22c3bab"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust home (SCR-040)|Trust home]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Audit log (SCR-099)|Audit log]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust home (SCR-040)|Trust home]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Audit log (SCR-099)|Audit log]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
@@ -45,6 +45,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+1 -0)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+1 -0)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+1 -0)
 - 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+1 -0)
@@ -54,5 +55,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-03 [[changes/2026-10|9d1731e]] fix(m1): F-030 the AC-041 check treats the home address with or without its slash as one; on staging (1380f7c) (+2 -0)
 - 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (+1 -1)
 - 2026-10-01 [[changes/2026-10|0ba56b9]] docs: D-089 on staging (7917777) (+1 -0)
-- 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+2 -1)
-- and 14 earlier changes
+- and 15 earlier changes
