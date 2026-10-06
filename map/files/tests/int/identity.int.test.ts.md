@@ -28,6 +28,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 266)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 33)
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (mention, line 38)
 - [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 8)
 
 ## Packages imported

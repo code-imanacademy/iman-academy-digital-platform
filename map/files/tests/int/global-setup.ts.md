@@ -18,6 +18,7 @@ last_commit: "2026-09-24 fda6846"
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (mention, line 38)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (mention, line 269)
 - [[files/tests/int/test-env.ts.md|tests/int/test-env.ts]] (import, line 7)
 
