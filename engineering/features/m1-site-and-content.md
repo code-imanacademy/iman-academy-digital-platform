@@ -245,7 +245,7 @@ refs: R-078, AC-022, A-054
 ```
 
 ```
-F-019 | name: Arabic and right-to-left content | state: Proposed | hold: none
+F-019 | name: Arabic and right-to-left content | state: On staging (2026-10-06, 8940c77, A-057; AC-023 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.2
 source: D-008; PRD 8; inventory: 16 of 115 URLs carry Arabic text today, a reused hadith block (engineering/migration/url-inventory.csv, column has_arabic_text)
 1 user: visitors reading Arabic, including Quranic and hadith text | DECIDED
@@ -262,7 +262,7 @@ source: D-008; PRD 8; inventory: 16 of 115 URLs carry Arabic text today, a reuse
 11 future status: full Arabic pages or a language switcher are not required (D-008); structural: content fields can be made localisable later without a new model (do not preclude)
 12 risk: incorrect rendering of Quranic text is a religious-content risk; the Academy's qualified person checks it | ASSUMED
 13 uncertainty: U-019 (font licences)
-refs: R-079, AC-023, U-019
+refs: R-079, AC-023, A-057, U-019
 ```
 
 ```

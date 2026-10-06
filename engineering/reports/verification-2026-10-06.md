@@ -1,11 +1,11 @@
-# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes, F-014 people profiles, F-018 documents, F-013 events and F-017 publications on staging
+# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes, F-014 people profiles, F-018 documents, F-013 events, F-017 publications and F-019 Arabic text on staging
 
 ```
 schema: 1
 version: 1
 status: proposed 2026-10-06
-based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018, R-078, AC-022, R-073, AC-017, R-077, AC-021); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, A-054, A-055, A-056, D-073, D-068, D-070
-refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013, F-018, R-078, AC-022, A-054, U-005, F-013, R-073, AC-017, A-055, F-017, R-077, AC-021, A-056
+based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018, R-078, AC-022, R-073, AC-017, R-077, AC-021, R-079, AC-023); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, A-054, A-055, A-056, A-057, D-059, D-060, D-073, D-068, D-070
+refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013, F-018, R-078, AC-022, A-054, U-005, F-013, R-073, AC-017, A-055, F-017, R-077, AC-021, A-056, F-019, R-079, AC-023, A-057, U-019
 supersedes: none
 ```
 
@@ -100,7 +100,21 @@ Built in 978435d (A-056) with one additive migration, 20261006_165857_publicatio
 | 4 | List and sitemap | /verify-0610-publications links it once; the sitemap lists it. PASS |
 | 5 | Clean-up | the script removed from the worker (14 scripts). The synthetic publication and page stay as test content. PASS |
 
-## 7. For the owner
+## 7. F-019 Arabic and right-to-left text, candidate 8940c77
+
+Built in 07b70e9 (A-057) with one additive migration, 20261006_172213_arabic_text (the block's tables for pages, stories, events and publications), and three font packages accepted by D-059 and D-060, pinned at 5.3.0 with lockfile integrity equal to the registry's and no transitive package (engineering/dependencies.md). Independent review: needs changes, none HIGH; all taken: ordinary Arabic is a paragraph and only Qur'anic text a quotation; the Arabic token falls back to sans-serif as tokens-proposed.md says; marks or digits alone are not Arabic text. Recorded in A-057, not changed: AC-023 names one Arabic font token, and the Qur'anic face is a second by D-059; the qualified reviewer's check of Qur'anic text is a human step of the content review. Local checks: lint, typecheck, format; 564 of 564 tests (51 files), 7 new (arabic.test.tsx 6, programmes.int.test.ts 1; site.test.tsx updated). With the language and direction removed from the renderer, three AC-023 tests failed, then passed restored. Migration proof on a scratch database with iadp-migrate:8940c77 (dropped afterwards): 23 of 23 up from empty, 23 rolled back one at a time to 0 tables and 0 enum types, 23 of 23 up again; the image build compiled the font stylesheet.
+
+| # | Check on staging | Result |
+| --- | --- | --- |
+| 1 | Deploy (runbook N4) | 1 new migration, 22 already run; `/`, `/admin`, `/verify-0610-events`, `/verify-0610-publications`, `/sitemap.xml` 200. PASS |
+| 2 | AC-023 | engineering/work/verify-f019/zz-f019-setup.ts (git-ignored), in the worker, as the synthetic author, reviewer and publisher: /verify-0610-arabic with an English quote, synthetic ordinary Arabic with a translation, and a short Qur'anic phrase. Rendered: `<html lang="en">`; the Arabic as `<p lang="ar" dir="rtl" class="font-arabic ...">`; its translation as `<figcaption lang="en" dir="ltr">`; the Qur'anic phrase as `<blockquote lang="ar" dir="rtl" class="font-quran ...">`; the English quote with no language or direction of its own. PASS |
+| 3 | The faces | the page's stylesheets define `--font-arabic: "IBM Plex Sans Arabic", "Noto Naskh Arabic", sans-serif` and `--font-quran: "Amiri Quran", "Noto Naskh Arabic", serif`, with the three faces declared. PASS |
+| 4 | No Arabic | a page whose Arabic block holds "Not Arabic" was refused at publish ("Layout > Block 1 (Arabic text) > Arabic text"); its address 404. PASS |
+| 5 | Clean-up | the script removed from the worker (14 scripts). The synthetic pages stay as test content. PASS |
+
+Not checked: how the faces look in a real browser (no browser driver on this PC); the fidelity of the Qur'anic face, which D-059 leaves to a qualified reviewer.
+
+## 8. For the owner
 
 - AC-045: PASS on staging, except the click in a real browser.
 - Programmes (F-011): the four programme pages are now programmes, waiting for their facts. Staff fill in the age or year range, a curriculum summary and the call to action during the content review; a programme cannot be published without them. The Early Years text states "Ages 2-5"; the others need the Academy's own words.
@@ -108,6 +122,7 @@ Built in 978435d (A-056) with one additive migration, 20261006_165857_publicatio
 - Documents (F-018): a document keeps one address while its file changes; every uploaded version is kept. The PDF application form from the old site is not uploaded yet: say whether it stays in use until online admissions (U-005).
 - Events (F-013): the events page (/en/news-and-stories/events) is the imported draft; staff give it an Event list block, and events then leave the upcoming list on their own when they end. Registration happens wherever the event's link leads; the platform takes none.
 - Publications (F-017): the catalogue page (/en/news-and-stories/publications) is the imported draft; staff give it a Publication list block and enter each book once. Nothing is for sale or download until the Milestone 2 shop.
+- Arabic (F-019): staff add an "Arabic text" block wherever Arabic is needed, and mark verbatim Qur'anic text as such. Before Qur'anic text goes to production, a qualified reviewer checks the Amiri Quran face (D-059); you can still supply the Uthmani font licence instead (U-019).
 - Two older defects were fixed today: a fresh database (production, restore rehearsals) could not be built since 5 October, and the forms release could not be rolled back.
 - U-010 is still yours: the real address of the operations application, the words of the link, and who it is for. Until you give them, no link shows anywhere; staging is cleared back to that state.
 - The link is in the footer, not the header (A-051); say if you want it more visible.
