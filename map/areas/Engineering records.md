@@ -43,7 +43,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (12 out, 0 in)
 - [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (5 out, 0 in)
 - [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (14 out, 0 in)
-- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (14 out, 0 in)
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (17 out, 0 in)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (5 out, 0 in)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (8 out, 9 in)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (3 out, 0 in)

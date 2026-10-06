@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-06.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 12236
-lines: 71
-commits: 5
+bytes: 15579
+lines: 86
+commits: 6
 first_commit: 2026-10-06
-last_commit: "2026-10-06 b6a0ee5"
+last_commit: "2026-10-06 5137704"
 ---
 # verification-2026-10-06.md
 
@@ -20,6 +20,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 7)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (mention, line 42)
+- [[files/src/modules/cms/documents.test.tsx.md|src/modules/cms/documents.test.tsx]] (mention, line 65)
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]] (mention, line 30)
 - [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (mention, line 26)
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]] (mention, line 42)
@@ -27,11 +28,13 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (mention, line 26)
 - [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (mention, line 26)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (mention, line 30)
+- [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (mention, line 65)
 - [[files/tests/int/global-setup.ts.md|tests/int/global-setup.ts]] (mention, line 38)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 38)
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (mention, line 38)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (mention, line 42)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (mention, line 42)
+- [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (mention, line 65)
 
 ## Linked from
 
@@ -39,6 +42,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+19 -4)
 - 2026-10-06 [[changes/2026-10|b6a0ee5]] docs: F-011 and F-014 fresh-context verification; the two fix commits cited correctly (012fe47, 37d4e56) (+4 -2)
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (+28 -4)
 - 2026-10-06 [[changes/2026-10|3e4fddd]] docs: F-033 verified by a fresh-context verifier at b194020, except the staging A-to-B change (+2 -0)
