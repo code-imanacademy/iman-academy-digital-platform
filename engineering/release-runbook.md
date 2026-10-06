@@ -162,6 +162,8 @@ Deploy log:
 | 2026-10-01 | 7917777 (D-089: pages publish while images wait; publishers answer), on the owner's choice of the two recommended options | none | Claude Code session on the dev-ahmed PC | home, admin and /api/media 200; the public sees 0 of 1,200 images, as before (verification report section 5) |
 | 2026-10-03 | 1380f7c (F-030 slice 1: canonical, previews, structured data, sitemap, robots; the review fixes) | none | Claude Code session on the dev-ahmed PC | home, admin, /sitemap.xml, /robots.txt 200; robots.txt `Disallow: /`; AC-041 PASS on the 5 published items (verification-2026-10-03 section 4) |
 | 2026-10-04 | f802023 (F-030 slice 2: the Yoast search text carried by the import, D-090), on the owner's "yes" | none, 16 already run | Claude Code session on the dev-ahmed PC | home, admin, /sitemap.xml, /robots.txt 200; the import updated 20 drafts (15 pages, 5 stories) and left 86 unchanged; AC-041 PASS (verification-2026-10-04 section 1) |
+| 2026-10-05 | 34aeb59, then d1c8cc4 (F-028 slice 1 enquiry forms and the review fixes), recorded here on 2026-10-06 from reports/verification-2026-10-05.md section 2 | 1 new (20261005_125735_forms), then none | Claude Code session on the dev-ahmed PC | `/`, `/admin`, `/sitemap.xml`, `/robots.txt` and the test contact page 200; app Ready |
+| 2026-10-06 | cc2388c (F-033 operations application link, A-051), on the owner's "go ahead" | none, 17 already run | Claude Code session on the dev-ahmed PC | `/`, `/admin`, `/sitemap.xml`, `/robots.txt` and the test contact page 200; app Ready; AC-045 PASS (reports/verification-2026-10-06.md section 2), the link cleared again afterwards |
 
 
 ## Procedures for later

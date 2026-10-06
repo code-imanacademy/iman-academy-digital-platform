@@ -269,7 +269,7 @@ refs: R-092, AC-043, AC-044, U-001, U-005
 ```
 
 ```
-F-033 | name: Operations application link | state: Built (2026-10-06, A-051; staging check of AC-045 not yet run) | hold: none
+F-033 | name: Operations application link | state: On staging (2026-10-06, cc2388c, A-051; AC-045 PASS except the click in a real browser) | hold: none
 class: MVP or Version 1 | critical: no | journey step: named in PRD 31 Milestone 1
 source: PRD 20, PRD 31; D-006
 1 user: staff and, where the Academy decides, parents | ASSUMED
