@@ -71,6 +71,7 @@ export interface Config {
     stories: Story;
     'story-categories': StoryCategory;
     'story-tags': StoryTag;
+    people: Person;
     media: Media;
     redirects: Redirect;
     forms: Form;
@@ -98,6 +99,7 @@ export interface Config {
     stories: StoriesSelect<false> | StoriesSelect<true>;
     'story-categories': StoryCategoriesSelect<false> | StoryCategoriesSelect<true>;
     'story-tags': StoryTagsSelect<false> | StoryTagsSelect<true>;
+    people: PeopleSelect<false> | PeopleSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
@@ -181,6 +183,45 @@ export interface Page {
     heading: string;
     intro?: string | null;
   };
+  /**
+   * A programme shows its facts under the heading and appears in programme lists.
+   */
+  kind: 'page' | 'programme';
+  programme?: {
+    /**
+     * Such as "Ages 2 to 5". A range of ages or of years is needed.
+     */
+    ageRange?: string | null;
+    /**
+     * Such as "Grades 1 to 5".
+     */
+    yearRange?: string | null;
+    /**
+     * Two or three sentences: what and how the programme teaches.
+     */
+    curriculum?: string | null;
+    outcomes?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Shown on the programme card in programme lists.
+     */
+    cardImage?: (number | null) | Media;
+    /**
+     * Lists show programmes from the lowest number up.
+     */
+    order?: number | null;
+    callToAction?: {
+      label?: string | null;
+      /**
+       * A path on this site, such as /en/explore/admissions-page.
+       */
+      href?: string | null;
+    };
+  };
   layout?:
     | (
         | {
@@ -255,6 +296,22 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'storyList';
+          }
+        | {
+            heading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'programmeList';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Shows the published profiles that appear in this list and are shown.
+             */
+            list: 'educators' | 'leadership' | 'board' | 'trustees';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'peopleList';
           }
         | {
             /**
@@ -610,6 +667,48 @@ export interface Story {
     metaTitle?: string | null;
     metaDescription?: string | null;
   };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people".
+ */
+export interface Person {
+  id: number;
+  name: string;
+  /**
+   * A short name for the record, such as "aisha-rahman". Not shown publicly yet.
+   */
+  slug: string;
+  site: number | Site;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  /**
+   * Off: the profile appears nowhere public, even when published. Turn it on only when the person has agreed to be shown.
+   */
+  showOnSite?: boolean | null;
+  /**
+   * The people lists that show this profile.
+   */
+  lists?: ('educators' | 'leadership' | 'board' | 'trustees')[] | null;
+  /**
+   * Lists show people from the lowest number up.
+   */
+  order?: number | null;
+  /**
+   * Such as "Class teacher".
+   */
+  role?: string | null;
+  /**
+   * Such as "Early Years".
+   */
+  department?: string | null;
+  biography?: string | null;
+  image?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1078,6 +1177,10 @@ export interface PayloadLockedDocument {
         value: number | StoryTag;
       } | null)
     | ({
+        relationTo: 'people';
+        value: number | Person;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -1200,6 +1303,28 @@ export interface PagesSelect<T extends boolean = true> {
         heading?: T;
         intro?: T;
       };
+  kind?: T;
+  programme?:
+    | T
+    | {
+        ageRange?: T;
+        yearRange?: T;
+        curriculum?: T;
+        outcomes?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        cardImage?: T;
+        order?: T;
+        callToAction?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
   layout?:
     | T
     | {
@@ -1265,6 +1390,21 @@ export interface PagesSelect<T extends boolean = true> {
               category?: T;
               tag?: T;
               count?: T;
+              id?: T;
+              blockName?: T;
+            };
+        programmeList?:
+          | T
+          | {
+              heading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        peopleList?:
+          | T
+          | {
+              heading?: T;
+              list?: T;
               id?: T;
               blockName?: T;
             };
@@ -1398,6 +1538,26 @@ export interface StoryTagsSelect<T extends boolean = true> {
   legacySourceKey?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "people_select".
+ */
+export interface PeopleSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  site?: T;
+  workflowState?: T;
+  showOnSite?: T;
+  lists?: T;
+  order?: T;
+  role?: T;
+  department?: T;
+  biography?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

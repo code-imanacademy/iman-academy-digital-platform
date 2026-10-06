@@ -22,6 +22,7 @@ import { PublishSchedules } from './collections/PublishSchedules'
 import { Redirects } from './collections/Redirects'
 import { Roles } from './collections/Roles'
 import { SiteSettings } from './collections/SiteSettings'
+import { People } from './collections/People'
 import { Stories } from './collections/Stories'
 import { StoryCategories, StoryTags } from './collections/StoryTaxonomies'
 import { Sites } from './collections/Sites'
@@ -80,6 +81,7 @@ export default buildConfig({
     Stories,
     StoryCategories,
     StoryTags,
+    People,
     Media,
     Redirects,
     Forms,

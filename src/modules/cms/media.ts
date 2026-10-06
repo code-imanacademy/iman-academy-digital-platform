@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 2 (2026-10-01T12:00Z: pages publish and unready images stay hidden, D-089)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 3 (2026-10-06: a programme's card image, F-011; a profile's image, F-014)
 // The rules of the media library (F-020, D-086, D-089, R-080, AC-024): which images are ready for
 // the public, and which alternative text is real. An image is ready once it has alternative text
 // (or is marked decorative) and a publisher has said whether it shows a student, with a consent
@@ -90,6 +90,8 @@ const idOf = (v: unknown): number | string | null =>
 export function mediaIdsOf(doc: {
   layout?: unknown
   featuredImage?: unknown
+  programme?: { cardImage?: unknown } | null
+  image?: unknown
 }): (number | string)[] {
   const ids: (number | string)[] = []
   const add = (v: unknown) => {
@@ -102,6 +104,8 @@ export function mediaIdsOf(doc: {
       for (const image of (block.images ?? []) as unknown[]) add(image)
   }
   add(doc.featuredImage)
+  add(doc.programme?.cardImage)
+  add(doc.image)
   return ids
 }
 
@@ -111,7 +115,7 @@ export function mediaIdsOf(doc: {
  */
 export async function imagesNotShown(
   req: PayloadRequest,
-  doc: { layout?: unknown; featuredImage?: unknown },
+  doc: Parameters<typeof mediaIdsOf>[0],
 ): Promise<{ id: number | string; issue: MediaIssue }[]> {
   const ids = mediaIdsOf(doc)
   if (!ids.length) return []
@@ -141,11 +145,21 @@ export const SIZES_CONTEXT = 'iadpMediaSizes'
  * (review of 2026-10-01, finding 1).
  */
 export const mediaOfOwnSite: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
-  if (data.layout === undefined && data.featuredImage === undefined) return data
+  if (
+    data.layout === undefined &&
+    data.featuredImage === undefined &&
+    data.programme === undefined &&
+    data.image === undefined
+  )
+    return data
   const ids = mediaIdsOf({
     layout: data.layout ?? originalDoc?.layout,
     featuredImage:
       data.featuredImage !== undefined ? data.featuredImage : originalDoc?.featuredImage,
+    // A programme's card image (F-011).
+    programme: data.programme !== undefined ? data.programme : originalDoc?.programme,
+    // A profile's image (F-014).
+    image: data.image !== undefined ? data.image : originalDoc?.image,
   })
   if (!ids.length) return data
   const site = idOf(data.site ?? originalDoc?.site)

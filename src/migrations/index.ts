@@ -15,6 +15,8 @@ import * as migration_20260930_084102_import_fingerprint from './20260930_084102
 import * as migration_20261001_052734_media_library from './20261001_052734_media_library';
 import * as migration_20261001_061312_media_sizes from './20261001_061312_media_sizes';
 import * as migration_20261005_125735_forms from './20261005_125735_forms';
+import * as migration_20261006_092209_programmes from './20261006_092209_programmes';
+import * as migration_20261006_123915_people from './20261006_123915_people';
 
 export const migrations = [
   {
@@ -100,6 +102,16 @@ export const migrations = [
   {
     up: migration_20261005_125735_forms.up,
     down: migration_20261005_125735_forms.down,
-    name: '20261005_125735_forms'
+    name: '20261005_125735_forms',
+  },
+  {
+    up: migration_20261006_092209_programmes.up,
+    down: migration_20261006_092209_programmes.down,
+    name: '20261006_092209_programmes',
+  },
+  {
+    up: migration_20261006_123915_people.up,
+    down: migration_20261006_123915_people.down,
+    name: '20261006_123915_people'
   },
 ];

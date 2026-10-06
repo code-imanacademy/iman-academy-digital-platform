@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 7 (2026-10-05: the form block, F-028, D-092)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme list and people list blocks, F-011, F-014)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -22,6 +22,7 @@ import {
 import type { Block, TextFieldSingleValidation } from 'payload'
 
 import { isSafeHref } from './href'
+import { PEOPLE_LISTS } from './people'
 
 /** The only formatting editors get. Headings start at h2: the page title is the one h1 (R-068). */
 export const academyRichText = lexicalEditor({
@@ -170,6 +171,31 @@ export const StoryListBlock: Block = {
   ],
 }
 
+/** The site's published programmes as cards, in their order (F-011, R-071). */
+export const ProgrammeListBlock: Block = {
+  slug: 'programmeList',
+  labels: { singular: 'Programme list', plural: 'Programme lists' },
+  fields: [{ name: 'heading', type: 'text', maxLength: 80 }],
+}
+
+/** The shown profiles of one people list of the site, in their order (F-014, R-074, AC-018). */
+export const PeopleListBlock: Block = {
+  slug: 'peopleList',
+  labels: { singular: 'People list', plural: 'People lists' },
+  fields: [
+    { name: 'heading', type: 'text', maxLength: 80 },
+    {
+      name: 'list',
+      type: 'select',
+      required: true,
+      options: PEOPLE_LISTS.map((l) => ({ ...l })),
+      admin: {
+        description: 'Shows the published profiles that appear in this list and are shown.',
+      },
+    },
+  ],
+}
+
 /** One image of the media library, of the page's own site (F-020, D-086). */
 export const ImageBlock: Block = {
   slug: 'image',
@@ -226,4 +252,10 @@ export const STORY_BLOCKS: Block[] = [
 ]
 
 // Forms only on pages: a story is news, not a place to collect personal data.
-export const PAGE_BLOCKS: Block[] = [...STORY_BLOCKS, StoryListBlock, FormBlock]
+export const PAGE_BLOCKS: Block[] = [
+  ...STORY_BLOCKS,
+  StoryListBlock,
+  ProgrammeListBlock,
+  PeopleListBlock,
+  FormBlock,
+]

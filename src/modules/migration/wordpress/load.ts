@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:30Z | Version: 4 (2026-10-04T10:00Z: the search fields join the fingerprint once set, F-030, D-090)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:30Z | Version: 5 (2026-10-06: a page's kind joins the fingerprint once it is not a plain page, F-011)
 // Writes a load plan into the platform (F-032 slice B, D-050, D-073): the media library's images
 // first (F-020, D-086), then categories and tags, then stories and pages, each found again by its
 // legacy source key. An image is created once, from its file in the package, as "not checked
@@ -83,6 +83,11 @@ function storedContent(doc: Record<string, unknown>): unknown {
     // Likewise the search fields (D-090): once either is set, by the import or a person, they count.
     ...(seo?.metaTitle || seo?.metaDescription
       ? { seo: { metaTitle: seo.metaTitle ?? null, metaDescription: seo.metaDescription ?? null } }
+      : {}),
+    // Only when not a plain page, so pages fingerprinted before kinds existed still compare (F-011).
+    // A programme's facts count too, so facts a person filled in mark the page as edited.
+    ...(doc.kind && doc.kind !== 'page'
+      ? { kind: doc.kind, programme: doc.programme ?? null }
       : {}),
     hero: doc.hero ?? null,
     layout: doc.layout ?? [],

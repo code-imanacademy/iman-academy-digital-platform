@@ -1,7 +1,7 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 3 (2026-10-01T12:05Z: the panel learns which images will not show yet, D-089)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 4 (2026-10-06: the public's read condition per collection, F-014)
 // What every workflow-managed collection shares (F-024, F-025, D-082): who reads it, its workflow
 // and schedule endpoints, and the guard that keeps publishing inside the workflow service (R-046).
-// Pages and stories use this one module, so the rule cannot drift between them. Moved out of
+// Pages, stories and people use this one module, so the rule cannot drift between them. Moved out of
 // src/collections/Pages.ts unchanged.
 import {
   APIError,
@@ -33,15 +33,23 @@ export function bySite(user: Parameters<typeof sitesFor>[0], permission: string)
   return sites.length ? { site: { in: sites } } : false
 }
 
-/** The public reads published items; staff read the sites their content roles cover (R-042). */
-export const readPublishedOrCovered: Access = ({ req }) => {
-  const user = userOf(req)
-  const published: Where = { _status: { equals: 'published' } }
-  const reach = STAFF_CONTENT.map((p) => bySite(user, p))
-  if (reach.includes(true)) return true
-  const limited = reach.filter((r): r is Where => typeof r === 'object')
-  return limited.length ? { or: [published, ...limited] } : published
+/**
+ * The public reads the items the condition allows; staff read the sites their content roles cover
+ * (R-042). People add "shown on the public site" to the condition (F-014, AC-018).
+ */
+export function readWhereOrCovered(forPublic: Where): Access {
+  return ({ req }) => {
+    const reach = STAFF_CONTENT.map((p) => bySite(userOf(req), p))
+    if (reach.includes(true)) return true
+    const limited = reach.filter((r): r is Where => typeof r === 'object')
+    return limited.length ? { or: [forPublic, ...limited] } : forPublic
+  }
 }
+
+/** The public reads published items; staff read the sites their content roles cover (R-042). */
+export const readPublishedOrCovered: Access = readWhereOrCovered({
+  _status: { equals: 'published' },
+})
 
 /** Drafts and history only of the sites a person's content roles cover (R-042). */
 export const readVersionsCovered: Access = ({ req }) => {

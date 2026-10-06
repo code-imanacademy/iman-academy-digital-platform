@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:10Z | Version: 3 (2026-10-04T10:00Z: the old site's search title and description, F-030, D-090)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T10:10Z | Version: 4 (2026-10-06: the four programme pages import as programmes, F-011, A-052)
 // What the loader writes (F-032 slice B, D-073, D-050, D-070, D-084, D-085): from the import
 // package and the migration inventory, one planned record per category, tag, story and page, each
 // keyed by its WordPress source. Pages keep their inventory address (A-009); a page whose address
@@ -8,6 +8,8 @@
 // the package becomes one media record (D-071, D-086), keyed by its attachment or, for the gallery
 // and slider files no attachment registers, by its path; SVG and HEIC are left out and counted.
 // The search title and description written in Yoast become the item's own (D-090, yoast.ts).
+// The pages D-073 names as programmes import as pages of the kind "programme" (F-011, A-052); their
+// facts are left for the content review, never guessed from the text.
 // Pure: the plan carries titles and text for the database only; its report holds ids and codes
 // (migration-plan.md 7.1).
 import { normalizePath } from '../../cms/redirect-rules'
@@ -16,7 +18,7 @@ import { records } from '../csv'
 import { EMPTY_TAGS, plannedRedirects } from '../inventory'
 import type { WpPackage, WpPost, WpTerm } from './package'
 import { ImageResolver, metaValue } from './package'
-import { isImported, readItem, type ItemResult } from './read'
+import { INTENDED_TYPES, isImported, readItem, type ItemResult } from './read'
 import { convertContext, summaryFrom, toLayout, type ConvertNote } from './to-payload'
 import type { ImageRef } from './types'
 import { carriedSeo, type YoastNote } from './yoast'
@@ -312,6 +314,14 @@ function pageItem(
     flags: b.flags,
     notes: { ...Object.fromEntries(b.ctx.notes), ...countNotes(notes) },
     // Only when carried, so an item with none keeps its source fingerprint (load.ts).
-    data: { title, slug, hero: { heading: title }, layout: b.layout, ...(seo ? { seo } : {}) },
+    data: {
+      title,
+      slug,
+      hero: { heading: title },
+      layout: b.layout,
+      ...(seo ? { seo } : {}),
+      // Only for a programme, so every other page keeps its source fingerprint (load.ts).
+      ...(INTENDED_TYPES[post.id] === 'programme' ? { kind: 'programme' } : {}),
+    },
   }
 }

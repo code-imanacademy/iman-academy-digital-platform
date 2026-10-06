@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 5 (2026-10-06T06:10Z: the operations application link in the footer, F-033)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: programme facts, programme lists and people lists, F-011, F-014)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 import config from '@payload-config'
@@ -9,6 +9,7 @@ import { getPayload } from 'payload'
 
 import { Blocks, Hero, type PageBlock } from '../../../components/site/blocks'
 import { JsonLd } from '../../../components/site/JsonLd'
+import { ProgrammeFacts } from '../../../components/site/programmes'
 import { SiteFooter, SiteHeader } from '../../../components/site/SiteChrome'
 import {
   ancestorSlugs,
@@ -22,6 +23,8 @@ import {
   websiteLd,
 } from '../../../modules/cms/seo'
 import { operationsLink } from '../../../modules/cms/operations-link'
+import { withPeopleLists } from '../../../modules/cms/people'
+import { withProgrammeLists } from '../../../modules/cms/programmes'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
 import { publishedSettings } from '../../../modules/cms/site-settings'
 import { withStoryLists } from '../../../modules/cms/stories'
@@ -117,10 +120,15 @@ export default async function PublicPage({ params }: Props) {
     }
     notFound()
   }
-  const blocks = await withStoryLists(
-    await getPayload({ config }),
+  const payload = await getPayload({ config })
+  const blocks = await withPeopleLists(
+    payload,
     site.id,
-    (page.layout ?? []) as PageBlock[],
+    await withProgrammeLists(
+      payload,
+      site.id,
+      await withStoryLists(payload, site.id, (page.layout ?? []) as PageBlock[]),
+    ),
   )
   const origin = siteOrigin(site, getEnv().SITE_URL_MAIN)
   const structured =
@@ -138,6 +146,7 @@ export default async function PublicPage({ params }: Props) {
       <SiteHeader siteName={site.name} settings={settings} />
       <main id="main">
         <Hero heading={page.hero.heading} intro={page.hero.intro} />
+        {page.kind === 'programme' && <ProgrammeFacts facts={page.programme} />}
         <Blocks blocks={blocks} />
       </main>
       <SiteFooter siteName={site.name} settings={settings} operationsLink={opsLink} />
