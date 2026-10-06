@@ -1,4 +1,4 @@
-/* Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 2 (2026-09-24T15:20Z: Academy design tokens, F-008, D-056) */
+/* Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 3 (2026-10-06: the Arabic and Qur'anic faces, F-019, D-059, D-060) */
 /* The Academy design tokens (engineering/ux/tokens-proposed.md, approved in D-056). Components use
    these names only, never raw colours, sizes or spacing (AC-009). Breakpoints follow today's site
    (480, 768, 980, 1200px) for design continuity (D-009), a default recorded for the owner. */
@@ -7,6 +7,12 @@
 @import '@fontsource/nunito-sans/600.css';
 @import '@fontsource/nunito-sans/700.css';
 @import '@fontsource/nunito-sans/800.css';
+/* Arabic (F-019): only the Arabic subsets, so English pages load nothing more than they used to
+   once an Arabic block appears (the browser fetches a face only for text that needs it). */
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/noto-naskh-arabic/arabic-400.css';
+@import '@fontsource/amiri-quran/arabic-400.css';
 
 @theme {
   --color-*: initial;
@@ -29,6 +35,10 @@
   --color-transparent: transparent;
 
   --font-sans: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Arabic text (tokens-proposed.md `font-arabic`, D-060), and verbatim Qur'anic text only in the
+     open Amiri Quran face until the Uthmani licence is confirmed (D-059). */
+  --font-arabic: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', sans-serif;
+  --font-quran: 'Amiri Quran', 'Noto Naskh Arabic', serif;
 
   --text-*: initial;
   --text-display: 2.5rem;

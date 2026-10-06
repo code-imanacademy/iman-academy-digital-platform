@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: the programme, people, document, event and publication list blocks, F-011, F-014, F-018, F-013, F-017)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: the programme, people, document, event and publication list blocks, F-011, F-014, F-018, F-013, F-017; Arabic text, F-019)
 // The Academy components that render page blocks (F-008, F-010). They use design tokens only
 // (AC-009). Headings inside blocks start at h2, because the hero heading is the page's one h1
 // (R-068, AC-010). Rich text is rendered from its structured form, never as HTML (R-070).
@@ -37,6 +37,14 @@ export type PageBlock =
       href: string
     }
   | { blockType: 'quote'; id?: string | null; quote: string; attribution?: string | null }
+  | {
+      blockType: 'arabicText'
+      id?: string | null
+      text: string
+      kind?: 'arabic' | 'quran' | null
+      translation?: string | null
+      reference?: string | null
+    }
   | { blockType: 'image'; id?: string | null; image: unknown; caption?: string | null }
   | { blockType: 'gallery'; id?: string | null; heading?: string | null; images?: unknown[] | null }
   | {
@@ -133,6 +141,38 @@ function Quote({ quote, attribution }: Extract<PageBlock, { blockType: 'quote' }
         <blockquote className="text-h3 font-semibold text-primary">“{quote}”</blockquote>
         {attribution && (
           <figcaption className="mt-3 text-muted-foreground">{attribution}</figcaption>
+        )}
+      </figure>
+    </Section>
+  )
+}
+
+/** Arabic marked as Arabic and right to left; what follows in English is marked English (AC-023). */
+export function ArabicText({
+  text,
+  kind,
+  translation,
+  reference,
+}: Extract<PageBlock, { blockType: 'arabicText' }>) {
+  // Qur'anic text is quoted; ordinary Arabic is a paragraph, so screen readers do not announce a
+  // quotation that is not one (review of 2026-10-06).
+  const quran = kind === 'quran'
+  const Text = quran ? 'blockquote' : 'p'
+  return (
+    <Section>
+      <figure className="mx-auto max-w-3xl">
+        <Text
+          lang="ar"
+          dir="rtl"
+          className={`${quran ? 'font-quran' : 'font-arabic'} whitespace-pre-line text-h3 leading-loose text-primary`}
+        >
+          {text}
+        </Text>
+        {(translation || reference) && (
+          <figcaption lang="en" dir="ltr" className="mt-3 text-muted-foreground">
+            {translation && <p className="whitespace-pre-line">{translation}</p>}
+            {reference && <p className="mt-1 text-small font-semibold">{reference}</p>}
+          </figcaption>
         )}
       </figure>
     </Section>
@@ -249,6 +289,8 @@ export function Blocks({ blocks }: { blocks: PageBlock[] }) {
             return <CallToAction key={key} {...block} />
           case 'quote':
             return <Quote key={key} {...block} />
+          case 'arabicText':
+            return <ArabicText key={key} {...block} />
           case 'image':
             return <ImageFigure key={key} {...block} />
           case 'gallery':

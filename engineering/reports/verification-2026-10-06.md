@@ -90,7 +90,7 @@ Built in 0c56ca3 (A-055) with one additive migration, 20261006_162810_events, wh
 
 ## 6. F-017 publications catalogue, candidate 53cdf41
 
-Built in 978435d (A-056) with one additive migration, 20261006_165857_publications, whose down() drops the foreign key into its tables first. Independent review: approve, no findings to fix; one note, kept as built: the Publication list block has no count, unlike the story and event lists, because the catalogue is small and the list shows it whole (up to 48). Local checks: lint, typecheck, format; 557 of 557 tests (50 files), 12 new (publications.test.tsx 7, publications.int.test.ts 6, less one renamed expectation). With the ISBN check switched off, two tests failed, then passed restored. Migration proof on a scratch database with iadp-migrate:53cdf41 (dropped afterwards): 22 of 22 up from empty, 22 rolled back one at a time to 0 tables and 0 enum types, 22 of 22 up again.
+Built in 978435d (A-056) with one additive migration, 20261006_165857_publications, whose down() drops the foreign key into its tables first. Independent review: approve, no findings to fix; one note, kept as built: the Publication list block has no count, unlike the story and event lists, because the catalogue is small and the list shows it whole (up to 48). Local checks: lint, typecheck, format; 557 of 557 tests (50 files), 12 new (publications.test.tsx 6, publications.int.test.ts 6). With the ISBN check switched off, two tests failed, then passed restored. Migration proof on a scratch database with iadp-migrate:53cdf41 (dropped afterwards): 22 of 22 up from empty, 22 rolled back one at a time to 0 tables and 0 enum types, 22 of 22 up again.
 
 | # | Check on staging | Result |
 | --- | --- | --- |

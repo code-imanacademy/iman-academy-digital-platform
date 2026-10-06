@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-06T08:50Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-06T08:50Z | Version: 2 (2026-10-06: an Arabic block must hold Arabic, F-019)
 // Integration tests of programmes against the test database (F-011: R-071, AC-015; A-052). A
 // programme is a page of the kind "programme": it publishes only through the workflow (R-046) and
 // only with its range, curriculum summary and call to action; programme lists show the site's
@@ -151,6 +151,28 @@ describe('programmes (F-011, AC-015)', () => {
       curriculum: 'Play-based learning.',
       callToAction: programmes.PROGRAMME_CTA_DEFAULT,
     })
+  })
+
+  // F-019 (A-057): an Arabic text block must hold Arabic when the page is published.
+  it('a page whose Arabic block holds no Arabic is not published; with Arabic it is', async () => {
+    const wrong = await newProgramme({
+      kind: 'page',
+      layout: [{ blockType: 'arabicText', text: 'Not Arabic', kind: 'arabic' }],
+    })
+    await step(author, wrong.id, 'submit')
+    await step(reviewer, wrong.id, 'approve')
+    await expect(step(publisher, wrong.id, 'publish')).rejects.toThrow()
+    const right = await newProgramme({
+      kind: 'page',
+      layout: [{ blockType: 'arabicText', text: 'بسم الله', kind: 'arabic' }],
+    })
+    await publish(right.id)
+    const stored = await payload.findByID({
+      collection: 'pages',
+      id: right.id,
+      overrideAccess: true,
+    })
+    expect(stored._status).toBe('published')
   })
 
   it('a plain page publishes without programme facts', async () => {

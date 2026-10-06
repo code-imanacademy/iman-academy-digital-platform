@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people, document, event and publication list blocks, F-011, F-014, F-018, F-013, F-017)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people, document, event and publication list blocks, F-011, F-014, F-018, F-013, F-017; the Arabic text block, F-019)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -115,6 +115,51 @@ export const QuoteBlock: Block = {
   fields: [
     { name: 'quote', type: 'textarea', required: true, maxLength: 600 },
     { name: 'attribution', type: 'text', maxLength: 120 },
+  ],
+}
+
+/** An Arabic letter, not only marks or digits: a block of Arabic text must hold some (F-019). */
+const ARABIC = /(?=\p{Script=Arabic})\p{L}/u
+
+/**
+ * Arabic text beside the English content (F-019, R-079, AC-023; A-057): rendered right to left
+ * with the Arabic language marked, in the Arabic face; verbatim Qur'anic text in the Qur'anic face
+ * only (D-059). An English translation and a reference may follow, marked as English.
+ */
+export const ArabicTextBlock: Block = {
+  slug: 'arabicText',
+  labels: { singular: 'Arabic text', plural: 'Arabic texts' },
+  fields: [
+    {
+      name: 'text',
+      label: 'Arabic text',
+      type: 'textarea',
+      required: true,
+      maxLength: 2000,
+      validate: (value: unknown) =>
+        typeof value === 'string' && ARABIC.test(value) ? true : 'Enter the text in Arabic.',
+    },
+    {
+      name: 'kind',
+      type: 'select',
+      required: true,
+      defaultValue: 'arabic',
+      options: [
+        { label: 'Arabic text', value: 'arabic' },
+        { label: "Verbatim Qur'anic text (shown in the Qur'anic face)", value: 'quran' },
+      ],
+      admin: {
+        description:
+          "Choose Qur'anic only for exact verses. Qur'anic text is checked by a qualified reviewer before it is published (D-059).",
+      },
+    },
+    { name: 'translation', label: 'English translation', type: 'textarea', maxLength: 2000 },
+    {
+      name: 'reference',
+      type: 'text',
+      maxLength: 120,
+      admin: { description: 'Such as "Al-Baqarah 2:255", shown in English below the text.' },
+    },
   ],
 }
 
@@ -300,6 +345,7 @@ export const STORY_BLOCKS: Block[] = [
   CallToActionBlock,
   QuoteBlock,
   StatisticsBlock,
+  ArabicTextBlock,
 ]
 
 // Forms only on pages: a story is news, not a place to collect personal data.

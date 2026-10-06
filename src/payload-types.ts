@@ -298,6 +298,21 @@ export interface Page {
             blockType: 'statistics';
           }
         | {
+            text: string;
+            /**
+             * Choose Qur'anic only for exact verses. Qur'anic text is checked by a qualified reviewer before it is published (D-059).
+             */
+            kind: 'arabic' | 'quran';
+            translation?: string | null;
+            /**
+             * Such as "Al-Baqarah 2:255", shown in English below the text.
+             */
+            reference?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arabicText';
+          }
+        | {
             heading?: string | null;
             category?: (number | null) | StoryCategory;
             tag?: (number | null) | StoryTag;
@@ -698,6 +713,21 @@ export interface Story {
             id?: string | null;
             blockName?: string | null;
             blockType: 'statistics';
+          }
+        | {
+            text: string;
+            /**
+             * Choose Qur'anic only for exact verses. Qur'anic text is checked by a qualified reviewer before it is published (D-059).
+             */
+            kind: 'arabic' | 'quran';
+            translation?: string | null;
+            /**
+             * Such as "Al-Baqarah 2:255", shown in English below the text.
+             */
+            reference?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arabicText';
           }
       )[]
     | null;
@@ -1342,6 +1372,21 @@ export interface Event {
             blockName?: string | null;
             blockType: 'statistics';
           }
+        | {
+            text: string;
+            /**
+             * Choose Qur'anic only for exact verses. Qur'anic text is checked by a qualified reviewer before it is published (D-059).
+             */
+            kind: 'arabic' | 'quran';
+            translation?: string | null;
+            /**
+             * Such as "Al-Baqarah 2:255", shown in English below the text.
+             */
+            reference?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arabicText';
+          }
       )[]
     | null;
   seo?: {
@@ -1451,6 +1496,21 @@ export interface Publication {
             id?: string | null;
             blockName?: string | null;
             blockType: 'statistics';
+          }
+        | {
+            text: string;
+            /**
+             * Choose Qur'anic only for exact verses. Qur'anic text is checked by a qualified reviewer before it is published (D-059).
+             */
+            kind: 'arabic' | 'quran';
+            translation?: string | null;
+            /**
+             * Such as "Al-Baqarah 2:255", shown in English below the text.
+             */
+            reference?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arabicText';
           }
       )[]
     | null;
@@ -1725,6 +1785,16 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        arabicText?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              translation?: T;
+              reference?: T;
+              id?: T;
+              blockName?: T;
+            };
         storyList?:
           | T
           | {
@@ -1864,6 +1934,16 @@ export interface StoriesSelect<T extends boolean = true> {
                     label?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        arabicText?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              translation?: T;
+              reference?: T;
               id?: T;
               blockName?: T;
             };
@@ -2442,6 +2522,16 @@ export interface EventsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        arabicText?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              translation?: T;
+              reference?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   seo?:
     | T
@@ -2523,6 +2613,16 @@ export interface PublicationsSelect<T extends boolean = true> {
                     label?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        arabicText?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              translation?: T;
+              reference?: T;
               id?: T;
               blockName?: T;
             };
