@@ -51,6 +51,7 @@ Features: F-011, F-010, F-028.
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-028)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-028)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-028)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-010)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-010)
 - [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (F-028)

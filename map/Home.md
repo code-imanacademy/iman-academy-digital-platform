@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `9c7e968` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 337 files, 1115 connections between files, 110 commits.
+Built from commit `8dbe237` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 337 files, 1115 connections between files, 111 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (4 files)
 - 2026-10-06 [[changes/2026-10|9c7e968]] docs: F-028 checks 7 to 9 reproduced on staging by a new session; F-033 built, staging check not yet run (2 files)
 - 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (11 files)
 - 2026-10-05 [[changes/2026-10|0c7806c]] chore(ci): allow-list the made-up HMAC key of the F-028 form-token unit tests (D-061) (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (20 files)
 - 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (3 files)
 - 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (4 files)
-- 2026-10-03 [[changes/2026-10|81d7969]] docs: D-089 verified on staging by a fresh-context verifier (7917777) (1 files)
 
 ## Unlinked files
 

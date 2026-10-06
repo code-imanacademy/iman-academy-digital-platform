@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-06.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 3628
-lines: 39
-commits: 1
+bytes: 4923
+lines: 43
+commits: 2
 first_commit: 2026-10-06
-last_commit: "2026-10-06 9c7e968"
+last_commit: "2026-10-06 8dbe237"
 ---
 # verification-2026-10-06.md
 
@@ -31,4 +31,5 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (+8 -4)
 - 2026-10-06 [[changes/2026-10|9c7e968]] docs: F-028 checks 7 to 9 reproduced on staging by a new session; F-033 built, staging check not yet run (+38 -0)
