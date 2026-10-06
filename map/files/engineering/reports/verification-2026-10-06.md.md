@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-06.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 15579
+bytes: 15555
 lines: 86
-commits: 6
+commits: 7
 first_commit: 2026-10-06
-last_commit: "2026-10-06 5137704"
+last_commit: "2026-10-06 d02b58e"
 ---
 # verification-2026-10-06.md
 
@@ -42,6 +42,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|d02b58e]] docs: cite the F-018 commit by its id (+1 -1)
 - 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+19 -4)
 - 2026-10-06 [[changes/2026-10|b6a0ee5]] docs: F-011 and F-014 fresh-context verification; the two fix commits cited correctly (012fe47, 37d4e56) (+4 -2)
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (+28 -4)
