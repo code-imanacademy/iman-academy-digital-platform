@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-06.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 18403
-lines: 101
-commits: 8
+bytes: 20616
+lines: 114
+commits: 9
 first_commit: 2026-10-06
-last_commit: "2026-10-06 0e6780a"
+last_commit: "2026-10-06 22c3bab"
 ---
 # verification-2026-10-06.md
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-06 0e6780a"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
 
 ## Links to
 
@@ -27,6 +27,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]] (mention, line 42)
 - [[files/src/modules/cms/programmes.test.tsx.md|src/modules/cms/programmes.test.tsx]] (mention, line 42)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (mention, line 26)
+- [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (mention, line 93)
 - [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (mention, line 26)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (mention, line 30)
 - [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (mention, line 65)
@@ -36,6 +37,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (mention, line 38)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (mention, line 42)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (mention, line 42)
+- [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]] (mention, line 93)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (mention, line 65)
 
 ## Linked from
@@ -44,6 +46,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+17 -4)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+19 -4)
 - 2026-10-06 [[changes/2026-10|d02b58e]] docs: cite the F-018 commit by its id (+1 -1)
 - 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+19 -4)
