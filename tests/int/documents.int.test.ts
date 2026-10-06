@@ -306,7 +306,7 @@ describe('documents (F-018, AC-022)', () => {
         overrideAccess: false,
         user: author,
       }),
-    ).rejects.toThrow(/document pages/)
+    ).rejects.toThrow(/or document pages/)
     const list = await payload.create({
       collection: 'pages',
       data: {

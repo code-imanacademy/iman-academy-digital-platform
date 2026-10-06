@@ -90,6 +90,7 @@ export interface Config {
     'audit-events': AuditEvent;
     documents: Document;
     'document-files': DocumentFile;
+    events: Event;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -124,6 +125,7 @@ export interface Config {
     'audit-events': AuditEventsSelect<false> | AuditEventsSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     'document-files': DocumentFilesSelect<false> | DocumentFilesSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -330,6 +332,17 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'documentList';
+          }
+        | {
+            heading?: string | null;
+            when: 'upcoming' | 'past';
+            /**
+             * How many events to show, 3 to 24.
+             */
+            count: number;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'eventList';
           }
         | {
             /**
@@ -1221,6 +1234,118 @@ export interface DocumentFile {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  /**
+   * The event's address after /en/news-and-stories/events/, such as "sports-day-2026".
+   */
+  slug: string;
+  site: number | Site;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  startsAt: string;
+  /**
+   * Empty: the event ends when it starts. It leaves the upcoming list once it ends.
+   */
+  endsAt?: string | null;
+  eventStatus: 'scheduled' | 'postponed' | 'cancelled';
+  venue?: string | null;
+  /**
+   * Such as "Parents of Primary Years".
+   */
+  audience?: string | null;
+  registration: {
+    state: 'none' | 'open' | 'closed' | 'full';
+    /**
+     * Shown only while registration is open. A path on this site or an https:// address.
+     */
+    url?: string | null;
+  };
+  featuredImage?: (number | null) | Media;
+  /**
+   * One or two sentences, shown in lists and under the title.
+   */
+  summary: string;
+  layout?:
+    | (
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            image: number | Media;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'image';
+          }
+        | {
+            heading?: string | null;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            label: string;
+            href: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'callToAction';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            items: {
+              value: string;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statistics';
+          }
+      )[]
+    | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1334,6 +1459,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'document-files';
         value: number | DocumentFile;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: number | Event;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1504,6 +1633,15 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               category?: T;
+              id?: T;
+              blockName?: T;
+            };
+        eventList?:
+          | T
+          | {
+              heading?: T;
+              when?: T;
+              count?: T;
               id?: T;
               blockName?: T;
             };
@@ -2094,6 +2232,97 @@ export interface DocumentFilesSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  site?: T;
+  workflowState?: T;
+  startsAt?: T;
+  endsAt?: T;
+  eventStatus?: T;
+  venue?: T;
+  audience?: T;
+  registration?:
+    | T
+    | {
+        state?: T;
+        url?: T;
+      };
+  featuredImage?: T;
+  summary?: T;
+  layout?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        image?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        callToAction?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              label?: T;
+              href?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        statistics?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

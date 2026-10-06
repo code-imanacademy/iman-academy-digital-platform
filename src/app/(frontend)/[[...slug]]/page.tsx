@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: programme facts and programme, people and document lists, F-011, F-014, F-018)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: programme facts and programme, people, document and event lists, F-011, F-014, F-018, F-013)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 import config from '@payload-config'
@@ -24,6 +24,7 @@ import {
 } from '../../../modules/cms/seo'
 import { operationsLink } from '../../../modules/cms/operations-link'
 import { withDocumentLists } from '../../../modules/cms/documents'
+import { withEventLists } from '../../../modules/cms/events'
 import { withPeopleLists } from '../../../modules/cms/people'
 import { withProgrammeLists } from '../../../modules/cms/programmes'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
@@ -122,19 +123,20 @@ export default async function PublicPage({ params }: Props) {
     notFound()
   }
   const payload = await getPayload({ config })
-  const blocks = await withDocumentLists(
-    payload,
-    site.id,
-    await withPeopleLists(
-      payload,
-      site.id,
-      await withProgrammeLists(
-        payload,
-        site.id,
-        await withStoryLists(payload, site.id, (page.layout ?? []) as PageBlock[]),
-      ),
-    ),
-  )
+  // Each list block gets what it shows, read with the public's access; the blocks read nothing.
+  // Each loader fills only its own kind of block and returns the others as they were, so they run
+  // at once and each block takes the one loader's version that changed it (review of 2026-10-06).
+  const layout = (page.layout ?? []) as PageBlock[]
+  const filled = await Promise.all([
+    withStoryLists(payload, site.id, layout),
+    withProgrammeLists(payload, site.id, layout),
+    withPeopleLists(payload, site.id, layout),
+    withDocumentLists(payload, site.id, layout),
+    withEventLists(payload, site.id, layout),
+  ])
+  const blocks = layout.map(
+    (block, i) => filled.map((list) => list[i]).find((b) => b !== block) ?? block,
+  ) as PageBlock[]
   const origin = siteOrigin(site, getEnv().SITE_URL_MAIN)
   const structured =
     page.slug === 'home'

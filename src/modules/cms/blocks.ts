@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people and document list blocks, F-011, F-014, F-018)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people, document and event list blocks, F-011, F-014, F-018, F-013)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -197,6 +197,34 @@ export const PeopleListBlock: Block = {
   ],
 }
 
+/** The site's published events, upcoming or past (F-013, R-073, AC-017; SCR-012). */
+export const EventListBlock: Block = {
+  slug: 'eventList',
+  labels: { singular: 'Event list', plural: 'Event lists' },
+  fields: [
+    { name: 'heading', type: 'text', maxLength: 80 },
+    {
+      name: 'when',
+      type: 'select',
+      required: true,
+      defaultValue: 'upcoming',
+      options: [
+        { label: 'Upcoming: soonest first; an event leaves once it ends', value: 'upcoming' },
+        { label: 'Past: latest first', value: 'past' },
+      ],
+    },
+    {
+      name: 'count',
+      type: 'number',
+      required: true,
+      defaultValue: 6,
+      min: 3,
+      max: 24,
+      admin: { description: 'How many events to show, 3 to 24.' },
+    },
+  ],
+}
+
 /** The site's listed, published documents, optionally of one category (F-018, SCR-021). */
 export const DocumentListBlock: Block = {
   slug: 'documentList',
@@ -274,5 +302,6 @@ export const PAGE_BLOCKS: Block[] = [
   ProgrammeListBlock,
   PeopleListBlock,
   DocumentListBlock,
+  EventListBlock,
   FormBlock,
 ]
