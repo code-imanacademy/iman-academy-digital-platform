@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `e90bcdb` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 350 files, 1166 connections between files, 116 commits.
+Built from commit `b6a0ee5` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 350 files, 1166 connections between files, 117 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-06 [[changes/2026-10|b6a0ee5]] docs: F-011 and F-014 fresh-context verification; the two fix commits cited correctly (012fe47, 37d4e56) (1 files)
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (4 files)
 - 2026-10-06 [[changes/2026-10|37d4e56]] fix(m1): the forms migration rolls back: drop the foreign keys into its tables first (1 files)
 - 2026-10-06 [[changes/2026-10|012fe47]] fix(m1): a database builds from empty again: the roles migration seeds the roles of 2026-09-24 (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (3 files)
 - 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (4 files)
 - 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (8 files)
-- 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (3 files)
 
 ## Unlinked files
 

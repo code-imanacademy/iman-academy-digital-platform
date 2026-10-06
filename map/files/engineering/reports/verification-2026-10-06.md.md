@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-06.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 11169
-lines: 69
-commits: 4
+bytes: 12236
+lines: 71
+commits: 5
 first_commit: 2026-10-06
-last_commit: "2026-10-06 e90bcdb"
+last_commit: "2026-10-06 b6a0ee5"
 ---
 # verification-2026-10-06.md
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-06 e90bcdb"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
 
 ## Links to
 
@@ -39,6 +39,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Admissions information page 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|b6a0ee5]] docs: F-011 and F-014 fresh-context verification; the two fix commits cited correctly (012fe47, 37d4e56) (+4 -2)
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (+28 -4)
 - 2026-10-06 [[changes/2026-10|3e4fddd]] docs: F-033 verified by a fresh-context verifier at b194020, except the staging A-to-B change (+2 -0)
 - 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (+8 -4)
