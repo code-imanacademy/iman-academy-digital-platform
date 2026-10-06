@@ -23,7 +23,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Linked from
 
-- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 11)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 13)
 
 ## Packages imported
 

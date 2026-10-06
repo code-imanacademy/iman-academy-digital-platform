@@ -42,7 +42,6 @@ Features: F-013, F-030.
 - [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-030)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-030)
 - [[files/next.config.ts.md|next.config.ts]] (F-030)
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-030)
 - [[files/src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx]] (F-030)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (F-030)
 - [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]] (F-030)

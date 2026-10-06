@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 85642
-lines: 470
-commits: 36
+bytes: 86828
+lines: 475
+commits: 37
 first_commit: 2026-09-23
-last_commit: "2026-10-05 e42c945"
+last_commit: "2026-10-06 9070faf"
 ---
 # decisions.md
 
@@ -43,6 +43,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 12)
 - [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 308)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 297)
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (mention, line 473)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 272)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 267)
 - [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (mention, line 433)
@@ -79,6 +80,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+5 -0)
 - 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+1 -1)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+5 -0)
 - 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (+5 -0)
@@ -88,5 +90,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+5 -0)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+5 -0)
 - 2026-10-01 [[changes/2026-10|6d436ac]] fix(m0): F-005 a shared old post slug goes to the older post, as the live site does (A-048) (+5 -0)
-- 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+5 -0)
-- and 26 earlier changes
+- and 27 earlier changes

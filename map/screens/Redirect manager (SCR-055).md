@@ -46,7 +46,6 @@ Features: F-031.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-031)
 - [[files/src/app/(frontend)/not-found.tsx.md|src/app/(frontend)/not-found.tsx]] (F-031)
 - [[files/src/migrations/20260930_065303_redirects.ts.md|src/migrations/20260930_065303_redirects.ts]] (F-031)
-- [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-031)
 - [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]] (F-031)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (F-031)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (F-031)

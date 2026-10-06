@@ -38,6 +38,7 @@ Imported by:
 - [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]]
 - [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]]
 - [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]]
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]]
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]]
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]]
 - [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]]

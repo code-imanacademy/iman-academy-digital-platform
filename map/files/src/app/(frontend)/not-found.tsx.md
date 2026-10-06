@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/not-found.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 1550
+bytes: 1598
 lines: 41
-commits: 1
+commits: 2
 first_commit: 2026-09-30
-last_commit: "2026-09-30 3c55e53"
+last_commit: "2026-10-06 9070faf"
 ---
 # not-found.tsx
 
@@ -31,4 +31,5 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+2 -2)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+40 -0)

@@ -2,11 +2,11 @@
 path: "src/components/site/StoryListing.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 3139
+bytes: 3187
 lines: 89
-commits: 2
+commits: 3
 first_commit: 2026-09-28
-last_commit: "2026-10-03 b6bf72d"
+last_commit: "2026-10-06 9070faf"
 ---
 # StoryListing.tsx
 
@@ -35,5 +35,6 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+2 -2)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+17 -7)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+78 -0)

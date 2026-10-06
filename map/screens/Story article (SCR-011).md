@@ -75,7 +75,6 @@ Features: F-012, F-019, F-030.
 - [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-030)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-019)
 - [[files/next.config.ts.md|next.config.ts]] (F-030)
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-030)
 - [[files/src/app/robots.ts.md|src/app/robots.ts]] (F-030)
 - [[files/src/app/sitemap.ts.md|src/app/sitemap.ts]] (F-030)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-012)

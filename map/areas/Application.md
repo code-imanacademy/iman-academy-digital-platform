@@ -3,9 +3,9 @@ tags: [area/application, area-index]
 ---
 # Application
 
-165 files.
+166 files.
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (7 out, 1 in)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (8 out, 1 in)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (1 out, 0 in)
 - [[files/src/app/(frontend)/api/submit-form/route.ts.md|src/app/(frontend)/api/submit-form/route.ts]] (1 out, 0 in)
 - [[files/src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx]] (1 out, 0 in)
@@ -52,7 +52,7 @@ tags: [area/application, area-index]
 - [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (1 out, 1 in)
 - [[files/src/components/site/JsonLd.tsx.md|src/components/site/JsonLd.tsx]] (1 out, 2 in)
 - [[files/src/components/site/media.tsx.md|src/components/site/media.tsx]] (0 out, 4 in)
-- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (3 out, 7 in)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (4 out, 8 in)
 - [[files/src/components/site/SiteNavigation.tsx.md|src/components/site/SiteNavigation.tsx]] (2 out, 1 in)
 - [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (1 out, 4 in)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (5 out, 2 in)
@@ -102,11 +102,12 @@ tags: [area/application, area-index]
 - [[files/src/modules/cms/form-guard.ts.md|src/modules/cms/form-guard.ts]] (0 out, 4 in)
 - [[files/src/modules/cms/form-submit.ts.md|src/modules/cms/form-submit.ts]] (8 out, 3 in)
 - [[files/src/modules/cms/forms.ts.md|src/modules/cms/forms.ts]] (1 out, 6 in)
-- [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (1 out, 5 in)
+- [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (1 out, 6 in)
 - [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]] (0 out, 3 in)
 - [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (1 out, 3 in)
 - [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (0 out, 10 in)
-- [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (2 out, 3 in)
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (3 out, 6 in)
+- [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (3 out, 3 in)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (3 out, 2 in)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (2 out, 4 in)
 - [[files/src/modules/cms/redirect-rules.ts.md|src/modules/cms/redirect-rules.ts]] (1 out, 7 in)
@@ -117,9 +118,9 @@ tags: [area/application, area-index]
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (2 out, 2 in)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (1 out, 5 in)
 - [[files/src/modules/config/access.ts.md|src/modules/config/access.ts]] (3 out, 2 in)
-- [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (1 out, 4 in)
+- [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (1 out, 5 in)
 - [[files/src/modules/config/resolve.ts.md|src/modules/config/resolve.ts]] (1 out, 2 in)
-- [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (2 out, 7 in)
+- [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (2 out, 8 in)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (3 out, 3 in)
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (7 out, 9 in)
 - [[files/src/modules/identity/client.ts.md|src/modules/identity/client.ts]] (2 out, 4 in)

@@ -2,11 +2,11 @@
 path: "tests/int/config.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 9376
-lines: 258
-commits: 1
+bytes: 10681
+lines: 291
+commits: 2
 first_commit: 2026-09-26
-last_commit: "2026-09-26 0292aee"
+last_commit: "2026-10-06 9070faf"
 ---
 # config.int.test.ts
 
@@ -14,10 +14,11 @@ last_commit: "2026-09-26 0292aee"
 
 ## Screens and workflows
 
-Screens: [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
 
 ## Links to
 
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (import, line 250)
 - [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (import, line 10)
 - [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (import, line 14)
 
@@ -33,4 +34,5 @@ Screens: [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending co
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+35 -2)
 - 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+257 -0)

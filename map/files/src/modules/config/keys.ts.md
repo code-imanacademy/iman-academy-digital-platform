@@ -23,6 +23,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 ## Linked from
 
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 9)
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (mention, line 3)
 - [[files/src/modules/config/config.test.ts.md|src/modules/config/config.test.ts]] (import, line 6)
 - [[files/src/modules/config/resolve.ts.md|src/modules/config/resolve.ts]] (import, line 6)
 - [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (import, line 8)
