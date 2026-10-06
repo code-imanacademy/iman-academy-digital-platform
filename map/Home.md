@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `012fe47` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 350 files, 1161 connections between files, 114 commits.
+Built from commit `37d4e56` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 350 files, 1161 connections between files, 115 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-06 [[changes/2026-10|37d4e56]] fix(m1): the forms migration rolls back: drop the foreign keys into its tables first (1 files)
 - 2026-10-06 [[changes/2026-10|012fe47]] fix(m1): a database builds from empty again: the roles migration seeds the roles of 2026-09-24 (3 files)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (27 files)
 - 2026-10-06 [[changes/2026-10|3e4fddd]] docs: F-033 verified by a fresh-context verifier at b194020, except the staging A-to-B change (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (8 files)
 - 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (3 files)
 - 2026-10-03 [[changes/2026-10|9d1731e]] fix(m1): F-030 the AC-041 check treats the home address with or without its slash as one; on staging (1380f7c) (4 files)
-- 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (3 files)
 
 ## Unlinked files
 
