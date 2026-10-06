@@ -43,8 +43,8 @@ Built in 4aea09e (A-052, A-053) with two migrations, 20261006_092209_programmes 
 
 Two defects found on the way, both older than today's work, both fixed:
 
-- A database could no longer be built from empty since F-028 (2026-10-05): 20260924_082217_roles_sites_audit seeded today's roles, whose forms permission does not exist at that point. It now seeds the roles as they stood on 2026-09-24 (19aa4b2). The new programmes migration gives the publisher role cms.forms.manage only where no role holds it, which is only a database built from empty; staging, whose publisher already has it, is unchanged (1 such row before and after).
-- F-028's forms migration could not be rolled back: its down() dropped the tables before the foreign keys into them (db2c081).
+- A database could no longer be built from empty since F-028 (2026-10-05): 20260924_082217_roles_sites_audit seeded today's roles, whose forms permission does not exist at that point. It now seeds the roles as they stood on 2026-09-24 (012fe47). The new programmes migration gives the publisher role cms.forms.manage only where no role holds it, which is only a database built from empty; staging, whose publisher already has it, is unchanged (1 such row before and after).
+- F-028's forms migration could not be rolled back: its down() dropped the tables before the foreign keys into them (37d4e56).
 
 Migration proof on a scratch database with the iadp-migrate:db2c081 image (dropped afterwards; staging untouched): 19 of 19 up from empty; then each in its own batch, 19 rolled back one at a time to 0 tables and 0 enum types; 19 of 19 up again, then the identity tables and one start of the application. The schema then equals iadp_staging after its own release: 3,985 of 3,987 lines identical once the read grants of the owner's copy role (iadp_sync, set up per machine, not by migrations) are set aside; the 2 other lines are pg_dump's random session token.
 
@@ -57,6 +57,8 @@ Migration proof on a scratch database with the iadp-migrate:db2c081 image (dropp
 | 5 | The programme list | /verify-0610-programmes shows exactly one card, the published synthetic programme; not the incomplete one or the four drafts. PASS |
 | 6 | AC-018 | two published synthetic profiles in the Educators list, one shown and one hidden: /verify-0610-people shows only the shown one; the public API lists 1 profile (also with `draft=true`), the hidden one by id 404, the shown one 200, the versions endpoint 403; the sitemap lists no profile. PASS |
 | 7 | Clean-up | the script removed from the worker (14 scripts, as shipped). The synthetic pages and profiles stay on staging as test content, as the F-028 contact page does. PASS |
+
+Fresh-context verifier at 798061f: the substance VERIFIED, two items marked FAILED for this session's own errors, not the work. Reproduced: lint and format clean; `pnpm run test` 514 of 514 (44 files); the 32 new tests by count (9, 10, 4, 9), all new since a9a8e84; no package or lockfile change; both new migrations additive, with the conditional grant as described; the forms and people down() drop their foreign keys before their tables; ROLES_2026_09_24 word for word the roles of fda6846; staging at db2c081 with every address, text, count and refusal of checks 1 and 4 to 6; A-052 and A-053 as the code does. FAILED: (1) `pnpm run ci:local` stopped at typecheck because this session had begun F-018 in the same folder (four new, untracked files not yet registered) while the verifier ran: run the verifier on a clean tree; (2) this section first cited the map commits 19aa4b2 and db2c081 for the two fixes; the fixes are 012fe47 and 37d4e56, corrected above. Not reproduced: the scratch-database proof, the import figures and the rows behind the setup script.
 
 ## 4. For the owner
 
