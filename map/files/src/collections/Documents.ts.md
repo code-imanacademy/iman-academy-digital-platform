@@ -25,7 +25,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 26)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 27)
 
 ## Packages imported
 

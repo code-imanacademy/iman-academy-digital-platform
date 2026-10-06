@@ -86,6 +86,7 @@ Features: F-010, F-019, F-030.
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-010)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (F-030)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-010)
+- [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (F-030)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (F-010)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-010)
 - [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (F-030)

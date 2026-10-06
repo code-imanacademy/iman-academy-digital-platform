@@ -26,6 +26,7 @@ Imported by:
 - [[files/src/migrations/20261006_092209_programmes.ts.md|src/migrations/20261006_092209_programmes.ts]]
 - [[files/src/migrations/20261006_123915_people.ts.md|src/migrations/20261006_123915_people.ts]]
 - [[files/src/migrations/20261006_132249_documents.ts.md|src/migrations/20261006_132249_documents.ts]]
+- [[files/src/migrations/20261006_162810_events.ts.md|src/migrations/20261006_162810_events.ts]]
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]]
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]]
 - [[files/src/payload.config.ts.md|src/payload.config.ts]]

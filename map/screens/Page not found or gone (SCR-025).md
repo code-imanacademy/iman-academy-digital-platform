@@ -59,6 +59,7 @@ Features: F-031, F-030.
 - [[files/src/components/site/JsonLd.tsx.md|src/components/site/JsonLd.tsx]] (F-030)
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (F-030)
 - [[files/src/migrations/20260930_065303_redirects.ts.md|src/migrations/20260930_065303_redirects.ts]] (F-031)
+- [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (F-030)
 - [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]] (F-031)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (F-031)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (F-031)

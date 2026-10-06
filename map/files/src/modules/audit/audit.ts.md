@@ -40,7 +40,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 - [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (import, line 15)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 23)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 18)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 36)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 37)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (import, line 252)
 
 ## Packages imported

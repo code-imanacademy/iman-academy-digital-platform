@@ -28,8 +28,22 @@ Users: Public visitor, Prospective parent.
 
 Features: F-013.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (names this screen) (F-013)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (names this screen) (F-013)
+- [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (names this screen) (F-013)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (names this screen) (F-013)
+- [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (names this screen) (F-013)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-013)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-013)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-013)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-013)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-013)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-013)
+- [[files/src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx]] (F-013)
+- [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (F-013)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-013)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-013)
+- [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (F-013)
+- [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (F-013)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-013)
+- [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]] (F-013)

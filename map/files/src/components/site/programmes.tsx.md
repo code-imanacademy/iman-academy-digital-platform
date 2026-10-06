@@ -27,7 +27,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Pro
 ## Linked from
 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 12)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 21)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 23)
 - [[files/src/modules/cms/programmes.test.tsx.md|src/modules/cms/programmes.test.tsx]] (import, line 7)
 
 ## Packages imported

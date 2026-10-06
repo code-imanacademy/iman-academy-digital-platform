@@ -84,6 +84,7 @@ Features: F-012, F-019, F-030.
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-012)
 - [[files/src/migrations/20260928_071551_stories.ts.md|src/migrations/20260928_071551_stories.ts]] (F-012)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-012)
+- [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (F-030)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-012)
 - [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (F-030)
 - [[files/src/modules/cms/seo-check.ts.md|src/modules/cms/seo-check.ts]] (F-030)

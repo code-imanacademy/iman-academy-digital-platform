@@ -2,11 +2,11 @@
 path: "src/components/site/blocks.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 10178
-lines: 290
-commits: 7
+bytes: 11021
+lines: 313
+commits: 8
 first_commit: 2026-09-24
-last_commit: "2026-10-06 39b8141"
+last_commit: "2026-10-06 0c56ca3"
 ---
 # blocks.tsx
 
@@ -14,30 +14,33 @@ last_commit: "2026-10-06 39b8141"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
 
 ## Links to
 
-- [[files/src/components/site/documents.tsx.md|src/components/site/documents.tsx]] (import, line 19)
-- [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (import, line 17)
-- [[files/src/components/site/media.tsx.md|src/components/site/media.tsx]] (import, line 18)
-- [[files/src/components/site/people.tsx.md|src/components/site/people.tsx]] (import, line 20)
-- [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 21)
-- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 22)
-- [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (import, line 23)
+- [[files/src/components/site/documents.tsx.md|src/components/site/documents.tsx]] (import, line 20)
+- [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (import, line 18)
+- [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 21)
+- [[files/src/components/site/media.tsx.md|src/components/site/media.tsx]] (import, line 19)
+- [[files/src/components/site/people.tsx.md|src/components/site/people.tsx]] (import, line 22)
+- [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 23)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 24)
+- [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (import, line 25)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 9)
 - [[files/src/modules/cms/documents.ts.md|src/modules/cms/documents.ts]] (import, line 12)
+- [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 13)
 - [[files/src/modules/cms/form-guard.ts.md|src/modules/cms/form-guard.ts]] (import, line 10)
 - [[files/src/modules/cms/forms.ts.md|src/modules/cms/forms.ts]] (import, line 11)
-- [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 13)
-- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 14)
-- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 15)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 16)
+- [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 14)
+- [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 15)
+- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 16)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 17)
 
 ## Linked from
 
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 394)
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 10)
+- [[files/src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx]] (import, line 8)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 7)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 10)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (import, line 12)
@@ -51,6 +54,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+24 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+22 -1)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+40 -1)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+47 -1)

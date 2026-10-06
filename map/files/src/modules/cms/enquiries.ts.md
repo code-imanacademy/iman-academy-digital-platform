@@ -22,7 +22,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 37)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 38)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (import, line 23)
 
 ## Packages imported

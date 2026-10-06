@@ -26,7 +26,7 @@ Screens: [[screens/People listing (SCR-019)|People listing]], [[screens/Person p
 ## Linked from
 
 - [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (mention, line 5)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 27)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 28)
 
 ## Packages imported
 

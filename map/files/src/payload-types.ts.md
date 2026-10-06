@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 52902
-lines: 2159
-commits: 18
+bytes: 58336
+lines: 2388
+commits: 19
 first_commit: 2026-09-24
-last_commit: "2026-10-06 39b8141"
+last_commit: "2026-10-06 0c56ca3"
 ---
 # payload-types.ts
 
@@ -23,17 +23,21 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 ## Linked from
 
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (mention, line 15)
+- [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 9)
 - [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 10)
 - [[files/src/modules/cms/documents.ts.md|src/modules/cms/documents.ts]] (import, line 13)
+- [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (import, line 9)
+- [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 9)
 - [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 9)
 - [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 9)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 147)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 149)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 17)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 17)
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+229 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+139 -1)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+160 -0)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+200 -31)
@@ -43,5 +47,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+4 -0)
 - 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+20 -0)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+61 -3)
-- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+254 -0)
-- and 8 earlier changes
+- and 9 earlier changes

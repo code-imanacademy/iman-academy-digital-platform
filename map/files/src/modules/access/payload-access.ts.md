@@ -29,6 +29,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 7)
 - [[files/src/collections/DocumentFiles.ts.md|src/collections/DocumentFiles.ts]] (import, line 10)
 - [[files/src/collections/Documents.ts.md|src/collections/Documents.ts]] (import, line 10)
+- [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (import, line 10)
 - [[files/src/collections/Forms.ts.md|src/collections/Forms.ts]] (import, line 10)
 - [[files/src/collections/FormSubmissions.ts.md|src/collections/FormSubmissions.ts]] (import, line 9)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 23)

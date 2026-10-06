@@ -41,6 +41,7 @@ Features: F-025.
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-025)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-025)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-025)
+- [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (F-025)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-025)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (F-025)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-025)

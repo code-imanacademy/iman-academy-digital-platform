@@ -2,11 +2,11 @@
 path: "tests/int/documents.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 11103
+bytes: 11106
 lines: 325
-commits: 1
+commits: 2
 first_commit: 2026-10-06
-last_commit: "2026-10-06 39b8141"
+last_commit: "2026-10-06 0c56ca3"
 ---
 # documents.int.test.ts
 
@@ -35,4 +35,5 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+1 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+324 -0)

@@ -28,6 +28,7 @@ Imported by:
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]]
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]]
 - [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]]
+- [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]]
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]]
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]]
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]]

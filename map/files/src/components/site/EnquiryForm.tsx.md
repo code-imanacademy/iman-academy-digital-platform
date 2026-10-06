@@ -22,7 +22,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 17)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 18)
 
 ## Packages imported
 
