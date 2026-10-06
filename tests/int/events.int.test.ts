@@ -233,6 +233,6 @@ describe('events (F-013, AC-017)', () => {
         overrideAccess: false,
         user: author,
       }),
-    ).rejects.toThrow(/event or document pages/)
+    ).rejects.toThrow(/event, publication or document pages/)
   })
 })

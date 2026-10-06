@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people, document and event list blocks, F-011, F-014, F-018, F-013)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people, document, event and publication list blocks, F-011, F-014, F-018, F-013, F-017)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -197,6 +197,13 @@ export const PeopleListBlock: Block = {
   ],
 }
 
+/** The site's published publications, newest first (F-017, R-077; SCR-015). */
+export const PublicationListBlock: Block = {
+  slug: 'publicationList',
+  labels: { singular: 'Publication list', plural: 'Publication lists' },
+  fields: [{ name: 'heading', type: 'text', maxLength: 80 }],
+}
+
 /** The site's published events, upcoming or past (F-013, R-073, AC-017; SCR-012). */
 export const EventListBlock: Block = {
   slug: 'eventList',
@@ -303,5 +310,6 @@ export const PAGE_BLOCKS: Block[] = [
   PeopleListBlock,
   DocumentListBlock,
   EventListBlock,
+  PublicationListBlock,
   FormBlock,
 ]

@@ -24,6 +24,7 @@ import { Roles } from './collections/Roles'
 import { SiteSettings } from './collections/SiteSettings'
 import { DocumentFiles } from './collections/DocumentFiles'
 import { Events } from './collections/Events'
+import { Publications } from './collections/Publications'
 import { Documents } from './collections/Documents'
 import { People } from './collections/People'
 import { Stories } from './collections/Stories'
@@ -105,6 +106,7 @@ export default buildConfig({
     Documents,
     DocumentFiles,
     Events,
+    Publications,
   ],
   // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
   // rule that one active system administrator always remains (F-022).

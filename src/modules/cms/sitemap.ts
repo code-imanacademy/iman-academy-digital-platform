@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-03T12:00Z | Version: 2 (2026-10-06: published events, past ones included, F-013)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-03T12:00Z | Version: 2 (2026-10-06: published events, past ones included, F-013; publications, F-017)
 // The XML sitemap of a site (F-030, R-090, AC-041): every published page, story and event, and every
 // category and tag with at least one published story. Read with the public's access, so a draft,
 // an archived item or another site's content is never listed (R-046).
@@ -6,6 +6,7 @@ import type { Payload } from 'payload'
 
 import { absoluteUrl, pagePath } from './seo'
 import { eventHref } from './events'
+import { publicationHref } from './publications'
 import { categoryHref, storyHref, tagHref } from './stories'
 
 type Id = number | string
@@ -21,7 +22,7 @@ export async function sitemapEntries(
   site: Id,
   origin: string,
 ): Promise<SitemapEntry[]> {
-  const [pages, stories, events] = await Promise.all([
+  const [pages, stories, events, publications] = await Promise.all([
     payload.find({
       collection: 'pages',
       where: { site: { equals: site } },
@@ -47,6 +48,15 @@ export async function sitemapEntries(
       depth: 0,
       select: { slug: true, updatedAt: true },
       sort: ['-startsAt', '-id'],
+      overrideAccess: false,
+    }),
+    payload.find({
+      collection: 'publications',
+      where: { site: { equals: site } },
+      pagination: false,
+      depth: 0,
+      select: { slug: true, updatedAt: true },
+      sort: 'slug',
       overrideAccess: false,
     }),
   ])
@@ -94,6 +104,10 @@ export async function sitemapEntries(
     ...events.docs.map((e) => ({
       url: absoluteUrl(origin, eventHref(e.slug)),
       lastModified: e.updatedAt,
+    })),
+    ...publications.docs.map((p) => ({
+      url: absoluteUrl(origin, publicationHref(p.slug)),
+      lastModified: p.updatedAt,
     })),
     ...categories.map((c) => ({
       url: absoluteUrl(origin, categoryHref(c.slug)),

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: programme facts and programme, people, document and event lists, F-011, F-014, F-018, F-013)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: programme facts and programme, people, document and event and publication lists, F-011, F-014, F-018, F-013, F-017)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 import config from '@payload-config'
@@ -25,6 +25,7 @@ import {
 import { operationsLink } from '../../../modules/cms/operations-link'
 import { withDocumentLists } from '../../../modules/cms/documents'
 import { withEventLists } from '../../../modules/cms/events'
+import { withPublicationLists } from '../../../modules/cms/publications'
 import { withPeopleLists } from '../../../modules/cms/people'
 import { withProgrammeLists } from '../../../modules/cms/programmes'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
@@ -133,6 +134,7 @@ export default async function PublicPage({ params }: Props) {
     withPeopleLists(payload, site.id, layout),
     withDocumentLists(payload, site.id, layout),
     withEventLists(payload, site.id, layout),
+    withPublicationLists(payload, site.id, layout),
   ])
   const blocks = layout.map(
     (block, i) => filled.map((list) => list[i]).find((b) => b !== block) ?? block,

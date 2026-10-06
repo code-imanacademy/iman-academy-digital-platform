@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 3 (2026-10-06: a programme's card image, F-011; a profile's image, F-014)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 3 (2026-10-06: a programme's card image, F-011; a profile's image, F-014; a publication's cover, F-017)
 // The rules of the media library (F-020, D-086, D-089, R-080, AC-024): which images are ready for
 // the public, and which alternative text is real. An image is ready once it has alternative text
 // (or is marked decorative) and a publisher has said whether it shows a student, with a consent
@@ -92,6 +92,7 @@ export function mediaIdsOf(doc: {
   featuredImage?: unknown
   programme?: { cardImage?: unknown } | null
   image?: unknown
+  cover?: unknown
 }): (number | string)[] {
   const ids: (number | string)[] = []
   const add = (v: unknown) => {
@@ -106,6 +107,7 @@ export function mediaIdsOf(doc: {
   add(doc.featuredImage)
   add(doc.programme?.cardImage)
   add(doc.image)
+  add(doc.cover)
   return ids
 }
 
@@ -149,7 +151,8 @@ export const mediaOfOwnSite: CollectionBeforeChangeHook = async ({ data, origina
     data.layout === undefined &&
     data.featuredImage === undefined &&
     data.programme === undefined &&
-    data.image === undefined
+    data.image === undefined &&
+    data.cover === undefined
   )
     return data
   const ids = mediaIdsOf({
@@ -160,6 +163,8 @@ export const mediaOfOwnSite: CollectionBeforeChangeHook = async ({ data, origina
     programme: data.programme !== undefined ? data.programme : originalDoc?.programme,
     // A profile's image (F-014).
     image: data.image !== undefined ? data.image : originalDoc?.image,
+    // A publication's cover (F-017).
+    cover: data.cover !== undefined ? data.cover : originalDoc?.cover,
   })
   if (!ids.length) return data
   const site = idOf(data.site ?? originalDoc?.site)
