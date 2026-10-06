@@ -2,11 +2,11 @@
 path: "src/collections/Pages.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 4993
-lines: 132
-commits: 10
+bytes: 5204
+lines: 138
+commits: 11
 first_commit: 2026-09-24
-last_commit: "2026-10-06 4aea09e"
+last_commit: "2026-10-06 39b8141"
 ---
 # Pages.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-06 4aea09e"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]]
 
 ## Links to
 
@@ -37,6 +37,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+11 -5)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+6 -2)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+2 -4)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+5 -1)
@@ -46,4 +47,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+16 -208)
 - 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+9 -2)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+55 -0)
-- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+233 -0)
+- and 1 earlier changes

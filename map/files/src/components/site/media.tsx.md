@@ -23,7 +23,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 ## Linked from
 
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 10)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 17)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 18)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 11)
 - [[files/src/components/site/people.tsx.md|src/components/site/people.tsx]] (import, line 7)
 - [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 11)

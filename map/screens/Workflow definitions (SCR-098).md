@@ -49,6 +49,7 @@ Features: F-024, F-023.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-023)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (F-023)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (F-023)
+- [[files/src/collections/Documents.ts.md|src/collections/Documents.ts]] (F-024)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-024)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (F-024)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-024)

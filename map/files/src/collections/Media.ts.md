@@ -28,6 +28,8 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Linked from
 
+- [[files/src/app/(frontend)/en/documents/[slug]/route.ts.md|src/app/(frontend)/en/documents/[slug]/route.ts]] (import, line 12)
+- [[files/src/collections/DocumentFiles.ts.md|src/collections/DocumentFiles.ts]] (import, line 14)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 17)
 - [[files/src/scripts/media-sizes.ts.md|src/scripts/media-sizes.ts]] (import, line 10)
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (import, line 414)

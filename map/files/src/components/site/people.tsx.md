@@ -23,7 +23,7 @@ Screens: [[screens/People listing (SCR-019)|People listing]], [[screens/Person p
 
 ## Linked from
 
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 18)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 20)
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]] (import, line 7)
 
 ## Changes

@@ -74,6 +74,7 @@ Features: F-010, F-019, F-024, F-025, F-030, F-015, F-016.
 - [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]] (F-030)
 - [[files/src/app/robots.ts.md|src/app/robots.ts]] (F-030)
 - [[files/src/app/sitemap.ts.md|src/app/sitemap.ts]] (F-030)
+- [[files/src/collections/Documents.ts.md|src/collections/Documents.ts]] (F-024)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (F-024)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (F-025)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (F-024)

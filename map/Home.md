@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `b6a0ee5` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 350 files, 1166 connections between files, 117 commits.
+Built from commit `39b8141` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 359 files, 1197 connections between files, 118 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 49 | 130 |
+| [[areas/Tests\|Tests]] | 51 | 136 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 48 | 432 |
-| [[areas/Application\|Application]] | 175 | 414 |
+| [[areas/Application\|Application]] | 182 | 439 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (20 files)
 - 2026-10-06 [[changes/2026-10|b6a0ee5]] docs: F-011 and F-014 fresh-context verification; the two fix commits cited correctly (012fe47, 37d4e56) (1 files)
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (4 files)
 - 2026-10-06 [[changes/2026-10|37d4e56]] fix(m1): the forms migration rolls back: drop the foreign keys into its tables first (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (3 files)
 - 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (3 files)
 - 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (4 files)
-- 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (8 files)
 
 ## Unlinked files
 
@@ -195,6 +195,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20261005_125735_forms.json.md|src/migrations/20261005_125735_forms.json]]
 - [[files/src/migrations/20261006_092209_programmes.json.md|src/migrations/20261006_092209_programmes.json]]
 - [[files/src/migrations/20261006_123915_people.json.md|src/migrations/20261006_123915_people.json]]
+- [[files/src/migrations/20261006_132249_documents.json.md|src/migrations/20261006_132249_documents.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

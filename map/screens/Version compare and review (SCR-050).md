@@ -49,6 +49,7 @@ Features: F-024, F-027.
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-027)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-027)
 - [[files/src/collections/AuditEvents.ts.md|src/collections/AuditEvents.ts]] (F-027)
+- [[files/src/collections/Documents.ts.md|src/collections/Documents.ts]] (F-024)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-024)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (F-024)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-024)

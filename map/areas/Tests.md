@@ -3,13 +3,14 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-49 files.
+51 files.
 
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (3 out, 0 in)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 3 in)
 - [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (1 out, 1 in)
+- [[files/src/modules/cms/documents.test.tsx.md|src/modules/cms/documents.test.tsx]] (2 out, 0 in)
 - [[files/src/modules/cms/forms.test.ts.md|src/modules/cms/forms.test.ts]] (1 out, 3 in)
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]] (2 out, 1 in)
@@ -34,6 +35,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (3 out, 1 in)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (5 out, 1 in)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (3 out, 1 in)
+- [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (4 out, 0 in)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (7 out, 1 in)
 - [[files/tests/int/global-setup.ts.md|tests/int/global-setup.ts]] (0 out, 3 in)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (5 out, 4 in)

@@ -28,7 +28,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (import, line 21)
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (mention, line 3)
 - [[files/src/modules/notify/outbox.ts.md|src/modules/notify/outbox.ts]] (import, line 10)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 37)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 39)
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (import, line 9)
 
 ## Packages imported
