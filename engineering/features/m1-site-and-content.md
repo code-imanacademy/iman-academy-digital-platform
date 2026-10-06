@@ -119,7 +119,7 @@ refs: R-072, AC-016, U-005
 ```
 
 ```
-F-013 | name: Events | state: Proposed | hold: none
+F-013 | name: Events | state: On staging (2026-10-06, 2ea3ccf, A-055; AC-017 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J3.2 (an events page exists today)
 source: PRD 9.1; audit 5.8 (a static events page, no calendar plugin)
 1 user: parents, the community | ASSUMED
@@ -136,7 +136,7 @@ source: PRD 9.1; audit 5.8 (a static events page, no calendar plugin)
 11 future status: event registration and payment are not in scope (Clarification O5 unanswered, not carried into v0.2)
 12 risk: low | ASSUMED
 13 uncertainty: none open
-refs: R-073, AC-017
+refs: R-073, AC-017, A-055
 ```
 
 ```

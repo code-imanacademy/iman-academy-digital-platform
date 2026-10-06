@@ -1,11 +1,11 @@
-# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes, F-014 people profiles and F-018 documents on staging
+# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes, F-014 people profiles, F-018 documents and F-013 events on staging
 
 ```
 schema: 1
 version: 1
 status: proposed 2026-10-06
-based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018, R-078, AC-022); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, A-054, D-073, D-068
-refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013, F-018, R-078, AC-022, A-054, U-005
+based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018, R-078, AC-022, R-073, AC-017); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, A-054, A-055, D-073, D-068, D-070
+refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013, F-018, R-078, AC-022, A-054, U-005, F-013, R-073, AC-017, A-055
 supersedes: none
 ```
 
@@ -74,12 +74,27 @@ Built in 39b8141 (A-054) with one additive migration, 20261006_132249_documents,
 | 6 | The document, anonymously | `/api/documents/1?depth=2` and the list: `current` is the version's id only (2), never the file or its name; no history. PASS |
 | 7 | Clean-up | the script removed from the worker (14 scripts). The synthetic document and page stay on staging as test content. PASS |
 
-## 5. For the owner
+## 5. F-013 events, candidate 2ea3ccf
+
+Built in 0c56ca3 (A-055) with one additive migration, 20261006_162810_events, whose down() drops the foreign key into its tables first. The event's status field is `eventStatus`: a field named `status` clashed with the enum Payload's drafts already name `enum_events_status`, found when the test database was built. Independent review: approve with findings, none HIGH. Taken: an end that only followed the start moves with it when the start moves (it had stayed behind and stretched the event; a test now covers it); the page's five list loaders run at once instead of one after another. Noted in A-055, not changed: times are entered in the editor's computer's time zone, as for every date field of the platform. Local checks: lint, typecheck, format; 545 of 545 tests (48 files), 18 new (events.test.tsx 9, events.int.test.ts 9). With the upcoming list's end-date condition removed, the AC-017 test failed, then passed restored. Migration proof on a scratch database with iadp-migrate:2ea3ccf (dropped afterwards): 21 of 21 up from empty, 21 rolled back one at a time to 0 tables and 0 enum types, 21 of 21 up again.
+
+| # | Check on staging | Result |
+| --- | --- | --- |
+| 1 | Deploy (runbook N4) | 1 new migration, 20 already run; `/`, `/admin`, `/verify-0610-programme`, `/verify-0610-people`, `/verify-0610-documents`, `/en/documents/verify-0610-document`, `/sitemap.xml`, `/admin/collections/events` 200; an unknown event address 404. PASS |
+| 2 | AC-017 | engineering/work/verify-f013/zz-f013-setup.ts (git-ignored), in the worker, as the synthetic author, reviewer and publisher: one event that ended two hours before, one the next day, both with registration open, and /verify-0610-events with an Upcoming and a Past event list. In the rendered HTML the Upcoming list holds only the next day's event and the Past list only the ended one. PASS |
+| 3 | The past event's address | `/en/news-and-stories/events/verify-0610-past-event` 200, marked "this event has taken place", with no Register link. PASS |
+| 4 | The upcoming event | 200 with its Register link, one h1, and schema.org Event data. PASS |
+| 5 | Sitemap | lists both events. PASS |
+| 6 | The other lists, now loaded at once | /verify-0610-programmes, /verify-0610-people and /verify-0610-documents still show their synthetic programme, shown profile and document. PASS |
+| 7 | Clean-up | the script removed from the worker (14 scripts). The synthetic events and page stay as test content. PASS |
+
+## 6. For the owner
 
 - AC-045: PASS on staging, except the click in a real browser.
 - Programmes (F-011): the four programme pages are now programmes, waiting for their facts. Staff fill in the age or year range, a curriculum summary and the call to action during the content review; a programme cannot be published without them. The Early Years text states "Ages 2-5"; the others need the Academy's own words.
 - People (F-014): every profile starts hidden. Before anyone is shown, someone must confirm the person agrees (U-013 is still open). The Our Educators and Board of Directors pages are rebuilt by hand from their imported drafts, one profile per person.
 - Documents (F-018): a document keeps one address while its file changes; every uploaded version is kept. The PDF application form from the old site is not uploaded yet: say whether it stays in use until online admissions (U-005).
+- Events (F-013): the events page (/en/news-and-stories/events) is the imported draft; staff give it an Event list block, and events then leave the upcoming list on their own when they end. Registration happens wherever the event's link leads; the platform takes none.
 - Two older defects were fixed today: a fresh database (production, restore rehearsals) could not be built since 5 October, and the forms release could not be rolled back.
 - U-010 is still yours: the real address of the operations application, the words of the link, and who it is for. Until you give them, no link shows anywhere; staging is cleared back to that state.
 - The link is in the footer, not the header (A-051); say if you want it more visible.
