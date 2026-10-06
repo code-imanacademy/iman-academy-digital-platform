@@ -1,11 +1,11 @@
-# Verification report: F-028 database checks reproduced; F-033 operations application link on staging
+# Verification report: F-028 database checks reproduced; F-033 operations link, F-011 programmes and F-014 people profiles on staging
 
 ```
 schema: 1
 version: 1
 status: proposed 2026-10-06
-based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045); DECISIONS D-092, A-050, A-051, D-006
-refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023
+based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-088, AC-038, AC-039, R-093, AC-045, R-071, AC-015, R-074, AC-018); DECISIONS D-092, A-050, A-051, D-006, A-052, A-053, D-073, D-068
+refs: F-028, AC-038, AC-039, D-092, A-050, F-033, R-093, R-007, AC-045, A-051, U-010, F-023, F-011, R-071, AC-015, A-052, F-014, R-074, AC-018, A-053, F-032, D-073, U-013
 supersedes: none
 ```
 
@@ -37,8 +37,32 @@ The two configuration keys existed since F-023 (src/modules/config/keys.ts:28-50
 
 Fresh-context verifier at b194020: VERIFIED for the code, the six new tests (5 and 1, none removed), the scope of 9070faf (src/, tests/ and two records; no package, lockfile or migration), staging at cc2388c with the six addresses as above and no ops-a or ops-b link on any page, and A-051. `pnpm run ci:local` exit 0 with 482 of 482. Two of its four runs failed in tests/int/identity.int.test.ts and tests/int/outbox.int.test.ts (`relation ... already exists`, then `57P01`): those runs overlapped this session's pre-push CI on the same test database `iadp_test`, which tests/int/global-setup.ts drops and recreates. Two suites on one test database at once collide; that is a limit of the local setup, not of F-033. Not reproduced: the A-to-B change on staging (checks 6 and 7), which needs a script in the worker container.
 
-## 3. For the owner
+## 3. F-011 programmes and F-014 people profiles, candidate db2c081
+
+Built in 4aea09e (A-052, A-053) with two migrations, 20261006_092209_programmes and 20261006_123915_people, both additive. Independent reviews: F-011, request changes with one HIGH (a direct edit of a published programme could empty its facts); it does not hold: Payload carries the stored "published" status into a save that is not a draft, so the workflow guard refuses it as a publish, and a test now proves it. The LOW findings were taken: tests for a programme draft imported before programmes existed and for a programme with no order; the call to action's starting value stays in code, accepted in A-052. F-014, approve with findings: the people migration's down() dropped the table before its foreign key (fixed), and a sitemap assertion could not fail (replaced by a note: the sitemap lists no profiles while there are no profile pages). Local checks: lint, typecheck, format; 514 of 514 tests (44 files), 32 new (programmes.test.tsx 9, programmes.int.test.ts 10, people.test.tsx 4, people.int.test.ts 9; site.test.tsx updated). The publish check, the importer's programme marking and the profile visibility rule were each switched off once: their tests failed, then passed restored.
+
+Two defects found on the way, both older than today's work, both fixed:
+
+- A database could no longer be built from empty since F-028 (2026-10-05): 20260924_082217_roles_sites_audit seeded today's roles, whose forms permission does not exist at that point. It now seeds the roles as they stood on 2026-09-24 (19aa4b2). The new programmes migration gives the publisher role cms.forms.manage only where no role holds it, which is only a database built from empty; staging, whose publisher already has it, is unchanged (1 such row before and after).
+- F-028's forms migration could not be rolled back: its down() dropped the tables before the foreign keys into them (db2c081).
+
+Migration proof on a scratch database with the iadp-migrate:db2c081 image (dropped afterwards; staging untouched): 19 of 19 up from empty; then each in its own batch, 19 rolled back one at a time to 0 tables and 0 enum types; 19 of 19 up again, then the identity tables and one start of the application. The schema then equals iadp_staging after its own release: 3,985 of 3,987 lines identical once the read grants of the owner's copy role (iadp_sync, set up per machine, not by migrations) are set aside; the 2 other lines are pg_dump's random session token.
+
+| # | Check on staging | Result |
+| --- | --- | --- |
+| 1 | Deploy (runbook N4) | 2 new migrations, 17 already run; `/`, `/admin`, `/verify-0510-contact`, `/sitemap.xml`, `/robots.txt`, `/admin/collections/people` 200, an unknown address 404; app iadp-app:db2c081, worker iadp-migrate:db2c081. PASS |
+| 2 | The import re-run (D-073) | package mounted read-only from outside the repository (D-068): pages 4 updated, 65 unchanged; stories 37 unchanged; media 1,200 already there. The four programme pages (en/explore/early-years, primary-years, middle-years, senior-years) are now programme drafts with no facts guessed. PASS |
+| 3 | A programme without facts | engineering/work/verify-f011-f014/zz-f011-f014-setup.ts (git-ignored), run in the worker as the synthetic author, reviewer and publisher: the publish of a synthetic programme with no facts was refused ("A programme needs an age range or a year range, a curriculum summary before it is published."); its address answers 404. PASS |
+| 4 | AC-015, a programme page | /verify-0610-programme 200 with the synthetic range, curriculum summary, both outcomes and "Apply for admission" linking to /en/explore/admissions-page; one h1. PASS for the mechanism on a synthetic programme; the four real programmes are NOT RUN until staff enter their facts and publish them through the content review |
+| 5 | The programme list | /verify-0610-programmes shows exactly one card, the published synthetic programme; not the incomplete one or the four drafts. PASS |
+| 6 | AC-018 | two published synthetic profiles in the Educators list, one shown and one hidden: /verify-0610-people shows only the shown one; the public API lists 1 profile (also with `draft=true`), the hidden one by id 404, the shown one 200, the versions endpoint 403; the sitemap lists no profile. PASS |
+| 7 | Clean-up | the script removed from the worker (14 scripts, as shipped). The synthetic pages and profiles stay on staging as test content, as the F-028 contact page does. PASS |
+
+## 4. For the owner
 
 - AC-045: PASS on staging, except the click in a real browser.
+- Programmes (F-011): the four programme pages are now programmes, waiting for their facts. Staff fill in the age or year range, a curriculum summary and the call to action during the content review; a programme cannot be published without them. The Early Years text states "Ages 2-5"; the others need the Academy's own words.
+- People (F-014): every profile starts hidden. Before anyone is shown, someone must confirm the person agrees (U-013 is still open). The Our Educators and Board of Directors pages are rebuilt by hand from their imported drafts, one profile per person.
+- Two older defects were fixed today: a fresh database (production, restore rehearsals) could not be built since 5 October, and the forms release could not be rolled back.
 - U-010 is still yours: the real address of the operations application, the words of the link, and who it is for. Until you give them, no link shows anywhere; staging is cleared back to that state.
 - The link is in the footer, not the header (A-051); say if you want it more visible.

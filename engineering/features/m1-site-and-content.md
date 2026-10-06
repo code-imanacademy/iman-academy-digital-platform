@@ -77,7 +77,7 @@ built: src/collections/Pages.ts, the approved blocks src/modules/cms/blocks.ts (
 ```
 
 ```
-F-011 | name: Programmes | state: Proposed | hold: none
+F-011 | name: Programmes | state: On staging (2026-10-06, db2c081, A-052; AC-015 PASS on a synthetic programme, the four imported ones wait for their facts) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.2
 source: PRD 7.2, PRD 9.1; audit section 11 (four programme pages exist under /en/explore/)
 1 user: prospective parents | ASSUMED
@@ -94,7 +94,7 @@ source: PRD 7.2, PRD 9.1; audit section 11 (four programme pages exist under /en
 11 future status: not deferred
 12 risk: low | ASSUMED
 13 uncertainty: none open
-refs: R-071, AC-015
+refs: R-071, AC-015, A-052
 ```
 
 ```
@@ -140,7 +140,7 @@ refs: R-073, AC-017
 ```
 
 ```
-F-014 | name: People profiles | state: Proposed | hold: none
+F-014 | name: People profiles | state: On staging (2026-10-06, db2c081, A-053; AC-018 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J3.2 (educators, board and trustees pages exist)
 source: PRD 9.1; audit section 11
 1 user: parents; staff | ASSUMED
@@ -157,7 +157,7 @@ source: PRD 9.1; audit section 11
 11 future status: not deferred
 12 risk: publishing a staff member who asked not to be shown | ASSUMED
 13 uncertainty: U-013 (staff personal data obligations)
-refs: R-074, AC-018, U-013
+refs: R-074, AC-018, U-013, A-053
 ```
 
 ```
