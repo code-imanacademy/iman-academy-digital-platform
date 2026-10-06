@@ -3,6 +3,51 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 import { ensureAccessDefaults, systemAdministratorRoleId } from '../modules/access/defaults'
 import { recordAudit } from '../modules/audit/audit'
 
+const ROLES_2026_09_24: Parameters<typeof ensureAccessDefaults>[2] = [
+  {
+    key: 'system-administrator',
+    name: 'System administrator',
+    description: 'Manages staff accounts, roles, sites, configuration and the audit log.',
+    permissions: [
+      'identity.users.manage',
+      'identity.second-factor.reset',
+      'access.roles.manage',
+      'access.sites.manage',
+      'audit.read',
+      'config.manage',
+    ],
+    locked: true,
+  },
+  {
+    key: 'content-contributor',
+    name: 'Content contributor',
+    description: 'Drafts pages, news and events, and uploads media.',
+    permissions: ['cms.content.create', 'cms.content.edit', 'cms.media.manage'],
+    locked: false,
+  },
+  {
+    key: 'content-reviewer',
+    name: 'Content reviewer',
+    description: 'Reviews drafts submitted for review.',
+    permissions: ['cms.content.review'],
+    locked: false,
+  },
+  {
+    key: 'publisher',
+    name: 'Publisher',
+    description: 'Publishes and schedules reviewed content, and changes menus and redirects.',
+    permissions: ['cms.content.review', 'cms.content.publish', 'cms.navigation.manage'],
+    locked: false,
+  },
+  {
+    key: 'trust-content-editor',
+    name: 'Trust content editor',
+    description: 'Drafts content and uploads media. Assign it for the Trust site.',
+    permissions: ['cms.content.create', 'cms.content.edit', 'cms.media.manage'],
+    locked: false,
+  },
+]
+
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
    CREATE TYPE "public"."enum_roles_permissions" AS ENUM('identity.users.manage', 'identity.second-factor.reset', 'access.roles.manage', 'access.sites.manage', 'audit.read', 'config.manage', 'cms.content.create', 'cms.content.edit', 'cms.content.review', 'cms.content.publish', 'cms.navigation.manage', 'cms.media.manage');
@@ -90,7 +135,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   // Hand-written (F-022): create the default sites and roles, then give every account that held
   // the interim system administrator flag (A-045) the system administrator role on every site,
   // before the flag is dropped. No account loses administration in the move.
-  await ensureAccessDefaults(payload, req)
+  // The roles as they stood on 2026-09-24 (fda6846), not today's: a permission added later has no
+  // enum value yet at this point, so a database built from empty failed here once F-028 added one
+  // (found 2026-10-06). Roles added later are created at start-up (ensureAccessDefaults).
+  await ensureAccessDefaults(payload, req, ROLES_2026_09_24)
   const adminRole = await systemAdministratorRoleId(payload, req)
   await db.execute(sql`
   INSERT INTO "users_roles" ("_order", "_parent_id", "id", "role_id", "site_id")

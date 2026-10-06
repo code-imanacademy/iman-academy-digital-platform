@@ -72,6 +72,19 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "_pages_v" ADD CONSTRAINT "_pages_v_version_programme_card_image_id_media_id_fk" FOREIGN KEY ("version_programme_card_image_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   CREATE INDEX "pages_programme_programme_card_image_idx" ON "pages" USING btree ("programme_card_image_id");
   CREATE INDEX "_pages_v_version_programme_version_programme_card_image_idx" ON "_pages_v" USING btree ("version_programme_card_image_id");`)
+
+  // Hand-written (found 2026-10-06): a database built from empty gets the publisher role from the
+  // roles of 2026-09-24, without the forms permission F-028 gave it (src/modules/access/
+  // permissions.ts). Grant it to the publisher role only where no role holds it at all, which is
+  // only such a new database: an installation whose administrators already placed it is left alone.
+  await db.execute(sql`
+  INSERT INTO "roles_permissions" ("order", "parent_id", "value")
+  SELECT COALESCE((SELECT MAX(p."order") FROM "roles_permissions" p WHERE p."parent_id" = r."id"), 0) + 1,
+         r."id", 'cms.forms.manage'
+  FROM "roles" r
+  WHERE r."key" = 'publisher'
+    AND NOT EXISTS (SELECT 1 FROM "roles_permissions" WHERE "value" = 'cms.forms.manage');`)
+
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
