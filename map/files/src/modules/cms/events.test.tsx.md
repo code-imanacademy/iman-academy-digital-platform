@@ -24,7 +24,7 @@ Screens: [[screens/News and stories index (SCR-009)|News and stories index]], [[
 
 ## Linked from
 
-- none
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (mention, line 79)
 
 ## Packages imported
 
