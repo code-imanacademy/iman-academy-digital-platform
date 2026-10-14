@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5747
-lines: 142
-commits: 20
+bytes: 6029
+lines: 148
+commits: 21
 first_commit: 2026-09-24
-last_commit: "2026-10-06 07b70e9"
+last_commit: "2026-10-14 187c244"
 ---
 # index.ts
 
@@ -37,6 +37,7 @@ last_commit: "2026-10-06 07b70e9"
 - [[files/src/migrations/20261006_162810_events.ts.md|src/migrations/20261006_162810_events.ts]] (import, line 21)
 - [[files/src/migrations/20261006_165857_publications.ts.md|src/migrations/20261006_165857_publications.ts]] (import, line 22)
 - [[files/src/migrations/20261006_172213_arabic_text.ts.md|src/migrations/20261006_172213_arabic_text.ts]] (import, line 23)
+- [[files/src/migrations/20261014_132451_migration_inventory.ts.md|src/migrations/20261014_132451_migration_inventory.ts]] (import, line 24)
 
 ## Linked from
 
@@ -44,6 +45,7 @@ last_commit: "2026-10-06 07b70e9"
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+7 -1)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+7 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+7 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+7 -1)
@@ -53,5 +55,4 @@ last_commit: "2026-10-06 07b70e9"
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+7 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+7 -1)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+7 -1)
-- 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+7 -1)
-- and 10 earlier changes
+- and 11 earlier changes

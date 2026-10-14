@@ -22,9 +22,12 @@ last_commit: "2026-09-30 54818bc"
 - [[files/engineering/migration/ATTRIBUTION.md.md|engineering/migration/ATTRIBUTION.md]] (mention, line 10)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 198)
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (mention, line 105)
+- [[files/src/modules/migration/inventory-table.test.ts.md|src/modules/migration/inventory-table.test.ts]] (mention, line 114)
 - [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (mention, line 15)
 - [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (mention, line 4)
 - [[files/src/scripts/inventory-from-package.ts.md|src/scripts/inventory-from-package.ts]] (mention, line 7)
+- [[files/src/scripts/inventory-load.ts.md|src/scripts/inventory-load.ts]] (mention, line 19)
+- [[files/src/scripts/inventory-table-check.ts.md|src/scripts/inventory-table-check.ts]] (mention, line 24)
 
 ## Changes
 

@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `2c0d67f` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 378 files, 1274 connections between files, 126 commits.
+Built from commit `187c244` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 386 files, 1300 connections between files, 127 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,18 +138,19 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 56 | 152 |
+| [[areas/Tests\|Tests]] | 58 | 157 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 48 | 442 |
-| [[areas/Application\|Application]] | 196 | 490 |
+| [[areas/Application\|Application]] | 202 | 509 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
-| [[areas/Other\|Other]] | 17 | 46 |
+| [[areas/Other\|Other]] | 17 | 48 |
 
 ## Recent changes
 
+- 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (13 files)
 - 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (4 files)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (15 files)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (4 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-06 [[changes/2026-10|9c7e968]] docs: F-028 checks 7 to 9 reproduced on staging by a new session; F-033 built, staging check not yet run (2 files)
 - 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (11 files)
 - 2026-10-05 [[changes/2026-10|0c7806c]] chore(ci): allow-list the made-up HMAC key of the F-028 form-token unit tests (D-061) (1 files)
-- 2026-10-05 [[changes/2026-10|81e7b3e]] docs: F-028 fresh-context verification: all reproduced except the staging database figures (checks 7 to 9) (2 files)
 
 ## Unlinked files
 
@@ -199,6 +199,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20261006_162810_events.json.md|src/migrations/20261006_162810_events.json]]
 - [[files/src/migrations/20261006_165857_publications.json.md|src/migrations/20261006_165857_publications.json]]
 - [[files/src/migrations/20261006_172213_arabic_text.json.md|src/migrations/20261006_172213_arabic_text.json]]
+- [[files/src/migrations/20261014_132451_migration_inventory.json.md|src/migrations/20261014_132451_migration_inventory.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

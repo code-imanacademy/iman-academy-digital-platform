@@ -12,7 +12,7 @@ tags: [area/other, area-index]
 - [[files/.prettierignore.md|.prettierignore]] (0 out, 1 in)
 - [[files/eslint.config.mjs.md|eslint.config.mjs]] (1 out, 0 in)
 - [[files/next.config.ts.md|next.config.ts]] (2 out, 2 in)
-- [[files/package.json.md|package.json]] (14 out, 8 in)
+- [[files/package.json.md|package.json]] (16 out, 8 in)
 - [[files/pnpm-lock.yaml.md|pnpm-lock.yaml]] (0 out, 2 in)
 - [[files/postcss.config.mjs.md|postcss.config.mjs]] (0 out, 1 in)
 - [[files/prettier.config.mjs.md|prettier.config.mjs]] (0 out, 1 in)

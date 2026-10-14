@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 66466
-lines: 2701
-commits: 21
+bytes: 68320
+lines: 2765
+commits: 22
 first_commit: 2026-09-24
-last_commit: "2026-10-06 07b70e9"
+last_commit: "2026-10-14 187c244"
 ---
 # payload-types.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Links to
 
-- none
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 1539)
 
 ## Linked from
 
@@ -34,12 +34,13 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (import, line 9)
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 9)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 151)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 153)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 17)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 17)
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+64 -0)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+100 -0)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+213 -0)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+229 -0)
@@ -49,5 +50,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+2 -2)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+78 -0)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+135 -0)
-- 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+4 -0)
-- and 11 earlier changes
+- and 12 earlier changes

@@ -24,6 +24,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 - [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]] (import, line 14)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (import, line 13)
+- [[files/src/modules/migration/inventory-table.ts.md|src/modules/migration/inventory-table.ts]] (import, line 8)
 - [[files/src/modules/migration/inventory.test.ts.md|src/modules/migration/inventory.test.ts]] (import, line 6)
 - [[files/src/modules/migration/inventory.ts.md|src/modules/migration/inventory.ts]] (import, line 7)
 - [[files/src/modules/migration/legacy-addresses.test.ts.md|src/modules/migration/legacy-addresses.test.ts]] (import, line 6)

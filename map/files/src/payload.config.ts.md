@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6370
-lines: 163
-commits: 19
+bytes: 6464
+lines: 165
+commits: 20
 first_commit: 2026-09-24
-last_commit: "2026-10-06 978435d"
+last_commit: "2026-10-14 187c244"
 ---
 # payload.config.ts
 
@@ -22,37 +22,38 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 13)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 14)
 - [[files/src/collections/DocumentFiles.ts.md|src/collections/DocumentFiles.ts]] (import, line 25)
-- [[files/src/collections/Documents.ts.md|src/collections/Documents.ts]] (import, line 28)
+- [[files/src/collections/Documents.ts.md|src/collections/Documents.ts]] (import, line 29)
 - [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (import, line 26)
 - [[files/src/collections/Forms.ts.md|src/collections/Forms.ts]] (import, line 16)
 - [[files/src/collections/FormSubmissions.ts.md|src/collections/FormSubmissions.ts]] (import, line 15)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 17)
+- [[files/src/collections/MigrationInventory.ts.md|src/collections/MigrationInventory.ts]] (import, line 28)
 - [[files/src/collections/OutboxAttempts.ts.md|src/collections/OutboxAttempts.ts]] (import, line 18)
 - [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (import, line 19)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 20)
-- [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 29)
+- [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 30)
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 27)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 21)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 22)
 - [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (import, line 23)
-- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 32)
+- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (import, line 33)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 24)
-- [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 30)
-- [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]] (import, line 31)
-- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 33)
-- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 34)
-- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 35)
-- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 36)
-- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 37)
-- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 38)
-- [[files/src/modules/cms/enquiries.ts.md|src/modules/cms/enquiries.ts]] (import, line 39)
-- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 40)
-- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 41)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 45)
-- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 42)
-- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 43)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 44)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 151)
+- [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 31)
+- [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]] (import, line 32)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 34)
+- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 35)
+- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 36)
+- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 37)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 38)
+- [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 39)
+- [[files/src/modules/cms/enquiries.ts.md|src/modules/cms/enquiries.ts]] (import, line 40)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 41)
+- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 42)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 46)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 43)
+- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 44)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 45)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 153)
 
 ## Linked from
 
@@ -73,6 +74,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+2 -0)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+2 -0)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+2 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+5 -0)
@@ -82,5 +84,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+3 -1)
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+3 -1)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+6 -1)
-- 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+4 -0)
-- and 9 earlier changes
+- and 10 earlier changes

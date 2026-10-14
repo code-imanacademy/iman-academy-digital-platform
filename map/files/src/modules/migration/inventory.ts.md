@@ -23,6 +23,8 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Linked from
 
+- [[files/src/collections/MigrationInventory.ts.md|src/collections/MigrationInventory.ts]] (import, line 16)
+- [[files/src/modules/migration/inventory-table.ts.md|src/modules/migration/inventory-table.ts]] (import, line 7)
 - [[files/src/modules/migration/inventory.test.ts.md|src/modules/migration/inventory.test.ts]] (mention, line 3)
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 18)
 - [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (import, line 8)
