@@ -63,3 +63,7 @@ For the design review (eng-uiux), seen in the Arabic page's screenshot: the Engl
 - Pull request into main: `gh pr list` answered "To get started with GitHub CLI, please run: gh auth login". Nothing was opened.
 - F-004 backups: not started. infrastructure.md section 10 applies once production exists, and DS-6 (where backups live) and U-011 (recovery targets) are open.
 - The F-032 image check: a person answers "Shows a student" and records consent for each of 1,200 images (D-047, D-086); not automated.
+
+## 5. Fresh-context verification
+
+A verifier agent with no context from this session, at adacd01: VERIFIED. Reproduced: the change confined to the named paths (10 commits, the rest map/ only); lint, typecheck and format clean; 20 of 20 new tests; the lockfile gaining exactly @playwright/test 1.63.0, playwright 1.63.0, playwright-core 1.63.0, @axe-core/playwright 4.13.0 and axe-core 4.13.0, pinned exactly; staging on iadp-app:03bb040 with the four addresses 200 and the anonymous API 403; 1,047 rows (url 124, media 863, download 1, redirect 59), 1,047 audit events, 112 imported redirects, the check constraint, the NOT NULL sub-key and the unique index present, 7 submissions; `pnpm inventory:table-check` PASS with every figure of section 1 check 6; the AC-011 and AC-023 browser checks 6 of 6 at both viewports. Not re-run by the verifier: the scratch-database proof, the deploy and the load (section 1 checks 1 to 5 and 7), and the enquiry check, which writes a submission.
