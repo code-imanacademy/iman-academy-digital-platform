@@ -102,6 +102,7 @@ Features: F-012, F-019, F-030.
 - [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (F-030)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (F-012)
 - [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (F-030)
+- [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]] (F-019)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (F-019)
 - [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (F-030)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (F-030)

@@ -81,6 +81,7 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (F-011)
 - [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (F-011)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (F-012)
+- [[files/tests/browser/accessibility.spec.ts.md|tests/browser/accessibility.spec.ts]] (F-008)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (F-011)
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (F-009)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (F-012)

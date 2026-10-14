@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 99924
-lines: 510
-commits: 43
+bytes: 101326
+lines: 515
+commits: 44
 first_commit: 2026-09-23
-last_commit: "2026-10-14 187c244"
+last_commit: "2026-10-14 541000c"
 ---
 # decisions.md
 
@@ -41,6 +41,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 21)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (mention, line 226)
 - [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 12)
+- [[files/playwright.config.ts.md|playwright.config.ts]] (mention, line 513)
 - [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 308)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 297)
 - [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (mention, line 473)
@@ -80,6 +81,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (+5 -0)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+5 -0)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+5 -0)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+5 -0)
@@ -89,5 +91,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+5 -0)
 - 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+1 -1)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+5 -0)
-- 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (+5 -0)
-- and 33 earlier changes
+- and 34 earlier changes

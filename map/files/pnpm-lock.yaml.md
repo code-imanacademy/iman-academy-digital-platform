@@ -2,11 +2,11 @@
 path: "pnpm-lock.yaml"
 group: "Other"
 tags: [area/other, ext/yaml]
-bytes: 223020
-lines: 6576
-commits: 6
+bytes: 224959
+lines: 6624
+commits: 7
 first_commit: 2026-09-24
-last_commit: "2026-10-06 07b70e9"
+last_commit: "2026-10-14 541000c"
 ---
 # pnpm-lock.yaml
 
@@ -23,6 +23,7 @@ last_commit: "2026-10-06 07b70e9"
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (+63 -15)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+24 -0)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+4 -3)
 - 2026-09-26 [[changes/2026-09|b296b38]] feat(m1): email channel and outbox, F-026 part a (D-025, D-063, D-077) (+20 -0)

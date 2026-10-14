@@ -66,5 +66,6 @@ Features: F-010, F-019, F-039, F-052.
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (F-019)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (F-010)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-010)
+- [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]] (F-019)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (F-019)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)

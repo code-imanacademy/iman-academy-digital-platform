@@ -26,7 +26,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 ## Linked from
 
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 209)
-- [[files/package.json.md|package.json]] (mention, line 40)
+- [[files/package.json.md|package.json]] (mention, line 41)
 - [[files/src/modules/cms/seo-check.ts.md|src/modules/cms/seo-check.ts]] (mention, line 4)
 
 ## Packages imported

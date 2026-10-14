@@ -108,6 +108,7 @@ Features: F-010, F-019, F-024, F-025, F-030, F-015, F-016.
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-025)
 - [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (F-030)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (F-025)
+- [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]] (F-019)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (F-024)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (F-019)
 - [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (F-030)

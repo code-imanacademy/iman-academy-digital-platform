@@ -18,7 +18,7 @@ last_commit: "2026-09-24 fda6846"
 
 ## Linked from
 
-- [[files/package.json.md|package.json]] (mention, line 32)
+- [[files/package.json.md|package.json]] (mention, line 33)
 
 ## Packages imported
 

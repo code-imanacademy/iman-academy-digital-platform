@@ -22,7 +22,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 
 ## Linked from
 
-- [[files/package.json.md|package.json]] (mention, line 33)
+- [[files/package.json.md|package.json]] (mention, line 34)
 
 ## Packages imported
 

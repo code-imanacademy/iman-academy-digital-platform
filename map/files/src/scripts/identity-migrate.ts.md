@@ -19,7 +19,7 @@ last_commit: "2026-09-24 dcf55a7"
 ## Linked from
 
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 48)
-- [[files/package.json.md|package.json]] (mention, line 31)
+- [[files/package.json.md|package.json]] (mention, line 32)
 
 ## Changes
 

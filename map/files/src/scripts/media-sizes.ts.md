@@ -20,7 +20,7 @@ last_commit: "2026-10-01 02eced9"
 
 ## Linked from
 
-- [[files/package.json.md|package.json]] (mention, line 37)
+- [[files/package.json.md|package.json]] (mention, line 38)
 
 ## Packages imported
 
