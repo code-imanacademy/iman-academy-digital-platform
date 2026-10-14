@@ -56,3 +56,7 @@ media/
 # Per-machine Docker Compose additions, such as publishing the local database on the home network
 # for another developer PC (D-062). Never shared: each PC decides its own exposure.
 docker-compose.override.yml
+
+# Playwright browser checks (D-093)
+test-results/
+playwright-report/
