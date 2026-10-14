@@ -22,7 +22,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
-- none
+- [[files/playwright.config.ts.md|playwright.config.ts]] (mention, line 7)
 
 ## Packages imported
 

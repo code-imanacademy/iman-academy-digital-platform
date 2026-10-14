@@ -22,7 +22,7 @@ Screens: [[screens/Home (SCR-001)|Home]]
 
 ## Linked from
 
-- none
+- [[files/playwright.config.ts.md|playwright.config.ts]] (mention, line 6)
 
 ## Packages imported
 

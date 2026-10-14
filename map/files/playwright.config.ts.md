@@ -2,11 +2,11 @@
 path: "playwright.config.ts"
 group: "Other"
 tags: [area/other, ext/ts]
-bytes: 1101
-lines: 29
-commits: 1
+bytes: 1247
+lines: 31
+commits: 2
 first_commit: 2026-10-14
-last_commit: "2026-10-14 541000c"
+last_commit: "2026-10-14 adacd01"
 ---
 # playwright.config.ts
 
@@ -14,7 +14,9 @@ last_commit: "2026-10-14 541000c"
 
 ## Links to
 
-- none
+- [[files/tests/browser/accessibility.spec.ts.md|tests/browser/accessibility.spec.ts]] (mention, line 6)
+- [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]] (mention, line 6)
+- [[files/tests/browser/enquiry.spec.ts.md|tests/browser/enquiry.spec.ts]] (mention, line 7)
 
 ## Linked from
 
@@ -27,4 +29,5 @@ last_commit: "2026-10-14 541000c"
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|adacd01]] docs: name the three browser checks in playwright.config.ts so the project map links them (+2 -0)
 - 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (+28 -0)

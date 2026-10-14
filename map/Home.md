@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `df469f0` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 391 files, 1310 connections between files, 130 commits.
+Built from commit `adacd01` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 391 files, 1313 connections between files, 131 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -146,10 +146,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
-| [[areas/Other\|Other]] | 18 | 48 |
+| [[areas/Other\|Other]] | 18 | 51 |
 
 ## Recent changes
 
+- 2026-10-14 [[changes/2026-10|adacd01]] docs: name the three browser checks in playwright.config.ts so the project map links them (1 files)
 - 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (4 files)
 - 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (5 files)
 - 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (8 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-06 [[changes/2026-10|012fe47]] fix(m1): a database builds from empty again: the roles migration seeds the roles of 2026-09-24 (3 files)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (27 files)
 - 2026-10-06 [[changes/2026-10|3e4fddd]] docs: F-033 verified by a fresh-context verifier at b194020, except the staging A-to-B change (1 files)
-- 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (4 files)
 
 ## Unlinked files
 
@@ -201,9 +201,6 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20261006_172213_arabic_text.json.md|src/migrations/20261006_172213_arabic_text.json]]
 - [[files/src/migrations/20261014_132451_migration_inventory.json.md|src/migrations/20261014_132451_migration_inventory.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
-- [[files/tests/browser/accessibility.spec.ts.md|tests/browser/accessibility.spec.ts]]
-- [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]]
-- [[files/tests/browser/enquiry.spec.ts.md|tests/browser/enquiry.spec.ts]]
 
 ## Broken references
 

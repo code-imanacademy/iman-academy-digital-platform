@@ -22,7 +22,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 ## Linked from
 
-- none
+- [[files/playwright.config.ts.md|playwright.config.ts]] (mention, line 6)
 
 ## Packages imported
 
