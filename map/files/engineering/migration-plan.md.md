@@ -49,7 +49,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 14)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
-- [[files/src/collections/MigrationInventory.ts.md|src/collections/MigrationInventory.ts]] (mention, line 72)
+- [[files/src/collections/MigrationInventory.ts.md|src/collections/MigrationInventory.ts]] (mention, line 80)
 - [[files/src/modules/migration/wordpress/cornerstone.ts.md|src/modules/migration/wordpress/cornerstone.ts]] (mention, line 6)
 - [[files/src/modules/migration/wordpress/dry-run.test.ts.md|src/modules/migration/wordpress/dry-run.test.ts]] (mention, line 3)
 - [[files/src/modules/migration/wordpress/dry-run.ts.md|src/modules/migration/wordpress/dry-run.ts]] (mention, line 4)

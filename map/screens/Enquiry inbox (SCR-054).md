@@ -88,6 +88,7 @@ Features: F-028, F-026.
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (F-026)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (F-026)
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (F-026)
+- [[files/tests/browser/enquiry.spec.ts.md|tests/browser/enquiry.spec.ts]] (F-028)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (F-028)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (F-026)
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (F-026)

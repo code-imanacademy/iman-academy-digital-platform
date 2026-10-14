@@ -87,6 +87,7 @@ Features: F-011, F-010, F-028.
 - [[files/src/modules/workflow/admin/WorkQueue.tsx.md|src/modules/workflow/admin/WorkQueue.tsx]] (F-028)
 - [[files/src/payload-types.ts.md|src/payload-types.ts]] (F-028)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-028)
+- [[files/tests/browser/enquiry.spec.ts.md|tests/browser/enquiry.spec.ts]] (F-028)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (F-028)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (F-011)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)

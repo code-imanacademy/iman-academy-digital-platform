@@ -2,11 +2,11 @@
 path: "src/modules/migration/inventory-table.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7971
-lines: 216
-commits: 1
+bytes: 8196
+lines: 222
+commits: 2
 first_commit: 2026-10-14
-last_commit: "2026-10-14 187c244"
+last_commit: "2026-10-14 f5839d7"
 ---
 # inventory-table.ts
 
@@ -30,4 +30,5 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (+7 -1)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+215 -0)

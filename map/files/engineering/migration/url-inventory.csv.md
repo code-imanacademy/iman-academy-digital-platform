@@ -32,7 +32,7 @@ last_commit: "2026-10-01 6d436ac"
 - [[files/engineering/reports/verification-2026-09-30.md.md|engineering/reports/verification-2026-09-30.md]] (mention, line 33)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 375)
 - [[files/src/modules/cms/redirect-rules.ts.md|src/modules/cms/redirect-rules.ts]] (mention, line 19)
-- [[files/src/modules/migration/inventory-table.test.ts.md|src/modules/migration/inventory-table.test.ts]] (mention, line 113)
+- [[files/src/modules/migration/inventory-table.test.ts.md|src/modules/migration/inventory-table.test.ts]] (mention, line 114)
 - [[files/src/modules/migration/inventory-table.ts.md|src/modules/migration/inventory-table.ts]] (mention, line 19)
 - [[files/src/modules/migration/inventory.ts.md|src/modules/migration/inventory.ts]] (mention, line 43)
 - [[files/src/modules/migration/wordpress/read.ts.md|src/modules/migration/wordpress/read.ts]] (mention, line 19)

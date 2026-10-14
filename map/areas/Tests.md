@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-60 files.
+61 files.
 
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (2 out, 1 in)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (3 out, 0 in)
@@ -39,6 +39,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (3 out, 1 in)
 - [[files/tests/browser/accessibility.spec.ts.md|tests/browser/accessibility.spec.ts]] (0 out, 0 in)
 - [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]] (0 out, 0 in)
+- [[files/tests/browser/enquiry.spec.ts.md|tests/browser/enquiry.spec.ts]] (0 out, 0 in)
 - [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (5 out, 1 in)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (4 out, 1 in)

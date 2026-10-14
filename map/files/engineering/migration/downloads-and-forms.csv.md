@@ -23,7 +23,7 @@ last_commit: "2026-09-30 340ed4c"
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 146)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 69)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 219)
-- [[files/src/modules/migration/inventory-table.test.ts.md|src/modules/migration/inventory-table.test.ts]] (mention, line 115)
+- [[files/src/modules/migration/inventory-table.test.ts.md|src/modules/migration/inventory-table.test.ts]] (mention, line 116)
 - [[files/src/scripts/inventory-check.ts.md|src/scripts/inventory-check.ts]] (mention, line 16)
 - [[files/src/scripts/inventory-dispose.ts.md|src/scripts/inventory-dispose.ts]] (mention, line 4)
 - [[files/src/scripts/inventory-load.ts.md|src/scripts/inventory-load.ts]] (mention, line 20)
