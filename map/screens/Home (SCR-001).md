@@ -59,6 +59,7 @@ Features: F-008, F-009, F-010, F-011, F-012.
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
 - [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (F-012)
 - [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (F-011)
+- [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (F-008)
 - [[files/src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx]] (F-012)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (F-012)
 - [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]] (F-012)

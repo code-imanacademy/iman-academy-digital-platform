@@ -43,6 +43,7 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (F-005, F-032)
 - [[files/engineering/reports/verification-2026-09-30.md.md|engineering/reports/verification-2026-09-30.md]] (F-005, F-032)
 - [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (F-005, F-032)
+- [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (F-005, F-032)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-005, F-036)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (F-005, F-032)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-032)

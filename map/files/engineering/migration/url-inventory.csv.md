@@ -30,6 +30,7 @@ last_commit: "2026-10-01 6d436ac"
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (mention, line 105)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (mention, line 54)
 - [[files/engineering/reports/verification-2026-09-30.md.md|engineering/reports/verification-2026-09-30.md]] (mention, line 33)
+- [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (mention, line 16)
 - [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 375)
 - [[files/src/modules/cms/redirect-rules.ts.md|src/modules/cms/redirect-rules.ts]] (mention, line 19)
 - [[files/src/modules/migration/inventory-table.test.ts.md|src/modules/migration/inventory-table.test.ts]] (mention, line 114)

@@ -25,7 +25,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Linked from
 
-- none
+- [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (mention, line 20)
 
 ## Packages imported
 

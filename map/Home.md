@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `f5839d7` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 390 files, 1301 connections between files, 129 commits.
+Built from commit `df469f0` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 391 files, 1310 connections between files, 130 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 61 | 157 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 48 | 443 |
+| [[areas/Engineering records\|Engineering records]] | 49 | 452 |
 | [[areas/Application\|Application]] | 202 | 509 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (4 files)
 - 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (5 files)
 - 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (8 files)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (13 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (27 files)
 - 2026-10-06 [[changes/2026-10|3e4fddd]] docs: F-033 verified by a fresh-context verifier at b194020, except the staging A-to-B change (1 files)
 - 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (4 files)
-- 2026-10-06 [[changes/2026-10|9c7e968]] docs: F-028 checks 7 to 9 reproduced on staging by a new session; F-033 built, staging check not yet run (2 files)
 
 ## Unlinked files
 

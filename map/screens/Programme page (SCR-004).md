@@ -60,6 +60,7 @@ Features: F-011, F-010, F-028.
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-010)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-010)
 - [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (F-028)
+- [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (F-028)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-028)
 - [[files/src/app/(frontend)/api/submit-form/route.ts.md|src/app/(frontend)/api/submit-form/route.ts]] (F-028)
 - [[files/src/collections/Forms.ts.md|src/collections/Forms.ts]] (F-028)
