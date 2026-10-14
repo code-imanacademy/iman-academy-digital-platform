@@ -17,7 +17,15 @@ import { DISPOSITIONS } from '../modules/migration/inventory'
 import { INVENTORY_KINDS } from '../modules/migration/inventory-table'
 
 const PERMISSION = 'cms.navigation.manage'
-const AUDITED = ['sourcePath', 'disposition', 'targetPath', 'approvalRef', 'formFields'] as const
+const AUDITED = [
+  'sourcePath',
+  'wpId',
+  'subKey',
+  'disposition',
+  'targetPath',
+  'approvalRef',
+  'formFields',
+] as const
 
 const idOf = (v: unknown): number | string | null =>
   v == null ? null : typeof v === 'object' ? ((v as { id?: number }).id ?? null) : (v as number)

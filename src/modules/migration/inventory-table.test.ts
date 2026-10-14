@@ -88,7 +88,7 @@ describe('inventoryItems (MG-019)', () => {
     expect(by('page-9')).toMatchObject({ disposition: null, approvalRef: null })
   })
 
-  it('refuses an address on another host, an unknown disposition and a repeated key', () => {
+  it('refuses an address on another host, an unknown disposition, media with no id and a repeated key', () => {
     const bad = inventoryItems({
       urls: [
         'key,type,url,disposition,approval',
@@ -97,12 +97,13 @@ describe('inventoryItems (MG-019)', () => {
         'p3,page,https://iman.academy/c/,keep,D-084',
         'p3,page,https://iman.academy/c/,keep,D-084',
       ].join('\n'),
-      media: 'wp_id,source_url',
+      media: 'wp_id,source_url\n,https://iman.academy/wp-content/uploads/b.jpg',
       downloads: 'kind,url_or_selector',
     })
     expect(bad.problems).toEqual([
       'p1: address https://example.org/a/ is not on an old host',
       'p2: unknown disposition "delete"',
+      'media https://iman.academy/wp-content/uploads/b.jpg: no WordPress id',
       'p3: appears twice',
     ])
   })

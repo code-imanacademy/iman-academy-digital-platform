@@ -91,8 +91,14 @@ export function inventoryItems(files: { urls: string; media: string; downloads: 
     const kind: InventoryKind = REDIRECT_TYPES.has(r.type ?? '') ? 'redirect' : 'url'
     add(item(kind, r.key ?? '', r.url, r, problems, { wpId: wpIdOf(r.wp_id) }))
   }
-  for (const r of records(files.media).rows)
+  for (const r of records(files.media).rows) {
+    // A media row is keyed by its WordPress id; without one, two rows could share a key.
+    if (!wpIdOf(r.wp_id)) {
+      problems.push(`media ${r.source_url ?? '(no address)'}: no WordPress id`)
+      continue
+    }
     add(item('media', `media-${r.wp_id}`, r.source_url, r, problems, { wpId: wpIdOf(r.wp_id) }))
+  }
   for (const r of records(files.downloads).rows) {
     const kind: InventoryKind = r.kind === 'form' ? 'form' : 'download'
     const address = kind === 'form' ? r.found_on_url : r.url_or_selector
