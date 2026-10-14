@@ -3,6 +3,8 @@
 // checks earlier reports marked NOT RUN for want of a browser. They run against a running site,
 // staging by default (IADP_BROWSER_BASE), in the Chrome installed on the PC, so no browser is
 // downloaded. Not part of `pnpm test` or the local CI: run `pnpm test:browser` after a deploy.
+// The checks: tests/browser/accessibility.spec.ts (AC-011), tests/browser/arabic.spec.ts (AC-023)
+// and tests/browser/enquiry.spec.ts (AC-038).
 import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
