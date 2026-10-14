@@ -92,6 +92,7 @@ export interface Config {
     'document-files': DocumentFile;
     events: Event;
     publications: Publication;
+    'migration-inventory': MigrationInventory;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -128,6 +129,7 @@ export interface Config {
     'document-files': DocumentFilesSelect<false> | DocumentFilesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     publications: PublicationsSelect<false> | PublicationsSelect<true>;
+    'migration-inventory': MigrationInventorySelect<false> | MigrationInventorySelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -1523,6 +1525,44 @@ export interface Publication {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Every address and file of the old site, and what happens to it at the move. Loaded from the owner's approved inventory; it cannot be edited here.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "migration-inventory".
+ */
+export interface MigrationInventory {
+  id: number;
+  site: number | Site;
+  kind: 'url' | 'media' | 'download' | 'form' | 'redirect';
+  sourceKey: string;
+  /**
+   * Names a row split out of one page (migration-plan.md 7.3); empty otherwise.
+   */
+  subKey?: string | null;
+  /**
+   * The public path on the old site, without a query string.
+   */
+  sourcePath: string;
+  wpId?: number | null;
+  disposition?: ('keep' | 'improve' | 'merge' | 'redirect' | 'archive' | 'retire') | null;
+  /**
+   * For a redirect or merge: the path on the same site, or a full address.
+   */
+  targetPath?: string | null;
+  /**
+   * The id of the owner's decision that approved the disposition.
+   */
+  approvalRef?: string | null;
+  approvedAt?: string | null;
+  /**
+   * For a form: its field names and types only, never a value.
+   */
+  formFields?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1645,6 +1685,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'publications';
         value: number | Publication;
+      } | null)
+    | ({
+        relationTo: 'migration-inventory';
+        value: number | MigrationInventory;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2636,6 +2680,26 @@ export interface PublicationsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "migration-inventory_select".
+ */
+export interface MigrationInventorySelect<T extends boolean = true> {
+  site?: T;
+  kind?: T;
+  sourceKey?: T;
+  subKey?: T;
+  sourcePath?: T;
+  wpId?: T;
+  disposition?: T;
+  targetPath?: T;
+  approvalRef?: T;
+  approvedAt?: T;
+  formFields?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

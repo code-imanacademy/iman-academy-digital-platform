@@ -41,6 +41,8 @@
     "inventory:dispose": "payload run src/scripts/inventory-dispose.ts",
     "inventory:check": "payload run src/scripts/inventory-check.ts",
     "inventory:from-package": "payload run src/scripts/inventory-from-package.ts",
+    "inventory:load": "payload run src/scripts/inventory-load.ts",
+    "inventory:table-check": "payload run src/scripts/inventory-table-check.ts",
     "worker": "payload run src/scripts/worker.ts"
   },
   "dependencies": {
