@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-14.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 10137
-lines: 66
-commits: 1
+bytes: 11120
+lines: 70
+commits: 2
 first_commit: 2026-10-14
-last_commit: "2026-10-14 df469f0"
+last_commit: "2026-10-14 58e2f63"
 ---
 # verification-2026-10-14.md
 
@@ -34,4 +34,5 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-14 [[changes/2026-10|58e2f63]] docs: 2026-10-14 work verified by a fresh-context verifier (adacd01) (+4 -0)
 - 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (+65 -0)
