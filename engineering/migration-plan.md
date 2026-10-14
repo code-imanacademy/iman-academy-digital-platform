@@ -398,7 +398,7 @@ The WordPress type comes from the export; the template column is `template_or_bu
 
 ### 7.6 Alternative text and descriptions
 
-785 of 843 media records have no alt text (media-inventory.csv, has_alt_text). The import carries alt text where it exists and otherwise marks the image `alt text needed`. Such an image cannot be used in published content until alt text is written or it is marked decorative (AC-024). Who writes them is U-020.
+785 of 843 media records have no alt text (media-inventory.csv, has_alt_text). The import carries alt text where it exists and otherwise marks the image `alt text needed`. Such an image is not shown on the public site until alt text is written or it is marked decorative; content using it may still be published (AC-024 as amended by D-089). Who writes them is U-020.
 
 ### 7.7 Testimonials and images of students: consent
 

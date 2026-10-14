@@ -1,5 +1,5 @@
 #!/bin/sh
-# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T09:25Z | Version: 3 (2026-09-23T10:34Z: --after-rewrite from post-rewrite, test H4)
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-23T09:25Z | Version: 4 (2026-09-23: graph.json is no longer committed, D-052)
 # Rebuilds the project map from the commit just made or merged and, when it changed, records it
 # as a separate map-only commit. The map leaves map-only commits out of its own history, so this
 # converges after one extra commit. The commit is made with plumbing through a temporary index:
@@ -15,7 +15,7 @@ fi
 command -v node >/dev/null 2>&1 || { echo "project-map: node not found, map not updated"; exit 0; }
 cd "$root" || exit 0
 node tools/project-map/build.mjs --quiet >/dev/null || { echo "project-map: build failed, run node tools/project-map/build.mjs to see why"; exit 0; }
-paths="map .obsidian/app.json .obsidian/graph.json"
+paths="map .obsidian/app.json"
 tmp="$gitdir/project-map-index"
 rm -f "$tmp"
 GIT_INDEX_FILE="$tmp" git read-tree HEAD || { rm -f "$tmp"; exit 0; }

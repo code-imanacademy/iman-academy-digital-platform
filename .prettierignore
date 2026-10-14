@@ -1,0 +1,14 @@
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:45Z | Version: 1
+# Prettier checks application code only. Records, the map, tools and generated files keep their own form.
+*
+!src/
+!src/**
+!tests/
+!tests/**
+!*.ts
+!*.mts
+!*.mjs
+src/payload-types.ts
+src/migrations/
+src/app/(payload)/
+pnpm-lock.yaml

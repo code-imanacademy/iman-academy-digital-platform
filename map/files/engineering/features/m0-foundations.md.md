@@ -2,33 +2,50 @@
 path: "engineering/features/m0-foundations.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 11591
+bytes: 14178
 lines: 161
-commits: 2
+commits: 13
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-10-14 df469f0"
 ---
 # m0-foundations.md
 
 `engineering/features/m0-foundations.md` in **Engineering records**. [Open the file](../../../../engineering/features/m0-foundations.md).
 
+## Screens and workflows
+
+Workflows: [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]]
+
+Screens: [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Checkout (SCR-036)|Checkout]], [[screens/Trust fund or campaign page (SCR-042)|Trust fund or campaign page]], [[screens/Trust donation outcome (SCR-044)|Trust donation outcome]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Payment exceptions (SCR-060)|Payment exceptions]], [[screens/Application fee payment (SCR-086)|Application fee payment]], [[screens/Legal entities and receipt templates (SCR-103)|Legal entities and receipt templates]]
+
 ## Links to
 
 - [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 101)
+- [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 53)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 57)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 115)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 12)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 12)
+- [[files/package.json.md|package.json]] (mention, line 53)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 53)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 53)
+- [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (mention, line 53)
 
 ## Linked from
 
 - [[files/engineering/features.md.md|engineering/features.md]] (link, line 18)
-
-## Spec ids
-
-Defines: [[ids/F-001|F-001]], [[ids/F-002|F-002]], [[ids/F-003|F-003]], [[ids/F-004|F-004]], [[ids/F-005|F-005]], [[ids/F-006|F-006]], [[ids/F-007|F-007]]
-
-Mentions: [[ids/A-002|A-002]], [[ids/AC-001|AC-001]], [[ids/AC-002|AC-002]], [[ids/AC-003|AC-003]], [[ids/AC-004|AC-004]], [[ids/AC-005|AC-005]], [[ids/AC-006|AC-006]], [[ids/AC-007|AC-007]], [[ids/AC-008|AC-008]], [[ids/D-004|D-004]], [[ids/D-010|D-010]], [[ids/F-020|F-020]], [[ids/F-038|F-038]], [[ids/F-039|F-039]], [[ids/FUN1|FUN1]], [[ids/PAY1|PAY1]], [[ids/PAY2|PAY2]], [[ids/R-009|R-009]], [[ids/R-020|R-020]], [[ids/R-021|R-021]], [[ids/R-022|R-022]], [[ids/R-026|R-026]], [[ids/R-029|R-029]], [[ids/R-040|R-040]], [[ids/R-041|R-041]], [[ids/R-053|R-053]], [[ids/R-060|R-060]], [[ids/R-061|R-061]], [[ids/R-062|R-062]], [[ids/R-063|R-063]], [[ids/R-064|R-064]], [[ids/R-065|R-065]], [[ids/R-066|R-066]], [[ids/U-001|U-001]], [[ids/U-005|U-005]], [[ids/U-011|U-011]], [[ids/U-012|U-012]], [[ids/U-013|U-013]], [[ids/U-026|U-026]], [[ids/U-027|U-027]], [[ids/U-028|U-028]], [[ids/U-032|U-032]], [[ids/WF-001|WF-001]]
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 14)
 
 ## Changes
 
-- 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+1 -1)
-- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+160 -0)
+- 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (+1 -1)
+- 2026-10-05 [[changes/2026-10|fc83ae8]] docs: F-001 verified by a fresh-context verifier against the reworded AC-001 (fb25bee) (+1 -1)
+- 2026-10-05 [[changes/2026-10|09ec356]] docs: D-091 the project map is screens, workflows and committed files; AC-001, R-060 and F-001 reworded to match (+6 -6)
+- 2026-10-03 [[changes/2026-10|a1ffb1b]] docs: F-002 verified fresh-context (AC-004, local CI under D-043) (+1 -1)
+- 2026-10-01 [[changes/2026-10|37f90e6]] docs: D-088 the media CDN and provider (F-006) wait until before cutover; no purchase during development (+1 -1)
+- 2026-09-30 [[changes/2026-09|54818bc]] feat(m0): F-005 slice B, the addresses and media only the export shows (AC-006 passes) (+1 -1)
+- 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+1 -1)
+- 2026-09-30 [[changes/2026-09|d59264f]] docs: record D-084, U-005 answered (migrate everything, the five dispositions approved) (+1 -1)
+- 2026-09-26 [[changes/2026-09|0bf7893]] feat(m0): staging on the developer PC, and the S1 verification (F-003, D-074, D-075) (+1 -1)
+- 2026-09-24 [[changes/2026-09|7a7180f]] docs: link the F-002 scaffold files so the project map connects them (+1 -1)
+- and 3 earlier changes

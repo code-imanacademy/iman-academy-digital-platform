@@ -2,36 +2,76 @@
 path: "engineering/features/m1-platform-and-cutover.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 25299
-lines: 373
-commits: 2
+bytes: 37085
+lines: 377
+commits: 28
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-10-06 8dbe237"
 ---
 # m1-platform-and-cutover.md
 
 `engineering/features/m1-platform-and-cutover.md` in **Engineering records**. [Open the file](../../../../engineering/features/m1-platform-and-cutover.md).
 
+## Screens and workflows
+
+Workflows: [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]]
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery index (SCR-017)|Gallery index]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Legal and policy page (SCR-023)|Legal and policy page]], [[screens/Site search results (no workflow yet) (SCR-024)|Site search results (no workflow yet)]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust home (SCR-040)|Trust home]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Trust fund or campaign page (SCR-042)|Trust fund or campaign page]], [[screens/Trust donation form (SCR-043)|Trust donation form]], [[screens/Trust donation outcome (SCR-044)|Trust donation outcome]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Admissions queue (SCR-068)|Admissions queue]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Orientation registrations (SCR-076)|Orientation registrations]], [[screens/Family sign-in and registration (SCR-077)|Family sign-in and registration]], [[screens/Guardian invitation (SCR-080)|Guardian invitation]], [[screens/Enrolled family home (no workflow yet) (SCR-091)|Enrolled family home (no workflow yet)]], [[screens/Notification preferences (no workflow yet) (SCR-092)|Notification preferences (no workflow yet)]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Audit log (SCR-099)|Audit log]], [[screens/Sites (SCR-100)|Sites]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]], [[screens/Legal entities and receipt templates (SCR-103)|Legal entities and receipt templates]]
+
 ## Links to
 
-- [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 38)
-- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 228)
+- [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 39)
+- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 232)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 12)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 12)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 17)
-- [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 313)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 17)
+- [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 317)
+- [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (mention, line 120)
+- [[files/src/collections/Roles.ts.md|src/collections/Roles.ts]] (mention, line 55)
+- [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]] (mention, line 55)
+- [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (mention, line 33)
+- [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 98)
+- [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (mention, line 98)
+- [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (mention, line 55)
+- [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (mention, line 55)
+- [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (mention, line 55)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (mention, line 55)
+- [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 33)
+- [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (mention, line 33)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 33)
+- [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 33)
+- [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (mention, line 145)
+- [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (mention, line 209)
+- [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]] (mention, line 120)
+- [[files/src/modules/workflow/admin/WorkQueue.tsx.md|src/modules/workflow/admin/WorkQueue.tsx]] (mention, line 120)
+- [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (mention, line 98)
+- [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (mention, line 98)
+- [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (mention, line 120)
+- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (mention, line 120)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (mention, line 98)
+- [[files/src/proxy.ts.md|src/proxy.ts]] (mention, line 230)
+- [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (mention, line 209)
+- [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]] (mention, line 120)
+- [[files/tests/int/access.int.test.ts.md|tests/int/access.int.test.ts]] (mention, line 55)
+- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 33)
+- [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (mention, line 120)
+- [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (mention, line 98)
 
 ## Linked from
 
 - [[files/engineering/features.md.md|engineering/features.md]] (link, line 38)
-
-## Spec ids
-
-Defines: [[ids/F-021|F-021]], [[ids/F-022|F-022]], [[ids/F-023|F-023]], [[ids/F-024|F-024]], [[ids/F-025|F-025]], [[ids/F-026|F-026]], [[ids/F-027|F-027]], [[ids/F-028|F-028]], [[ids/F-029|F-029]], [[ids/F-030|F-030]], [[ids/F-031|F-031]], [[ids/F-032|F-032]], [[ids/F-033|F-033]], [[ids/F-034|F-034]], [[ids/F-035|F-035]], [[ids/F-036|F-036]], [[ids/F-037|F-037]]
-
-Mentions: [[ids/A-004|A-004]], [[ids/A-006|A-006]], [[ids/A-009|A-009]], [[ids/AC-025|AC-025]], [[ids/AC-026|AC-026]], [[ids/AC-027|AC-027]], [[ids/AC-028|AC-028]], [[ids/AC-029|AC-029]], [[ids/AC-030|AC-030]], [[ids/AC-031|AC-031]], [[ids/AC-032|AC-032]], [[ids/AC-033|AC-033]], [[ids/AC-034|AC-034]], [[ids/AC-035|AC-035]], [[ids/AC-036|AC-036]], [[ids/AC-037|AC-037]], [[ids/AC-038|AC-038]], [[ids/AC-039|AC-039]], [[ids/AC-040|AC-040]], [[ids/AC-041|AC-041]], [[ids/AC-042|AC-042]], [[ids/AC-043|AC-043]], [[ids/AC-044|AC-044]], [[ids/AC-045|AC-045]], [[ids/AC-046|AC-046]], [[ids/AC-047|AC-047]], [[ids/AC-048|AC-048]], [[ids/AC-049|AC-049]], [[ids/AC-050|AC-050]], [[ids/AC-051|AC-051]], [[ids/D-006|D-006]], [[ids/D-007|D-007]], [[ids/F-002|F-002]], [[ids/F-003|F-003]], [[ids/F-004|F-004]], [[ids/F-005|F-005]], [[ids/F-006|F-006]], [[ids/F-008|F-008]], [[ids/F-009|F-009]], [[ids/F-010|F-010]], [[ids/F-011|F-011]], [[ids/F-012|F-012]], [[ids/F-013|F-013]], [[ids/F-014|F-014]], [[ids/F-015|F-015]], [[ids/F-016|F-016]], [[ids/F-017|F-017]], [[ids/F-018|F-018]], [[ids/F-019|F-019]], [[ids/F-020|F-020]], [[ids/F-044|F-044]], [[ids/F-056|F-056]], [[ids/F-073|F-073]], [[ids/F-078|F-078]], [[ids/F-079|F-079]], [[ids/F-080|F-080]], [[ids/FUN1|FUN1]], [[ids/GOV2|GOV2]], [[ids/GOV3|GOV3]], [[ids/GOV4|GOV4]], [[ids/GOV5|GOV5]], [[ids/R-004|R-004]], [[ids/R-005|R-005]], [[ids/R-007|R-007]], [[ids/R-010|R-010]], [[ids/R-013|R-013]], [[ids/R-022|R-022]], [[ids/R-026|R-026]], [[ids/R-027|R-027]], [[ids/R-028|R-028]], [[ids/R-030|R-030]], [[ids/R-041|R-041]], [[ids/R-042|R-042]], [[ids/R-043|R-043]], [[ids/R-044|R-044]], [[ids/R-046|R-046]], [[ids/R-048|R-048]], [[ids/R-050|R-050]], [[ids/R-051|R-051]], [[ids/R-052|R-052]], [[ids/R-054|R-054]], [[ids/R-081|R-081]], [[ids/R-082|R-082]], [[ids/R-083|R-083]], [[ids/R-084|R-084]], [[ids/R-085|R-085]], [[ids/R-086|R-086]], [[ids/R-087|R-087]], [[ids/R-088|R-088]], [[ids/R-089|R-089]], [[ids/R-090|R-090]], [[ids/R-091|R-091]], [[ids/R-092|R-092]], [[ids/R-093|R-093]], [[ids/R-094|R-094]], [[ids/R-095|R-095]], [[ids/R-096|R-096]], [[ids/R-097|R-097]], [[ids/U-001|U-001]], [[ids/U-002|U-002]], [[ids/U-003|U-003]], [[ids/U-004|U-004]], [[ids/U-005|U-005]], [[ids/U-007|U-007]], [[ids/U-008|U-008]], [[ids/U-009|U-009]], [[ids/U-010|U-010]], [[ids/U-011|U-011]], [[ids/U-013|U-013]], [[ids/U-015|U-015]], [[ids/U-021|U-021]], [[ids/U-022|U-022]], [[ids/U-032|U-032]], [[ids/U-051|U-051]], [[ids/U-052|U-052]], [[ids/U-073|U-073]], [[ids/W6|W6]]
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
 
 ## Changes
 
-- 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+6 -6)
-- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+372 -0)
+- 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (+1 -1)
+- 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+2 -2)
+- 2026-10-05 [[changes/2026-10|d8909ac]] docs: F-028 slice 1 on staging (d1c8cc4): AC-039 PASS, AC-038 PASS except real-mailbox delivery and the browser check (+1 -1)
+- 2026-10-04 [[changes/2026-10|bd6dda7]] docs: F-030 slice 2 verified on staging by a fresh-context verifier (f802023) (+1 -1)
+- 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (+1 -1)
+- 2026-10-04 [[changes/2026-10|db2cdf8]] feat(m1): F-030 slice 2, the import carries the Yoast search descriptions and titles (D-090) (+1 -1)
+- 2026-10-03 [[changes/2026-10|491d1ad]] docs: F-030 slice 1 verified on staging by a fresh-context verifier (1380f7c) (+1 -1)
+- 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+1 -1)
+- 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+1 -1)
+- 2026-09-30 [[changes/2026-09|7acd831]] docs: F-032 slice B and F-005 slice B on staging (106 drafts, 113 redirects; AC-042 waits for publishing) (+1 -1)
+- and 18 earlier changes

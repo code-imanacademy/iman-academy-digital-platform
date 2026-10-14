@@ -2,35 +2,50 @@
 path: "engineering/features/m1-site-and-content.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 16784
-lines: 286
-commits: 2
+bytes: 21627
+lines: 288
+commits: 20
 first_commit: 2026-09-23
-last_commit: "2026-09-23 7fbd018"
+last_commit: "2026-10-06 2c0d67f"
 ---
 # m1-site-and-content.md
 
 `engineering/features/m1-site-and-content.md` in **Engineering records**. [Open the file](../../../../engineering/features/m1-site-and-content.md).
 
+## Screens and workflows
+
+Workflows: [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], [[workflows/Staff publish through the workflow (J2)|J2 Staff publish through the workflow]], [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]]
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery index (SCR-017)|Gallery index]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Shop catalogue (SCR-033)|Shop catalogue]], [[screens/Product page (SCR-034)|Product page]], [[screens/Digital download (SCR-038)|Digital download]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust home (SCR-040)|Trust home]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Product editor (SCR-063)|Product editor]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Consent forms (SCR-090)|Consent forms]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Sites (SCR-100)|Sites]]
+
 ## Links to
 
-- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 248)
+- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 250)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 12)
 - [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 24)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 12)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 12)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 33)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (mention, line 76)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (mention, line 33)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (mention, line 76)
+- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (mention, line 76)
 
 ## Linked from
 
 - [[files/engineering/features.md.md|engineering/features.md]] (link, line 25)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 12)
-
-## Spec ids
-
-Defines: [[ids/F-008|F-008]], [[ids/F-009|F-009]], [[ids/F-010|F-010]], [[ids/F-011|F-011]], [[ids/F-012|F-012]], [[ids/F-013|F-013]], [[ids/F-014|F-014]], [[ids/F-015|F-015]], [[ids/F-016|F-016]], [[ids/F-017|F-017]], [[ids/F-018|F-018]], [[ids/F-019|F-019]], [[ids/F-020|F-020]]
-
-Mentions: [[ids/AC-009|AC-009]], [[ids/AC-010|AC-010]], [[ids/AC-011|AC-011]], [[ids/AC-012|AC-012]], [[ids/AC-013|AC-013]], [[ids/AC-014|AC-014]], [[ids/AC-015|AC-015]], [[ids/AC-016|AC-016]], [[ids/AC-017|AC-017]], [[ids/AC-018|AC-018]], [[ids/AC-019|AC-019]], [[ids/AC-020|AC-020]], [[ids/AC-021|AC-021]], [[ids/AC-022|AC-022]], [[ids/AC-023|AC-023]], [[ids/AC-024|AC-024]], [[ids/D-008|D-008]], [[ids/D-009|D-009]], [[ids/F-002|F-002]], [[ids/F-006|F-006]], [[ids/F-022|F-022]], [[ids/F-024|F-024]], [[ids/F-025|F-025]], [[ids/F-028|F-028]], [[ids/F-030|F-030]], [[ids/F-031|F-031]], [[ids/F-033|F-033]], [[ids/F-037|F-037]], [[ids/F-045|F-045]], [[ids/F-051|F-051]], [[ids/F-072|F-072]], [[ids/R-006|R-006]], [[ids/R-008|R-008]], [[ids/R-010|R-010]], [[ids/R-023|R-023]], [[ids/R-044|R-044]], [[ids/R-045|R-045]], [[ids/R-047|R-047]], [[ids/R-067|R-067]], [[ids/R-068|R-068]], [[ids/R-069|R-069]], [[ids/R-070|R-070]], [[ids/R-071|R-071]], [[ids/R-072|R-072]], [[ids/R-073|R-073]], [[ids/R-074|R-074]], [[ids/R-075|R-075]], [[ids/R-076|R-076]], [[ids/R-077|R-077]], [[ids/R-078|R-078]], [[ids/R-079|R-079]], [[ids/R-080|R-080]], [[ids/U-005|U-005]], [[ids/U-006|U-006]], [[ids/U-013|U-013]], [[ids/U-019|U-019]], [[ids/U-025|U-025]], [[ids/U-083|U-083]], [[ids/U-095|U-095]]
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
 
 ## Changes
 
-- 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+7 -7)
-- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+285 -0)
+- 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+2 -2)
+- 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+2 -2)
+- 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+2 -2)
+- 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+2 -2)
+- 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (+4 -4)
+- 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+1 -1)
+- 2026-10-01 [[changes/2026-10|d367e02]] docs: D-087 WebP copies verified on staging (figures corrected by the verifier); F-006 options (+1 -1)
+- 2026-10-01 [[changes/2026-10|fc3afcb]] docs: F-020 verified on staging (1,200 images, none public until checked; A-048 redirects live) (+1 -1)
+- 2026-09-28 [[changes/2026-09|cb9cf26]] docs: correct the F-012 test counts (+1 -1)
+- 2026-09-28 [[changes/2026-09|29cc72f]] docs: F-012 verified on staging at 1a7d8c1; AC-016 waits for F-031 and F-032 (+1 -1)
+- and 10 earlier changes

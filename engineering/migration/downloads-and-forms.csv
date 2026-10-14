@@ -1,2 +1,2 @@
-kind,url_or_selector,found_on_url,target_host,fields_summary,notes
-download,https://iman.academy/wp-content/uploads/2025/05/Iman-Academy-App-Form.pdf,https://iman.academy/en/explore/admissions-page/,iman.academy,,
+kind,url_or_selector,found_on_url,target_host,fields_summary,notes,disposition,target_url,approval
+download,https://iman.academy/wp-content/uploads/2025/05/Iman-Academy-App-Form.pdf,https://iman.academy/en/explore/admissions-page/,iman.academy,,,keep,,D-084

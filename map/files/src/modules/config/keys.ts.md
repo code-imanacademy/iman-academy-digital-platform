@@ -1,0 +1,40 @@
+---
+path: "src/modules/config/keys.ts"
+group: "Application"
+tags: [area/application, ext/ts]
+bytes: 5743
+lines: 128
+commits: 3
+first_commit: 2026-09-26
+last_commit: "2026-10-05 912c00c"
+---
+# keys.ts
+
+`src/modules/config/keys.ts` in **Application**. [Open the file](../../../../../src/modules/config/keys.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+
+## Links to
+
+- [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (mention, line 6)
+
+## Linked from
+
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (mention, line 26)
+- [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (import, line 9)
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (mention, line 3)
+- [[files/src/modules/config/config.test.ts.md|src/modules/config/config.test.ts]] (import, line 6)
+- [[files/src/modules/config/resolve.ts.md|src/modules/config/resolve.ts]] (import, line 6)
+- [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (import, line 8)
+
+## Packages imported
+
+- [[packages/zod|zod]]
+
+## Changes
+
+- 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+15 -1)
+- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+17 -0)
+- 2026-09-26 [[changes/2026-09|0292aee]] feat(m1): configuration service with second approval (F-023; AC-030, AC-031) (+96 -0)

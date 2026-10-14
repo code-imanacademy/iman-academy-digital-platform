@@ -13,8 +13,8 @@ writer: eng-dependency
 ```
 DEPENDENCY_INVENTORY
 schema: 1 | version: 2 | status: proposed, anchor 0b4182c, 2026-09-23
-lockfile root: none yet (F-002 creates package.json and pnpm-lock.yaml at the repository root)
-transitive packages: UNKNOWN until the first lockfile exists
+lockfile root: pnpm-lock.yaml at the repository root (created by F-002 on 2026-09-24, pnpm 10.30.3)
+transitive packages: 655 entries with an integrity hash in pnpm-lock.yaml at F-002, all from registry.npmjs.org (no git, tarball or URL source)
 ```
 
 This is the pre-Develop touch point: every component the architecture names, and the options the open questions name, recorded as a proposed DP- entry before any code uses it. Nothing is installed, and no manifest or lockfile exists. Each entry is `proposed`; none is accepted. Acceptance of a new runtime dependency, a base image or a binary that runs in the build, the backup or the CI needs an owner D- naming its DP- ids.
@@ -39,6 +39,22 @@ Two re-checkable sources, both read on 2026-09-23. Only public package and repos
 - **Repositories (tools, images, actions, services):** `gh api repos/<owner>/<repo>/license` (the licence GitHub detects on the default branch), plus the licence file itself where GitHub reports NOASSERTION. The latest release was read with `gh api repos/<owner>/<repo>/releases/latest`. The Licence source column names the repository and the release tag, for example `gh restic/restic@v0.19.1`. The licence is read from the default branch on the date shown, not from the tagged release; F-002 re-reads it at the pinned version.
 
 A licence that could not be read from an official source is UNKNOWN, and the entry is marked blocking. No entry here asserts licence compliance: the owner has named no licence rule (DPX-1).
+
+## Accepted by D-054 (2026-09-24)
+
+D-054 accepted DPX-1 and the F-002 core set. Pins as installed: DP-001 next 16.3.5, DP-002 react 19.3.0, DP-003 react-dom 19.3.0, DP-004 typescript 5.9.3, DP-005 payload 3.89.0, DP-006 @payloadcms/next 3.89.0, DP-007 @payloadcms/db-postgres 3.89.0, DP-008 @payloadcms/richtext-lexical 3.89.0, DP-011 graphql 16.14.2, DP-014 tailwindcss 4.3.3, DP-015 @tailwindcss/postcss 4.3.3, DP-022 zod 4.6.5, DP-024 vitest 5.0.1, DP-028 eslint 10.10.0, DP-030 prettier 3.9.8, DP-031 pnpm 10.30.3 (not 12.5.1: Payload's template declares pnpm ^9, ^10 or ^11). DP-053 (postgres:17 by digest) is accepted for local development only (D-055). The status column of the tables below is left as written; this section is the current state for these ids.
+
+| DP- id and key | Purpose and need | Scope | Licence as published | Licence source | Maintenance and provenance | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| DP-072 npm:@types/node, npm:@types/react, npm:@types/react-dom | type definitions without which DP-004 cannot check Node and React code | development | MIT | npm @types/node@24.13.5, @types/react@19.3.0, @types/react-dom@19.3.0 | DefinitelyTyped, released 2026-09-15 and 2026-09-09 | accepted (D-054) |
+| DP-074 npm:pg, npm:@types/pg | direct use of the PostgreSQL client that DP-007 already brings, at the same version, for Better Auth's connection pool in its own schema (F-021) | production (pg), development (@types/pg) | MIT | npm pg@8.20.0, @types/pg@8.20.0 | the version already in the lockfile under DP-007; no new component | accepted (D-054 transitive, made direct 2026-09-24) |
+| DP-073 npm:typescript-eslint | the TypeScript parser and rules without which DP-028 cannot lint TypeScript | development | MIT | npm typescript-eslint@8.70.0 | released 2026-09-07; peer typescript <6.1.0, which is why DP-004 is 5.9.3 | accepted (D-054) |
+
+DP-041 @fontsource/nunito-sans is pinned at 5.3.0 (OFL-1.1) and DP-049 lucide-react at 1.47.0 (ISC), both accepted by D-060 and added 2026-09-24 for F-008. DP-013 better-auth is pinned at 1.7.5 (released 2026-09-14, accepted by D-060, added 2026-09-24 for F-021). DP-046 @fontsource/ibm-plex-sans-arabic and DP-047 @fontsource/noto-naskh-arabic (accepted by D-060) and DP-045 @fontsource/amiri-quran (accepted under D-059) are pinned at 5.3.0 (OFL-1.1; each released 2026-07-19, the newest release, at least 7 days old) and added 2026-10-06 for F-019 (A-057); each lockfile integrity hash equals the registry's `dist.integrity`, and they bring no transitive package. Only their Arabic subsets are loaded. Amiri Quran is used for verbatim Qur'anic text only, and a qualified reviewer checks its fidelity before F-019 reaches production (D-059).
+
+Install scripts: none allowed (`pnpm.onlyBuiltDependencies` is empty). pnpm skipped the scripts of esbuild 0.18.20, 0.25.12 and 0.28.2; the build and the tests pass without them.
+
+Advisories at F-002 (`pnpm audit --prod`, 2026-09-24): 5 of 5 are low or moderate, none high or critical, so none blocks under the T3 rule. dompurify 3.4.8 (GHSA-55q2-fjhq-7xh7 moderate, GHSA-cmwh-pvxp-8882 moderate, GHSA-c2j3-45gr-mqc4 low, GHSA-vxr8-fq34-vvx9 low), reached only through Payload's admin code editor (@payloadcms/ui, monaco-editor); esbuild 0.18.20 (GHSA-67mh-4wv8-2f99 moderate), a development server issue that the production build does not run. Revisit at the next Payload upgrade.
 
 ## Policy
 
@@ -83,7 +99,7 @@ Columns: the DP- id and key; purpose and need; scope; licence as published; the 
 | DP-009 npm:@payloadcms/plugin-multi-tenant | sites as tenants selected by hostname (D-023; A-042) | production | MIT | npm @payloadcms/plugin-multi-tenant@3.90.1 | first published 2025-01-09; not attested | proposed |
 | DP-010 npm:@payloadcms/plugin-form-builder | form definitions store, if slice S4 confirms it (D-030, A-041) | production | MIT | npm @payloadcms/plugin-form-builder@3.90.1 | not attested | proposed, conditional on A-041 |
 | DP-011 npm:graphql | a required peer of Payload even with GraphQL disabled | production | MIT | npm graphql@17.0.2 | latest 17.0.2, 2026-07-03; attested. Payload declares `^16.8.1`, so the pin is a 16.x release; its licence is re-read at that version in F-002 | proposed |
-| DP-012 npm:sharp | image resizing and re-encoding of uploads (architecture section 9) | production | Apache-2.0; its prebuilt native library `@img/sharp-libvips-*` is LGPL-3.0-or-later | npm sharp@0.35.4; npm @img/sharp-libvips-linux-x64@1.3.3 | latest 0.35.4, 2026-08-26; 1 publisher; attested; no install script in the latest release | proposed; accepted only through DPX-7, separately from DPX-4 |
+| DP-012 npm:sharp | image resizing and re-encoding of uploads (architecture section 9) | production | Apache-2.0; its prebuilt native library `@img/sharp-libvips-*` is LGPL-3.0-or-later | npm sharp@0.35.4; npm @img/sharp-libvips-linux-x64@1.3.3 | latest 0.35.4, 2026-08-26; 1 publisher; attested; no install script in the latest release | accepted by D-087 (2026-10-01), pinned 0.35.4; licence and source notice in the image (third-party/libvips-NOTICE.md) |
 
 ### Identity (D-017, D-034)
 
@@ -111,8 +127,8 @@ Columns: the DP- id and key; purpose and need; scope; licence as published; the 
 | DP- id and key | Purpose and need | Scope | Licence as published | Licence source | Maintenance and provenance | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | DP-024 npm:vitest | unit and integration runner (D-032) | development | MIT | npm vitest@5.0.1 | latest 5.0.1, 2026-09-15; attested | proposed |
-| DP-025 npm:@playwright/test | end-to-end runner and screenshot comparison (R-300, AC-189) | development | Apache-2.0 | npm @playwright/test@1.63.0 | latest 1.63.0, 2026-09-04; attested; downloads browser binaries at install | proposed |
-| DP-026 npm:@axe-core/playwright | accessibility scan in the end-to-end runs (R-023); brings `axe-core` | development | MPL-2.0 (both packages) | npm @axe-core/playwright@4.13.0; npm axe-core@4.13.0 | latest 4.13.0, 2026-08-11; attested | proposed; MPL-2.0 needs an owner D- under the proposed policy. Tests only, never shipped |
+| DP-025 npm:@playwright/test | end-to-end runner and screenshot comparison (R-300, AC-189) | development | Apache-2.0 | npm @playwright/test@1.63.0 | latest 1.63.0, 2026-09-04; attested; downloads browser binaries at install | accepted (D-093, 2026-10-14): pinned at 1.63.0, the newest release at least 7 days old (1.64.1 was inside the cooldown); runs the Chrome installed on the PC, so no browser binary is downloaded |
+| DP-026 npm:@axe-core/playwright | accessibility scan in the end-to-end runs (R-023); brings `axe-core` | development | MPL-2.0 (both packages) | npm @axe-core/playwright@4.13.0; npm axe-core@4.13.0 | latest 4.13.0, 2026-08-11; attested | accepted (D-093, 2026-10-14): MPL-2.0 accepted for tests only, never shipped in an image or to a browser of the public; pinned at 4.13.0 with axe-core 4.13.0 (4.14.0 was inside the cooldown) |
 | DP-027 npm:@testcontainers/postgresql | real PostgreSQL in containers for integration tests (D-032) | development | MIT | npm @testcontainers/postgresql@12.1.0 | latest 12.1.0, 2026-08-04; not attested. On the developer PCs the local PostgreSQL may serve instead (D-043) | proposed |
 | DP-028 npm:eslint | linting | development | MIT | npm eslint@10.11.0 | latest 10.11.0, 2026-09-18; not attested | proposed |
 | DP-029 npm:eslint-plugin-boundaries | the module import-boundary rule of D-014 | development | MIT | npm eslint-plugin-boundaries@7.2.0 | latest 7.2.0, 2026-08-09; not attested | proposed |
@@ -123,8 +139,8 @@ Columns: the DP- id and key; purpose and need; scope; licence as published; the 
 
 | DP- id and key | Purpose and need | Scope | Licence as published | Licence source | Maintenance and provenance | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| DP-032 npm:@payloadcms/email-nodemailer | Payload's SMTP adapter | production | MIT | npm @payloadcms/email-nodemailer@3.90.1 | not attested | proposed, option for U-009 |
-| DP-033 npm:nodemailer | the SMTP client under DP-032 | production | MIT-0 | npm nodemailer@10.0.10 | latest 10.0.10, 2026-09-14; attested | proposed, option for U-009 |
+| DP-032 npm:@payloadcms/email-nodemailer | Payload's SMTP adapter | production | MIT | npm @payloadcms/email-nodemailer@3.90.1 | not attested | accepted (D-063, D-077): pinned 3.89.0 (published 2026-09-10) to match payload 3.89.0; added 2026-09-26 for F-026 |
+| DP-033 npm:nodemailer | the SMTP client under DP-032 | production | MIT-0 | npm nodemailer@10.0.10 | latest 10.0.10, 2026-09-14; attested | accepted (D-063, D-077): 9.1.1 (MIT-0, published 2026-09-01, no install scripts), the version DP-032 3.89.0 requires (^9.0.1), not the 10.x read at proposal; transitive, in the lockfile only |
 | DP-034 npm:@payloadcms/email-resend | Payload's adapter for one transactional email service | production | MIT | npm @payloadcms/email-resend@3.90.1 | not attested | proposed, option for U-009; the service's own terms are the owner's to read when chosen |
 
 ### Analytics (D-039; U-022)
@@ -165,7 +181,7 @@ Option 1 of D-039 needs no third-party component. Option 2 would be a second dep
 
 | DP- id and key | Purpose and need | Scope | Licence as published | Licence source | Maintenance | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| DP-052 image:node, 24 LTS on slim Debian (official image); Node.js natively on the developer PCs | the application's base image; the runtime of the local CI and the project map tool now | base image; developer tool now | Node.js: MIT (the MIT grant in Node's LICENSE file, which also carries bundled third-party licences, so GitHub reports NOASSERTION); image packaging MIT; the image's Debian packages under many licences, listed by the SBOM | gh nodejs/node LICENSE file (default branch); gh nodejs/docker-node (MIT) | Node 24: active LTS to 2026-10-20, maintenance to 2028-04-30 (release schedule); packaging repository not archived. OBSERVED on the owner's PC: Node.js 24.13.1; Ahmed Azim's PC UNKNOWN | proposed; pinned by digest; accepted only through DPX-5 |
+| DP-052 image:node, 24 LTS on slim Debian (official image); Node.js natively on the developer PCs | the application's base image; the runtime of the local CI and the project map tool now | base image; developer tool now | Node.js: MIT (the MIT grant in Node's LICENSE file, which also carries bundled third-party licences, so GitHub reports NOASSERTION); image packaging MIT; the image's Debian packages under many licences, listed by the SBOM | gh nodejs/node LICENSE file (default branch); gh nodejs/docker-node (MIT) | Node 24: active LTS to 2026-10-20, maintenance to 2028-04-30 (release schedule); packaging repository not archived. OBSERVED on the owner's PC: Node.js 24.13.1; Ahmed Azim's PC UNKNOWN | accepted for staging (D-074): node:24-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6, Node 24.21.0 |
 | DP-053 image:postgres (official image); PostgreSQL natively on the developer PCs | the database, and the PostgreSQL client for backups | base image; developer database now | PostgreSQL licence; image packaging MIT | gh postgres/postgres COPYRIGHT file (default branch); gh docker-library/postgres (MIT) | major version UNKNOWN: Payload support for 18 is unproved, so 17 is proposed for every environment, the developer PCs included, until the F-002 integration tests prove 18 (infrastructure.md section 3; RF-A24). The official-images library listed 18.6 as current when read for version 1 (not re-read). OBSERVED on the owner's PC: a PostgreSQL 17 installation | proposed; accepted only through DPX-5, which also fixes the major version |
 | DP-054 image:traefik, v3 | reverse proxy, TLS, rate limits (DS-2) | base image | MIT | gh traefik/traefik@v3.7.13 | latest release v3.7.13, 2026-09-04; not archived | proposed, if DS-2 |
 | DP-055 image:caddy, 2 | reverse proxy (DS-2 runner-up) | base image | Apache-2.0 | gh caddyserver/caddy (default branch) | latest release v2.11.4, 2026-06-03 (version 1 read); not archived | proposed, runner-up |

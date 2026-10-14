@@ -12,7 +12,7 @@ writer: eng-scope (INTENDED facet)
 Version 1 is Milestone 1: the public website and CMS that let WordPress be retired (PRD 31). Primary journey J1: a prospective parent discovers the Academy and sends an enquiry. J2: staff publish content through the configured workflow. J3: cutover with no lost URL. The journeys are in scope.md section 13. Records are compact: attributes 1 to 13 on one line each.
 
 ```
-F-008 | name: Design system: tokens and Academy components | state: Proposed | hold: Needs Decision (U-006 for the navigation contract only)
+F-008 | name: Design system: tokens and Academy components | state: In progress (tokens and the S1 components built 2026-09-24; U-006, U-019, U-025 answered by D-056, D-057, D-059) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.1 to J1.4 (every public page)
 source: PRD 8; D-009; ux/current-site-audit.md; ux/tokens-proposed.md (proposed, not approved)
 1 user: visitors, parents, content staff | ASSUMED
@@ -30,10 +30,11 @@ source: PRD 8; D-009; ux/current-site-audit.md; ux/tokens-proposed.md (proposed,
 12 risk: an adjusted accent colour changes the brand feel; the owner signs off (U-025) | ASSUMED
 13 uncertainty: U-006, U-019, U-025
 refs: R-067, R-068, R-023, AC-009, AC-010, AC-011, U-006, U-019, U-025
+built: tokens in src/app/(frontend)/globals.css (D-056; breakpoints A-047), Nunito Sans (DP-041) and Lucide (DP-049), components src/components/site/ (header with the Admissions call to action of D-057, footer, hero, text, call to action, quote, statistics), tests src/components/site/site.test.tsx (one h1, AC-010; contrast of every token pair used, AC-011 in part). Not yet: the rest of the R-067 component list (with S3), the four-section menu (F-009), the automated accessibility scan and owner review against the baseline screenshots (AC-009, AC-011; Playwright and axe, DP-025 and DP-026, not yet accepted).
 ```
 
 ```
-F-009 | name: Site shell: navigation, footer, global settings and banners | state: Proposed | hold: Needs Decision (U-006)
+F-009 | name: Site shell: navigation, footer, global settings and banners | state: Implemented (2026-09-27 on dev-ahmed: site-settings collection per site with drafts and versions, published by holders of cms.navigation.manage (D-080); defaults seeded at start-up with the four sections and the Admissions call to action of D-057, 42 of the 45 links of today's menu at today's addresses (the 3 featured stories arrive with F-012) and the Academy's address and section numbers; header with dropdown panels that follow their buttons, a tabbed full-width menu on small screens, skip link, timed banner, footer; page titles use the settings' suffix; AC-013 and the service half of AC-012 proved by tests; independent review findings fixed 2026-09-27 (drafts and history limited to the sites a person manages, the directions link kept); verified on staging 2026-09-28 at c9ab568 (reports/verification-2026-09-28.md: AC-012 and AC-013 pass on the running system; the menu checked by hand in a real browser, working, with design changes wanted later; the not-found page without the shell is routed to F-031, SCR-025)) | hold: none (U-006 answered by D-057)
 class: MVP or Version 1 | critical: yes | journey step: J1.1
 source: PRD 7.2, PRD 9.1; D-009; ux/current-site-audit.md section 2.6
 1 user: visitors; staff who edit menus | ASSUMED
@@ -54,7 +55,7 @@ refs: R-069, AC-012, AC-013, U-006
 ```
 
 ```
-F-010 | name: Pages built from structured blocks | state: Proposed | hold: none
+F-010 | name: Pages built from structured blocks | state: Verified (AC-014 PASS, reports/verification-2026-09-26.md; slice S1 part 4) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.2, J2.1
 source: PRD 8, PRD 9.1, PRD 28.1 step 6
 1 user: content staff; visitors | ASSUMED
@@ -72,10 +73,11 @@ source: PRD 8, PRD 9.1, PRD 28.1 step 6
 12 risk: a block library too small forces awkward pages; too large brings back free layout | ASSUMED
 13 uncertainty: none open
 refs: R-070, AC-014
+built: src/collections/Pages.ts, the approved blocks src/modules/cms/blocks.ts (text, call to action, quote, statistics; rich text limited to structure), public rendering src/app/(frontend)/[[...slug]]/page.tsx, site by host src/modules/cms/site.ts. AC-014 tested (blocks, no code, JSON, HTML, CSS or style field; links are site paths or https). Security review 2026-09-24: Payload's rich-text link check accepted javascript: links, which the default renderer outputs; links now follow the same rule as call-to-action links (site paths or https), checked when the workflow publishes (Payload saves drafts without validation) and again at render, where an unsafe stored link becomes "#". The re-review found the same hole through Lexical's autolink node, whose url Payload renders whatever its link type says: automatic links are off and every autolink address is checked at render. Two simultaneous creations could share an address: a unique database index on (site, slug) now refuses the second. All tested. Not yet: media and images (F-020), SEO extras and redirects (F-030, F-031), draft preview.
 ```
 
 ```
-F-011 | name: Programmes | state: Proposed | hold: none
+F-011 | name: Programmes | state: On staging (2026-10-06, db2c081, A-052; AC-015 PASS on a synthetic programme, the four imported ones wait for their facts) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.2
 source: PRD 7.2, PRD 9.1; audit section 11 (four programme pages exist under /en/explore/)
 1 user: prospective parents | ASSUMED
@@ -92,11 +94,11 @@ source: PRD 7.2, PRD 9.1; audit section 11 (four programme pages exist under /en
 11 future status: not deferred
 12 risk: low | ASSUMED
 13 uncertainty: none open
-refs: R-071, AC-015
+refs: R-071, AC-015, A-052
 ```
 
 ```
-F-012 | name: News and stories | state: Proposed | hold: none
+F-012 | name: News and stories | state: Implemented (2026-09-28 on dev-ahmed, D-082: stories on the editorial workflow and scheduling, with display date, author attribution, category, tags, summary, body blocks, up to 3 related stories and search fields; publisher-managed categories and tags, audited and never deleted; category and tag listings at /en/news-and-stories/category/[slug] and /tag/[slug], 12 to a page; articles at /en/news-and-stories/stories/[slug]; the story-list block turns a page into the index or a story collection (SCR-009, SCR-010); 19 integration tests, 9 component tests and 2 block checks; the featured image waits for F-020, the legacy columns for F-032 and the old addresses for F-031, so AC-016 closes with those; independent review 2026-09-28 (approve with findings): the story routes' addresses refused for pages, the story list's pickers limited to the page's site, the step endpoint's error reply made consistent; page size and list counts kept as D-082 defaults; verified on staging 2026-09-28 at 1a7d8c1, reports/verification-2026-09-28.md section 6; AC-016 waits for F-031 and F-032) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J2.1, J3.2
 source: PRD 9.1; audit: 28 posts, 5 categories, 7 tags
 1 user: parents, alumni, the community; content staff | ASSUMED
@@ -117,7 +119,7 @@ refs: R-072, AC-016, U-005
 ```
 
 ```
-F-013 | name: Events | state: Proposed | hold: none
+F-013 | name: Events | state: On staging (2026-10-06, 2ea3ccf, A-055; AC-017 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J3.2 (an events page exists today)
 source: PRD 9.1; audit 5.8 (a static events page, no calendar plugin)
 1 user: parents, the community | ASSUMED
@@ -134,11 +136,11 @@ source: PRD 9.1; audit 5.8 (a static events page, no calendar plugin)
 11 future status: event registration and payment are not in scope (Clarification O5 unanswered, not carried into v0.2)
 12 risk: low | ASSUMED
 13 uncertainty: none open
-refs: R-073, AC-017
+refs: R-073, AC-017, A-055
 ```
 
 ```
-F-014 | name: People profiles | state: Proposed | hold: none
+F-014 | name: People profiles | state: On staging (2026-10-06, db2c081, A-053; AC-018 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J3.2 (educators, board and trustees pages exist)
 source: PRD 9.1; audit section 11
 1 user: parents; staff | ASSUMED
@@ -155,7 +157,7 @@ source: PRD 9.1; audit section 11
 11 future status: not deferred
 12 risk: publishing a staff member who asked not to be shown | ASSUMED
 13 uncertainty: U-013 (staff personal data obligations)
-refs: R-074, AC-018, U-013
+refs: R-074, AC-018, U-013, A-053
 ```
 
 ```
@@ -201,7 +203,7 @@ refs: R-076, R-047, AC-020, U-083
 ```
 
 ```
-F-017 | name: Publications catalogue | state: Proposed | hold: none
+F-017 | name: Publications catalogue | state: On staging (2026-10-06, 53cdf41, A-056; AC-021 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J3.2 (a publications page exists)
 source: PRD 9.1, PRD 18
 1 user: parents, the community | ASSUMED
@@ -218,11 +220,11 @@ source: PRD 9.1, PRD 18
 11 future status: structural: a publication can later link to a product and a protected download (do not preclude)
 12 risk: low | ASSUMED
 13 uncertainty: none open
-refs: R-077, AC-021
+refs: R-077, AC-021, A-056
 ```
 
 ```
-F-018 | name: Documents and downloads library | state: Proposed | hold: none
+F-018 | name: Documents and downloads library | state: On staging (2026-10-06, 7098613, A-054; AC-022 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.3 (admissions documents), J3.2
 source: PRD 9.1, PRD 3.3; audit 5.2 (one PDF application form linked)
 1 user: parents; staff | ASSUMED
@@ -239,11 +241,11 @@ source: PRD 9.1, PRD 3.3; audit 5.2 (one PDF application form linked)
 11 future status: structural: the file-reference model carries versions and storage zones for the private admissions documents of Milestone 3 (do not preclude)
 12 risk: low | ASSUMED
 13 uncertainty: whether the PDF application form stays in use until Milestone 3 (U-005)
-refs: R-078, AC-022
+refs: R-078, AC-022, A-054
 ```
 
 ```
-F-019 | name: Arabic and right-to-left content | state: Proposed | hold: none
+F-019 | name: Arabic and right-to-left content | state: On staging (2026-10-06, 8940c77, A-057; AC-023 PASS) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J1.2
 source: D-008; PRD 8; inventory: 16 of 115 URLs carry Arabic text today, a reused hadith block (engineering/migration/url-inventory.csv, column has_arabic_text)
 1 user: visitors reading Arabic, including Quranic and hadith text | DECIDED
@@ -260,11 +262,11 @@ source: D-008; PRD 8; inventory: 16 of 115 URLs carry Arabic text today, a reuse
 11 future status: full Arabic pages or a language switcher are not required (D-008); structural: content fields can be made localisable later without a new model (do not preclude)
 12 risk: incorrect rendering of Quranic text is a religious-content risk; the Academy's qualified person checks it | ASSUMED
 13 uncertainty: U-019 (font licences)
-refs: R-079, AC-023, U-019
+refs: R-079, AC-023, A-057, U-019
 ```
 
 ```
-F-020 | name: Media library | state: Proposed | hold: none
+F-020 | name: Media library | state: Verified on staging 2026-10-01 (reports/verification-2026-10-01.md) under D-086 (proposed: a disk volume until F-006, no image public until a person says whether it shows a student, consent recorded by publishers; amended by D-089: pages publish and an unready image stays hidden until ready, only publishers answer "shows a student", AC-024 amended); WebP copies at four widths since 2026-10-01 (D-087, report section 4); not yet: the CDN (F-006, reports/media-cdn-options-2026-10-01.md), checking the 1,200 imported images (content review) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J1.2, J2.1, J3.2
 source: PRD 9.3, PRD 21.2, PRD 26.2; audit: 863 media items
 1 user: content staff; visitors | ASSUMED

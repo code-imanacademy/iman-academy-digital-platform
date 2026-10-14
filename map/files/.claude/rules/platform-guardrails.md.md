@@ -14,24 +14,20 @@ last_commit: "2026-09-23 1d89716"
 
 ## Links to
 
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 3)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 3)
 
 ## Linked from
 
-- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 27)
+- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 28)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 146)
-- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 38)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 39)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (mention, line 229)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (mention, line 201)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (mention, line 162)
-- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 220)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 221)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (mention, line 141)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (mention, line 41)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 26)
-
-## Spec ids
-
-Mentions: [[ids/FUN1|FUN1]], [[ids/GOV4|GOV4]]
 
 ## Changes
 

@@ -1,0 +1,164 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 11 (2026-10-05: forms and enquiries, F-028, D-092)
+// Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
+// turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import path from 'path'
+import { buildConfig, createLocalReq } from 'payload'
+import sharp from 'sharp'
+import { fileURLToPath } from 'url'
+
+import { AuditEvents } from './collections/AuditEvents'
+import { ConfigChanges } from './collections/ConfigChanges'
+import { ConfigValues } from './collections/ConfigValues'
+import { FormSubmissions } from './collections/FormSubmissions'
+import { Forms } from './collections/Forms'
+import { Media } from './collections/Media'
+import { OutboxAttempts } from './collections/OutboxAttempts'
+import { OutboxMessages } from './collections/OutboxMessages'
+import { Pages } from './collections/Pages'
+import { PublishSchedules } from './collections/PublishSchedules'
+import { Redirects } from './collections/Redirects'
+import { Roles } from './collections/Roles'
+import { SiteSettings } from './collections/SiteSettings'
+import { DocumentFiles } from './collections/DocumentFiles'
+import { Events } from './collections/Events'
+import { Publications } from './collections/Publications'
+import { MigrationInventory } from './collections/MigrationInventory'
+import { Documents } from './collections/Documents'
+import { People } from './collections/People'
+import { Stories } from './collections/Stories'
+import { StoryCategories, StoryTags } from './collections/StoryTaxonomies'
+import { Sites } from './collections/Sites'
+import { Users } from './collections/Users'
+import { WorkflowEvents } from './collections/WorkflowEvents'
+import { Workflows } from './collections/Workflows'
+import { ensureAccessDefaults } from './modules/access/defaults'
+import { installAdministrationGuard } from './modules/access/protection'
+import { installAuditProtection, registerAuditWriter } from './modules/audit/audit'
+import { newEnquiriesFor } from './modules/cms/enquiries'
+import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
+import { deliveryMode, registerMailer } from './modules/notify/mailer'
+import { workQueue } from './modules/workflow/notifications'
+import { failedSchedulesFor } from './modules/workflow/schedule'
+import { ensureWorkflowDefaults } from './modules/workflow/service'
+import { databaseConnectionString, getEnv } from './modules/system/env'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+const env = getEnv()
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    components: {
+      // The work queue of the signed-in person (F-026, AC-036, AC-033).
+      afterDashboard: ['/modules/workflow/admin/WorkQueue#WorkQueue'],
+    },
+  },
+  endpoints: [
+    {
+      path: '/work-queue',
+      method: 'get',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
+        const user = await req.payload.findByID({
+          collection: 'users',
+          id: req.user.id,
+          depth: 1,
+          overrideAccess: true,
+        })
+        return Response.json({
+          ...(await workQueue(req.payload, user as never)),
+          // Scheduled steps that did not happen, until a publisher dismisses them (F-025, R-052).
+          failedSchedules: await failedSchedulesFor(req.payload, user as never),
+          // New enquiries of the forms this person's role handles (F-028, AC-038).
+          enquiries: await newEnquiriesFor(req.payload, user as never),
+        })
+      },
+    },
+  ],
+  collections: [
+    Pages,
+    Stories,
+    StoryCategories,
+    StoryTags,
+    People,
+    Media,
+    Redirects,
+    Forms,
+    FormSubmissions,
+    Users,
+    Roles,
+    Sites,
+    SiteSettings,
+    Workflows,
+    WorkflowEvents,
+    PublishSchedules,
+    ConfigChanges,
+    ConfigValues,
+    OutboxMessages,
+    OutboxAttempts,
+    AuditEvents,
+    // Last, so the database's generated index names of earlier collections stay as they are.
+    Documents,
+    DocumentFiles,
+    Events,
+    Publications,
+    MigrationInventory,
+  ],
+  // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
+  // rule that one active system administrator always remains (F-022).
+  onInit: async (payload) => {
+    registerMailer(payload)
+    registerAuditWriter(payload)
+    await installAuditProtection(payload)
+    await ensureAccessDefaults(payload)
+    await installAdministrationGuard(payload)
+    await ensureWorkflowDefaults(await createLocalReq({}, payload))
+    await ensureSiteSettingsDefaults(payload)
+  },
+  // Outbound mail (F-026, D-077): SMTP as no-reply@iman.academy only when the credential is set
+  // outside local development and tests. Otherwise no adapter: src/modules/notify/mailer.ts never
+  // calls Payload's console fallback, so no message text reaches a log.
+  ...(deliveryMode(env) === 'smtp'
+    ? {
+        email: nodemailerAdapter({
+          defaultFromAddress: env.EMAIL_FROM_ADDRESS,
+          defaultFromName: env.EMAIL_FROM_NAME,
+          skipVerify: true,
+          transportOptions: {
+            host: env.SMTP_HOST,
+            port: env.SMTP_PORT,
+            secure: env.SMTP_PORT === 465,
+            // Never fall back to plain text on another port (review of 2026-09-26, note 8).
+            requireTLS: true,
+            auth: { user: env.EMAIL_FROM_ADDRESS, pass: env.EMAIL_PROVIDER_CREDENTIAL },
+          },
+        }),
+      }
+    : {}),
+  editor: lexicalEditor(),
+  graphQL: {
+    disable: true,
+  },
+  secret: env.PAYLOAD_SECRET,
+  // Image sizes of the media library (F-020, D-087).
+  sharp,
+  serverURL: env.SITE_URL_MAIN,
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: postgresAdapter({
+    pool: {
+      connectionString: databaseConnectionString(env),
+    },
+    migrationDir: path.resolve(dirname, 'migrations'),
+    // Schema push is for local development and tests only; every other environment migrates.
+    push: env.IADP_ENV === 'local' || env.IADP_ENV === 'test',
+  }),
+  telemetry: false,
+})

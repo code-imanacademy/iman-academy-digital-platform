@@ -1,0 +1,87 @@
+# Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:45Z | Version: 3 (2026-10-01T09:10Z: the media volume, F-020, D-086)
+# The database for local development (E0, D-043, D-055), and on Ahmed Azim's PC also the staging
+# database (D-065). The image is the official postgres:17, pinned by digest (DP-053). The port is
+# published on 127.0.0.1 only; a PC that must share it adds its own git-ignored
+# docker-compose.override.yml (D-062).
+# Values come from .env (copy .env.example). Secrets are read from .env at run time, never baked
+# into an image.
+#
+# Staging (F-003, D-064, D-074), started only with the `staging` profile, so `pnpm db:up` is
+# unchanged. Runbook: engineering/release-runbook.md, "Staging on the developer PC".
+#   docker compose --profile staging build
+#   docker compose --profile staging run --rm migrate
+#   docker compose --profile staging up -d app worker
+services:
+  db:
+    image: postgres:17@sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-iadp}
+      POSTGRES_USER: ${DATABASE_USER:-iadp}
+      POSTGRES_PASSWORD: ${DB_APP_PASSWORD:?set DB_APP_PASSWORD in .env}
+    ports:
+      - '127.0.0.1:${DATABASE_PORT:-5432}:5432'
+    volumes:
+      - iadp-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    profiles: [staging]
+    image: iadp-app:${IADP_IMAGE_TAG:-staging}
+    build: { context: ., target: runtime }
+    restart: unless-stopped
+    env_file: .env
+    environment: &staging-env
+      IADP_ENV: staging
+      DATABASE_HOST: db
+      # Staging has its own database, built only by migrations (D-075); iadp is development's.
+      DATABASE_PORT: '5432'
+      DATABASE_NAME: iadp_staging
+      LOG_LEVEL: info
+      # The address staff open; the PC's own override sets the office-network address.
+      SITE_URL_MAIN: ${STAGING_SITE_URL:-http://localhost:3100}
+      # The media library's files until F-006 chooses a store (D-086), on the iadp-media volume.
+      IADP_MEDIA_DIR: /app/media
+    volumes:
+      - iadp-media:/app/media
+    ports:
+      - '127.0.0.1:3100:3000'
+    depends_on:
+      db: { condition: service_healthy }
+
+  migrate:
+    profiles: [staging]
+    image: iadp-migrate:${IADP_IMAGE_TAG:-staging}
+    build: { context: ., target: migrate }
+    env_file: .env
+    environment: *staging-env
+    volumes:
+      - iadp-media:/app/media
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Sends the outbox (F-026, D-026 role worker). The migrate image holds the full workspace that
+  # `pnpm worker` runs from.
+  worker:
+    profiles: [staging]
+    image: iadp-migrate:${IADP_IMAGE_TAG:-staging}
+    restart: unless-stopped
+    command: ['pnpm', 'worker']
+    env_file: .env
+    environment:
+      <<: *staging-env
+      IADP_ROLE: worker
+    volumes:
+      - iadp-media:/app/media
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  iadp-pgdata:
+  # Staging's media files (F-020, D-086). Not backed up yet, like the database (infrastructure.md
+  # section 10): the import package can recreate the imported ones.
+  iadp-media:

@@ -3,9 +3,41 @@
     "author": "M Azim Abdul Majeed",
     "assistedBy": "Claude Code",
     "created": "2026-09-23T07:16Z",
-    "version": 1
+    "version": 2,
+    "revised": "2026-09-23T15:58Z: screens and workflows (screensFile, pageFiles, surfaces); id prefixes dropped; PRD alias moved to v1.0"
   },
   "outDir": "map",
+  "screensFile": "engineering/ux/screens.md",
+  "pageFiles": [
+    "**/app/**/page.{tsx,ts,jsx,js,mdx}"
+  ],
+  "surfaces": [
+    {
+      "name": "Public site",
+      "tag": "public-site",
+      "color": "#16a34a"
+    },
+    {
+      "name": "Trust site",
+      "tag": "trust-site",
+      "color": "#0891b2"
+    },
+    {
+      "name": "Family portal",
+      "tag": "family-portal",
+      "color": "#db2777"
+    },
+    {
+      "name": "Staff CMS",
+      "tag": "staff-cms",
+      "color": "#2563eb"
+    },
+    {
+      "name": "Administration",
+      "tag": "administration",
+      "color": "#b45309"
+    }
+  ],
   "exclude": [
     ".git/**",
     "map/**",
@@ -119,29 +151,10 @@
       ]
     }
   ],
-  "idPrefixes": [
-    "F",
-    "R",
-    "AC",
-    "D",
-    "A",
-    "U",
-    "C",
-    "GP",
-    "V",
-    "RF",
-    "DB",
-    "WF",
-    "FL",
-    "MG",
-    "DP",
-    "TS"
-  ],
-  "externalIdPattern": "\\b(?:W|PAY|FUN|SHOP|GOV|ADM)[1-9][0-9]?\\b",
   "sourceAliases": [
     {
       "pattern": "\\bPRD\\b",
-      "file": "Iman_Academy_Digital_Platform_PRD_v0.3.docx"
+      "file": "Iman_Academy_Digital_Platform_PRD_v1.0.docx"
     },
     {
       "pattern": "\\bOpen Questions\\b",

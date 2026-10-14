@@ -12,7 +12,7 @@ writer: eng-scope (INTENDED facet)
 Continues `m1-site-and-content.md`. Several of these features are the foundation that Milestones 2 and 3 build on. Their structural lines name what Milestone 1 must not preclude. The full list of structural deferrals is in scope.md section 9.
 
 ```
-F-021 | name: Staff accounts and sign-in | state: Proposed | hold: Needs Decision (U-073 for Google sign-in only)
+F-021 | name: Staff accounts and sign-in | state: Verified (AC-025, AC-026, AC-027 PASS, reports/verification-2026-09-26.md; Google sign-in was off and is not yet verified; slice S1 part 1) | hold: none (U-073 answered by D-058)
 class: MVP or Version 1 | critical: yes | journey step: J2.1
 source: PRD 5.1, PRD 10.1; Clarification C1: "staff already have academy-managed Google Workspace accounts. But this should not be restricted to only those staff"; C7: "Yes." (MFA)
 1 user: all staff; the system administrator | DECIDED (C1, C7)
@@ -30,10 +30,11 @@ source: PRD 5.1, PRD 10.1; Clarification C1: "staff already have academy-managed
 12 risk: account takeover of a publisher or administrator (critical) | ASSUMED
 13 uncertainty: U-073, A-006
 refs: R-081, R-043, AC-025, AC-026, AC-027, U-073, A-006
+built: src/modules/identity/auth.ts, src/modules/identity/policy.ts, src/modules/identity/payload-strategy.ts, src/modules/identity/accounts.ts, src/collections/Users.ts, the staff screens under src/app/(frontend)/staff/, tests/int/identity.int.test.ts (A-040 proved, A-043 partly). Security review 2026-09-24: findings RV-1 (Google linking into password accounts), RV-2 (open redirect), RV-3 (account management open to all staff, interim A-045), RV-4 (no step-up lockout), RV-5 (step-up loop), RV-6 (email sync order), RV-7 (SITE_URL_MAIN default) and RV-8 (email codes) fixed with tests. Not yet: account lockout after repeated wrong passwords (RV-10, beyond the rate limit; MFA still gates access), and one database transaction across the staff record and the identity user at creation (RV-9). Not yet: the second-administrator approval of a second-factor reset and its audit event (AC-186, slice S2 with F-027); the idle timeout and per-role session lengths as configuration (F-023); roles, so every staff account is treated as privileged until F-022 (A-006, the safe side); a live Google sign-in, which needs an OAuth client under the Academy Workspace.
 ```
 
 ```
-F-022 | name: Roles, permissions and data compartments | state: Proposed | hold: none
+F-022 | name: Roles, permissions and data compartments | state: Verified for S1 with named gaps (D-076; AC-028 PASS; AC-029 PASS for audit records, BLOCKED for admissions, fundraising and shop until those collections exist; reports/verification-2026-09-26.md; slice S1 part 2) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.1 to J2.4
 source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 1 user: the system administrator; every staff user | ASSUMED
@@ -51,10 +52,11 @@ source: PRD 5, PRD 5.1, PRD 26.2; D-007; .claude/rules/platform-guardrails.md
 12 risk: a content role reading children's data later (critical) | ASSUMED
 13 uncertainty: none open for Milestone 1
 refs: R-082, R-042, AC-028, AC-029
+built: the permission vocabulary src/modules/access/permissions.ts, can() in src/modules/access/policy.ts, src/collections/Roles.ts, src/collections/Sites.ts, role assignments on src/collections/Users.ts, defaults src/modules/access/defaults.ts (A-005 roles, D-023 sites), tests src/modules/access/policy.test.ts and tests/int/access.int.test.ts. The second factor now follows privileged roles (A-006). AC-029 holds for the data that exists (audit log, roles, other accounts); admissions, fundraising and shop codes do not exist, so no role can hold them. AC-028 (reviewer cannot publish the same draft) belongs to the workflow, F-024. Security review 2026-09-24: C1 (personal values in the audit log, now recorded only as changed, D-049), C2 (the last-administrator rule raced by bulk or concurrent updates, now a database constraint trigger checked inside the transaction, A-046), W1, W2, W4 and N1 fixed with tests; W3 recorded under A-046. Not yet: denied-access signal (eng-telemetry); the multi-tenant plugin (A-042, with F-010).
 ```
 
 ```
-F-023 | name: Configuration service | state: Proposed | hold: none
+F-023 | name: Configuration service | state: Verified on staging 2026-09-27 (reports/verification-2026-09-27.md: AC-030, AC-031, AC-033 queue half, AC-035, AC-036 and the R-052 failure path pass on the running system; delivery of workflow email to a real inbox proved 2026-09-28 under D-081, 4 of 4 emails received in the no-reply@iman.academy inbox, reports/verification-2026-09-28.md section 5). Before: Implemented (2026-09-26, commit 0292aee, deployed to staging e7f11cd; independent review findings fixed with tests; AC-030 and AC-031 proved by integration tests, real-system verification pending) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2 (workflow settings), J1 (operations link, form routing)
 source: PRD 25.2, PRD 25.3; D-007
 1 user: authorised administrators | DECIDED (D-007)
@@ -75,7 +77,7 @@ refs: R-083, AC-030, AC-031
 ```
 
 ```
-F-024 | name: Editorial workflow | state: Proposed | hold: none
+F-024 | name: Editorial workflow | state: Verified for S1 with named gaps (D-076; AC-032, AC-034 PASS; AC-033 BLOCKED on the work queue of F-026; reports/verification-2026-09-26.md; slice S1 part 3) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J2.2, J2.3
 source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customizable process will sufficiently address any given scenario. Process and event driven algorithm, not individual driven."
 1 user: contributors, reviewers, publishers | DECIDED (B3)
@@ -93,10 +95,11 @@ source: PRD 9.2; Clarification B3: "Let's build a review workflow ... A customiz
 12 risk: unapproved content published (critical, R-046) | ASSUMED
 13 uncertainty: A-004 default states
 refs: R-084, R-046, AC-032, AC-033, AC-034, A-004
+built: engine src/modules/workflow/engine.ts (pure, tested), service src/modules/workflow/service.ts (the only code that publishes), definitions as data src/collections/Workflows.ts (default A-004), append-only history src/collections/WorkflowEvents.ts, the admin workflow panel in place of Publish, tests src/modules/workflow/engine.test.ts and tests/int/workflow.int.test.ts. AC-028, AC-032, AC-033 (history and comment; the author's queue arrives with F-026) and AC-034 (definitions change without a deployment; items in a removed state are flagged, a list screen for them arrives with F-026) tested. Security review 2026-09-24: the workflow history was readable across sites (now limited to the sites a person covers), steps and edits of one page could race (now serialised by a per-page lock), and a workflow could require zero reviews (now at least one); fixed with tests. Not yet: Scheduled (F-025), queues and notifications (F-026), version compare in the review screen.
 ```
 
 ```
-F-025 | name: Scheduled publishing and unpublishing | state: Proposed | hold: none
+F-025 | name: Scheduled publishing and unpublishing | state: Verified on staging 2026-09-27 (reports/verification-2026-09-27.md: AC-030, AC-031, AC-033 queue half, AC-035, AC-036 and the R-052 failure path pass on the running system; delivery of workflow email to a real inbox proved 2026-09-28 under D-081, 4 of 4 emails received in the no-reply@iman.academy inbox, reports/verification-2026-09-28.md section 5). Before: Implemented (2026-09-27 on dev-ahmed: publish-schedules collection, schedule set, cancel and dismiss in the workflow panel, the worker takes due steps through applyTransition as the person who set them, refused and failed runs emailed to publishers and listed in the work queue, D-078; AC-035 proved by integration tests; take-down of an edited published item fixed in the workflow service; independent review findings fixed: workflow status and schedules only for people whose content roles cover the site, one failing row no longer stops a round, dismiss takes the item lock, unpublish offered only where it can apply; the 404 or 403 answer of cancel and dismiss still tells whether a schedule id exists, accepted as very low risk; real-system verification pending) | hold: none
 class: MVP or Version 1 | critical: no | journey step: J2.4
 source: Clarification B4: "YES."; PRD 9.2
 1 user: publishers | DECIDED
@@ -113,11 +116,12 @@ source: Clarification B4: "YES."; PRD 9.2
 11 future status: not deferred
 12 risk: a silently missed schedule | ASSUMED
 13 uncertainty: none open
-refs: R-085, R-052, AC-035
+refs: R-085, R-052, AC-035, D-038, D-078
+built: collection src/collections/PublishSchedules.ts, service src/modules/workflow/schedule.ts, worker round src/scripts/worker.ts, endpoints GET and POST /api/pages/:id/schedule and POST /api/publish-schedules/:id/cancel and /dismiss, panel src/modules/workflow/admin/WorkflowPanel.tsx, work queue src/modules/workflow/admin/WorkQueue.tsx, migration 20260927_033247_publish_schedules, tests src/modules/workflow/schedule.test.ts and tests/int/schedule.int.test.ts. SCR-051 (a publishing schedule screen) is served for now by the collection list at /admin/collections/publish-schedules. TS-009 is emitted as log events only (workflow.schedule.<outcome> with lateness); the metric and alert wait for the telemetry stack.
 ```
 
 ```
-F-026 | name: Workflow notifications and work queues | state: Proposed | hold: Needs Decision (U-009 for the email provider)
+F-026 | name: Workflow notifications and work queues | state: Verified on staging 2026-09-27 (reports/verification-2026-09-27.md: AC-030, AC-031, AC-033 queue half, AC-035, AC-036 and the R-052 failure path pass on the running system; delivery of workflow email to a real inbox proved 2026-09-28 under D-081, 4 of 4 emails received in the no-reply@iman.academy inbox, reports/verification-2026-09-28.md section 5). Before: Implemented (2026-09-26 on dev-ahmed: email channel with the staging allowlist, outbox with retries and dead letters, worker, review-request, return and reminder mail, dashboard work queue; AC-036 and the queue half of AC-033 proved by integration tests; independent review findings fixed; real-system verification pending) | hold: none for staff notifications; U-007 still decides the mailboxes that receive enquiries (F-028)
 class: MVP or Version 1 | critical: no | journey step: J2.2, J1.4
 source: PRD 9.2, PRD 23
 1 user: staff who must act | ASSUMED
@@ -126,7 +130,7 @@ source: PRD 9.2, PRD 23
 4 trigger: a workflow event; a form submission | ASSUMED
 5 workflow: event, queue item for the role, templated email, reminder after the configured time | ASSUMED
 6 expected result: AC-036 | ASSUMED
-7 dependencies: needs F-022 (blocking), F-023 (blocking), U-009 (blocking for email, open), U-007 (blocking for the sender and role mailboxes, open)
+7 dependencies: needs F-022 (blocking), F-023 (blocking), U-009 (answered, D-063 and D-072), U-007 (blocking for the receiving role mailboxes, open; the sender is settled by D-072)
   domains touched: dependency: touched, an email provider | delivery: touched, sender domain records | data: touched, templates and queue items | observability: touched, delivery-failure signal | rollout: none
 8 business rules: R-086, R-050 | ASSUMED
 9 acceptance criteria: AC-036
@@ -138,7 +142,7 @@ refs: R-086, AC-036, U-007, U-009
 ```
 
 ```
-F-027 | name: Audit log | state: Proposed | hold: none
+F-027 | name: Audit log | state: Implemented for the actions that exist (2026-09-27: core 2026-09-24 with F-022, append-only events in the same transaction, database trigger against UPDATE and DELETE, read by audit.read only, refusals logged, AC-037 tested; role and account changes (F-022), configuration (F-023), workflow steps, publish and unpublish (F-024), schedules (F-025); sign-in and failed sign-in added 2026-09-27 by src/modules/identity/sign-in-audit.ts, attributed to the staff account without the typed address, password or IP address, failures at most once a minute per account; Google sign-in events tested by unit test only until Google sign-in is configured. Redirect changes and exports arrive with F-031 and the first export) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: required by R-030 and R-048
 source: PRD 26.1, PRD 30
 1 user: the owner; administrators; later auditors | ASSUMED
@@ -159,7 +163,7 @@ refs: R-087, AC-037
 ```
 
 ```
-F-028 | name: Enquiry and contact forms | state: Proposed | hold: Needs Decision (U-007, U-015)
+F-028 | name: Enquiry and contact forms | state: Slice 1 on staging (2026-10-05, d1c8cc4, reports/verification-2026-10-05.md section 2; D-092, A-050) | hold: Needs Decision for production (U-007, U-008, U-013)
 class: MVP or Version 1 | critical: yes | journey step: J1.4
 source: PRD 11.1 step 5 (enquiry), PRD 23, PRD 26.1; audit 5.1 (Contact Form 7 installed, fields not observable)
 1 user: prospective parents and the public; the staff role that answers | ASSUMED
@@ -202,7 +206,7 @@ refs: R-089, AC-040, U-022
 ```
 
 ```
-F-030 | name: SEO: metadata, sitemap and structured data | state: Proposed | hold: none
+F-030 | name: SEO: metadata, sitemap and structured data | state: Slice 1 verified on staging (2026-10-03, reports/verification-2026-10-03.md section 4 on dev-ahmed, A-049: every public page carries a canonical URL, a description with fallbacks, robots by environment and an Open Graph and Twitter preview; structured data for the organisation, website, breadcrumbs and articles; /sitemap.xml and /robots.txt per site; the old Yoast sitemaps redirect; AC-041 checked by `pnpm seo:check`, src/scripts/seo-check.ts. Slice 2 implemented 2026-10-04 on dev-ahmed, D-090: the import carries the search descriptions and titles staff wrote in Yoast into each item's own search fields (src/modules/migration/wordpress/yoast.ts); on the 2026-09-24 package 20 of 20 descriptions (15 pages, 5 stories; 9 cut to 160 characters) and 2 of 5 titles (3 were Yoast's default pattern); a re-run never overwrites a search field a person set; 6 new tests, the fingerprint test shown to fail with the rule broken; on staging 2026-10-04 at f802023, reports/verification-2026-10-04.md: the import updated 20 drafts and left 86 unchanged, AC-041 PASS; verified by a fresh-context verifier at cc317f8. Next: search-console monitoring at cutover) | hold: none
 class: MVP or Version 1 | critical: yes | journey step: J1.1 (discovery by search), J3.3
 source: PRD 24.2, PRD 31 (SEO named in Milestone 1); audit section 7 (93 of 114 pages lack a meta description)
 1 user: prospective parents arriving from search | ASSUMED
@@ -223,7 +227,7 @@ refs: R-090, AC-041, U-005
 ```
 
 ```
-F-031 | name: Redirect management | state: Proposed | hold: none
+F-031 | name: Redirect management | state: Implemented, slice 1: the machinery (2026-09-30 on dev-ahmed, D-083: the redirect table per site (MG-015) kept by holders of cms.navigation.manage in the admin panel (SCR-055), audited, never deleted, one hop enforced on every save, platform addresses refused, targets limited to site paths and allowed hosts (configuration key redirects.allowed-hosts); served by src/proxy.ts as 301 in one hop or 410, within 30 seconds of a save; old addresses with a trailing slash served in place (200) instead of Next's 308; the not-found screen inside the site shell (SCR-025, finding A of reports/verification-2026-09-28.md); the checker pnpm redirects:check for AC-042; 16 rule tests, 10 checker tests and 16 integration tests; independent review 2026-09-30 (approve with findings), all five fixed: addresses checked again after decoding (an encoded backslash or line break, and . or .. segments, refused), saves on one site serialised by a transaction lock so two at once cannot store a chain (the test fails without the lock), an unreadable inventory row fails that row instead of the run; the review's question whether the proxy can load pg was settled by the production build. Not yet: the real redirect map, which needs the inventory with dispositions (F-005, U-005) and the export's legacy slugs (U-001, F-032); the link to the inventory table MG-019; the TS-015 404 counter. AC-042 cannot pass until then; verified on staging 2026-09-30 at 4b98d99, reports/verification-2026-09-30.md: staff redirects, refusals, 301 in one hop, 410, trailing-slash 200, the not-found screen with the shell, a change served 5 seconds after saving; the checker proved on a synthetic inventory (6 of 8, the 2 negative controls caught) and run on the real one as a baseline (0 of 114, all for want of a disposition); 161e2b3 answered 500 for every 301 on staging, fixed in 4b98d99) | hold: none (the map waits for F-005, which waits for U-005)
 class: MVP or Version 1 | critical: yes | journey step: J3.3
 source: PRD 28.2; .claude/rules/wordpress-migration.md; ux audit 2.6 (every current menu link redirects from a legacy slug)
 1 user: every visitor with an old link; search engines | DECIDED (the rule)
@@ -244,7 +248,7 @@ refs: R-091, R-044, AC-042, A-009
 ```
 
 ```
-F-032 | name: WordPress content migration | state: Proposed | hold: Blocked (U-001: WordPress export access)
+F-032 | name: WordPress content migration | state: In progress (slice A, the reader and dry run, built 2026-09-26 on dev-ahmed, D-073; reports/dry-run-wordpress-2026-09-26.md. Slice B, the loader, built 2026-09-30: pnpm wp:import writes categories, tags, stories (28 posts and the 9 old events, D-070) and pages as drafts, keyed by their WordPress source (D-050; legacy key and a fingerprint, so a re-run never overwrites an item a person edited or one in review or published); bodies as one Text block with old-site links pointing at their new addresses; independent review approve with findings, all six fixed; on staging 69 pages and 37 stories as drafts, reports/verification-2026-09-30.md section 6. Images, 2026-10-01: 1,200 image files as media records, all not checked yet; 511 image references placed as Image and Gallery blocks, 36 stories with a featured image; 15 SVG and 42 non-image files not imported (reports/verification-2026-10-01.md). Not yet: the 10 pages of types not built yet stay draft pages (D-073), publishing through the workflow after content review (A-008), U-103 and U-104) | hold: none (U-001 answered by D-068)
 class: MVP or Version 1 | critical: yes | journey step: J3.2
 source: PRD 28.1; .claude/rules/wordpress-migration.md
 1 user: developers; content staff who review the result | ASSUMED
@@ -253,7 +257,7 @@ source: PRD 28.1; .claude/rules/wordpress-migration.md
 4 trigger: each migration run; the final run after the content freeze | ASSUMED
 5 workflow: export, map each item to its content type by disposition, import, reconcile counts, review | ASSUMED
 6 expected result: AC-043, AC-044 | ASSUMED
-7 dependencies: needs U-001 (blocking, open), F-005 (blocking), F-010 (blocking), F-011 (blocking), F-012 (blocking), F-013 (blocking), F-014 (blocking), F-015 (blocking), F-016 (blocking), F-017 (blocking), F-018 (blocking), F-020 (blocking) (the target content types), F-031 (soft)
+7 dependencies: needs U-001 (answered, D-068), F-005 (blocking), F-010 (blocking), F-011 (blocking), F-012 (blocking), F-013 (blocking), F-014 (blocking), F-015 (blocking), F-016 (blocking), F-017 (blocking), F-018 (blocking), F-020 (blocking) (the target content types), F-031 (soft)
   domains touched: data: touched, bulk import; the export holds personal data and stays outside the repository (rule) | delivery: none | dependency: touched, possibly an export or parsing library | observability: none | rollout: none
 8 business rules: R-092, R-041 | ASSUMED
 9 acceptance criteria: AC-043, AC-044
@@ -265,7 +269,7 @@ refs: R-092, AC-043, AC-044, U-001, U-005
 ```
 
 ```
-F-033 | name: Operations application link | state: Proposed | hold: none
+F-033 | name: Operations application link | state: On staging (2026-10-06, cc2388c, A-051; AC-045 PASS except the click in a real browser) | hold: none
 class: MVP or Version 1 | critical: no | journey step: named in PRD 31 Milestone 1
 source: PRD 20, PRD 31; D-006
 1 user: staff and, where the Academy decides, parents | ASSUMED
@@ -282,7 +286,7 @@ source: PRD 20, PRD 31; D-006
 11 future status: SSO or handoff is F-078, a separate approved scope
 12 risk: drift: any request to show operations data here is out of scope (R-007) | DECIDED
 13 uncertainty: U-010
-refs: R-093, R-007, AC-045, U-010
+refs: R-093, R-007, AC-045, U-010, A-051
 ```
 
 ```

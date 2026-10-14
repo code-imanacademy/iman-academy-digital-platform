@@ -1,0 +1,123 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:10Z | Version: 2 (2026-10-05: forms and the enquiry compartment, F-028, D-092)
+// The permission vocabulary of the platform (F-022, D-018). Codes are declared here, in code, so a
+// check can never name a permission that does not exist. Which codes a role holds is data that
+// authorised administrators edit without a code change (R-082). Admissions, fundraising, shop,
+// medical and proof-of-income codes arrive with their milestones as separate compartments: until
+// then no role can hold them, so no content role can reach that data (AC-029).
+
+export interface PermissionDefinition {
+  label: string
+  /** Holding it makes a role privileged: a second factor is required (A-006). */
+  privileged: boolean
+}
+
+export const PERMISSIONS = {
+  'identity.users.manage': {
+    label: 'Create staff accounts and change their status, email and sign-in method',
+    privileged: true,
+  },
+  'identity.second-factor.reset': {
+    label: "Reset a person's second factor",
+    privileged: true,
+  },
+  'access.roles.manage': { label: 'Edit roles and assign them to people', privileged: true },
+  'access.sites.manage': { label: 'Edit sites and their addresses', privileged: true },
+  'audit.read': { label: 'Read the audit log', privileged: true },
+  'config.manage': { label: 'Change configuration', privileged: true },
+  'cms.content.create': { label: 'Create content drafts', privileged: false },
+  'cms.content.edit': { label: 'Edit content drafts', privileged: false },
+  'cms.content.review': { label: 'Review content submitted for review', privileged: false },
+  'cms.content.publish': { label: 'Publish, schedule and unpublish content', privileged: true },
+  'cms.navigation.manage': { label: 'Change menus and redirects', privileged: true },
+  'cms.media.manage': { label: 'Upload and edit media', privileged: false },
+  'cms.forms.manage': {
+    label: 'Create and change forms: their fields, mailbox and privacy notice',
+    privileged: true,
+  },
+  // The enquiry compartment (D-092): the public's names, addresses and messages. No content, Trust
+  // or shop role holds it.
+  'enquiries.handle': { label: 'Read enquiries and mark them handled', privileged: true },
+} as const satisfies Record<string, PermissionDefinition>
+
+export type Permission = keyof typeof PERMISSIONS
+
+export const PERMISSION_CODES = Object.keys(PERMISSIONS) as Permission[]
+
+export function isPermission(code: unknown): code is Permission {
+  return typeof code === 'string' && Object.hasOwn(PERMISSIONS, code)
+}
+
+/**
+ * The role bundles shipped with Milestone 1 (A-005). They are created when missing and are then
+ * the administrators' to change, except the system administrator role, which is locked so that
+ * account and role management can never be edited away.
+ */
+export const DEFAULT_ROLES: ReadonlyArray<{
+  key: string
+  name: string
+  description: string
+  permissions: Permission[]
+  locked: boolean
+}> = [
+  {
+    key: 'system-administrator',
+    name: 'System administrator',
+    description: 'Manages staff accounts, roles, sites, configuration and the audit log.',
+    permissions: [
+      'identity.users.manage',
+      'identity.second-factor.reset',
+      'access.roles.manage',
+      'access.sites.manage',
+      'audit.read',
+      'config.manage',
+    ],
+    locked: true,
+  },
+  {
+    key: 'content-contributor',
+    name: 'Content contributor',
+    description: 'Drafts pages, news and events, and uploads media.',
+    permissions: ['cms.content.create', 'cms.content.edit', 'cms.media.manage'],
+    locked: false,
+  },
+  {
+    key: 'content-reviewer',
+    name: 'Content reviewer',
+    description: 'Reviews drafts submitted for review.',
+    permissions: ['cms.content.review'],
+    locked: false,
+  },
+  {
+    key: 'publisher',
+    name: 'Publisher',
+    description:
+      'Publishes and schedules reviewed content, and changes menus, redirects and forms.',
+    permissions: [
+      'cms.content.review',
+      'cms.content.publish',
+      'cms.navigation.manage',
+      'cms.forms.manage',
+    ],
+    locked: false,
+  },
+  {
+    key: 'trust-content-editor',
+    name: 'Trust content editor',
+    description: 'Drafts content and uploads media. Assign it for the Trust site.',
+    permissions: ['cms.content.create', 'cms.content.edit', 'cms.media.manage'],
+    locked: false,
+  },
+  {
+    key: 'enquiry-handler',
+    name: 'Enquiry handler',
+    description: "Reads the enquiries sent through the site's forms and marks them handled.",
+    permissions: ['enquiries.handle'],
+    locked: false,
+  },
+]
+
+/** The two sites of the platform (D-023). Addresses per environment come from configuration. */
+export const DEFAULT_SITES: ReadonlyArray<{ key: string; name: string }> = [
+  { key: 'main', name: 'Iman Academy' },
+  { key: 'trust', name: 'Iman Academy Trust' },
+]

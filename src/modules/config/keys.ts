@@ -1,0 +1,127 @@
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T17:00Z | Version: 2 (2026-10-05: the forms rate limit, F-028, AC-039)
+// The configuration keys of the platform (F-023, D-020, R-083). A key is declared here, in code,
+// with its type, its default, the explanation of its impact that an administrator reads before
+// saving, and whether a change needs a second administrator's approval. Its value is data, changed
+// through the configuration service without a deployment (R-004). The admin panel shows each
+// impact from here, on the key field of a change (src/collections/ConfigChanges.ts).
+import { z } from 'zod'
+
+export type ConfigInput = 'text' | 'url' | 'whole-number'
+
+export interface ConfigKeyDefinition<T> {
+  label: string
+  /** Shown before saving (R-083): what the value changes, and for whom. */
+  impact: string
+  /** A change waits for a second authorised administrator (AC-031). */
+  highImpact: boolean
+  /** Whether a value may be set for one site, or only for every site (D-020, D-036). */
+  scope: 'global' | 'global-or-site'
+  input: ConfigInput
+  schema: z.ZodType<T>
+  /** In force while no value has been set. */
+  defaultValue: T
+}
+
+const define = <T>(definition: ConfigKeyDefinition<T>) => definition
+
+export const CONFIG_KEYS = {
+  'site.operations-link.url': define({
+    label: 'Operations application link: address',
+    impact:
+      'The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link.',
+    highImpact: true,
+    scope: 'global-or-site',
+    input: 'url',
+    schema: z.url({ protocol: /^https$/, error: 'Enter a full https:// address.' }).nullable(),
+    defaultValue: null,
+  }),
+  'site.operations-link.label': define({
+    label: 'Operations application link: text',
+    impact: 'The words of the operations application link, on every public page that shows it.',
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'text',
+    schema: z
+      .string()
+      .min(2, 'Use at least 2 characters.')
+      .max(40, 'Use at most 40 characters.')
+      .nullable(),
+    defaultValue: null,
+  }),
+  'notifications.review-reminder-hours': define({
+    label: 'Reminder delay for waiting reviews, in hours',
+    impact:
+      'How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site.',
+    highImpact: false,
+    scope: 'global',
+    input: 'whole-number',
+    schema: z
+      .number()
+      .int('Enter a whole number, for example 48.')
+      .min(1, 'Use at least 1 hour.')
+      .max(336, 'Use at most 336 hours (two weeks).')
+      .nullable(),
+    defaultValue: null,
+  }),
+  'redirects.allowed-hosts': define({
+    label: 'Redirects: allowed hosts',
+    impact:
+      'Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform\'s own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform\'s sites.',
+    highImpact: true,
+    scope: 'global',
+    input: 'text',
+    schema: z
+      .string()
+      .max(500, 'Use at most 500 characters.')
+      .regex(
+        /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)(?:[\s,]+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)*$/,
+        'Enter host names only, in lower case, separated by spaces, such as example.org.',
+      )
+      .nullable(),
+    defaultValue: null,
+  }),
+  'forms.rate-limit-per-hour': define({
+    label: 'Forms: submissions an hour from one visitor',
+    impact:
+      "How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through.",
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'whole-number',
+    schema: z
+      .number({ error: 'Enter a whole number, for example 5.' })
+      .int('Enter a whole number, for example 5.')
+      .min(1, 'Use at least 1.')
+      .max(100, 'Use at most 100.'),
+    defaultValue: 5,
+  }),
+} as const
+
+export type ConfigKeyName = keyof typeof CONFIG_KEYS
+export type ConfigValueOf<K extends ConfigKeyName> = z.infer<(typeof CONFIG_KEYS)[K]['schema']>
+
+export const CONFIG_KEY_NAMES = Object.keys(CONFIG_KEYS) as ConfigKeyName[]
+
+export function isConfigKey(key: unknown): key is ConfigKeyName {
+  return typeof key === 'string' && Object.hasOwn(CONFIG_KEYS, key)
+}
+
+export type ParseResult = { ok: true; value: unknown } | { ok: false; message: string }
+
+/**
+ * Turns what an administrator typed into the key's typed value, or a message for the field
+ * (AC-030). Empty text clears the value. Nothing is coerced silently: "12 hours" is not 12.
+ */
+export function parseConfigInput(key: ConfigKeyName, text: string | null | undefined): ParseResult {
+  const definition: ConfigKeyDefinition<unknown> = CONFIG_KEYS[key]
+  const trimmed = (text ?? '').trim()
+  let candidate: unknown = trimmed === '' ? null : trimmed
+  if (candidate !== null && definition.input === 'whole-number') {
+    if (!/^[+-]?\d+$/.test(trimmed))
+      return { ok: false, message: 'Enter a whole number, for example 48.' }
+    candidate = Number(trimmed)
+  }
+  const result = definition.schema.safeParse(candidate)
+  if (!result.success)
+    return { ok: false, message: result.error.issues[0]?.message ?? 'Not a valid value.' }
+  return { ok: true, value: result.data }
+}

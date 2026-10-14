@@ -2,15 +2,19 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 40024
-lines: 368
-commits: 2
+bytes: 55581
+lines: 429
+commits: 26
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-10-14 df469f0"
 ---
 # release-runbook.md
 
 `engineering/release-runbook.md` in **Engineering records**. [Open the file](../../../engineering/release-runbook.md).
+
+## Screens and workflows
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust home (SCR-040)|Trust home]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Audit log (SCR-099)|Audit log]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
@@ -21,26 +25,34 @@ last_commit: "2026-09-23 9e2fcc2"
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 8)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 8)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
+- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 134)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 124)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 66)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 95)
 
 ## Linked from
 
+- [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 10)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 67)
+- [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 57)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 31)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 88)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (mention, line 13)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (mention, line 13)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
-
-## Spec ids
-
-Defines: [[ids/AC-005|AC-005]]
-
-Mentions: [[ids/AC-003|AC-003]], [[ids/AC-027|AC-027]], [[ids/AC-048|AC-048]], [[ids/AC-049|AC-049]], [[ids/AC-188|AC-188]], [[ids/AC-189|AC-189]], [[ids/D-017|D-017]], [[ids/D-026|D-026]], [[ids/D-027|D-027]], [[ids/D-034|D-034]], [[ids/D-041|D-041]], [[ids/D-042|D-042]], [[ids/D-043|D-043]], [[ids/D-044|D-044]], [[ids/D-045|D-045]], [[ids/D-046|D-046]], [[ids/D-047|D-047]], [[ids/D-049|D-049]], [[ids/D-050|D-050]], [[ids/F-003|F-003]], [[ids/F-032|F-032]], [[ids/F-036|F-036]], [[ids/R-021|R-021]], [[ids/R-029|R-029]], [[ids/R-041|R-041]], [[ids/R-053|R-053]], [[ids/R-062|R-062]], [[ids/R-063|R-063]], [[ids/R-096|R-096]], [[ids/R-299|R-299]], [[ids/TS-001|TS-001]], [[ids/TS-003|TS-003]], [[ids/TS-014|TS-014]], [[ids/U-001|U-001]], [[ids/U-002|U-002]], [[ids/U-003|U-003]], [[ids/U-004|U-004]], [[ids/U-011|U-011]], [[ids/U-012|U-012]], [[ids/U-013|U-013]], [[ids/U-021|U-021]]
 
 ## Changes
 
-- 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+224 -108)
-- 2026-09-23 [[changes/2026-09|faf9643]] docs: add the delivery specs and correct hand-typed created times (+251 -0)
+- 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (+3 -0)
+- 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+1 -0)
+- 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+1 -0)
+- 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+1 -0)
+- 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+1 -0)
+- 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (+1 -0)
+- 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (+2 -0)
+- 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (+1 -0)
+- 2026-10-03 [[changes/2026-10|9d1731e]] fix(m1): F-030 the AC-041 check treats the home address with or without its slash as one; on staging (1380f7c) (+2 -0)
+- 2026-10-03 [[changes/2026-10|2844758]] fix(m0): every migration rolls back; F-001 verified with an AC-001 record gap (+1 -1)
+- and 16 earlier changes

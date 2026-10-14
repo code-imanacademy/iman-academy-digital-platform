@@ -1,0 +1,109 @@
+---
+screen: "SCR-002"
+surface: "Public site"
+route: "/[...slug]"
+milestone: "M1"
+status: "DECIDED"
+tags: [screen, surface/public-site, milestone/m1]
+---
+# Standard content page
+
+A screen of the [[surfaces/Public site|Public site]], route `/[...slug]`, M1, DECIDED. Defined in [[files/engineering/ux/screens.md.md|the screen inventory]].
+
+Users: Public visitor, Prospective parent.
+
+## Workflows through this screen
+
+- [[workflows/Prospective parent discovers and enquires (J1)|J1 Prospective parent discovers and enquires]], step J1.1: Arrives from search or a link, including an old WordPress address that redirects
+- [[workflows/Cutover with no lost address (J3)|J3 Cutover with no lost address]], step J3.4: Content is accepted against the baseline templates, then the owner switches DNS
+
+## Replaces on the current site
+
+- `/extra-curricular-activities/`
+- `/education-philosophy/`
+- `/strategies-initiatives/`
+- `/enrolment-policies-procedures/`
+- `/our-journey/`
+- `/message-from-the-head-of-school/`
+- `/mothers-for-iman-academy/`
+- `/our-edu-culture/`
+- `/key/`
+- `/google-certified-educators/`
+- `/digital-learning-initiative/`
+- `/the-imanian-leaders-league-till/`
+- `/learning/`
+- `/beyond-learning/`
+- `/early-learning-centre/`
+- `/dap-unit-lower-primary/`
+- `/girls-section/`
+- `/sdg-action/`
+- `/extra-curricular-activities-2/`
+- `/boys-section/`
+- `/about-iman-academy/`
+- `/our-curriculum-2/`
+- `/en/explore/our-founding/`
+- `/en/explore/our-identity/`
+- `/en/explore/our-learners/`
+- `/en/explore/our-curriculum/`
+- `/en/explore/our-alumni/`
+- `/en/support-us/fee-concession-policy/`
+
+## Built in
+
+- no route file yet
+
+## Specified in
+
+Features: F-010, F-019, F-030.
+
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-010, F-019, F-030)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010, F-019, F-030)
+- [[files/engineering/features.md.md|engineering/features.md]] (F-010, F-019, F-030)
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-010, F-019, F-030)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010, F-019, F-030)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-010, F-019, F-030)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (F-010, F-019, F-030)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-019, F-030)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-019, F-030)
+- [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-010, F-030)
+- [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-010, F-019)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-010, F-019)
+- [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-010, F-019)
+- [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-010, F-019)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (F-019)
+- [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-010)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-010)
+- [[files/engineering/reports/verification-2026-10-03.md.md|engineering/reports/verification-2026-10-03.md]] (F-030)
+- [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-030)
+- [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (F-019)
+- [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (F-019)
+- [[files/next.config.ts.md|next.config.ts]] (F-030)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-010)
+- [[files/src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/category/[slug]/page.tsx]] (F-030)
+- [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (F-030)
+- [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]] (F-030)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (F-019)
+- [[files/src/app/robots.ts.md|src/app/robots.ts]] (F-030)
+- [[files/src/app/sitemap.ts.md|src/app/sitemap.ts]] (F-030)
+- [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (F-010)
+- [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (F-019)
+- [[files/src/components/site/JsonLd.tsx.md|src/components/site/JsonLd.tsx]] (F-030)
+- [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (F-030)
+- [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (F-030)
+- [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (F-010)
+- [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-010)
+- [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (F-030)
+- [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (F-030)
+- [[files/src/modules/cms/seo-check.ts.md|src/modules/cms/seo-check.ts]] (F-030)
+- [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-030)
+- [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (F-030)
+- [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (F-030)
+- [[files/src/modules/migration/wordpress/yoast.test.ts.md|src/modules/migration/wordpress/yoast.test.ts]] (F-030)
+- [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (F-030)
+- [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (F-030)
+- [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]] (F-019)
+- [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (F-019)
+- [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (F-030)
+- [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)
+- [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (F-030)

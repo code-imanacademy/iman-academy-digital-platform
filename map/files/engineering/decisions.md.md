@@ -2,29 +2,62 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 26473
-lines: 218
-commits: 4
+bytes: 101915
+lines: 516
+commits: 45
 first_commit: 2026-09-23
-last_commit: "2026-09-23 9e2fcc2"
+last_commit: "2026-10-14 f5839d7"
 ---
 # decisions.md
 
 `engineering/decisions.md` in **Engineering records**. [Open the file](../../../engineering/decisions.md).
 
+## Screens and workflows
+
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery index (SCR-017)|Gallery index]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Legal and policy page (SCR-023)|Legal and policy page]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Donation form (SCR-028)|Donation form]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Bank transfer pledge (SCR-030)|Bank transfer pledge]], [[screens/Shop catalogue (SCR-033)|Shop catalogue]], [[screens/Product page (SCR-034)|Product page]], [[screens/Checkout (SCR-036)|Checkout]], [[screens/Digital download (SCR-038)|Digital download]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust home (SCR-040)|Trust home]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Trust donation outcome (SCR-044)|Trust donation outcome]], [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Donation detail (SCR-059)|Donation detail]], [[screens/Payment exceptions (SCR-060)|Payment exceptions]], [[screens/Product editor (SCR-063)|Product editor]], [[screens/Application review (SCR-069)|Application review]], [[screens/Assessment scheduling (SCR-070)|Assessment scheduling]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Family sign-in and registration (SCR-077)|Family sign-in and registration]], [[screens/Household profile and guardians (SCR-079)|Household profile and guardians]], [[screens/Guardian invitation (SCR-080)|Guardian invitation]], [[screens/Document checklist and upload (SCR-084)|Document checklist and upload]], [[screens/Application fee payment (SCR-086)|Application fee payment]], [[screens/Assessment booking (SCR-088)|Assessment booking]], [[screens/Enrolled family home (no workflow yet) (SCR-091)|Enrolled family home (no workflow yet)]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/MFA reset approvals (SCR-095)|MFA reset approvals]], [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending configuration approvals (SCR-097)|Pending configuration approvals]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Audit log (SCR-099)|Audit log]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+
 ## Links to
 
 - [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 146)
+- [[files/.claude/rules/project-map.md.md|.claude/rules/project-map.md]] (mention, line 463)
+- [[files/.claude/rules/wordpress-migration.md.md|.claude/rules/wordpress-migration.md]] (mention, line 336)
 - [[files/.claude/skills/sync-dev/SKILL.md.md|.claude/skills/sync-dev/SKILL.md]] (mention, line 197)
+- [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 225)
+- [[files/docker-compose.yml.md|docker-compose.yml]] (mention, line 237)
+- [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 226)
+- [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (mention, line 231)
+- [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 238)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 202)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 337)
 - [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 163)
+- [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (mention, line 416)
+- [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (mention, line 437)
+- [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 226)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 217)
 - [[files/engineering/ux/baseline/gallery-1440.png.md|engineering/ux/baseline/gallery-1440.png]] (mention, line 216)
 - [[files/engineering/ux/baseline/home-1440.png.md|engineering/ux/baseline/home-1440.png]] (mention, line 216)
+- [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 463)
+- [[files/engineering/ux/tokens-proposed.md.md|engineering/ux/tokens-proposed.md]] (mention, line 241)
 - [[files/Iman_Academy_Clarification_Questions_v0.1.docx.md|Iman_Academy_Clarification_Questions_v0.1.docx]] (cites, line 21)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 21)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (mention, line 226)
 - [[files/Iman_Academy_Open_Questions_v0.2.docx.md|Iman_Academy_Open_Questions_v0.2.docx]] (cites, line 12)
+- [[files/playwright.config.ts.md|playwright.config.ts]] (mention, line 513)
+- [[files/src/app/(frontend)/globals.css.md|src/app/(frontend)/globals.css]] (mention, line 308)
+- [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 297)
+- [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (mention, line 473)
+- [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (mention, line 272)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (mention, line 267)
+- [[files/src/modules/migration/legacy-addresses.ts.md|src/modules/migration/legacy-addresses.ts]] (mention, line 433)
+- [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (mention, line 458)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 392)
+- [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (mention, line 266)
+- [[files/third-party/libvips-NOTICE.md.md|third-party/libvips-NOTICE.md]] (mention, line 443)
+- [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 283)
+- [[files/tools/ci/secret-allowlist.txt.md|tools/ci/secret-allowlist.txt]] (mention, line 282)
+- [[files/tools/db/pull-staging.mjs.md|tools/db/pull-staging.mjs]] (mention, line 361)
+- [[files/tools/db/README.md.md|tools/db/README.md]] (mention, line 392)
 - [[files/tools/project-map/build.mjs.md|tools/project-map/build.mjs]] (mention, line 99)
+- [[files/tools/project-map/build.test.mjs.md|tools/project-map/build.test.mjs]] (mention, line 464)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (mention, line 68)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 196)
 
@@ -38,20 +71,24 @@ last_commit: "2026-09-23 9e2fcc2"
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 8)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (mention, line 8)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (mention, line 36)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 35)
+- [[files/engineering/reports/verification-2026-10-05.md.md|engineering/reports/verification-2026-10-05.md]] (mention, line 14)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 16)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (mention, line 8)
+- [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]] (mention, line 7)
 - [[files/tools/project-map/hooks.test.mjs.md|tools/project-map/hooks.test.mjs]] (mention, line 41)
-
-## Spec ids
-
-Defines: [[ids/A-001|A-001]], [[ids/A-002|A-002]], [[ids/A-003|A-003]], [[ids/A-004|A-004]], [[ids/A-005|A-005]], [[ids/A-006|A-006]], [[ids/A-007|A-007]], [[ids/A-008|A-008]], [[ids/A-009|A-009]], [[ids/A-040|A-040]], [[ids/A-041|A-041]], [[ids/A-042|A-042]], [[ids/A-043|A-043]], [[ids/A-044|A-044]], [[ids/C-001|C-001]], [[ids/C-002|C-002]], [[ids/C-003|C-003]], [[ids/C-004|C-004]], [[ids/C-005|C-005]], [[ids/D-001|D-001]], [[ids/D-002|D-002]], [[ids/D-003|D-003]], [[ids/D-004|D-004]], [[ids/D-005|D-005]], [[ids/D-006|D-006]], [[ids/D-007|D-007]], [[ids/D-008|D-008]], [[ids/D-009|D-009]], [[ids/D-010|D-010]], [[ids/D-011|D-011]], [[ids/D-012|D-012]], [[ids/D-013|D-013]], [[ids/D-033|D-033]], [[ids/D-042|D-042]], [[ids/D-043|D-043]], [[ids/D-044|D-044]], [[ids/D-051|D-051]]
-
-Mentions: [[ids/AC-005|AC-005]], [[ids/AC-026|AC-026]], [[ids/AC-027|AC-027]], [[ids/AC-042|AC-042]], [[ids/AC-189|AC-189]], [[ids/ADM1|ADM1]], [[ids/ADM12|ADM12]], [[ids/D-017|D-017]], [[ids/D-018|D-018]], [[ids/D-023|D-023]], [[ids/D-030|D-030]], [[ids/D-034|D-034]], [[ids/D-048|D-048]], [[ids/F-001|F-001]], [[ids/F-005|F-005]], [[ids/F-009|F-009]], [[ids/F-016|F-016]], [[ids/F-019|F-019]], [[ids/F-021|F-021]], [[ids/F-022|F-022]], [[ids/F-024|F-024]], [[ids/F-028|F-028]], [[ids/F-031|F-031]], [[ids/F-036|F-036]], [[ids/F-042|F-042]], [[ids/F-057|F-057]], [[ids/FUN1|FUN1]], [[ids/GOV1|GOV1]], [[ids/GP-001|GP-001]], [[ids/PAY1|PAY1]], [[ids/R-022|R-022]], [[ids/R-027|R-027]], [[ids/R-041|R-041]], [[ids/R-081|R-081]], [[ids/R-091|R-091]], [[ids/R-096|R-096]], [[ids/R-298|R-298]], [[ids/SHOP1|SHOP1]], [[ids/U-003|U-003]], [[ids/U-004|U-004]], [[ids/U-005|U-005]], [[ids/U-006|U-006]], [[ids/U-053|U-053]], [[ids/U-079|U-079]], [[ids/U-083|U-083]], [[ids/U-085|U-085]], [[ids/W1|W1]], [[ids/W4|W4]], [[ids/W5|W5]], [[ids/WF-001|WF-001]]
 
 ## Changes
 
-- 2026-09-23 [[changes/2026-09|9e2fcc2]] docs: revise the delivery specs after review, add the local CI and hook tests (+20 -0)
-- 2026-09-23 [[changes/2026-09|851b917]] feat: commit the project map and keep it live on every branch (+7 -0)
-- 2026-09-23 [[changes/2026-09|7fbd018]] docs: add PRD v1.0 and apply the independent review to scope and architecture (+19 -0)
-- 2026-09-23 [[changes/2026-09|9e5d77f]] feat: rescope the platform, audit the live site and add the project map (+171 -0)
+- 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (+1 -0)
+- 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (+5 -0)
+- 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+5 -0)
+- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+5 -0)
+- 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+5 -0)
+- 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+5 -0)
+- 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+5 -0)
+- 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+10 -0)
+- 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+5 -0)
+- 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+1 -1)
+- and 35 earlier changes

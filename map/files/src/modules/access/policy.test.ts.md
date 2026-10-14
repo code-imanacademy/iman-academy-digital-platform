@@ -1,0 +1,33 @@
+---
+path: "src/modules/access/policy.test.ts"
+group: "Tests"
+tags: [area/tests, ext/ts]
+bytes: 3875
+lines: 106
+commits: 1
+first_commit: 2026-09-24
+last_commit: "2026-09-24 fda6846"
+---
+# policy.test.ts
+
+`src/modules/access/policy.test.ts` in **Tests**. [Open the file](../../../../../src/modules/access/policy.test.ts).
+
+## Screens and workflows
+
+Screens: [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]]
+
+## Links to
+
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 5)
+
+## Linked from
+
+- [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 55)
+
+## Packages imported
+
+- [[packages/vitest|vitest]]
+
+## Changes
+
+- 2026-09-24 [[changes/2026-09|fda6846]] feat(m1): roles, can() and the audit core (F-022, F-027 core, slice S1 part 2) (+105 -0)

@@ -12,19 +12,19 @@ last_commit: "2026-09-23 faf9643"
 
 `engineering/reports/drafting-findings-2026-09-23.md` in **Engineering records**. [Open the file](../../../../engineering/reports/drafting-findings-2026-09-23.md).
 
+## Screens and workflows
+
+Screens: [[screens/Personal data request form (SCR-026)|Personal data request form]], [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[screens/Donation form (SCR-028)|Donation form]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Donor recognition (no workflow yet) (SCR-032)|Donor recognition (no workflow yet)]], [[screens/Order outcome and status (SCR-037)|Order outcome and status]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust donation form (SCR-043)|Trust donation form]], [[screens/Trust donation outcome (SCR-044)|Trust donation outcome]], [[screens/Donations and donors (SCR-058)|Donations and donors]], [[screens/Donation detail (SCR-059)|Donation detail]], [[screens/Payment exceptions (SCR-060)|Payment exceptions]], [[screens/Order detail and fulfilment (SCR-065)|Order detail and fulfilment]], [[screens/Admissions queue (SCR-068)|Admissions queue]], [[screens/Application review (SCR-069)|Application review]], [[screens/Assessment scheduling (SCR-070)|Assessment scheduling]], [[screens/Assessment scorecard (SCR-071)|Assessment scorecard]], [[screens/Orientation registrations (SCR-076)|Orientation registrations]], [[screens/Start application (SCR-082)|Start application]], [[screens/Application status and requests (SCR-087)|Application status and requests]], [[screens/Assessment booking (SCR-088)|Assessment booking]], [[screens/Enrolled family home (no workflow yet) (SCR-091)|Enrolled family home (no workflow yet)]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]], [[screens/Personal data requests (SCR-102)|Personal data requests]], [[screens/Legal entities and receipt templates (SCR-103)|Legal entities and receipt templates]], [[screens/Admissions calendar (SCR-106)|Admissions calendar]]
+
 ## Links to
 
 - [[files/engineering/features.md.md|engineering/features.md]] (mention, line 68)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 34)
-- [[files/Iman_Academy_Digital_Platform_PRD_v0.3.docx.md|Iman_Academy_Digital_Platform_PRD_v0.3.docx]] (cites, line 18)
+- [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 18)
 
 ## Linked from
 
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (mention, line 7)
-
-## Spec ids
-
-Mentions: [[ids/A-013|A-013]], [[ids/A-031|A-031]], [[ids/ADM9|ADM9]], [[ids/C-001|C-001]], [[ids/C-002|C-002]], [[ids/C-004|C-004]], [[ids/D-005|D-005]], [[ids/D-006|D-006]], [[ids/D-033|D-033]], [[ids/D-035|D-035]], [[ids/F-007|F-007]], [[ids/F-040|F-040]], [[ids/F-041|F-041]], [[ids/F-055|F-055]], [[ids/F-065|F-065]], [[ids/F-066|F-066]], [[ids/F-073|F-073]], [[ids/F-080|F-080]], [[ids/F-083|F-083]], [[ids/F-084|F-084]], [[ids/F-085|F-085]], [[ids/F-086|F-086]], [[ids/F-087|F-087]], [[ids/FUN1|FUN1]], [[ids/GOV5|GOV5]], [[ids/PAY1|PAY1]], [[ids/PAY2|PAY2]], [[ids/PAY3|PAY3]], [[ids/PAY5|PAY5]], [[ids/R-007|R-007]], [[ids/R-067|R-067]], [[ids/R-145|R-145]], [[ids/R-171|R-171]], [[ids/R-247|R-247]], [[ids/SHOP1|SHOP1]], [[ids/SHOP5|SHOP5]], [[ids/U-005|U-005]], [[ids/U-011|U-011]], [[ids/U-012|U-012]], [[ids/U-013|U-013]], [[ids/U-016|U-016]], [[ids/U-026|U-026]], [[ids/U-027|U-027]], [[ids/U-028|U-028]], [[ids/U-032|U-032]], [[ids/U-033|U-033]], [[ids/U-039|U-039]], [[ids/U-043|U-043]], [[ids/U-053|U-053]], [[ids/U-056|U-056]], [[ids/U-057|U-057]], [[ids/U-058|U-058]], [[ids/U-069|U-069]], [[ids/U-073|U-073]], [[ids/U-074|U-074]], [[ids/U-077|U-077]], [[ids/U-078|U-078]], [[ids/U-079|U-079]], [[ids/U-080|U-080]], [[ids/U-081|U-081]], [[ids/U-083|U-083]], [[ids/U-088|U-088]], [[ids/U-091|U-091]], [[ids/U-092|U-092]], [[ids/U-095|U-095]], [[ids/U-096|U-096]], [[ids/U-097|U-097]], [[ids/U-098|U-098]], [[ids/U-099|U-099]], [[ids/U-100|U-100]], [[ids/WF-001|WF-001]]
 
 ## Changes
 
