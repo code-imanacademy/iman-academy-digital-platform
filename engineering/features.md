@@ -29,7 +29,7 @@ The index of every feature, and the ordered DEPENDENCY_GRAPH (feature to feature
 | F-012 | News and stories | M1 | MVP or Version 1 | Verified on staging (2026-09-28; AC-016 waits for F-031 and F-032) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-013 | Events | M1 | MVP or Version 1 | On staging (2026-10-06, 2ea3ccf, A-055; reports/verification-2026-10-06.md section 5: AC-017 PASS) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-014 | People profiles | M1 | MVP or Version 1 | On staging (2026-10-06, db2c081, A-053; reports/verification-2026-10-06.md section 3: AC-018 PASS; no profile pages yet, SCR-020 proposed; profiles are entered by hand from the imported Our Educators and Board of Directors drafts) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
-| F-015 | Testimonials with consent state | M1 | MVP or Version 1 | Proposed | Needs Decision (U-095) | yes | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
+| F-015 | Testimonials with consent state | M1 | MVP or Version 1 | Proposed | none (U-095 answered by D-094) | yes | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-016 | Galleries with photo-consent metadata | M1 | MVP or Version 1 | Proposed | Needs Decision (U-083) | yes | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-017 | Publications catalogue | M1 | MVP or Version 1 | On staging (2026-10-06, 53cdf41, A-056; reports/verification-2026-10-06.md section 6: AC-021 PASS) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
 | F-018 | Documents and downloads library | M1 | MVP or Version 1 | On staging (2026-10-06, 7098613, A-054; reports/verification-2026-10-06.md section 4: AC-022 PASS; the PDF application form waits for U-005 before it is uploaded) | none | no | n/a | data | [m1-site-and-content.md](features/m1-site-and-content.md) |
@@ -150,7 +150,7 @@ A layer is a build order: every blocking prerequisite of a feature sits in an ea
 - F-012 needs F-010, F-024, F-025, F-031 (blocking) | downstream: F-029, F-032, F-036
 - F-013 needs F-010, F-024 (blocking); F-025 (soft) | downstream: F-032, F-036, F-073
 - F-014 needs F-010, F-020 (blocking) | downstream: F-032, F-036
-- F-015 needs F-010, F-024 (blocking); blocked by decision U-095 | downstream: F-032, F-036
+- F-015 needs F-010, F-024 (blocking) | downstream: F-032, F-036
 - F-016 needs F-010, F-020 (blocking); F-072 (soft); blocked by decision U-083 | downstream: F-032, F-036, F-072
 - F-017 needs F-010, F-020 (blocking); F-045, F-051 (soft) | downstream: F-032, F-036, F-045, F-051
 - F-018 needs F-020, F-024 (blocking) | downstream: F-032, F-035, F-036

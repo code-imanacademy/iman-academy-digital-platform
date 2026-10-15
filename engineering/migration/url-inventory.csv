@@ -18,15 +18,15 @@ page-1860,page,https://iman.academy/key/,Keep Educating Yourself,,1860,page-temp
 page-2067,page,https://iman.academy/google-certified-educators/,Google Certified Educators,,2067,100-width.php,2021-10-01T07:14:21,yes,UNKNOWN,no,200,,1369,no,,,,,keep,,D-084
 page-2108,page,https://iman.academy/digital-learning-initiative/,Digital Learning Initiative,,2108,100-width.php,2021-10-01T08:54:30,yes,UNKNOWN,no,200,,5897,no,,,,,keep,,D-084
 page-2178,page,https://iman.academy/the-imanian-leaders-league-till/,The Imanian Leaders' League (TILL),,2178,page-template-default pro-v6_8_12,2021-11-19T06:26:00,yes,UNKNOWN,no,200,,908,no,,,,,keep,,D-084
-page-2440,page,https://iman.academy/learning/,Learning,,2440,page-template-default pro-v6_8_12,2022-06-22T06:28:30,yes,UNKNOWN,no,200,,1031,no,,,,,keep,,D-084
+page-2440,page,https://iman.academy/learning/,Learning,,2440,page-template-default pro-v6_8_12,2022-06-22T06:28:30,yes,UNKNOWN,no,200,,1031,no,,,,,redirect,https://iman.academy/en/explore/our-curriculum/,D-097
 page-2442,page,https://iman.academy/beyond-learning/,Beyond Learning,,2442,page-template-default pro-v6_8_12,2025-04-21T07:44:39,yes,UNKNOWN,no,200,,779,no,,,,,keep,,D-084
 page-2444,page,https://iman.academy/admissions/,Enrollment,,2444,page-template-default pro-v6_8_12,2022-06-23T06:04:34,yes,UNKNOWN,no,200,,1031,no,,,,,merge,https://iman.academy/en/explore/admissions-page/,D-084
-page-2471,page,https://iman.academy/early-learning-centre/,Early Learning Centre,,2471,page-template-default pro-v6_8_12,2022-06-22T12:30:54,yes,UNKNOWN,no,200,,1033,no,,,,,keep,,D-084
-page-2473,page,https://iman.academy/dap-unit-lower-primary/,DAP Unit (Lower Primary),,2473,page-template-default pro-v6_8_12,2022-06-22T12:33:32,yes,UNKNOWN,no,200,,1034,no,,,,,keep,,D-084
-page-2476,page,https://iman.academy/girls-section/,Girls Section,,2476,page-template-default pro-v6_8_12,2022-06-22T12:34:34,yes,UNKNOWN,no,200,,1032,no,,,,,keep,,D-084
-page-2478,page,https://iman.academy/sdg-action/,SDG Action,,2478,page-template-default pro-v6_8_12,2022-06-22T12:37:55,yes,UNKNOWN,no,200,,1032,no,,,,,keep,,D-084
+page-2471,page,https://iman.academy/early-learning-centre/,Early Learning Centre,,2471,page-template-default pro-v6_8_12,2022-06-22T12:30:54,yes,UNKNOWN,no,200,,1033,no,,,,,redirect,https://iman.academy/en/explore/early-years/,D-097
+page-2473,page,https://iman.academy/dap-unit-lower-primary/,DAP Unit (Lower Primary),,2473,page-template-default pro-v6_8_12,2022-06-22T12:33:32,yes,UNKNOWN,no,200,,1034,no,,,,,redirect,https://iman.academy/en/explore/primary-years/,D-097
+page-2476,page,https://iman.academy/girls-section/,Girls Section,,2476,page-template-default pro-v6_8_12,2022-06-22T12:34:34,yes,UNKNOWN,no,200,,1032,no,,,,,redirect,https://iman.academy/en/explore/our-learners/,D-097
+page-2478,page,https://iman.academy/sdg-action/,SDG Action,,2478,page-template-default pro-v6_8_12,2022-06-22T12:37:55,yes,UNKNOWN,no,200,,1032,no,,,,,redirect,https://iman.academy/en/student-life/the-community-helper/,D-097
 page-2480,page,https://iman.academy/extra-curricular-activities-2/,Extra-Curricular Activities,,2480,page-template-default pro-v6_8_12,2022-06-22T12:39:06,yes,UNKNOWN,no,200,,1032,no,,,,,merge,https://iman.academy/extra-curricular-activities/,D-084
-page-2490,page,https://iman.academy/boys-section/,Boys Section,,2490,page-template-default pro-v6_8_12,2022-06-22T12:43:33,yes,UNKNOWN,no,200,,1032,no,,,,,keep,,D-084
+page-2490,page,https://iman.academy/boys-section/,Boys Section,,2490,page-template-default pro-v6_8_12,2022-06-22T12:43:33,yes,UNKNOWN,no,200,,1032,no,,,,,redirect,https://iman.academy/en/explore/our-learners/,D-097
 page-2981,page,https://iman.academy/contact/,Contact,,2981,template-blank-4.php,2019-12-20T18:12:43,yes,UNKNOWN,no,200,,0,no,,,,,keep,,D-084
 page-3035,page,https://iman.academy/about-iman-academy/,Main Page Template,,3035,template-blank-4.php,2025-04-26T10:22:04,yes,UNKNOWN,no,200,,348,no,,,,,keep,,D-084
 page-3047,page,https://iman.academy/en/explore/our-founding/,Our Founding,,3047,template-blank-4.php,2025-05-11T08:03:38,yes,UNKNOWN,no,200,,554,no,,,,parent id 2438 is not in the 72 public pages (likely draft/private/trash); this page's URL path still includes the ancestor's slug,keep,,D-084

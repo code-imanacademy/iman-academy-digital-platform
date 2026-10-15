@@ -1,5 +1,5 @@
 // Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T08:50Z | Version: 1
-// The migration inventory's dispositions (F-005, R-064, AC-006; D-084, D-085). The owner's approved
+// The migration inventory's dispositions (F-005, R-064, AC-006; D-084, D-085, D-097). The owner's approved
 // rules are written here once, as code, so the inventory can be refreshed at the content freeze
 // and every row gets the same answer again. A disposition already recorded in a row is never
 // replaced: a row the owner changes by hand keeps its change. A row no rule covers is left blank,
@@ -29,6 +29,16 @@ export const MERGES: Readonly<Record<string, string>> = {
   '/our-curriculum-2/': '/en/explore/our-curriculum/',
 }
 
+/** D-097: old pages with no content of their own, sent to their newer pages (U-104). */
+export const EMPTY_PAGES: Readonly<Record<string, string>> = {
+  '/learning/': '/en/explore/our-curriculum/',
+  '/early-learning-centre/': '/en/explore/early-years/',
+  '/dap-unit-lower-primary/': '/en/explore/primary-years/',
+  '/girls-section/': '/en/explore/our-learners/',
+  '/boys-section/': '/en/explore/our-learners/',
+  '/sdg-action/': '/en/student-life/the-community-helper/',
+}
+
 /** D-084 item 4 and D-085: the four tags with no posts, sent to the news listing. */
 export const EMPTY_TAGS: ReadonlySet<string> = new Set([
   'avada',
@@ -52,6 +62,8 @@ export function addressFate(row: Record<string, string>): Fate | null {
   const path = url.pathname
   const slug = lastSegment(path)
   if (MERGES[path]) return { disposition: 'merge', target: at(MERGES[path]), approval: 'D-084' }
+  if (EMPTY_PAGES[path])
+    return { disposition: 'redirect', target: at(EMPTY_PAGES[path]), approval: 'D-097' }
   switch (row.type) {
     case 'front-page':
     case 'page':

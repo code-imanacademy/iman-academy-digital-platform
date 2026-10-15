@@ -1,5 +1,5 @@
 // Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-30T09:15Z | Version: 1
-// The inventory's dispositions and its check (F-005: R-064, AC-006; D-084, D-085). Tests
+// The inventory's dispositions and its check (F-005: R-064, AC-006; D-084, D-085, D-097). Tests
 // src/modules/migration/inventory.ts and src/modules/migration/csv.ts.
 import { describe, expect, it } from 'vitest'
 
@@ -37,6 +37,20 @@ describe('addressFate (D-084, D-085)', () => {
     })
     expect(addressFate(row('page', 'https://iman.academy/our-curriculum-2/'))?.target).toBe(
       'https://iman.academy/en/explore/our-curriculum/',
+    )
+  })
+
+  it('redirects the six empty old pages to their newer pages under D-097', () => {
+    expect(addressFate(row('page', 'https://iman.academy/learning/'))).toEqual({
+      disposition: 'redirect',
+      target: 'https://iman.academy/en/explore/our-curriculum/',
+      approval: 'D-097',
+    })
+    expect(addressFate(row('page', 'https://iman.academy/girls-section/'))?.target).toBe(
+      'https://iman.academy/en/explore/our-learners/',
+    )
+    expect(addressFate(row('page', 'https://iman.academy/sdg-action/'))?.target).toBe(
+      'https://iman.academy/en/student-life/the-community-helper/',
     )
   })
 
