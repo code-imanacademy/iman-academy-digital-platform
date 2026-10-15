@@ -85,7 +85,6 @@ Features: F-012, F-019, F-030.
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-012)
 - [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]] (F-012)
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (F-019)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-019)
 - [[files/src/components/site/JsonLd.tsx.md|src/components/site/JsonLd.tsx]] (F-030)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (F-012)
 - [[files/src/migrations/20260928_071551_stories.ts.md|src/migrations/20260928_071551_stories.ts]] (F-012)

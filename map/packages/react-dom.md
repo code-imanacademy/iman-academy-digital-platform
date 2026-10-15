@@ -17,3 +17,4 @@ Imported by:
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]]
 - [[files/src/modules/cms/programmes.test.tsx.md|src/modules/cms/programmes.test.tsx]]
 - [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]]
+- [[files/src/modules/cms/testimonials.test.tsx.md|src/modules/cms/testimonials.test.tsx]]

@@ -30,6 +30,7 @@ Imported by:
 - [[files/src/migrations/20261006_165857_publications.ts.md|src/migrations/20261006_165857_publications.ts]]
 - [[files/src/migrations/20261006_172213_arabic_text.ts.md|src/migrations/20261006_172213_arabic_text.ts]]
 - [[files/src/migrations/20261014_132451_migration_inventory.ts.md|src/migrations/20261014_132451_migration_inventory.ts]]
+- [[files/src/migrations/20261015_055750_testimonials.ts.md|src/migrations/20261015_055750_testimonials.ts]]
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]]
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]]
 - [[files/src/payload.config.ts.md|src/payload.config.ts]]

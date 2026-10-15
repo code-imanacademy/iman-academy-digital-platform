@@ -11,7 +11,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (42 out, 15 in)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (8 out, 7 in)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (11 out, 14 in)
-- [[files/engineering/features.md.md|engineering/features.md]] (7 out, 9 in)
+- [[files/engineering/features.md.md|engineering/features.md]] (8 out, 9 in)
 - [[files/engineering/features/cross-cutting.md.md|engineering/features/cross-cutting.md]] (2 out, 1 in)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (9 out, 3 in)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (36 out, 2 in)

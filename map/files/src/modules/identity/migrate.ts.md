@@ -37,6 +37,7 @@ last_commit: "2026-09-24 dcf55a7"
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (import, line 15)
 - [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (import, line 18)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (import, line 18)
+- [[files/tests/int/testimonials.int.test.ts.md|tests/int/testimonials.int.test.ts]] (import, line 18)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (import, line 14)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 28)
 

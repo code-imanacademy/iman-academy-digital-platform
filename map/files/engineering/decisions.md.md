@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 106912
-lines: 536
-commits: 46
+bytes: 109167
+lines: 541
+commits: 47
 first_commit: 2026-09-23
-last_commit: "2026-10-15 ed08c8d"
+last_commit: "2026-10-15 5653ccc"
 ---
 # decisions.md
 
@@ -81,6 +81,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+5 -0)
 - 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (+20 -0)
 - 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (+1 -0)
 - 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (+5 -0)
@@ -90,5 +91,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+5 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+5 -0)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+10 -0)
-- 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+5 -0)
-- and 36 earlier changes
+- and 37 earlier changes

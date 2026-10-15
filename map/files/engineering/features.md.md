@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 30787
+bytes: 30878
 lines: 233
-commits: 44
+commits: 45
 first_commit: 2026-09-23
-last_commit: "2026-10-15 ed08c8d"
+last_commit: "2026-10-15 5653ccc"
 ---
 # features.md
 
@@ -25,6 +25,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (link, line 55)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (link, line 73)
 - [[files/engineering/features/m4-later.md.md|engineering/features/m4-later.md]] (link, line 95)
+- [[files/tests/int/testimonials.int.test.ts.md|tests/int/testimonials.int.test.ts]] (mention, line 32)
 
 ## Linked from
 
@@ -40,6 +41,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+1 -1)
 - 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (+2 -2)
 - 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (+4 -4)
 - 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+1 -1)
@@ -49,5 +51,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (+3 -3)
 - 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (+1 -1)
 - 2026-10-06 [[changes/2026-10|9c7e968]] docs: F-028 checks 7 to 9 reproduced on staging by a new session; F-033 built, staging check not yet run (+2 -2)
-- 2026-10-05 [[changes/2026-10|81e7b3e]] docs: F-028 fresh-context verification: all reproduced except the staging database figures (checks 7 to 9) (+1 -1)
-- and 34 earlier changes
+- and 35 earlier changes

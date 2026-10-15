@@ -25,7 +25,7 @@ Screens: [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[
 ## Linked from
 
 - [[files/src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx]] (import, line 11)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 23)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 24)
 - [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (import, line 8)
 
 ## Changes

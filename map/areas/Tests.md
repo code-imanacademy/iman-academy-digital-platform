@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-61 files.
+63 files.
 
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (2 out, 1 in)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (3 out, 0 in)
@@ -22,6 +22,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/cms/redirect-rules.test.ts.md|src/modules/cms/redirect-rules.test.ts]] (1 out, 0 in)
 - [[files/src/modules/cms/seo-check.test.ts.md|src/modules/cms/seo-check.test.ts]] (1 out, 1 in)
 - [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (0 out, 1 in)
+- [[files/src/modules/cms/testimonials.test.tsx.md|src/modules/cms/testimonials.test.tsx]] (2 out, 0 in)
 - [[files/src/modules/config/config.test.ts.md|src/modules/config/config.test.ts]] (2 out, 0 in)
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]] (0 out, 0 in)
 - [[files/src/modules/identity/sign-in-audit.test.ts.md|src/modules/identity/sign-in-audit.test.ts]] (1 out, 0 in)
@@ -61,6 +62,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (4 out, 2 in)
 - [[files/tests/int/test-env.ts.md|tests/int/test-env.ts]] (2 out, 1 in)
+- [[files/tests/int/testimonials.int.test.ts.md|tests/int/testimonials.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (2 out, 1 in)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (8 out, 2 in)
 - [[files/tools/ci/local-ci.test.mjs.md|tools/ci/local-ci.test.mjs]] (1 out, 3 in)

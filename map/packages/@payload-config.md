@@ -46,5 +46,6 @@ Imported by:
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]]
 - [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]]
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]]
+- [[files/tests/int/testimonials.int.test.ts.md|tests/int/testimonials.int.test.ts]]
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]]
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]]

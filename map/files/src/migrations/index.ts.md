@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6029
-lines: 148
-commits: 21
+bytes: 6276
+lines: 154
+commits: 22
 first_commit: 2026-09-24
-last_commit: "2026-10-14 187c244"
+last_commit: "2026-10-15 5653ccc"
 ---
 # index.ts
 
@@ -38,6 +38,7 @@ last_commit: "2026-10-14 187c244"
 - [[files/src/migrations/20261006_165857_publications.ts.md|src/migrations/20261006_165857_publications.ts]] (import, line 22)
 - [[files/src/migrations/20261006_172213_arabic_text.ts.md|src/migrations/20261006_172213_arabic_text.ts]] (import, line 23)
 - [[files/src/migrations/20261014_132451_migration_inventory.ts.md|src/migrations/20261014_132451_migration_inventory.ts]] (import, line 24)
+- [[files/src/migrations/20261015_055750_testimonials.ts.md|src/migrations/20261015_055750_testimonials.ts]] (import, line 25)
 
 ## Linked from
 
@@ -45,6 +46,7 @@ last_commit: "2026-10-14 187c244"
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+7 -1)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+7 -1)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+7 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+7 -1)
@@ -54,5 +56,4 @@ last_commit: "2026-10-14 187c244"
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+7 -1)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+7 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+7 -1)
-- 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+7 -1)
-- and 11 earlier changes
+- and 12 earlier changes

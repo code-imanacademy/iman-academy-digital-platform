@@ -25,7 +25,7 @@ Screens: [[screens/News and stories index (SCR-009)|News and stories index]], [[
 ## Linked from
 
 - [[files/src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx]] (import, line 9)
-- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 22)
+- [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 23)
 - [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (import, line 8)
 
 ## Packages imported

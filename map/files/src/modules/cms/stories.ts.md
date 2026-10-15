@@ -22,7 +22,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 33)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 34)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 17)
 - [[files/src/components/site/documents.tsx.md|src/components/site/documents.tsx]] (import, line 9)
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (import, line 10)

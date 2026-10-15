@@ -58,6 +58,7 @@ Features: F-039, F-024, F-037.
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (F-024)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (F-037)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (F-024)
+- [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (F-024)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (F-024)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (F-024)
 - [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]] (F-024)

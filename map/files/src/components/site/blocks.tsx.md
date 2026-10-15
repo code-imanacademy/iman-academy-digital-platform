@@ -2,11 +2,11 @@
 path: "src/components/site/blocks.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 13221
-lines: 376
-commits: 10
+bytes: 13880
+lines: 395
+commits: 11
 first_commit: 2026-09-24
-last_commit: "2026-10-06 07b70e9"
+last_commit: "2026-10-15 5653ccc"
 ---
 # blocks.tsx
 
@@ -14,19 +14,20 @@ last_commit: "2026-10-06 07b70e9"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
 
 ## Links to
 
-- [[files/src/components/site/documents.tsx.md|src/components/site/documents.tsx]] (import, line 21)
-- [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (import, line 19)
-- [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 22)
-- [[files/src/components/site/media.tsx.md|src/components/site/media.tsx]] (import, line 20)
-- [[files/src/components/site/people.tsx.md|src/components/site/people.tsx]] (import, line 24)
-- [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 25)
-- [[files/src/components/site/publications.tsx.md|src/components/site/publications.tsx]] (import, line 23)
-- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 26)
-- [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (import, line 27)
+- [[files/src/components/site/documents.tsx.md|src/components/site/documents.tsx]] (import, line 22)
+- [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (import, line 20)
+- [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 23)
+- [[files/src/components/site/media.tsx.md|src/components/site/media.tsx]] (import, line 21)
+- [[files/src/components/site/people.tsx.md|src/components/site/people.tsx]] (import, line 25)
+- [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 26)
+- [[files/src/components/site/publications.tsx.md|src/components/site/publications.tsx]] (import, line 24)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 27)
+- [[files/src/components/site/stories.tsx.md|src/components/site/stories.tsx]] (import, line 28)
+- [[files/src/components/site/testimonials.tsx.md|src/components/site/testimonials.tsx]] (import, line 29)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 9)
 - [[files/src/modules/cms/documents.ts.md|src/modules/cms/documents.ts]] (import, line 12)
 - [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 13)
@@ -36,7 +37,8 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 16)
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 14)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 17)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 18)
+- [[files/src/modules/cms/testimonials.ts.md|src/modules/cms/testimonials.ts]] (import, line 18)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 19)
 
 ## Linked from
 
@@ -58,6 +60,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+20 -1)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+43 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+22 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+24 -1)
@@ -67,4 +70,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+6 -2)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+40 -1)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+19 -1)
-- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+122 -0)
+- and 1 earlier changes
