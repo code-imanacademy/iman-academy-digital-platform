@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 109167
-lines: 541
-commits: 47
+bytes: 109742
+lines: 542
+commits: 48
 first_commit: 2026-09-23
-last_commit: "2026-10-15 5653ccc"
+last_commit: "2026-10-15 3d5997e"
 ---
 # decisions.md
 
@@ -81,6 +81,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|3d5997e]] fix(m1): F-015 review of 5653ccc: every change of a testimonial's consent is audited, without the note (+1 -0)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+5 -0)
 - 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (+20 -0)
 - 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (+1 -0)
@@ -90,5 +91,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+5 -0)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+5 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+5 -0)
-- 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+10 -0)
-- and 37 earlier changes
+- and 38 earlier changes

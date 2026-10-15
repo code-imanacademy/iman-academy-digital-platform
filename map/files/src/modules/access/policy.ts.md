@@ -40,7 +40,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 10)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 16)
 - [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]] (import, line 11)
-- [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (import, line 12)
+- [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (import, line 17)
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]] (import, line 18)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 8)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (import, line 6)

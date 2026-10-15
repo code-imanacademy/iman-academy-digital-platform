@@ -28,7 +28,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Pro
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 12)
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 12)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 18)
-- [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (import, line 13)
+- [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (import, line 19)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 9)
 - [[files/src/modules/migration/wordpress/load-plan.ts.md|src/modules/migration/wordpress/load-plan.ts]] (import, line 25)
 - [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (import, line 22)

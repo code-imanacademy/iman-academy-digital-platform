@@ -33,7 +33,6 @@ Imported by:
 - [[files/src/collections/Sites.ts.md|src/collections/Sites.ts]]
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]]
 - [[files/src/collections/StoryTaxonomies.ts.md|src/collections/StoryTaxonomies.ts]]
-- [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]]
 - [[files/src/collections/Users.ts.md|src/collections/Users.ts]]
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]]
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]]

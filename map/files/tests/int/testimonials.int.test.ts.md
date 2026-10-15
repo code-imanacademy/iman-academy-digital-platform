@@ -2,11 +2,11 @@
 path: "tests/int/testimonials.int.test.ts"
 group: "Tests"
 tags: [area/tests, ext/ts]
-bytes: 7464
-lines: 223
-commits: 1
+bytes: 8627
+lines: 261
+commits: 2
 first_commit: 2026-10-15
-last_commit: "2026-10-15 5653ccc"
+last_commit: "2026-10-15 3d5997e"
 ---
 # testimonials.int.test.ts
 
@@ -34,4 +34,5 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Content list
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|3d5997e]] fix(m1): F-015 review of 5653ccc: every change of a testimonial's consent is audited, without the note (+38 -0)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+222 -0)
