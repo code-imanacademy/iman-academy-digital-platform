@@ -107,6 +107,20 @@ describe('readCornerstone', () => {
     ])
   })
 
+  it('turns an embedded Instagram reel into a link card, never an embed (D-096)', () => {
+    const { blocks, ctx } = cs([
+      {
+        _type: 'video',
+        video_embed_code:
+          '<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Cx1Ab2Cd3E/?utm_source=ig_embed&amp;utm_campaign=loading"></blockquote><script async src="//www.instagram.com/embed.js"></script>',
+      },
+    ])
+    expect(blocks).toEqual([
+      { kind: 'instagram', url: 'https://www.instagram.com/reel/Cx1Ab2Cd3E/' },
+    ])
+    expect(ctx.flags).toEqual([])
+  })
+
   it('throws on data that is not JSON, so the caller can flag the item', () => {
     expect(() => readCornerstone('{not json', new ReadContext())).toThrow()
   })

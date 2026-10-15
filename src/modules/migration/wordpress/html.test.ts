@@ -8,6 +8,7 @@ import {
   htmlToBlocks,
   htmlToText,
   imageRefFromUrl,
+  instagramFromEmbed,
   safeHref,
   tokenize,
   videoFromUrl,
@@ -177,6 +178,32 @@ describe('helpers', () => {
       videoId: '123456',
     })
     expect(videoFromUrl('https://www.instagram.com/reel/abc/')).toBeUndefined()
+  })
+
+  it('finds an Instagram reel or post and rebuilds its address from the id alone (D-096)', () => {
+    expect(
+      instagramFromEmbed(
+        '<blockquote data-instgrm-permalink="https://instagram.com/reel/Cx1Ab2Cd3E/?igsh=x">',
+      ),
+    ).toBe('https://www.instagram.com/reel/Cx1Ab2Cd3E/')
+    expect(instagramFromEmbed('https://www.instagram.com/P/AbCdE12345/embed')).toBe(
+      'https://www.instagram.com/p/AbCdE12345/',
+    )
+    // Not Instagram, a profile rather than a post, or an id too short to be one: nothing.
+    expect(
+      instagramFromEmbed('https://evil.example/instagram.com/reel/Cx1Ab2Cd3E/'),
+    ).toBeUndefined()
+    expect(instagramFromEmbed('https://www.instagram.com/imanacademy/')).toBeUndefined()
+    expect(instagramFromEmbed('https://www.instagram.com/reel/x/embed')).toBeUndefined()
+    expect(instagramFromEmbed(undefined)).toBeUndefined()
+  })
+
+  it('turns an Instagram iframe into a link card, not a removed iframe (D-096)', () => {
+    const ctx = new ReadContext()
+    expect(
+      htmlToBlocks('<iframe src="https://www.instagram.com/reel/Cx1Ab2Cd3E/embed"></iframe>', ctx),
+    ).toEqual([{ kind: 'instagram', url: 'https://www.instagram.com/reel/Cx1Ab2Cd3E/' }])
+    expect(ctx.flags).toEqual([])
   })
 
   it('accepts only http(s), mailto, tel and site-relative links', () => {

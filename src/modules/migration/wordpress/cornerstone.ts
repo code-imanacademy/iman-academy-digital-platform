@@ -8,6 +8,7 @@ import {
   htmlToBlocks,
   htmlToText,
   imageRefFromUrl,
+  instagramFromEmbed,
   isMostlyArabic,
   safeHref,
   videoFromUrl,
@@ -136,7 +137,10 @@ class CornerstoneReader {
         const embed = str(node.video_embed_code)
         const video = videoFromUrl(embed)
         if (video) return [{ kind: 'video', ...video }]
-        // The live site embeds Instagram reels this way (11 of 15 video elements, 2026-09-24 package).
+        // The live site embeds Instagram reels this way (11 of 15 video elements, 2026-09-24
+        // package): each becomes a link card to the reel, never an embedded player (D-096).
+        const instagram = instagramFromEmbed(embed)
+        if (instagram) return [{ kind: 'instagram', url: instagram }]
         this.ctx.flag(
           'unsupported-video',
           /instagram\.com/i.test(embed) ? 'instagram' : embed ? 'embed' : 'no-source',

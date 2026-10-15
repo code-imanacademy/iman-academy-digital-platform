@@ -17,6 +17,7 @@ export type ConvertNote =
   | 'image-missing' // an image the package does not hold, or of a refused type (SVG, HEIC)
   | 'link-dropped' // a link that is not a site path or https (http:, mailto:, tel:): text kept
   | 'video-as-link' // a YouTube or Vimeo video, shown as a link until a video block exists
+  | 'instagram-as-card' // an Instagram reel or post, a "Watch on Instagram" card (D-096)
   | 'button-as-link'
   | 'accordion-flattened' // accordion items became headings and paragraphs
   | 'date-missing' // no event date and no post date: dated 1 January 1970 until someone sets it
@@ -46,6 +47,17 @@ export function convertContext(
 /** A planned Image or Gallery block: media keys, turned into records by the loader. */
 export type PlannedMediaBlock =
   { blockType: 'image'; mediaKey: string } | { blockType: 'gallery'; mediaKeys: string[] }
+
+/** A link card to an Instagram reel or post: a Call to action block, no embed (D-096). */
+export type PlannedLinkCard = {
+  blockType: 'callToAction'
+  heading: string
+  label: string
+  href: string
+}
+
+/** The words of an Instagram card. Staff may change them, and add the reel's image beside it. */
+export const INSTAGRAM_CARD = { heading: 'Video on Instagram', label: 'Watch on Instagram' }
 
 const note = (ctx: ConvertContext, code: ConvertNote) =>
   ctx.notes.set(code, (ctx.notes.get(code) ?? 0) + 1)
@@ -120,7 +132,7 @@ const paragraph = (children: Node[], direction: 'ltr' | 'rtl' = 'ltr'): Node => 
 })
 
 /** The body in order: rich-text nodes, and the image blocks that break them. */
-type Piece = { node: Node } | { block: PlannedMediaBlock }
+type Piece = { node: Node } | { block: PlannedMediaBlock | PlannedLinkCard }
 
 function keysOf(refs: ImageRef[], ctx: ConvertContext, alt?: string): string[] {
   const keys: string[] = []
@@ -198,6 +210,10 @@ function convert(blocks: Block[], ctx: ConvertContext, pieces: Piece[]): void {
         out.push(paragraph(textNodes([{ text: 'Watch the video', href: url }], ctx)))
         break
       }
+      case 'instagram':
+        note(ctx, 'instagram-as-card')
+        pieces.push({ block: { blockType: 'callToAction', ...INSTAGRAM_CARD, href: b.url } })
+        break
       case 'accordion':
         note(ctx, 'accordion-flattened')
         for (const item of b.items) {

@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { isSafeHref } from '../../cms/href'
-import { convertContext, rewriteHref, summaryFrom, toLayout } from './to-payload'
+import { INSTAGRAM_CARD, convertContext, rewriteHref, summaryFrom, toLayout } from './to-payload'
 
 // Attachment 1 and uploads/a.jpg are in the package; attachment 9 is not.
 const keyOf = (ref: { attachmentId: number } | { path: string }) =>
@@ -111,6 +111,29 @@ describe('toLayout', () => {
       'video-as-link': 1,
       'accordion-flattened': 1,
     })
+  })
+
+  it('makes a "Watch on Instagram" call to action of an Instagram reel (D-096)', () => {
+    const c = ctx()
+    const layout = toLayout(
+      [
+        { kind: 'paragraph', children: [{ text: 'Before' }] },
+        { kind: 'instagram', url: 'https://www.instagram.com/reel/Cx1Ab2Cd3E/' },
+      ],
+      c,
+    )
+    expect(layout.map((b) => b.blockType)).toEqual(['richText', 'callToAction'])
+    expect(layout[1]).toEqual({
+      blockType: 'callToAction',
+      heading: 'Video on Instagram',
+      label: 'Watch on Instagram',
+      href: 'https://www.instagram.com/reel/Cx1Ab2Cd3E/',
+    })
+    // The card's link passes the rule publishing enforces, and its words fit the block's limits.
+    expect(isSafeHref(String(layout[1]!.href))).toBe(true)
+    expect(INSTAGRAM_CARD.heading.length).toBeLessThanOrEqual(80)
+    expect(INSTAGRAM_CARD.label.length).toBeLessThanOrEqual(40)
+    expect(Object.fromEntries(c.notes)).toEqual({ 'instagram-as-card': 1 })
   })
 
   it('gives nothing for a body with nothing in it', () => {

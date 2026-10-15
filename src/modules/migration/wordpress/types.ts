@@ -22,6 +22,8 @@ export type Block =
   | { kind: 'image'; image: ImageRef; alt?: string }
   | { kind: 'gallery'; images: ImageRef[] }
   | { kind: 'video'; provider: 'youtube' | 'vimeo'; videoId: string }
+  /** An Instagram post or reel, shown as a link card, never embedded (D-096). */
+  | { kind: 'instagram'; url: string }
   | { kind: 'button'; label: string; href?: string }
   | { kind: 'accordion'; items: { title: string; body: Block[] }[] }
 

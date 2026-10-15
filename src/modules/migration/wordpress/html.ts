@@ -178,6 +178,17 @@ export function videoFromUrl(
   return undefined
 }
 
+/**
+ * The address of an Instagram reel or post in an embed code or URL, rebuilt from its kind and id
+ * alone, so no tracking query or other text of the source survives (D-096). Undefined if none.
+ */
+export function instagramFromEmbed(embed: string | undefined): string | undefined {
+  const m = /https?:\/\/(?:www\.)?instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]{5,40})/i.exec(
+    embed ?? '',
+  )
+  return m ? `https://www.instagram.com/${m[1]!.toLowerCase()}/${m[2]!}/` : undefined
+}
+
 /** An image named by URL: only files under wp-content/uploads or the gallery folders count. */
 export function imageRefFromUrl(url: string | undefined): ImageRef | undefined {
   const m = /\/wp-content\/((?:uploads|gallery|gallery-old)\/[^?#"'\s]+)/i.exec(url ?? '')
@@ -352,7 +363,9 @@ class BlockWriter {
     } else if (name === 'iframe') {
       this.flush()
       const video = videoFromUrl(attrs.src)
+      const instagram = video ? undefined : instagramFromEmbed(attrs.src)
       if (video) this.blocks.push({ kind: 'video', ...video })
+      else if (instagram) this.blocks.push({ kind: 'instagram', url: instagram })
       else this.ctx.flag('iframe-removed')
     } else if (name === 'script') {
       this.ctx.flag('script-removed')
