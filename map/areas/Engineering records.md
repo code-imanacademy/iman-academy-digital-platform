@@ -3,10 +3,15 @@ tags: [area/engineering, area-index]
 ---
 # Engineering records
 
-50 files.
+55 files.
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
+- [[files/engineering/content/policies/cookie-policy.md.md|engineering/content/policies/cookie-policy.md]] (1 out, 1 in)
+- [[files/engineering/content/policies/enquiry-privacy-notice.md.md|engineering/content/policies/enquiry-privacy-notice.md]] (2 out, 1 in)
+- [[files/engineering/content/policies/privacy-policy.md.md|engineering/content/policies/privacy-policy.md]] (1 out, 1 in)
+- [[files/engineering/content/policies/README.md.md|engineering/content/policies/README.md]] (14 out, 0 in)
+- [[files/engineering/content/policies/terms-of-use.md.md|engineering/content/policies/terms-of-use.md]] (0 out, 1 in)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (14 out, 11 in)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (42 out, 15 in)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (8 out, 7 in)

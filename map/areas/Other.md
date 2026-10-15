@@ -17,7 +17,7 @@ tags: [area/other, area-index]
 - [[files/pnpm-lock.yaml.md|pnpm-lock.yaml]] (0 out, 2 in)
 - [[files/postcss.config.mjs.md|postcss.config.mjs]] (0 out, 1 in)
 - [[files/prettier.config.mjs.md|prettier.config.mjs]] (0 out, 1 in)
-- [[files/README.md.md|README.md]] (21 out, 1 in)
+- [[files/README.md.md|README.md]] (21 out, 4 in)
 - [[files/third-party/GPL-3.0.txt.md|third-party/GPL-3.0.txt]] (0 out, 2 in)
 - [[files/third-party/LGPL-3.0.txt.md|third-party/LGPL-3.0.txt]] (0 out, 2 in)
 - [[files/third-party/libvips-NOTICE.md.md|third-party/libvips-NOTICE.md]] (2 out, 3 in)

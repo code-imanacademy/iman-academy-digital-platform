@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `e5078a9` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 403 files, 1349 connections between files, 142 commits.
+Built from commit `3d670ce` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 408 files, 1367 connections between files, 143 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 65 | 166 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 50 | 457 |
+| [[areas/Engineering records\|Engineering records]] | 55 | 475 |
 | [[areas/Application\|Application]] | 209 | 531 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-15 [[changes/2026-10|3d670ce]] docs(m1): F-035 first drafts of the privacy policy, terms of use, cookie policy and enquiry notice (D-095) (6 files)
 - 2026-10-15 [[changes/2026-10|e5078a9]] docs: D-096 on staging (e0d7a7a): 11 Instagram cards on the 7 reel items (2 files)
 - 2026-10-15 [[changes/2026-10|f91367d]] feat(m1): F-032 the 11 Instagram reels import as "Watch on Instagram" cards, not embeds (D-096) (7 files)
 - 2026-10-15 [[changes/2026-10|b1d47bb]] docs: staging deploy of e2351a0 (staff draft preview, A-060) (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (4 files)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (15 files)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (4 files)
-- 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (22 files)
 
 ## Unlinked files
 
