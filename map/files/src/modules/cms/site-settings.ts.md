@@ -22,7 +22,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 33)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 37)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 13)
 - [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 12)
 - [[files/src/components/site/SiteNavigation.tsx.md|src/components/site/SiteNavigation.tsx]] (import, line 12)

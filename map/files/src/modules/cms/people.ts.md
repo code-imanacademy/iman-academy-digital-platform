@@ -23,7 +23,7 @@ Screens: [[screens/People listing (SCR-019)|People listing]], [[screens/Person p
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 29)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 32)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 13)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 15)
 - [[files/src/components/site/people.tsx.md|src/components/site/people.tsx]] (import, line 6)

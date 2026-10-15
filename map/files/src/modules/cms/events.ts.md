@@ -24,7 +24,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 27)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 30)
 - [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (import, line 13)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 13)
 - [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 8)

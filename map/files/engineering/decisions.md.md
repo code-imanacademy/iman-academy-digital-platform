@@ -2,11 +2,11 @@
 path: "engineering/decisions.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 109742
-lines: 542
-commits: 48
+bytes: 111522
+lines: 547
+commits: 49
 first_commit: 2026-09-23
-last_commit: "2026-10-15 3d5997e"
+last_commit: "2026-10-15 01e2362"
 ---
 # decisions.md
 
@@ -81,6 +81,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|01e2362]] feat(m1): staff draft preview: staff whose roles cover a site see its draft pages at their public addresses (A-060) (+5 -0)
 - 2026-10-15 [[changes/2026-10|3d5997e]] fix(m1): F-015 review of 5653ccc: every change of a testimonial's consent is audited, without the note (+1 -0)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+5 -0)
 - 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (+20 -0)
@@ -90,5 +91,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+5 -0)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+5 -0)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+5 -0)
-- 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+5 -0)
-- and 38 earlier changes
+- and 39 earlier changes

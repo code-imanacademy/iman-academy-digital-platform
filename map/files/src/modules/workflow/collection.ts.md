@@ -30,6 +30,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 277)
 - [[files/src/collections/DocumentFiles.ts.md|src/collections/DocumentFiles.ts]] (import, line 13)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 36)
+- [[files/src/modules/cms/preview.ts.md|src/modules/cms/preview.ts]] (import, line 11)
 
 ## Changes
 

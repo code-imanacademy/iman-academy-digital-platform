@@ -23,7 +23,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Pro
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 31)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 35)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 18)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 16)
 - [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 9)

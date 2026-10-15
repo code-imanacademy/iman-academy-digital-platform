@@ -3,9 +3,9 @@ tags: [area/application, area-index]
 ---
 # Application
 
-207 files.
+209 files.
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (15 out, 1 in)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (17 out, 1 in)
 - [[files/src/app/(frontend)/api/auth/[...all]/route.ts.md|src/app/(frontend)/api/auth/[...all]/route.ts]] (1 out, 0 in)
 - [[files/src/app/(frontend)/api/submit-form/route.ts.md|src/app/(frontend)/api/submit-form/route.ts]] (1 out, 0 in)
 - [[files/src/app/(frontend)/en/documents/[slug]/route.ts.md|src/app/(frontend)/en/documents/[slug]/route.ts]] (4 out, 1 in)
@@ -60,6 +60,7 @@ tags: [area/application, area-index]
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (3 out, 2 in)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (21 out, 10 in)
 - [[files/src/components/site/documents.tsx.md|src/components/site/documents.tsx]] (2 out, 2 in)
+- [[files/src/components/site/DraftPreview.tsx.md|src/components/site/DraftPreview.tsx]] (1 out, 2 in)
 - [[files/src/components/site/EnquiryForm.tsx.md|src/components/site/EnquiryForm.tsx]] (1 out, 1 in)
 - [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (3 out, 3 in)
 - [[files/src/components/site/JsonLd.tsx.md|src/components/site/JsonLd.tsx]] (1 out, 4 in)
@@ -126,7 +127,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (1 out, 6 in)
 - [[files/src/modules/access/payload-access.ts.md|src/modules/access/payload-access.ts]] (2 out, 29 in)
 - [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (0 out, 8 in)
-- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (1 out, 32 in)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (1 out, 33 in)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (2 out, 4 in)
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (0 out, 22 in)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (3 out, 10 in)
@@ -142,6 +143,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (0 out, 14 in)
 - [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (3 out, 7 in)
 - [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (2 out, 7 in)
+- [[files/src/modules/cms/preview.ts.md|src/modules/cms/preview.ts]] (4 out, 3 in)
 - [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (2 out, 6 in)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (3 out, 6 in)
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (2 out, 7 in)
@@ -163,8 +165,8 @@ tags: [area/application, area-index]
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (7 out, 9 in)
 - [[files/src/modules/identity/client.ts.md|src/modules/identity/client.ts]] (2 out, 4 in)
 - [[files/src/modules/identity/local-mailbox.ts.md|src/modules/identity/local-mailbox.ts]] (3 out, 3 in)
-- [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (2 out, 21 in)
-- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (3 out, 4 in)
+- [[files/src/modules/identity/migrate.ts.md|src/modules/identity/migrate.ts]] (2 out, 22 in)
+- [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (3 out, 5 in)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (1 out, 8 in)
 - [[files/src/modules/identity/sign-in-audit.ts.md|src/modules/identity/sign-in-audit.ts]] (1 out, 3 in)
 - [[files/src/modules/migration/csv.ts.md|src/modules/migration/csv.ts]] (0 out, 10 in)
@@ -188,12 +190,12 @@ tags: [area/application, area-index]
 - [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (2 out, 26 in)
 - [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]] (0 out, 3 in)
 - [[files/src/modules/workflow/admin/WorkQueue.tsx.md|src/modules/workflow/admin/WorkQueue.tsx]] (0 out, 2 in)
-- [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (6 out, 3 in)
+- [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (6 out, 4 in)
 - [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (1 out, 3 in)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (6 out, 6 in)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (5 out, 9 in)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (3 out, 23 in)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (1 out, 16 in)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (3 out, 24 in)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (1 out, 17 in)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (37 out, 4 in)
 - [[files/src/proxy.ts.md|src/proxy.ts]] (3 out, 5 in)
 - [[files/src/scripts/create-staff-account.ts.md|src/scripts/create-staff-account.ts]] (1 out, 1 in)

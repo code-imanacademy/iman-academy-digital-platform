@@ -30,6 +30,7 @@ last_commit: "2026-09-24 dcf55a7"
 - [[files/tests/int/migration-inventory.int.test.ts.md|tests/int/migration-inventory.int.test.ts]] (import, line 14)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 15)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (import, line 17)
+- [[files/tests/int/preview.int.test.ts.md|tests/int/preview.int.test.ts]] (import, line 16)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 24)
 - [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]] (import, line 18)
 - [[files/tests/int/redirects.int.test.ts.md|tests/int/redirects.int.test.ts]] (import, line 18)

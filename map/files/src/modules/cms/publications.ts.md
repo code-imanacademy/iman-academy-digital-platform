@@ -23,7 +23,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 28)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 31)
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 13)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 14)
 - [[files/src/components/site/publications.tsx.md|src/components/site/publications.tsx]] (import, line 6)

@@ -26,7 +26,7 @@ Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and 
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 473)
 - [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (mention, line 26)
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 25)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 28)
 - [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 11)
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]] (import, line 8)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (import, line 10)

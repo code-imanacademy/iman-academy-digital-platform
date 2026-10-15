@@ -30,6 +30,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (import, line 9)
 - [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 9)
 - [[files/src/modules/cms/people.ts.md|src/modules/cms/people.ts]] (import, line 9)
+- [[files/src/modules/cms/preview.ts.md|src/modules/cms/preview.ts]] (import, line 12)
 - [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 9)
 - [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (import, line 9)
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 9)

@@ -23,7 +23,7 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Content list
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 30)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 33)
 - [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (import, line 20)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 18)
 - [[files/src/components/site/testimonials.tsx.md|src/components/site/testimonials.tsx]] (import, line 6)

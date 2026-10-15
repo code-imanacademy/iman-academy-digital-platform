@@ -23,7 +23,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 26)
+- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 29)
 - [[files/src/app/(frontend)/en/documents/[slug]/route.ts.md|src/app/(frontend)/en/documents/[slug]/route.ts]] (import, line 13)
 - [[files/src/collections/DocumentFiles.ts.md|src/collections/DocumentFiles.ts]] (import, line 12)
 - [[files/src/collections/Documents.ts.md|src/collections/Documents.ts]] (import, line 12)

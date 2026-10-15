@@ -3,9 +3,10 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-63 files.
+65 files.
 
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (2 out, 1 in)
+- [[files/src/components/site/DraftPreview.test.tsx.md|src/components/site/DraftPreview.test.tsx]] (1 out, 0 in)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (3 out, 0 in)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 3 in)
@@ -54,6 +55,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (2 out, 1 in)
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (1 out, 2 in)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (3 out, 1 in)
+- [[files/tests/int/preview.int.test.ts.md|tests/int/preview.int.test.ts]] (3 out, 0 in)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (8 out, 1 in)
 - [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]] (4 out, 1 in)
 - [[files/tests/int/redirects.int.test.ts.md|tests/int/redirects.int.test.ts]] (4 out, 0 in)

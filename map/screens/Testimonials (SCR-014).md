@@ -41,7 +41,6 @@ Features: F-015.
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-015)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-015)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-015)
-- [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (F-015)
 - [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (F-015)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (F-015)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (F-015)
