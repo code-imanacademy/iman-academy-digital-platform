@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `b1d47bb` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 403 files, 1349 connections between files, 140 commits.
+Built from commit `f91367d` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 403 files, 1349 connections between files, 141 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-15 [[changes/2026-10|f91367d]] feat(m1): F-032 the 11 Instagram reels import as "Watch on Instagram" cards, not embeds (D-096) (7 files)
 - 2026-10-15 [[changes/2026-10|b1d47bb]] docs: staging deploy of e2351a0 (staff draft preview, A-060) (1 files)
 - 2026-10-15 [[changes/2026-10|01e2362]] feat(m1): staff draft preview: staff whose roles cover a site see its draft pages at their public addresses (A-060) (6 files)
 - 2026-10-15 [[changes/2026-10|4329e10]] docs: 2026-10-15 work verified by a fresh-context verifier (a432d26); the six D-097 targets written out (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (4 files)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (22 files)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (4 files)
-- 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (21 files)
 
 ## Unlinked files
 

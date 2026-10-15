@@ -2,11 +2,11 @@
 path: "src/modules/migration/wordpress/cornerstone.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6388
-lines: 174
-commits: 1
+bytes: 6615
+lines: 178
+commits: 2
 first_commit: 2026-09-26
-last_commit: "2026-09-26 1c9855b"
+last_commit: "2026-10-15 f91367d"
 ---
 # cornerstone.ts
 
@@ -19,7 +19,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 ## Links to
 
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 6)
-- [[files/src/modules/migration/wordpress/types.ts.md|src/modules/migration/wordpress/types.ts]] (import, line 15)
+- [[files/src/modules/migration/wordpress/types.ts.md|src/modules/migration/wordpress/types.ts]] (import, line 16)
 
 ## Linked from
 
@@ -28,4 +28,5 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|f91367d]] feat(m1): F-032 the 11 Instagram reels import as "Watch on Instagram" cards, not embeds (D-096) (+5 -1)
 - 2026-09-26 [[changes/2026-09|1c9855b]] feat(migration): WordPress reader and dry run, F-032 slice A (D-073) (+173 -0)
