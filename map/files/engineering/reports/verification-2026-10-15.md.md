@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-15.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 4193
-lines: 42
-commits: 1
+bytes: 5247
+lines: 46
+commits: 2
 first_commit: 2026-10-15
-last_commit: "2026-10-15 bdc457e"
+last_commit: "2026-10-15 4329e10"
 ---
 # verification-2026-10-15.md
 
@@ -29,4 +29,5 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Content list
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|4329e10]] docs: 2026-10-15 work verified by a fresh-context verifier (a432d26); the six D-097 targets written out (+5 -1)
 - 2026-10-15 [[changes/2026-10|bdc457e]] docs: F-015 on staging (d7155bc): AC-019 PASS; the D-097 reload recorded (+41 -0)
