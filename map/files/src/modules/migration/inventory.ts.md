@@ -2,11 +2,11 @@
 path: "src/modules/migration/inventory.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 8508
-lines: 241
-commits: 1
+bytes: 9107
+lines: 253
+commits: 2
 first_commit: 2026-09-30
-last_commit: "2026-09-30 340ed4c"
+last_commit: "2026-10-15 ed08c8d"
 ---
 # inventory.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Links to
 
-- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 43)
+- [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 53)
 - [[files/src/modules/migration/csv.ts.md|src/modules/migration/csv.ts]] (import, line 7)
 
 ## Linked from
@@ -33,4 +33,5 @@ Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (+13 -1)
 - 2026-09-30 [[changes/2026-09|340ed4c]] feat(m0): F-005 slice A, the owner's dispositions in the inventory (D-084, D-085; R-064, AC-006) (+240 -0)

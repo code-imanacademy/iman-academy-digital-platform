@@ -29,6 +29,7 @@ Users: Prospective parent.
 
 Features: F-015.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-015)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-015)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-015)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-015)
