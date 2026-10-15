@@ -1,6 +1,8 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 7 (2026-10-15: testimonial lists, F-015)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 8 (2026-10-15: staff draft preview, A-060)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
+// Staff whose roles cover the site see the newest version instead, drafts included, marked as a
+// preview and kept out of search (src/modules/cms/preview.ts, A-060).
 import config from '@payload-config'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
@@ -8,6 +10,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
 import { Blocks, Hero, type PageBlock } from '../../../components/site/blocks'
+import { DraftPreviewBanner } from '../../../components/site/DraftPreview'
 import { JsonLd } from '../../../components/site/JsonLd'
 import { ProgrammeFacts } from '../../../components/site/programmes'
 import { SiteFooter, SiteHeader } from '../../../components/site/SiteChrome'
@@ -28,6 +31,7 @@ import { withEventLists } from '../../../modules/cms/events'
 import { withPublicationLists } from '../../../modules/cms/publications'
 import { withPeopleLists } from '../../../modules/cms/people'
 import { withTestimonialLists } from '../../../modules/cms/testimonials'
+import { findPage, previewerFor, type Previewer } from '../../../modules/cms/preview'
 import { withProgrammeLists } from '../../../modules/cms/programmes'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
 import { publishedSettings } from '../../../modules/cms/site-settings'
@@ -42,24 +46,20 @@ async function load(params: Props['params']) {
   const { slug } = await params
   const payload = await getPayload({ config })
   const site = await siteForHost(payload, (await headers()).get('host'))
-  if (!site) return { site: null, page: null, settings: null, operationsLink: null }
-  const found = await payload.find({
-    collection: 'pages',
-    where: { and: [{ site: { equals: site.id } }, { slug: { equals: slugForPath(slug) } }] },
-    limit: 1,
-    depth: 1,
-    overrideAccess: false,
-  })
-  const [settings, opsLink] = await Promise.all([
+  if (!site)
+    return { site: null, page: null, settings: null, operationsLink: null, previewer: null }
+  const previewer = await previewerFor(payload, site.id, await headers())
+  const [page, settings, opsLink] = await Promise.all([
+    findPage(payload, site.id, slugForPath(slug), previewer),
     publishedSettings(payload, site.id),
     operationsLink(payload, site.id),
   ])
-  return { site, page: found.docs[0] ?? null, settings, operationsLink: opsLink }
+  return { site, page, settings, operationsLink: opsLink, previewer }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const { site, page, settings } = await load(params)
+  const { site, page, settings, previewer } = await load(params)
   const suffix = settings?.seo?.titleSuffix || site?.name || 'Iman Academy'
   const fallback = settings?.seo?.defaultDescription
   if (!page) {
@@ -69,16 +69,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (slug?.length) return { title: suffix }
     return pageMetadata({ site, title: suffix, description: describe(fallback), path: '/' })
   }
-  return pageMetadata({
+  const metadata = pageMetadata({
     site,
     title: page.seo?.metaTitle || (page.slug === 'home' ? suffix : `${page.title} | ${suffix}`),
     description: describe(page.seo?.metaDescription, page.hero?.intro, fallback),
     path: pagePath(slugForPath(slug)),
   })
+  // A preview is never indexed, even if a crawler somehow carried a staff session (A-060).
+  return previewer ? { ...metadata, robots: { index: false, follow: false } } : metadata
 }
 
-/** The titles of a nested page's published ancestors, by slug, for its breadcrumb trail. */
-async function ancestorTitles(siteId: number | string, slug: string) {
+/** The titles of a nested page's ancestors, by slug, for its breadcrumb trail; drafts in a preview. */
+async function ancestorTitles(siteId: number | string, slug: string, previewer: Previewer | null) {
   const slugs = ancestorSlugs(slug)
   if (!slugs.length) return new Map<string, string>()
   const payload = await getPayload({ config })
@@ -89,13 +91,14 @@ async function ancestorTitles(siteId: number | string, slug: string) {
     depth: 0,
     select: { slug: true, title: true },
     overrideAccess: false,
+    ...(previewer ? { draft: true, user: previewer } : {}),
   })
   return new Map(found.docs.map((d) => [d.slug, d.title]))
 }
 
 export default async function PublicPage({ params }: Props) {
   const { slug } = await params
-  const { site, page, settings, operationsLink: opsLink } = await load(params)
+  const { site, page, settings, operationsLink: opsLink, previewer } = await load(params)
   if (!page || !site) {
     if (!slug?.length) {
       return (
@@ -148,12 +151,18 @@ export default async function PublicPage({ params }: Props) {
       : [
           breadcrumbLd(
             origin,
-            pageCrumbs(page.slug, page.title, await ancestorTitles(site.id, page.slug), site.name),
+            pageCrumbs(
+              page.slug,
+              page.title,
+              await ancestorTitles(site.id, page.slug, previewer),
+              site.name,
+            ),
           ),
         ]
   return (
     <>
       <JsonLd data={structured} />
+      {previewer && <DraftPreviewBanner page={page} />}
       <SiteHeader siteName={site.name} settings={settings} />
       <main id="main">
         <Hero heading={page.hero.heading} intro={page.hero.intro} />
