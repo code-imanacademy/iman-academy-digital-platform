@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 56781
-lines: 431
-commits: 28
+bytes: 57298
+lines: 432
+commits: 29
 first_commit: 2026-09-23
-last_commit: "2026-10-15 bdc457e"
+last_commit: "2026-10-15 b1d47bb"
 ---
 # release-runbook.md
 
@@ -28,6 +28,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 134)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 - [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 124)
+- [[files/tests/int/preview.int.test.ts.md|tests/int/preview.int.test.ts]] (mention, line 177)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 66)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 95)
 
@@ -45,6 +46,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-15 [[changes/2026-10|b1d47bb]] docs: staging deploy of e2351a0 (staff draft preview, A-060) (+1 -0)
 - 2026-10-15 [[changes/2026-10|bdc457e]] docs: F-015 on staging (d7155bc): AC-019 PASS; the D-097 reload recorded (+1 -0)
 - 2026-10-15 [[changes/2026-10|7d267ff]] docs: staging inventory and redirect reload for D-097 (ed08c8d): 6 redirects added, table check PASS (+1 -0)
 - 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (+3 -0)
@@ -54,5 +56,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+1 -0)
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (+1 -0)
 - 2026-10-06 [[changes/2026-10|8dbe237]] docs: F-033 on staging (cc2388c): AC-045 PASS except the click in a real browser; deploy log brought up to date (+2 -0)
-- 2026-10-04 [[changes/2026-10|f0c2adf]] docs: F-030 slice 2 on staging (f802023): 20 drafts carry their Yoast search text, AC-041 PASS (+1 -0)
-- and 18 earlier changes
+- and 19 earlier changes
