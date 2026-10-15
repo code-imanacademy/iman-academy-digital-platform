@@ -19,7 +19,7 @@ Session: Claude Code on the dev-ahmed PC, 2026-10-15, on the owner's answers to 
 | 2 | `pnpm inventory:load`, one-off migrate container, inventory mounted read-only | updated 6, unchanged 1,041, failed 0. PASS |
 | 3 | `pnpm redirects:load` | created 6, unchanged 112, failed 0. PASS |
 | 4 | `pnpm inventory:table-check` | url 124 of 124, media 863 of 863, download 1 of 1, redirect 59 of 59; redirect and merge rows with their one redirect 118 of 118. PASS |
-| 5 | The six addresses | /learning/, /early-learning-centre/, /dap-unit-lower-primary/, /girls-section/, /boys-section/, /sdg-action/ each 301 to its D-097 target. PASS |
+| 5 | The six addresses | /learning/, /early-learning-centre/, /dap-unit-lower-primary/, /girls-section/, /boys-section/, /sdg-action/ each 301 to its D-097 target: /en/explore/our-curriculum, /en/explore/early-years, /en/explore/primary-years, /en/explore/our-learners (both sections) and /en/student-life/the-community-helper. PASS |
 
 Not done: the six pages' earlier drafts (WordPress 2440, 2471, 2473, 2476, 2478, 2490) remain on staging, unpublished; their removal waits for the owner.
 
@@ -39,3 +39,7 @@ Built in 5653ccc (A-059) and 3d5997e (review fix: consent changes audited). One 
 The synthetic testimonials and page stay on staging as test content, as the earlier verification pages do.
 
 Not run: the withdrawal flow on staging (covered by the integration test "consent withdrawn: a publisher unpublishes it, and it cannot be published again"); the real testimonials, which staff enter from the imported draft of /en/news-and-stories/testimonials (A-059).
+
+## 3. Fresh-context verification
+
+A verifier agent with no context from this session, at a432d26: VERIFIED. Reproduced: the change confined to the 23 named files (the five map commits touch map/ only); `pnpm run ci:local` exit 0 with 601 of 601 tests in 55 files; exactly 6 inventory rows changed from keep to redirect with D-097, `pnpm inventory:check` 1,047 of 1,047; staging on iadp-app:d7155bc with the six redirects to the targets above, the public API listing 1 testimonial (also with `draft=true`), the unconsented one 404, versions 403, and the verification page with one h1 showing only the consented testimonial; the migration's up() adds only. Its one finding, that this report did not print the six targets, is fixed above. Not re-run by the verifier: the scratch-database proof, the deploy, the browser checks and the AC-019 publishing script (section 2 checks 2 to 4 and 6).
