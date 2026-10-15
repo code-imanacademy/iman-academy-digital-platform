@@ -6,10 +6,16 @@
 // while it is published and its consent is recorded. When consent is withdrawn, a publisher
 // unpublishes it from the workflow panel, and the consent state keeps it from being published
 // again. The image is of the media library of the same site.
-import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
+import {
+  APIError,
+  type CollectionAfterChangeHook,
+  type CollectionBeforeChangeHook,
+  type CollectionConfig,
+} from 'payload'
 
 import { userOf } from '../modules/access/payload-access'
 import { can } from '../modules/access/policy'
+import { changedFields, recordAudit } from '../modules/audit/audit'
 import { mediaOfOwnSite } from '../modules/cms/media'
 import { CONSENT_STATES, CONTRIBUTOR_TYPES, consentProblem } from '../modules/cms/testimonials'
 import {
@@ -37,6 +43,28 @@ const consentBeforePublishing: CollectionBeforeChangeHook = ({ data, originalDoc
   const problem = consentProblem(state)
   if (problem) throw new APIError(problem, 400, null, true)
   return data
+}
+
+/**
+ * Every change to a testimonial's consent is audited (platform-guardrails.md; review of 5653ccc).
+ * The note may name a person, so the audit says only that it changed.
+ */
+const auditConsent: CollectionAfterChangeHook = async ({ doc, previousDoc, operation, req }) => {
+  const change = changedFields(
+    operation === 'create' ? null : previousDoc,
+    doc,
+    ['consentState', 'consentNote'],
+    ['consentNote'],
+  )
+  if (change)
+    await recordAudit(req, {
+      action: 'testimonials.consent',
+      subjectType: 'testimonials',
+      subjectId: doc.id,
+      site: idOf(doc.site) as number | null,
+      ...change,
+    })
+  return doc
 }
 
 export const Testimonials: CollectionConfig = {
@@ -170,5 +198,6 @@ export const Testimonials: CollectionConfig = {
       // An image of the testimonial's own site only (D-023).
       mediaOfOwnSite,
     ],
+    afterChange: [auditConsent],
   },
 }

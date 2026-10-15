@@ -203,6 +203,44 @@ describe('testimonials (F-015, AC-019)', () => {
     await expect(step(publisher, t.id, 'publish')).rejects.toThrow(/withdrawn/)
   })
 
+  it('audits each change of consent, without the note itself', async () => {
+    const t = await newTestimonial({ consentNote: 'Synthetic note' })
+    await payload.update({
+      collection: 'testimonials',
+      id: t.id,
+      data: { consentState: 'recorded' },
+      draft: true,
+      overrideAccess: false,
+      user: author,
+    })
+    await publish(t.id)
+    await payload.update({
+      collection: 'testimonials',
+      id: t.id,
+      data: { consentState: 'withdrawn' },
+      draft: true,
+      overrideAccess: false,
+      user: author,
+    })
+    const events = await payload.find({
+      collection: 'audit-events',
+      where: {
+        and: [
+          { action: { equals: 'testimonials.consent' } },
+          { subjectId: { equals: String(t.id) } },
+        ],
+      },
+      sort: 'occurredAt',
+      pagination: false,
+      overrideAccess: true,
+    })
+    const states = events.docs.map(
+      (e) => (e.after as { consentState?: string } | null)?.consentState,
+    )
+    expect(states).toEqual(['not-recorded', 'recorded', 'withdrawn'])
+    expect(JSON.stringify(events.docs.map((e) => e.after))).not.toContain('Synthetic note')
+  })
+
   it('staff of another site cannot create a testimonial here', async () => {
     const trustEditor = await staff(['trust-content-editor'], 'trust')
     await expect(newTestimonial({}, trustEditor)).rejects.toThrow()
