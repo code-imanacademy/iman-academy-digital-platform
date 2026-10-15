@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `ed08c8d` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 391 files, 1313 connections between files, 133 commits.
+Built from commit `7d267ff` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 391 files, 1313 connections between files, 134 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-15 [[changes/2026-10|7d267ff]] docs: staging inventory and redirect reload for D-097 (ed08c8d): 6 redirects added, table check PASS (1 files)
 - 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (6 files)
 - 2026-10-14 [[changes/2026-10|58e2f63]] docs: 2026-10-14 work verified by a fresh-context verifier (adacd01) (1 files)
 - 2026-10-14 [[changes/2026-10|adacd01]] docs: name the three browser checks in playwright.config.ts so the project map links them (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-06 [[changes/2026-10|b6a0ee5]] docs: F-011 and F-014 fresh-context verification; the two fix commits cited correctly (012fe47, 37d4e56) (1 files)
 - 2026-10-06 [[changes/2026-10|e90bcdb]] docs: F-011 and F-014 on staging (db2c081): AC-015 PASS on a synthetic programme, AC-018 PASS; migrations proved from empty (4 files)
 - 2026-10-06 [[changes/2026-10|37d4e56]] fix(m1): the forms migration rolls back: drop the foreign keys into its tables first (1 files)
-- 2026-10-06 [[changes/2026-10|012fe47]] fix(m1): a database builds from empty again: the roles migration seeds the roles of 2026-09-24 (3 files)
 
 ## Unlinked files
 
