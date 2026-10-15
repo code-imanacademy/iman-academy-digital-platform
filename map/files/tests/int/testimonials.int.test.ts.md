@@ -24,7 +24,7 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Content list
 
 ## Linked from
 
-- [[files/engineering/features.md.md|engineering/features.md]] (mention, line 32)
+- [[files/engineering/reports/verification-2026-10-15.md.md|engineering/reports/verification-2026-10-15.md]] (mention, line 32)
 
 ## Packages imported
 

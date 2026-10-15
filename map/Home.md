@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `3d5997e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 398 files, 1334 connections between files, 136 commits.
+Built from commit `bdc457e` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 399 files, 1337 connections between files, 137 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 63 | 162 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 49 | 453 |
+| [[areas/Engineering records\|Engineering records]] | 50 | 456 |
 | [[areas/Application\|Application]] | 207 | 524 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-15 [[changes/2026-10|bdc457e]] docs: F-015 on staging (d7155bc): AC-019 PASS; the D-097 reload recorded (3 files)
 - 2026-10-15 [[changes/2026-10|3d5997e]] fix(m1): F-015 review of 5653ccc: every change of a testimonial's consent is audited, without the note (3 files)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (17 files)
 - 2026-10-15 [[changes/2026-10|7d267ff]] docs: staging inventory and redirect reload for D-097 (ed08c8d): 6 redirects added, table check PASS (1 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-06 [[changes/2026-10|d02b58e]] docs: cite the F-018 commit by its id (1 files)
 - 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (4 files)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (20 files)
-- 2026-10-06 [[changes/2026-10|b6a0ee5]] docs: F-011 and F-014 fresh-context verification; the two fix commits cited correctly (012fe47, 37d4e56) (1 files)
 
 ## Unlinked files
 

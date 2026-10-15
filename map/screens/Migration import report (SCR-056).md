@@ -55,6 +55,7 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-032)
 - [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-032)
 - [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (F-032)
+- [[files/engineering/reports/verification-2026-10-15.md.md|engineering/reports/verification-2026-10-15.md]] (F-005)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (F-032)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (F-032)
 - [[files/src/collections/MigrationInventory.ts.md|src/collections/MigrationInventory.ts]] (F-005)

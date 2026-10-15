@@ -30,12 +30,14 @@ Users: Prospective parent.
 Features: F-015.
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (names this screen) (F-015)
+- [[files/engineering/reports/verification-2026-10-15.md.md|engineering/reports/verification-2026-10-15.md]] (names this screen) (F-015)
 - [[files/src/components/site/testimonials.tsx.md|src/components/site/testimonials.tsx]] (names this screen) (F-015)
 - [[files/src/modules/cms/testimonials.test.tsx.md|src/modules/cms/testimonials.test.tsx]] (names this screen) (F-015)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-015)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-015)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-015)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-015)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-015)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-015)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (F-015)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-015)
