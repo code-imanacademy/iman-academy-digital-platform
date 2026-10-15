@@ -1,0 +1,41 @@
+# Verification report: F-015 testimonials with consent state (AC-019) on staging; the D-097 inventory reload
+
+```
+schema: 1
+version: 1
+status: proposed 2026-10-15
+based-on: REQUIREMENTS engineering/requirements/m0-m1.md (R-075, AC-019, R-064, AC-006); DECISIONS D-094, D-097, A-059, A-058, D-084
+refs: F-015, R-075, AC-019, D-094, A-059, MG-012, SCR-014, F-005, D-097, AC-006
+supersedes: none
+```
+
+Session: Claude Code on the dev-ahmed PC, 2026-10-15, on the owner's answers to U-095, U-008, U-103 and U-104, "commit and reload staging", "yes start" (F-015) and "Push and deploy".
+
+## 1. The D-097 inventory reload (ed08c8d), on 03bb040
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | `pnpm inventory:check` against the files | 1,047 of 1,047 rows with a disposition; class counts as the audit. PASS |
+| 2 | `pnpm inventory:load`, one-off migrate container, inventory mounted read-only | updated 6, unchanged 1,041, failed 0. PASS |
+| 3 | `pnpm redirects:load` | created 6, unchanged 112, failed 0. PASS |
+| 4 | `pnpm inventory:table-check` | url 124 of 124, media 863 of 863, download 1 of 1, redirect 59 of 59; redirect and merge rows with their one redirect 118 of 118. PASS |
+| 5 | The six addresses | /learning/, /early-learning-centre/, /dap-unit-lower-primary/, /girls-section/, /boys-section/, /sdg-action/ each 301 to its D-097 target. PASS |
+
+Not done: the six pages' earlier drafts (WordPress 2440, 2471, 2473, 2476, 2478, 2490) remain on staging, unpublished; their removal waits for the owner.
+
+## 2. F-015 testimonials, candidate d7155bc
+
+Built in 5653ccc (A-059) and 3d5997e (review fix: consent changes audited). One additive migration, 20261015_055750_testimonials. Independent review of 5653ccc: approve with fixes; warning 1 (consent changes not audited) fixed in 3d5997e; notes 2 to 8 need no change (A-059 addendum).
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Local checks | lint, typecheck, format clean; 601 of 601 tests (55 files), 17 more than at 03bb040 (inventory.test.ts 1 for D-097, testimonials.int.test.ts 11, testimonials.test.tsx 5). With the consent rule switched off, 3 of the then 10 integration tests failed, then passed restored. PASS |
+| 2 | Migration proof on a scratch database (`iadp_scratch_f015`, dropped afterwards) | iadp-migrate:03bb040 up from empty: 146 tables. iadp-migrate:d7155bc up: 150 tables, 4 testimonial tables. `migrate:down`: only 20261015_055750_testimonials went down; 146 tables, 0 testimonial tables, 0 testimonial enum types. Up again: 150. The migration renames no existing index (the collection is registered last). PASS |
+| 3 | Deploy (runbook N4), after pushing dev-ahmed | migrate:status: 1 new; migrate: 20261015_055750_testimonials, identity up to date; app and worker started, Ready; `/`, `/admin`, `/sitemap.xml`, `/admin/collections/testimonials`, `/api/testimonials` 200. PASS |
+| 4 | AC-019 on staging | engineering/work/verify-f015/zz-f015-check.ts (git-ignored), copied into the worker, run as the synthetic author, reviewer and publisher, then removed (16 scripts, as shipped): a synthetic testimonial with no consent recorded, submitted and approved, was refused at publishing with "Record the contributor’s consent before this testimonial is published."; one with consent recorded published. PASS |
+| 5 | The public read | /verify-1510-testimonials 200, one h1, shows "Synthetic parent B" only; the public API lists 1 testimonial (also with `draft=true`); the unconsented one by id 404, the consented one 200; the versions endpoint 403; the sitemap lists no testimonial (only the verification page itself). PASS |
+| 6 | Browser checks (D-093), `pnpm test:browser` against staging | 8 of 8 at both viewports; AC-011 scanned 19 addresses (the testimonial list page among them), 0 failures, 0 undecided contrast pairs. PASS |
+
+The synthetic testimonials and page stay on staging as test content, as the earlier verification pages do.
+
+Not run: the withdrawal flow on staging (covered by the integration test "consent withdrawn: a publisher unpublishes it, and it cannot be published again"); the real testimonials, which staff enter from the imported draft of /en/news-and-stories/testimonials (A-059).
