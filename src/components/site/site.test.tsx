@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 6 (2026-10-06: the programme, people, document and event and publication lists and Arabic text join the approved set, F-011, F-014, F-018, F-013, F-017, F-019)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:40Z | Version: 7 (2026-10-15: the testimonial list joins the approved set, F-015)
 // Checks of the Academy components and tokens (F-008, F-010): exactly one h1 on a page (AC-010,
 // R-068), only the approved blocks and no raw HTML, CSS or style field (AC-014, R-070), safe links,
 // and WCAG 2.2 AA contrast for every text and background pair the components use (AC-011, R-023).
@@ -75,6 +75,8 @@ describe('only the approved blocks, and no raw HTML or styling (AC-014)', () => 
       'programmeList',
       // The people list of F-014: the shown profiles of one named list, nothing else.
       'peopleList',
+      // The testimonial list of F-015: published testimonials with consent recorded, and a count.
+      'testimonialList',
       // The document list of F-018: the listed documents, optionally of one category.
       'documentList',
       // The event list of F-013: upcoming or past published events, and a count.

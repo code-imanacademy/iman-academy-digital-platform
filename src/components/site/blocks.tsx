@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 6 (2026-10-06: the programme, people, document, event and publication list blocks, F-011, F-014, F-018, F-013, F-017; Arabic text, F-019)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 7 (2026-10-15: the testimonial list block, F-015)
 // The Academy components that render page blocks (F-008, F-010). They use design tokens only
 // (AC-009). Headings inside blocks start at h2, because the hero heading is the page's one h1
 // (R-068, AC-010). Rich text is rendered from its structured form, never as HTML (R-070).
@@ -15,6 +15,7 @@ import type { PublicationSummary } from '../../modules/cms/publications'
 import type { PersonSummary } from '../../modules/cms/people'
 import type { ProgrammeSummary } from '../../modules/cms/programmes'
 import type { StorySummary } from '../../modules/cms/stories'
+import type { TestimonialSummary } from '../../modules/cms/testimonials'
 import { getEnv } from '../../modules/system/env'
 import { EnquiryForm } from './EnquiryForm'
 import { MediaImage, SIZES, visibleMedia } from './media'
@@ -25,6 +26,7 @@ import { PeopleGrid } from './people'
 import { ProgrammeGrid } from './programmes'
 import { Section } from './SiteChrome'
 import { StoryGrid } from './stories'
+import { TestimonialList } from './testimonials'
 
 export type PageBlock =
   | { blockType: 'richText'; id?: string | null; content: unknown }
@@ -73,6 +75,14 @@ export type PageBlock =
       heading?: string | null
       // Attached by the page before rendering (withPeopleLists): shown profiles only (AC-018).
       people?: PersonSummary[]
+    }
+  | {
+      blockType: 'testimonialList'
+      id?: string | null
+      heading?: string | null
+      limit?: number | null
+      // Attached by the page before rendering (withTestimonialLists): consent recorded only (AC-019).
+      testimonials?: TestimonialSummary[]
     }
   | {
       blockType: 'documentList'
@@ -325,6 +335,15 @@ export function Blocks({ blocks }: { blocks: PageBlock[] }) {
                   <h2 className="mb-6 text-h2 font-bold text-primary">{block.heading}</h2>
                 )}
                 <PeopleGrid people={block.people ?? []} headingLevel={block.heading ? 3 : 2} />
+              </Section>
+            )
+          case 'testimonialList':
+            return (
+              <Section key={key}>
+                {block.heading && (
+                  <h2 className="mb-6 text-h2 font-bold text-primary">{block.heading}</h2>
+                )}
+                <TestimonialList testimonials={block.testimonials ?? []} />
               </Section>
             )
           case 'documentList':

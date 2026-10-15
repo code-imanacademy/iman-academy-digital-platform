@@ -93,6 +93,7 @@ export interface Config {
     events: Event;
     publications: Publication;
     'migration-inventory': MigrationInventory;
+    testimonials: Testimonial;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -130,6 +131,7 @@ export interface Config {
     events: EventsSelect<false> | EventsSelect<true>;
     publications: PublicationsSelect<false> | PublicationsSelect<true>;
     'migration-inventory': MigrationInventorySelect<false> | MigrationInventorySelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -341,6 +343,16 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'peopleList';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * How many testimonials to show, 1 to 48.
+             */
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonialList';
           }
         | {
             heading?: string | null;
@@ -1564,6 +1576,50 @@ export interface MigrationInventory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  /**
+   * The words as the contributor gave them.
+   */
+  quote: string;
+  /**
+   * How the contributor is named publicly, as they agreed, such as "Parent of a Year 4 student".
+   */
+  contributorName: string;
+  contributorType: 'parent' | 'alumni' | 'other';
+  /**
+   * A short name for the record, such as "parent-year-4-2025". Not shown publicly.
+   */
+  slug: string;
+  site: number | Site;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  /**
+   * Only a testimonial with consent recorded can be published. If consent is withdrawn, set it here and ask a publisher to unpublish it at once.
+   */
+  consentState: 'recorded' | 'not-recorded' | 'withdrawn';
+  /**
+   * Such as "Given by the parent with the testimonial (D-094)" or the date of a signed form.
+   */
+  consentNote?: string | null;
+  /**
+   * Lists show testimonials from the lowest number up.
+   */
+  order?: number | null;
+  /**
+   * Optional. Shown only once the image is ready for the public (D-089).
+   */
+  image?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1689,6 +1745,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'migration-inventory';
         value: number | MigrationInventory;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1861,6 +1921,14 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               list?: T;
+              id?: T;
+              blockName?: T;
+            };
+        testimonialList?:
+          | T
+          | {
+              heading?: T;
+              limit?: T;
               id?: T;
               blockName?: T;
             };
@@ -2700,6 +2768,25 @@ export interface MigrationInventorySelect<T extends boolean = true> {
   notes?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  quote?: T;
+  contributorName?: T;
+  contributorType?: T;
+  slug?: T;
+  site?: T;
+  workflowState?: T;
+  consentState?: T;
+  consentNote?: T;
+  order?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -22,6 +22,7 @@ import * as migration_20261006_162810_events from './20261006_162810_events';
 import * as migration_20261006_165857_publications from './20261006_165857_publications';
 import * as migration_20261006_172213_arabic_text from './20261006_172213_arabic_text';
 import * as migration_20261014_132451_migration_inventory from './20261014_132451_migration_inventory';
+import * as migration_20261015_055750_testimonials from './20261015_055750_testimonials';
 
 export const migrations = [
   {
@@ -142,6 +143,11 @@ export const migrations = [
   {
     up: migration_20261014_132451_migration_inventory.up,
     down: migration_20261014_132451_migration_inventory.down,
-    name: '20261014_132451_migration_inventory'
+    name: '20261014_132451_migration_inventory',
+  },
+  {
+    up: migration_20261015_055750_testimonials.up,
+    down: migration_20261015_055750_testimonials.down,
+    name: '20261015_055750_testimonials'
   },
 ];

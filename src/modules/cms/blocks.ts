@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 8 (2026-10-06: the programme, people, document, event and publication list blocks, F-011, F-014, F-018, F-013, F-017; the Arabic text block, F-019)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 9 (2026-10-15: the testimonial list block, F-015)
 // The approved Academy blocks for pages (F-010, R-070, AC-014). Editors choose blocks and content,
 // never layout or styling: there is no raw HTML, custom CSS or inline style field, and rich text is
 // limited to structural formatting (no h1, which the page hero owns; no alignment or colour).
@@ -242,6 +242,23 @@ export const PeopleListBlock: Block = {
   ],
 }
 
+/** The site's published testimonials with consent recorded, in their order (F-015, R-075, AC-019). */
+export const TestimonialListBlock: Block = {
+  slug: 'testimonialList',
+  labels: { singular: 'Testimonial list', plural: 'Testimonial lists' },
+  fields: [
+    { name: 'heading', type: 'text', maxLength: 80 },
+    {
+      name: 'limit',
+      type: 'number',
+      min: 1,
+      max: 48,
+      defaultValue: 24,
+      admin: { description: 'How many testimonials to show, 1 to 48.' },
+    },
+  ],
+}
+
 /** The site's published publications, newest first (F-017, R-077; SCR-015). */
 export const PublicationListBlock: Block = {
   slug: 'publicationList',
@@ -354,6 +371,7 @@ export const PAGE_BLOCKS: Block[] = [
   StoryListBlock,
   ProgrammeListBlock,
   PeopleListBlock,
+  TestimonialListBlock,
   DocumentListBlock,
   EventListBlock,
   PublicationListBlock,

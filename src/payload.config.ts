@@ -28,6 +28,7 @@ import { Publications } from './collections/Publications'
 import { MigrationInventory } from './collections/MigrationInventory'
 import { Documents } from './collections/Documents'
 import { People } from './collections/People'
+import { Testimonials } from './collections/Testimonials'
 import { Stories } from './collections/Stories'
 import { StoryCategories, StoryTags } from './collections/StoryTaxonomies'
 import { Sites } from './collections/Sites'
@@ -109,6 +110,7 @@ export default buildConfig({
     Events,
     Publications,
     MigrationInventory,
+    Testimonials,
   ],
   // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
   // rule that one active system administrator always remains (F-022).
