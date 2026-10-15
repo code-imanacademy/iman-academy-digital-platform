@@ -43,3 +43,16 @@ Not run: the withdrawal flow on staging (covered by the integration test "consen
 ## 3. Fresh-context verification
 
 A verifier agent with no context from this session, at a432d26: VERIFIED. Reproduced: the change confined to the 23 named files (the five map commits touch map/ only); `pnpm run ci:local` exit 0 with 601 of 601 tests in 55 files; exactly 6 inventory rows changed from keep to redirect with D-097, `pnpm inventory:check` 1,047 of 1,047; staging on iadp-app:d7155bc with the six redirects to the targets above, the public API listing 1 testimonial (also with `draft=true`), the unconsented one 404, versions 403, and the verification page with one h1 showing only the consented testimonial; the migration's up() adds only. Its one finding, that this report did not print the six targets, is fixed above. Not re-run by the verifier: the scratch-database proof, the deploy, the browser checks and the AC-019 publishing script (section 2 checks 2 to 4 and 6).
+
+## 4. D-096 Instagram cards, candidate e0d7a7a
+
+Built in f91367d. The reader turns an Instagram reel or post (a Cornerstone video element or an iframe) into an instagram block, its address rebuilt from the kind and id only; the converter makes it a Call to action block, "Video on Instagram" with "Watch on Instagram" linking to the reel. No Instagram script or embed reaches the new site.
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Local checks | lint, typecheck, format clean; 612 of 612 tests (57 files), 4 new (an embed becomes a card with no flag; the address finder, which refuses other hosts, profiles and short ids; an Instagram iframe; the converter's card, whose link passes the publishing rule). PASS |
+| 2 | Dry run on the 2026-09-24 package (`pnpm wp:dry-run`, report in C:\IADP-import\reports\) | instagram blocks 11; no `unsupported-video:instagram` flag (4 `unsupported-video:no-source` remain, elements with no embed at all); needs restructuring 13 of 109, against 20 of 109 on 2026-09-26: the 7 reel items (3898, 4186, 4423, 4731, 4735, 5241, 5252) now import unattended. PASS |
+| 3 | Deploy and import re-run on staging (runbook N4 step 7, package mounted read-only) | iadp-app:e0d7a7a, no migration; `pnpm wp:import`: pages updated 5, unchanged 58; stories updated 2, unchanged 35; failed 0; none left for being published or edited by staff; conversion note instagram-as-card 11. PASS |
+| 4 | The stored cards | in the latest versions: 9 Instagram call-to-action blocks on 5 pages and 2 on 2 stories, 11 in all, each linking to https://www.instagram.com/<kind>/<id>/ with no query. PASS |
+
+Not done: thumbnails beside the cards (D-096: when the owner supplies them, staff add an Image block); the items stay drafts until the content review.
