@@ -23,6 +23,7 @@ Imported by:
 - [[files/src/scripts/inventory-load.ts.md|src/scripts/inventory-load.ts]]
 - [[files/src/scripts/inventory-table-check.ts.md|src/scripts/inventory-table-check.ts]]
 - [[files/src/scripts/media-sizes.ts.md|src/scripts/media-sizes.ts]]
+- [[files/src/scripts/media-worklist.ts.md|src/scripts/media-worklist.ts]]
 - [[files/src/scripts/redirects-load.ts.md|src/scripts/redirects-load.ts]]
 - [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]]
 - [[files/src/scripts/worker.ts.md|src/scripts/worker.ts]]

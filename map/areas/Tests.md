@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-65 files.
+66 files.
 
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (2 out, 1 in)
 - [[files/src/components/site/DraftPreview.test.tsx.md|src/components/site/DraftPreview.test.tsx]] (1 out, 0 in)
@@ -15,6 +15,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/cms/documents.test.tsx.md|src/modules/cms/documents.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (3 out, 1 in)
 - [[files/src/modules/cms/forms.test.ts.md|src/modules/cms/forms.test.ts]] (1 out, 3 in)
+- [[files/src/modules/cms/media-worklist.test.ts.md|src/modules/cms/media-worklist.test.ts]] (1 out, 0 in)
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/programmes.test.tsx.md|src/modules/cms/programmes.test.tsx]] (2 out, 1 in)

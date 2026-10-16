@@ -69,6 +69,8 @@ Features: F-020, F-016, F-006.
 - [[files/src/migrations/20261001_052734_media_library.ts.md|src/migrations/20261001_052734_media_library.ts]] (F-020)
 - [[files/src/migrations/20261001_061312_media_sizes.ts.md|src/migrations/20261001_061312_media_sizes.ts]] (F-020)
 - [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]] (F-020)
+- [[files/src/modules/cms/media-worklist.test.ts.md|src/modules/cms/media-worklist.test.ts]] (F-020)
+- [[files/src/modules/cms/media-worklist.ts.md|src/modules/cms/media-worklist.ts]] (F-020)
 - [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (F-020)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (F-020)
 - [[files/src/modules/migration/wordpress/load.ts.md|src/modules/migration/wordpress/load.ts]] (F-020)

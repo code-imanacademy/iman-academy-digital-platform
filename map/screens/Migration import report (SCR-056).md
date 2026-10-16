@@ -64,6 +64,8 @@ Features: F-005, F-032, F-036.
 - [[files/src/migrations/20260930_084102_import_fingerprint.ts.md|src/migrations/20260930_084102_import_fingerprint.ts]] (F-032)
 - [[files/src/migrations/20261014_132451_migration_inventory.ts.md|src/migrations/20261014_132451_migration_inventory.ts]] (F-005)
 - [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (F-032)
+- [[files/src/modules/cms/media-worklist.test.ts.md|src/modules/cms/media-worklist.test.ts]] (F-032)
+- [[files/src/modules/cms/media-worklist.ts.md|src/modules/cms/media-worklist.ts]] (F-032)
 - [[files/src/modules/cms/media.ts.md|src/modules/cms/media.ts]] (F-032)
 - [[files/src/modules/cms/redirect-check.test.ts.md|src/modules/cms/redirect-check.test.ts]] (F-005)
 - [[files/src/modules/cms/redirect-check.ts.md|src/modules/cms/redirect-check.ts]] (F-005)
