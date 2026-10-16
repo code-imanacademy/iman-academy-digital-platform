@@ -36,6 +36,7 @@
     "wp:dry-run": "payload run src/scripts/wp-import-dry-run.ts",
     "wp:import": "payload run src/scripts/wp-import.ts",
     "media:sizes": "payload run src/scripts/media-sizes.ts",
+    "media:worklist": "payload run src/scripts/media-worklist.ts",
     "redirects:check": "payload run src/scripts/redirect-check.ts",
     "redirects:load": "payload run src/scripts/redirects-load.ts",
     "seo:check": "payload run src/scripts/seo-check.ts",
