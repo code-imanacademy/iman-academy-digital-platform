@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 58854
+bytes: 58422
 lines: 434
-commits: 31
+commits: 32
 first_commit: 2026-09-23
-last_commit: "2026-10-16 c45f8c1"
+last_commit: "2026-10-16 16f6152"
 ---
 # release-runbook.md
 
@@ -46,6 +46,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-16 [[changes/2026-10|16f6152]] fix(docs): release runbook back to LF line endings; step 11's report path written out (+433 -433)
 - 2026-10-16 [[changes/2026-10|c45f8c1]] feat(m1): F-020 image-check worklist: the used images not yet public, most important first (+433 -432)
 - 2026-10-15 [[changes/2026-10|e5078a9]] docs: D-096 on staging (e0d7a7a): 11 Instagram cards on the 7 reel items (+1 -0)
 - 2026-10-15 [[changes/2026-10|b1d47bb]] docs: staging deploy of e2351a0 (staff draft preview, A-060) (+1 -0)
@@ -55,5 +56,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+1 -0)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+1 -0)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+1 -0)
-- 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+1 -0)
-- and 21 earlier changes
+- and 22 earlier changes

@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `c45f8c1` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 411 files, 1372 connections between files, 144 commits.
+Built from commit `16f6152` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 411 files, 1372 connections between files, 145 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-16 [[changes/2026-10|16f6152]] fix(docs): release runbook back to LF line endings; step 11's report path written out (1 files)
 - 2026-10-16 [[changes/2026-10|c45f8c1]] feat(m1): F-020 image-check worklist: the used images not yet public, most important first (5 files)
 - 2026-10-15 [[changes/2026-10|3d670ce]] docs(m1): F-035 first drafts of the privacy policy, terms of use, cookie policy and enquiry notice (D-095) (6 files)
 - 2026-10-15 [[changes/2026-10|e5078a9]] docs: D-096 on staging (e0d7a7a): 11 Instagram cards on the 7 reel items (2 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (8 files)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (13 files)
 - 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (4 files)
-- 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (15 files)
 
 ## Unlinked files
 
