@@ -2,11 +2,11 @@
 path: "engineering/release-runbook.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 58422
-lines: 434
-commits: 32
+bytes: 58979
+lines: 435
+commits: 33
 first_commit: 2026-09-23
-last_commit: "2026-10-16 16f6152"
+last_commit: "2026-10-19 58722a0"
 ---
 # release-runbook.md
 
@@ -28,6 +28,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 134)
 - [[files/engineering/telemetry.md.md|engineering/telemetry.md]] (mention, line 8)
 - [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (mention, line 124)
+- [[files/tests/int/media-worklist.int.test.ts.md|tests/int/media-worklist.int.test.ts]] (mention, line 179)
 - [[files/tests/int/preview.int.test.ts.md|tests/int/preview.int.test.ts]] (mention, line 178)
 - [[files/tools/ci/local-ci.mjs.md|tools/ci/local-ci.mjs]] (mention, line 66)
 - [[files/tools/project-map/setup.mjs.md|tools/project-map/setup.mjs]] (mention, line 95)
@@ -46,6 +47,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-19 [[changes/2026-10|58722a0]] docs: staging deploy of 29fec34 (F-020 image-check screen, SCR-108) (+1 -0)
 - 2026-10-16 [[changes/2026-10|16f6152]] fix(docs): release runbook back to LF line endings; step 11's report path written out (+433 -433)
 - 2026-10-16 [[changes/2026-10|c45f8c1]] feat(m1): F-020 image-check worklist: the used images not yet public, most important first (+433 -432)
 - 2026-10-15 [[changes/2026-10|e5078a9]] docs: D-096 on staging (e0d7a7a): 11 Instagram cards on the 7 reel items (+1 -0)
@@ -55,5 +57,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (+3 -0)
 - 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+1 -0)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+1 -0)
-- 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+1 -0)
-- and 22 earlier changes
+- and 23 earlier changes

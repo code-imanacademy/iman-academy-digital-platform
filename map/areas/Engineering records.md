@@ -30,7 +30,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (7 out, 1 in)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (4 out, 0 in)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (5 out, 0 in)
-- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (13 out, 9 in)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (14 out, 9 in)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (5 out, 2 in)
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (4 out, 0 in)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (3 out, 1 in)

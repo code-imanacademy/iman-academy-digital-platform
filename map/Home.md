@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `e1f78ec` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 417 files, 1395 connections between files, 146 commits.
+Built from commit `58722a0` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 417 files, 1396 connections between files, 147 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 67 | 169 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 55 | 483 |
+| [[areas/Engineering records\|Engineering records]] | 55 | 484 |
 | [[areas/Application\|Application]] | 216 | 547 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-19 [[changes/2026-10|58722a0]] docs: staging deploy of 29fec34 (F-020 image-check screen, SCR-108) (1 files)
 - 2026-10-19 [[changes/2026-10|e1f78ec]] feat(m1): F-020 image-check screen in the admin: the worklist with thumbnails and the answers side by side (SCR-108, A-061) (14 files)
 - 2026-10-16 [[changes/2026-10|16f6152]] fix(docs): release runbook back to LF line endings; step 11's report path written out (1 files)
 - 2026-10-16 [[changes/2026-10|c45f8c1]] feat(m1): F-020 image-check worklist: the used images not yet public, most important first (5 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (4 files)
 - 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (5 files)
 - 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (8 files)
-- 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (13 files)
 
 ## Unlinked files
 
