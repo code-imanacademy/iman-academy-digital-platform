@@ -32,7 +32,7 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 19)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 15)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 46)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 47)
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (import, line 9)
 - [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (import, line 14)
 - [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]] (import, line 13)

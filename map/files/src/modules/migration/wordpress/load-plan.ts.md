@@ -14,7 +14,7 @@ last_commit: "2026-10-06 4aea09e"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Migration import report (SCR-056)|Migration import report]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 

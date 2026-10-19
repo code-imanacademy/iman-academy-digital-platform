@@ -14,7 +14,7 @@ last_commit: "2026-10-01 fd74262"
 
 ## Screens and workflows
 
-Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 

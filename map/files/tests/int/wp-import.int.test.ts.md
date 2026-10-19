@@ -14,7 +14,7 @@ last_commit: "2026-10-04 db2cdf8"
 
 ## Screens and workflows
 
-Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]]
+Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 

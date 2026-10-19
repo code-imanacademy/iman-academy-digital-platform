@@ -26,6 +26,7 @@ last_commit: "2026-09-24 dcf55a7"
 - [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]] (import, line 18)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (import, line 26)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (import, line 20)
+- [[files/tests/int/media-worklist.int.test.ts.md|tests/int/media-worklist.int.test.ts]] (import, line 18)
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (import, line 17)
 - [[files/tests/int/migration-inventory.int.test.ts.md|tests/int/migration-inventory.int.test.ts]] (import, line 14)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 15)

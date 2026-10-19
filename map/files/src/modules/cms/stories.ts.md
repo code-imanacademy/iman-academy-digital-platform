@@ -14,7 +14,7 @@ last_commit: "2026-10-01 fd74262"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Content list (SCR-048)|Content list]], [[screens/Media library (SCR-052)|Media library]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Story article (SCR-011)|Story article]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Content list (SCR-048)|Content list]], [[screens/Media library (SCR-052)|Media library]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 

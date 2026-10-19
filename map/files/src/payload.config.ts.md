@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6540
-lines: 167
-commits: 21
+bytes: 8169
+lines: 205
+commits: 22
 first_commit: 2026-09-24
-last_commit: "2026-10-15 5653ccc"
+last_commit: "2026-10-19 e1f78ec"
 ---
 # payload.config.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-15 5653ccc"
 
 ## Screens and workflows
 
-Screens: [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+Screens: [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Staff accounts (SCR-093)|Staff accounts]], [[screens/Roles and permission bundles (SCR-094)|Roles and permission bundles]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 
@@ -48,18 +48,20 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 39)
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 40)
 - [[files/src/modules/cms/enquiries.ts.md|src/modules/cms/enquiries.ts]] (import, line 41)
-- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 42)
-- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 43)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 47)
-- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 44)
-- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 45)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 46)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 155)
+- [[files/src/modules/cms/media-worklist-staff.ts.md|src/modules/cms/media-worklist-staff.ts]] (import, line 42)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 43)
+- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 44)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 48)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 45)
+- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 46)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 47)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 193)
 
 ## Linked from
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 392)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (mention, line 53)
+- [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 287)
 - [[files/README.md.md|README.md]] (link, line 12)
 - [[files/tsconfig.json.md|tsconfig.json]] (mention, line 22)
 
@@ -75,6 +77,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-19 [[changes/2026-10|e1f78ec]] feat(m1): F-020 image-check screen in the admin: the worklist with thumbnails and the answers side by side (SCR-108, A-061) (+38 -0)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+2 -0)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+2 -0)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+2 -0)
@@ -84,5 +87,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+8 -1)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+4 -1)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+3 -1)
-- 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+3 -1)
-- and 11 earlier changes
+- and 12 earlier changes

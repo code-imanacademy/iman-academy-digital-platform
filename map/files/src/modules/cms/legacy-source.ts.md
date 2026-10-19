@@ -14,7 +14,7 @@ last_commit: "2026-09-30 ac4590e"
 
 ## Screens and workflows
 
-Screens: [[screens/Migration import report (SCR-056)|Migration import report]]
+Screens: [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 

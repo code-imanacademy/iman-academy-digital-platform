@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `16f6152` (committed content only; map-only commits are not counted). 19 workflows, 107 screens on 5 surfaces, 411 files, 1372 connections between files, 145 commits.
+Built from commit `e1f78ec` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 417 files, 1395 connections between files, 146 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -28,7 +28,7 @@ Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering
 | [[workflows/Staff member recovers access (J-RECOVER)\|J-RECOVER Staff member recovers access]] | M1 | Content contributor, System administrator | 5 | 3 | yes | proposed |
 | [[workflows/Person asks to see, correct, export or delete their data (J-DATAREQ)\|J-DATAREQ Person asks to see, correct, export or delete their data]] | M1 | Public visitor, Privacy request handler | 5 | 4 | yes | proposed |
 | [[workflows/Parent invites a guardian and sets sharing (J-GUARDIAN)\|J-GUARDIAN Parent invites a guardian and sets sharing]] | M3 | Applicant parent or guardian, Additional guardian, Admissions reviewer | 5 | 6 | yes | proposed |
-| [[workflows/Student image consent is recorded and honoured (J-CONSENT)\|J-CONSENT Student image consent is recorded and honoured]] | M1 | Content contributor, Applicant parent or guardian | 5 | 5 | yes | proposed |
+| [[workflows/Student image consent is recorded and honoured (J-CONSENT)\|J-CONSENT Student image consent is recorded and honoured]] | M1 | Content contributor, Applicant parent or guardian | 5 | 6 | yes | proposed |
 | [[workflows/Records reach the end of their retention period (J-RETAIN)\|J-RETAIN Records reach the end of their retention period]] | M3 | System administrator | 4 | 3 | yes | proposed |
 
 ## How the workflows cross the surfaces
@@ -57,7 +57,7 @@ graph LR
   Publicsite[("Public site (39)")]
   Trustsite[("Trust site (5)")]
   Familyportal[("Family portal (16)")]
-  StaffCMS[("Staff CMS (32)")]
+  StaffCMS[("Staff CMS (33)")]
   Administration[("Administration (15)")]
   J1 -->|22| Publicsite
   J1 -->|2| StaffCMS
@@ -94,7 +94,7 @@ graph LR
   JDATAREQ -->|3| Administration
   JGUARDIAN -->|5| Familyportal
   JGUARDIAN -->|1| StaffCMS
-  JCONSENT -->|2| StaffCMS
+  JCONSENT -->|3| StaffCMS
   JCONSENT -->|2| Publicsite
   JCONSENT -->|1| Familyportal
   JRETAIN -->|3| Administration
@@ -117,9 +117,9 @@ graph LR
 - M3: [[screens/Family sign-in and registration (SCR-077)|Family sign-in and registration]], [[screens/Family home (SCR-078)|Family home]], [[screens/Household profile and guardians (SCR-079)|Household profile and guardians]], [[screens/Guardian invitation (SCR-080)|Guardian invitation]], [[screens/Child details (SCR-081)|Child details]], [[screens/Start application (SCR-082)|Start application]], [[screens/Application form step (SCR-083)|Application form step]], [[screens/Document checklist and upload (SCR-084)|Document checklist and upload]], [[screens/Declaration and signature (SCR-085)|Declaration and signature]], [[screens/Application fee payment (SCR-086)|Application fee payment]], [[screens/Application status and requests (SCR-087)|Application status and requests]], [[screens/Assessment booking (SCR-088)|Assessment booking]], [[screens/Offer and response (SCR-089)|Offer and response]], [[screens/Consent forms (SCR-090)|Consent forms]]
 - M4: [[screens/Enrolled family home (no workflow yet) (SCR-091)|Enrolled family home (no workflow yet)]], [[screens/Notification preferences (no workflow yet) (SCR-092)|Notification preferences (no workflow yet)]]
 
-### [[surfaces/Staff CMS|Staff CMS]] (32)
+### [[surfaces/Staff CMS|Staff CMS]] (33)
 
-- M1: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]]
+- M1: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account recovery (SCR-046)|Account recovery]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Media library (SCR-052)|Media library]], [[screens/Navigation and site settings (SCR-053)|Navigation and site settings]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Image checks (SCR-108)|Image checks]]
 - M2: [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Donations and donors (SCR-058)|Donations and donors]], [[screens/Donation detail (SCR-059)|Donation detail]], [[screens/Payment exceptions (SCR-060)|Payment exceptions]], [[screens/Settlement export (SCR-061)|Settlement export]], [[screens/Fundraising and shop reports (SCR-062)|Fundraising and shop reports]], [[screens/Product editor (SCR-063)|Product editor]], [[screens/Orders list (SCR-064)|Orders list]], [[screens/Order detail and fulfilment (SCR-065)|Order detail and fulfilment]], [[screens/Stock adjustments (SCR-066)|Stock adjustments]], [[screens/Sponsorship pledges (no workflow yet) (SCR-067)|Sponsorship pledges (no workflow yet)]]
 - M3: [[screens/Admissions queue (SCR-068)|Admissions queue]], [[screens/Application review (SCR-069)|Application review]], [[screens/Assessment scheduling (SCR-070)|Assessment scheduling]], [[screens/Assessment scorecard (SCR-071)|Assessment scorecard]], [[screens/Decision and offer (SCR-072)|Decision and offer]], [[screens/Capacity and wait pool (SCR-073)|Capacity and wait pool]], [[screens/Enrolment transition (SCR-074)|Enrolment transition]], [[screens/Household record and guardian restrictions (SCR-075)|Household record and guardian restrictions]], [[screens/Orientation registrations (SCR-076)|Orientation registrations]]
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 66 | 167 |
+| [[areas/Tests\|Tests]] | 67 | 169 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 55 | 475 |
-| [[areas/Application\|Application]] | 211 | 534 |
+| [[areas/Engineering records\|Engineering records]] | 55 | 483 |
+| [[areas/Application\|Application]] | 216 | 547 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-19 [[changes/2026-10|e1f78ec]] feat(m1): F-020 image-check screen in the admin: the worklist with thumbnails and the answers side by side (SCR-108, A-061) (14 files)
 - 2026-10-16 [[changes/2026-10|16f6152]] fix(docs): release runbook back to LF line endings; step 11's report path written out (1 files)
 - 2026-10-16 [[changes/2026-10|c45f8c1]] feat(m1): F-020 image-check worklist: the used images not yet public, most important first (5 files)
 - 2026-10-15 [[changes/2026-10|3d670ce]] docs(m1): F-035 first drafts of the privacy policy, terms of use, cookie policy and enquiry notice (D-095) (6 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (5 files)
 - 2026-10-14 [[changes/2026-10|541000c]] test: browser checks in Chrome with Playwright and axe-core (D-093; AC-011, AC-023) (8 files)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (13 files)
-- 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (4 files)
 
 ## Unlinked files
 

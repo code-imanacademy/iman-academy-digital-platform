@@ -3,7 +3,7 @@ tags: [surface, surface/staff-cms]
 ---
 # Staff CMS
 
-32 screens.
+33 screens.
 
 | Screen | Route | Milestone | Workflows | Status |
 | --- | --- | --- | --- | --- |
@@ -39,3 +39,4 @@ tags: [surface, surface/staff-cms]
 | [[screens/Enrolment transition (SCR-074)\|Enrolment transition]] | `/admin/admissions/enrolment` | M3 | J-ADM, J-ADMSTAFF | proposed |
 | [[screens/Household record and guardian restrictions (SCR-075)\|Household record and guardian restrictions]] | `/admin/admissions/households/[id]` | M3 | J-GUARDIAN | proposed |
 | [[screens/Orientation registrations (SCR-076)\|Orientation registrations]] | `/admin/admissions/registrations` | M3 | J-ADMSTAFF | proposed |
+| [[screens/Image checks (SCR-108)\|Image checks]] | `/admin/media-worklist` | M1 | J-CONSENT | proposed |

@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-66 files.
+67 files.
 
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (2 out, 1 in)
 - [[files/src/components/site/DraftPreview.test.tsx.md|src/components/site/DraftPreview.test.tsx]] (1 out, 0 in)
@@ -15,7 +15,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/cms/documents.test.tsx.md|src/modules/cms/documents.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (3 out, 1 in)
 - [[files/src/modules/cms/forms.test.ts.md|src/modules/cms/forms.test.ts]] (1 out, 3 in)
-- [[files/src/modules/cms/media-worklist.test.ts.md|src/modules/cms/media-worklist.test.ts]] (1 out, 0 in)
+- [[files/src/modules/cms/media-worklist.test.ts.md|src/modules/cms/media-worklist.test.ts]] (1 out, 1 in)
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/people.test.tsx.md|src/modules/cms/people.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/programmes.test.tsx.md|src/modules/cms/programmes.test.tsx]] (2 out, 1 in)
@@ -50,6 +50,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (7 out, 1 in)
 - [[files/tests/int/global-setup.ts.md|tests/int/global-setup.ts]] (0 out, 3 in)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (5 out, 4 in)
+- [[files/tests/int/media-worklist.int.test.ts.md|tests/int/media-worklist.int.test.ts]] (2 out, 1 in)
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (5 out, 2 in)
 - [[files/tests/int/migration-inventory.int.test.ts.md|tests/int/migration-inventory.int.test.ts]] (1 out, 1 in)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (4 out, 0 in)

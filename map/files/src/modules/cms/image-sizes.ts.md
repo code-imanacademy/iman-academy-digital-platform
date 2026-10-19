@@ -14,7 +14,7 @@ last_commit: "2026-10-01 02eced9"
 
 ## Screens and workflows
 
-Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media library (SCR-052)|Media library]]
+Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media library (SCR-052)|Media library]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 
