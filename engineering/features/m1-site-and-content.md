@@ -283,5 +283,6 @@ source: PRD 9.3, PRD 21.2, PRD 26.2; audit: 863 media items
 11 future status: not deferred
 12 risk: a sensitive file placed in public media (critical, R-045) | ASSUMED
 13 uncertainty: none open
-refs: R-080, R-045, AC-024
+refs: R-080, R-045, AC-024, A-061
+built (2026-10-19): the image-check screen SCR-108 at /admin/media-worklist (A-061): src/modules/cms/admin/MediaWorklistView.tsx, MediaWorklist.tsx and MediaWorklistLink.tsx; GET /api/media-worklist in src/payload.config.ts through src/modules/cms/media-worklist-staff.ts; the reading shared with the CSV script in src/modules/cms/media-worklist-load.ts; tests src/modules/cms/media-worklist.test.ts and tests/int/media-worklist.int.test.ts. Not on staging yet.
 ```

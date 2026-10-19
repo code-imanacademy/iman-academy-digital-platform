@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-16T09:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-16T09:00Z | Version: 2 (2026-10-19: the site scope of the admin screen, SCR-108)
 // The image-check worklist (F-020, F-032; D-086, D-089): each used image that is not public yet
 // appears once, ranked by the most important item using it; ready and unused images are only
 // counted; testimonials are named by id, never by the contributor. Synthetic records only.
@@ -76,6 +76,47 @@ describe('buildWorklist', () => {
     expect(rows[0]).toMatchObject({ mediaId: '99', issue: 'missing' })
     expect(counts.used).toBe(0)
     expect(counts.usedNotReady.missing).toBe(1)
+  })
+
+  it('limits rows and counts to the sites in scope; a missing image takes the site of its use', () => {
+    const sited = [
+      { id: 1, filename: 'a.jpg', showsStudent: 'unchecked', alt: 'A', site: 'main' },
+      { id: 2, filename: 'b.jpg', showsStudent: 'unchecked', site: 'trust' },
+      { id: 3, filename: 'c.jpg', showsStudent: 'no', alt: 'C', site: 'main' },
+      { id: 4, filename: 'd.jpg', showsStudent: 'unchecked', site: 'trust' },
+    ]
+    const items: WorklistItem[] = [
+      { ...page(1, 'home', [img(1), img(2), img(3)]), site: 'main' },
+      { ...page(2, 'trust-home', [img(98)]), site: 'trust' },
+      { ...page(3, 'about', [img(99)]), site: 'main' },
+    ]
+    const mainOnly = (site: string | null) => site === 'main'
+    const { rows, counts } = buildWorklist(items, sited, [], mainOnly)
+    expect(rows.map((r) => r.mediaId)).toEqual([1, '99'])
+    expect(rows.map((r) => r.site)).toEqual(['main', 'main'])
+    expect(counts).toEqual({
+      media: 2,
+      used: 2,
+      usedReady: 1,
+      usedNotReady: { missing: 1, 'no-alt': 0, 'not-checked': 1, 'no-consent': 0 },
+      unused: 0,
+      unusedNotReady: 0,
+    })
+    // Items of two sites pointing at the same missing image: only the in-scope use is named.
+    const shared = buildWorklist(
+      [
+        { ...page(4, 'other', [img(97)]), site: 'trust', label: 'Trust draft' },
+        { ...page(5, 'home', [img(97)]), site: 'main' },
+      ],
+      sited,
+      [],
+      mainOnly,
+    ).rows
+    expect(shared).toHaveLength(1)
+    expect(shared[0]).toMatchObject({ mediaId: '97', usedBy: 1, site: 'main' })
+    expect(shared[0]!.allUses).not.toContain('Trust draft')
+    // No site in scope: nothing, not everything.
+    expect(buildWorklist(items, sited, [], () => false).rows).toEqual([])
   })
 
   it('names a testimonial by its id only, never by the contributor', () => {

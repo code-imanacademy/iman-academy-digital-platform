@@ -39,6 +39,7 @@ import { ensureAccessDefaults } from './modules/access/defaults'
 import { installAdministrationGuard } from './modules/access/protection'
 import { installAuditProtection, registerAuditWriter } from './modules/audit/audit'
 import { newEnquiriesFor } from './modules/cms/enquiries'
+import { mayCheckImages, mediaWorklistFor } from './modules/cms/media-worklist-staff'
 import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
@@ -58,9 +59,46 @@ export default buildConfig({
     components: {
       // The work queue of the signed-in person (F-026, AC-036, AC-033).
       afterDashboard: ['/modules/workflow/admin/WorkQueue#WorkQueue'],
+      // The image-check worklist (F-020, SCR-108, A-061): a link in the menu, and its screen.
+      afterNavLinks: ['/modules/cms/admin/MediaWorklistLink#MediaWorklistLink'],
+      views: {
+        mediaWorklist: {
+          Component: '/modules/cms/admin/MediaWorklistView#MediaWorklistView',
+          path: '/media-worklist',
+          exact: true,
+          meta: { title: 'Image checks' },
+        },
+      },
     },
   },
   endpoints: [
+    {
+      // The image-check worklist of the signed-in person (F-020, SCR-108, A-061). Reads only.
+      path: '/media-worklist',
+      method: 'get',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
+        const user = await req.payload.findByID({
+          collection: 'users',
+          id: req.user.id,
+          depth: 1,
+          overrideAccess: true,
+        })
+        if (!mayCheckImages(user as never))
+          return Response.json({ error: 'Your roles do not let you edit images.' }, { status: 403 })
+        const q = req.searchParams
+        const list = await mediaWorklistFor(req.payload, user as never, {
+          first: (q.get('first') ?? '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean),
+          offset: Number(q.get('offset') ?? 0) || 0,
+          limit: Number(q.get('limit') ?? 0) || undefined,
+        })
+        // File names and draft titles: never kept by a shared cache.
+        return Response.json(list, { headers: { 'Cache-Control': 'private, no-store' } })
+      },
+    },
     {
       path: '/work-queue',
       method: 'get',

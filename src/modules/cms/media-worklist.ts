@@ -1,10 +1,11 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-16T09:00Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-16T09:00Z | Version: 2 (2026-10-19: a site scope, for the admin worklist screen SCR-108, A-061)
 // The image-check worklist (F-020, F-032; D-086, D-089): the images that pages, stories, events,
 // profiles, publications and testimonials actually use and that the public does not see yet, each
 // once, in the order a publisher should check them. An image takes the rank of the most important
 // item using it: the home page, then the pages named first, then programme pages, other pages,
 // stories, events, profiles, publications and testimonials. Images nothing uses are only counted.
-// Pure: src/scripts/media-worklist.ts reads the database and writes the file.
+// Pure: src/scripts/media-worklist.ts writes it as a file, and src/modules/cms/media-worklist-staff.ts
+// serves it to the admin worklist screen, limited to the sites the person's roles cover.
 import { mediaIdsOf, mediaIssue, type MediaIssue, type MediaLike } from './media'
 
 export const WORKLIST_COLLECTIONS = [
@@ -29,6 +30,8 @@ export interface WorklistItem extends MediaUser {
   slug?: string | null
   /** A page's kind: "programme" pages rank before other pages. */
   kind?: string | null
+  /** The key of the item's site, which decides the site of an image that no longer exists. */
+  site?: string | null
 }
 
 export interface WorklistMedia extends MediaLike {
@@ -91,10 +94,15 @@ export function itemRank(item: WorklistItem, first: string[] = []): number {
 const useName = (item: WorklistItem) =>
   `${item.collection}/${item.id}${item.collection === 'testimonials' ? '' : ` ${item.label}`}`
 
+/**
+ * `inScope` limits the rows and every count to the images of some sites (by site key); an image
+ * that no longer exists belongs to the site of its most important use. Without it, every site.
+ */
 export function buildWorklist(
   items: WorklistItem[],
   media: WorklistMedia[],
   first: string[] = [],
+  inScope: (site: string | null) => boolean = () => true,
 ): WorklistResult {
   const byId = new Map(media.map((m) => [String(m.id), m]))
   const sorted = [...items].sort(
@@ -111,6 +119,20 @@ export function buildWorklist(
       if (!uses.has(key)) uses.set(key, [])
       uses.get(key)!.push(item)
     }
+  for (const [key, users] of uses) {
+    const m = byId.get(key)
+    if (m) {
+      // Items use only images of their own site (mediaOfOwnSite), so the image's site decides.
+      if (!inScope(m.site ?? null)) uses.delete(key)
+      continue
+    }
+    // An image that no longer exists has no site of its own, and items of several sites may
+    // still point at the same id: keep only the uses of sites in scope (review of 2026-10-19).
+    const kept = users.filter((u) => inScope(u.site ?? null))
+    if (kept.length) uses.set(key, kept)
+    else uses.delete(key)
+  }
+  const scoped = media.filter((m) => inScope(m.site ?? null))
 
   const usedNotReady: Record<MediaIssue, number> = {
     missing: 0,
@@ -132,7 +154,7 @@ export function buildWorklist(
     rows.push({
       mediaId: m?.id ?? key,
       filename: m?.filename ?? '',
-      site: m?.site ?? '',
+      site: m?.site ?? users[0]!.site ?? '',
       issue,
       todo: TODO[issue],
       usedBy: users.length,
@@ -141,11 +163,11 @@ export function buildWorklist(
     })
   }
 
-  const unusedMedia = media.filter((m) => !uses.has(String(m.id)))
+  const unusedMedia = scoped.filter((m) => !uses.has(String(m.id)))
   return {
     rows: rows.map((r, i) => ({ order: i + 1, ...r })),
     counts: {
-      media: media.length,
+      media: scoped.length,
       used: [...uses.keys()].filter((k) => byId.has(k)).length,
       usedReady,
       usedNotReady,

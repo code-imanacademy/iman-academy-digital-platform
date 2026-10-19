@@ -124,6 +124,7 @@ Routes follow the Next.js App Router. The public site resolves every CMS address
 | SCR-105 | Document checklist rules | Administration | /admin/admissions/checklists | M3 | Admissions administrator | F-060 | - | proposed |
 | SCR-106 | Admissions calendar | Administration | /admin/admissions/calendar | M3 | Admissions administrator | F-085, F-068 | - | proposed |
 | SCR-107 | Retention and deletion | Administration | /admin/retention | M3 | System administrator | F-074 | - | proposed |
+| SCR-108 | Image checks | Staff CMS | /admin/media-worklist | M1 | Content contributor, Content publisher | F-020, F-032 | - | proposed |
 
 ## Workflows
 
@@ -356,7 +357,7 @@ milestone: M1 | actor: Content contributor, Applicant parent or guardian | criti
 | J-CONSENT.1 | Staff upload an image of a student and record its consent state | SCR-052 | F-020, F-016 |
 | J-CONSENT.2 | Galleries and testimonials publish only cleared items | SCR-049, SCR-018, SCR-014 | F-016, F-015 |
 | J-CONSENT.3 | From Milestone 3, the parent reads the consent form version and records a choice | SCR-090 | F-072 |
-| J-CONSENT.4 | Content staff see the consent state on each image | SCR-052 | F-072, F-016 |
+| J-CONSENT.4 | Content staff see the consent state on each image | SCR-052, SCR-108 | F-072, F-016, F-020 |
 | J-CONSENT.5 | Consent is withdrawn and the image leaves the public site | SCR-090, SCR-052, SCR-018 | F-072, F-016 |
 
 ### J-RETAIN Records reach the end of their retention period
