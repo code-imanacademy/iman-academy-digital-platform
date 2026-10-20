@@ -18,7 +18,7 @@ last_commit: "2026-09-24 a148fab"
 
 ## Linked from
 
-- [[files/package.json.md|package.json]] (mention, line 35)
+- [[files/package.json.md|package.json]] (mention, line 36)
 
 ## Packages imported
 

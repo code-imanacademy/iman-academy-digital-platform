@@ -30,6 +30,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 - [[files/src/components/site/StoryListing.tsx.md|src/components/site/StoryListing.tsx]] (import, line 8)
 - [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 11)
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 10)
+- [[files/src/modules/cms/search.ts.md|src/modules/cms/search.ts]] (import, line 15)
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (import, line 7)
 - [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (import, line 9)
 - [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (import, line 14)

@@ -37,7 +37,7 @@ Features: F-044, F-041, F-038.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-044, F-041, F-038)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-044, F-041, F-038)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-044, F-041, F-038)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-038)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-044, F-038)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-038)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-044)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-038)
@@ -46,3 +46,4 @@ Features: F-044, F-041, F-038.
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (F-038)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-038)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-038)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-044)

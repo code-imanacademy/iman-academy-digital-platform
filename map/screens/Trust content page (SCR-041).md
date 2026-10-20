@@ -29,12 +29,12 @@ Users: Trust supporter, Public visitor.
 Features: F-044, F-010.
 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-044, F-010)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-044, F-010)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-044, F-010)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-044, F-010)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-044, F-010)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-044, F-010)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-044)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-010)
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (F-010)
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-010)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-044)
@@ -51,4 +51,5 @@ Features: F-044, F-010.
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (F-010)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (F-010)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-010)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-044)
 - [[files/tests/int/workflow.int.test.ts.md|tests/int/workflow.int.test.ts]] (F-010)

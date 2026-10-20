@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 4436
+bytes: 4460
 lines: 123
-commits: 5
+commits: 6
 first_commit: 2026-09-28
-last_commit: "2026-10-06 9070faf"
+last_commit: "2026-10-20 0ee27e2"
 ---
 # page.tsx
 
@@ -36,6 +36,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+2 -2)
 - 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+2 -2)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+55 -7)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+6 -2)

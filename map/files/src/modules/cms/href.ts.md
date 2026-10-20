@@ -24,7 +24,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 - [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (import, line 14)
 - [[files/src/components/site/programmes.tsx.md|src/components/site/programmes.tsx]] (import, line 8)
-- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 10)
+- [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 11)
 - [[files/src/components/site/SiteNavigation.tsx.md|src/components/site/SiteNavigation.tsx]] (import, line 11)
 - [[files/src/modules/cms/blocks.ts.md|src/modules/cms/blocks.ts]] (import, line 24)
 - [[files/src/modules/cms/events.ts.md|src/modules/cms/events.ts]] (import, line 10)

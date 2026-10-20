@@ -28,6 +28,7 @@ Screens: [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and 
 - [[files/src/app/(frontend)/[[...slug]]/page.tsx.md|src/app/(frontend)/[[...slug]]/page.tsx]] (import, line 34)
 - [[files/src/components/site/DraftPreview.tsx.md|src/components/site/DraftPreview.tsx]] (mention, line 4)
 - [[files/tests/int/preview.int.test.ts.md|tests/int/preview.int.test.ts]] (import, line 13)
+- [[files/tests/int/trust-site.int.test.ts.md|tests/int/trust-site.int.test.ts]] (import, line 13)
 
 ## Packages imported
 

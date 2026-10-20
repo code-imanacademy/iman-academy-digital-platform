@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/[[...slug]]/page.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 7536
-lines: 176
-commits: 12
+bytes: 7755
+lines: 185
+commits: 13
 first_commit: 2026-09-24
-last_commit: "2026-10-15 01e2362"
+last_commit: "2026-10-20 0ee27e2"
 ---
 # page.tsx
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-15 01e2362"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Site search results (no workflow yet) (SCR-024)|Site search results (no workflow yet)]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]]
 
 ## Links to
 
@@ -30,11 +30,12 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/cms/preview.ts.md|src/modules/cms/preview.ts]] (import, line 34)
 - [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (import, line 35)
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 31)
-- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 37)
-- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (import, line 36)
-- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 38)
+- [[files/src/modules/cms/search.ts.md|src/modules/cms/search.ts]] (import, line 36)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 38)
+- [[files/src/modules/cms/site.ts.md|src/modules/cms/site.ts]] (import, line 37)
+- [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 39)
 - [[files/src/modules/cms/testimonials.ts.md|src/modules/cms/testimonials.ts]] (import, line 33)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 39)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 40)
 
 ## Linked from
 
@@ -48,6 +49,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+16 -7)
 - 2026-10-15 [[changes/2026-10|01e2362]] feat(m1): staff draft preview: staff whose roles cover a site see its draft pages at their public addresses (A-060) (+26 -17)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+3 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+3 -1)
@@ -57,5 +59,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|9070faf]] feat(m1): F-033 the operations application link in the footer, from configuration (A-051; AC-045) (+15 -6)
 - 2026-10-03 [[changes/2026-10|8652c60]] fix(m1): F-030 review findings: a 404 carries no canonical; site-scoped check (+4 -0)
 - 2026-10-03 [[changes/2026-10|b6bf72d]] feat(m1): F-030 slice 1, search engines: canonical, previews, structured data, sitemap (A-049) (+51 -6)
-- 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+8 -2)
-- and 2 earlier changes
+- and 3 earlier changes

@@ -13,6 +13,7 @@ Imported by:
 - [[files/src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx]]
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]]
 - [[files/src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/tag/[slug]/page.tsx]]
+- [[files/src/app/(frontend)/en/search/page.tsx.md|src/app/(frontend)/en/search/page.tsx]]
 - [[files/src/app/(frontend)/layout.tsx.md|src/app/(frontend)/layout.tsx]]
 - [[files/src/app/(frontend)/not-found.tsx.md|src/app/(frontend)/not-found.tsx]]
 - [[files/src/app/(frontend)/staff/reset-password/page.tsx.md|src/app/(frontend)/staff/reset-password/page.tsx]]

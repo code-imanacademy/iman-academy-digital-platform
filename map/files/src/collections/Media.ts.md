@@ -2,11 +2,11 @@
 path: "src/collections/Media.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 9831
-lines: 248
-commits: 3
+bytes: 11618
+lines: 284
+commits: 4
 first_commit: 2026-10-01
-last_commit: "2026-10-01 3bee8f6"
+last_commit: "2026-10-20 0ee27e2"
 ---
 # Media.ts
 
@@ -23,8 +23,8 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 25)
 - [[files/src/modules/cms/image-sizes.ts.md|src/modules/cms/image-sizes.ts]] (import, line 27)
 - [[files/src/modules/cms/legacy-source.ts.md|src/modules/cms/legacy-source.ts]] (import, line 26)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 35)
-- [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 36)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 39)
+- [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 40)
 
 ## Linked from
 
@@ -41,6 +41,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+39 -3)
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+26 -13)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+42 -3)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+195 -0)

@@ -34,6 +34,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 9)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (import, line 11)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (mention, line 3)
+- [[files/src/scripts/legal-load.ts.md|src/scripts/legal-load.ts]] (import, line 17)
 
 ## Packages imported
 

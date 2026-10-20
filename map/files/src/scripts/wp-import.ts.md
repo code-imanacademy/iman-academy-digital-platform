@@ -26,7 +26,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 
 ## Linked from
 
-- [[files/package.json.md|package.json]] (mention, line 37)
+- [[files/package.json.md|package.json]] (mention, line 38)
 
 ## Packages imported
 

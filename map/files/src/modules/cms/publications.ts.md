@@ -28,6 +28,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 14)
 - [[files/src/components/site/publications.tsx.md|src/components/site/publications.tsx]] (import, line 6)
 - [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (import, line 10)
+- [[files/src/modules/cms/search.ts.md|src/modules/cms/search.ts]] (import, line 14)
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (import, line 9)
 - [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]] (import, line 14)
 

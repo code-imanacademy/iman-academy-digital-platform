@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6276
-lines: 154
-commits: 22
+bytes: 6528
+lines: 160
+commits: 23
 first_commit: 2026-09-24
-last_commit: "2026-10-15 5653ccc"
+last_commit: "2026-10-20 0ee27e2"
 ---
 # index.ts
 
@@ -39,6 +39,7 @@ last_commit: "2026-10-15 5653ccc"
 - [[files/src/migrations/20261006_172213_arabic_text.ts.md|src/migrations/20261006_172213_arabic_text.ts]] (import, line 23)
 - [[files/src/migrations/20261014_132451_migration_inventory.ts.md|src/migrations/20261014_132451_migration_inventory.ts]] (import, line 24)
 - [[files/src/migrations/20261015_055750_testimonials.ts.md|src/migrations/20261015_055750_testimonials.ts]] (import, line 25)
+- [[files/src/migrations/20261020_061233_search_config.ts.md|src/migrations/20261020_061233_search_config.ts]] (import, line 26)
 
 ## Linked from
 
@@ -46,6 +47,7 @@ last_commit: "2026-10-15 5653ccc"
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+7 -1)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+7 -1)
 - 2026-10-14 [[changes/2026-10|187c244]] feat(m0): F-005 the migration inventory table, loaded from the approved files (MG-019; A-058; AC-006) (+7 -1)
 - 2026-10-06 [[changes/2026-10|07b70e9]] feat(m1): F-019 Arabic beside English: lang="ar", right to left, in the Arabic face (A-057; AC-023) (+7 -1)
@@ -55,5 +57,4 @@ last_commit: "2026-10-15 5653ccc"
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+13 -1)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+7 -1)
 - 2026-10-01 [[changes/2026-10|02eced9]] feat(m1): F-020 smaller WebP copies of every image, with sharp (D-087) (+7 -1)
-- 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+7 -1)
-- and 12 earlier changes
+- and 13 earlier changes

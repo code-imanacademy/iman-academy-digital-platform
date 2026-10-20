@@ -35,7 +35,8 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Linked from
 
-- none
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 571)
+- [[files/src/modules/cms/legal.ts.md|src/modules/cms/legal.ts]] (mention, line 4)
 
 ## Changes
 

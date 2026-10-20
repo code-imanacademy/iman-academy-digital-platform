@@ -36,6 +36,8 @@ Features: F-039, F-041, F-044.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-039, F-041, F-044)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-039, F-041, F-044)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-039, F-041, F-044)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-044)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-039)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-044)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-041)
+- [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-044)

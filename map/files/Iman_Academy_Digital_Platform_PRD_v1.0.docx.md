@@ -57,6 +57,7 @@ last_commit: "2026-09-23 7fbd018"
 - [[files/README.md.md|README.md]] (mention, line 10)
 - [[files/src/collections/DocumentFiles.ts.md|src/collections/DocumentFiles.ts]] (cites, line 3)
 - [[files/src/modules/cms/documents.ts.md|src/modules/cms/documents.ts]] (cites, line 4)
+- [[files/src/modules/cms/search.ts.md|src/modules/cms/search.ts]] (cites, line 3)
 - [[files/tools/project-map/config.json.md|tools/project-map/config.json]] (mention, line 157)
 - [[files/tools/project-map/README.md.md|tools/project-map/README.md]] (cites, line 69)
 

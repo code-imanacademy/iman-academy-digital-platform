@@ -2,11 +2,11 @@
 path: "src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx"
 group: "Application"
 tags: [area/application, ext/tsx]
-bytes: 3254
+bytes: 3278
 lines: 83
-commits: 1
+commits: 2
 first_commit: 2026-10-06
-last_commit: "2026-10-06 0c56ca3"
+last_commit: "2026-10-20 0ee27e2"
 ---
 # page.tsx
 
@@ -37,4 +37,5 @@ Screens: [[screens/News and stories index (SCR-009)|News and stories index]], [[
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+2 -2)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+82 -0)

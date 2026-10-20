@@ -29,6 +29,7 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 13)
 - [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 8)
 - [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (import, line 10)
+- [[files/src/modules/cms/search.ts.md|src/modules/cms/search.ts]] (import, line 13)
 - [[files/src/modules/cms/sitemap.ts.md|src/modules/cms/sitemap.ts]] (import, line 8)
 - [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]] (import, line 14)
 

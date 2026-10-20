@@ -23,6 +23,7 @@ Screens: [[screens/Legal and policy page (SCR-023)|Legal and policy page]]
 ## Linked from
 
 - [[files/engineering/content/policies/README.md.md|engineering/content/policies/README.md]] (link, line 18)
+- [[files/src/modules/cms/legal.ts.md|src/modules/cms/legal.ts]] (mention, line 8)
 
 ## Changes
 

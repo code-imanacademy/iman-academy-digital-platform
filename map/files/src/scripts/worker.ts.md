@@ -27,7 +27,7 @@ Screens: [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screen
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 256)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 120)
 - [[files/engineering/reports/verification-2026-09-27.md.md|engineering/reports/verification-2026-09-27.md]] (mention, line 44)
-- [[files/package.json.md|package.json]] (mention, line 48)
+- [[files/package.json.md|package.json]] (mention, line 51)
 - [[files/src/modules/notify/outbox.ts.md|src/modules/notify/outbox.ts]] (mention, line 4)
 
 ## Packages imported
