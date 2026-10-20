@@ -31,6 +31,7 @@ last_commit: "2026-10-20 3834d82"
 - [[files/src/modules/payments/providers/development.ts.md|src/modules/payments/providers/development.ts]] (import, line 14)
 - [[files/src/modules/payments/providers/types.ts.md|src/modules/payments/providers/types.ts]] (import, line 5)
 - [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (import, line 39)
+- [[files/src/modules/payments/subject.ts.md|src/modules/payments/subject.ts]] (import, line 11)
 
 ## Changes
 

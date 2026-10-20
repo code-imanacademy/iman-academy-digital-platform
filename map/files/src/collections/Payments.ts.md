@@ -24,6 +24,8 @@ Screens: [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Chec
 
 ## Linked from
 
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (import, line 5)
+- [[files/src/modules/payments/subject.ts.md|src/modules/payments/subject.ts]] (import, line 10)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 34)
 
 ## Packages imported

@@ -44,6 +44,7 @@ Features: F-041, F-042, F-049.
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-049)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-041)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-042)
+- [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (F-041)
 - [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (F-041)
 - [[files/src/collections/Receipts.ts.md|src/collections/Receipts.ts]] (F-041)
 - [[files/src/modules/fundraising/receipts.ts.md|src/modules/fundraising/receipts.ts]] (F-041)

@@ -36,7 +36,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 9)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
 - [[files/src/modules/cms/testimonials.ts.md|src/modules/cms/testimonials.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 212)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 210)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 17)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 17)
 

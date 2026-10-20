@@ -37,3 +37,4 @@ Features: F-046, F-050.
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-046)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-046)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-046)
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (F-046)

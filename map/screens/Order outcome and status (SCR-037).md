@@ -41,3 +41,4 @@ Features: F-046, F-048, F-055.
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (F-055)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-055)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-046)
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (F-046)

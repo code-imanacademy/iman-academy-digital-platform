@@ -2,11 +2,11 @@
 path: "src/modules/payments/service.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 21835
-lines: 591
-commits: 1
+bytes: 21325
+lines: 570
+commits: 2
 first_commit: 2026-10-20
-last_commit: "2026-10-20 3834d82"
+last_commit: "2026-10-20 6c230fc"
 ---
 # service.ts
 
@@ -18,26 +18,29 @@ Screens: [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Chec
 
 ## Links to
 
-- [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 380)
+- [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 359)
 - [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (import, line 36)
 - [[files/src/modules/payments/money.ts.md|src/modules/payments/money.ts]] (import, line 39)
 - [[files/src/modules/payments/providers/index.ts.md|src/modules/payments/providers/index.ts]] (import, line 40)
 - [[files/src/modules/payments/providers/types.ts.md|src/modules/payments/providers/types.ts]] (import, line 41)
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (import, line 42)
+- [[files/src/modules/payments/subject.ts.md|src/modules/payments/subject.ts]] (import, line 43)
 - [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 37)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 38)
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (mention, line 23)
 - [[files/src/app/(frontend)/api/payments/webhook/[provider]/route.ts.md|src/app/(frontend)/api/payments/webhook/[provider]/route.ts]] (import, line 9)
 - [[files/src/app/(frontend)/dev-gateway/[reference]/choose/route.ts.md|src/app/(frontend)/dev-gateway/[reference]/choose/route.ts]] (import, line 19)
 - [[files/src/app/(frontend)/en/donate/result/page.tsx.md|src/app/(frontend)/en/donate/result/page.tsx]] (import, line 12)
 - [[files/src/app/(frontend)/payments/return/[reference]/route.ts.md|src/app/(frontend)/payments/return/[reference]/route.ts]] (import, line 9)
 - [[files/src/collections/Payments.ts.md|src/collections/Payments.ts]] (mention, line 4)
 - [[files/src/modules/fundraising/donate.ts.md|src/modules/fundraising/donate.ts]] (import, line 21)
-- [[files/src/modules/fundraising/receipts.ts.md|src/modules/fundraising/receipts.ts]] (import, line 15)
 - [[files/tests/int/fundraising.int.test.ts.md|tests/int/fundraising.int.test.ts]] (import, line 16)
 - [[files/tests/int/payments.int.test.ts.md|tests/int/payments.int.test.ts]] (import, line 11)
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|6c230fc]] fix(m2): payment purposes are wired statically, and the mailer and audit writer kept on the process (D-099) (+12 -33)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+590 -0)

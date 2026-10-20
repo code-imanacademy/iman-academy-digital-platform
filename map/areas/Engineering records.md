@@ -3,7 +3,7 @@ tags: [area/engineering, area-index]
 ---
 # Engineering records
 
-57 files.
+58 files.
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
@@ -12,8 +12,8 @@ tags: [area/engineering, area-index]
 - [[files/engineering/content/policies/privacy-policy.md.md|engineering/content/policies/privacy-policy.md]] (1 out, 2 in)
 - [[files/engineering/content/policies/README.md.md|engineering/content/policies/README.md]] (14 out, 2 in)
 - [[files/engineering/content/policies/terms-of-use.md.md|engineering/content/policies/terms-of-use.md]] (0 out, 2 in)
-- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (15 out, 11 in)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (45 out, 17 in)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (16 out, 12 in)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (45 out, 18 in)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (8 out, 7 in)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (11 out, 14 in)
 - [[files/engineering/features.md.md|engineering/features.md]] (8 out, 10 in)
@@ -30,7 +30,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (7 out, 1 in)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (4 out, 0 in)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (5 out, 0 in)
-- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (14 out, 11 in)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (14 out, 12 in)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (5 out, 2 in)
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (4 out, 0 in)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (3 out, 1 in)
@@ -52,10 +52,11 @@ tags: [area/engineering, area-index]
 - [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (24 out, 1 in)
 - [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (9 out, 1 in)
 - [[files/engineering/reports/verification-2026-10-15.md.md|engineering/reports/verification-2026-10-15.md]] (4 out, 1 in)
+- [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (9 out, 0 in)
 - [[files/engineering/reports/verification-2026-10-20.md.md|engineering/reports/verification-2026-10-20.md]] (10 out, 1 in)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (5 out, 0 in)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (8 out, 13 in)
-- [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (3 out, 0 in)
+- [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (3 out, 1 in)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (3 out, 0 in)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (4 out, 0 in)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (4 out, 0 in)

@@ -2,11 +2,11 @@
 path: "src/modules/audit/audit.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6988
-lines: 180
-commits: 7
+bytes: 7331
+lines: 182
+commits: 8
 first_commit: 2026-09-24
-last_commit: "2026-10-20 3834d82"
+last_commit: "2026-10-20 6c230fc"
 ---
 # audit.ts
 
@@ -54,6 +54,7 @@ Screens: [[screens/Version compare and review (SCR-050)|Version compare and revi
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|6c230fc]] fix(m2): payment purposes are wired statically, and the mailer and audit writer kept on the process (D-099) (+7 -5)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+3 -1)
 - 2026-09-27 [[changes/2026-09|e0e6405]] fix(m1): review findings on the retry fix, sign-in audit and site shell (+9 -4)
 - 2026-09-27 [[changes/2026-09|a406b70]] feat(m1): sign-in and failed sign-in in the audit log (F-027, R-087) (+63 -1)

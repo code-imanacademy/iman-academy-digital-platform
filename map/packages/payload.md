@@ -84,6 +84,7 @@ Imported by:
 - [[files/src/modules/payments/entities.ts.md|src/modules/payments/entities.ts]]
 - [[files/src/modules/payments/providers/development.ts.md|src/modules/payments/providers/development.ts]]
 - [[files/src/modules/payments/providers/index.ts.md|src/modules/payments/providers/index.ts]]
+- [[files/src/modules/payments/subject.ts.md|src/modules/payments/subject.ts]]
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]]
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]]
 - [[files/src/payload.config.ts.md|src/payload.config.ts]]

@@ -2,11 +2,11 @@
 path: "src/modules/fundraising/receipts.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6177
-lines: 169
-commits: 1
+bytes: 6175
+lines: 167
+commits: 2
 first_commit: 2026-10-20
-last_commit: "2026-10-20 3834d82"
+last_commit: "2026-10-20 6c230fc"
 ---
 # receipts.ts
 
@@ -23,14 +23,16 @@ Screens: [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[sc
 - [[files/src/modules/fundraising/funds.ts.md|src/modules/fundraising/funds.ts]] (import, line 18)
 - [[files/src/modules/notify/outbox.ts.md|src/modules/notify/outbox.ts]] (import, line 13)
 - [[files/src/modules/payments/money.ts.md|src/modules/payments/money.ts]] (import, line 14)
-- [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (import, line 15)
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (mention, line 132)
+- [[files/src/modules/payments/subject.ts.md|src/modules/payments/subject.ts]] (import, line 15)
 - [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 16)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 17)
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (mention, line 23)
 - [[files/src/collections/Receipts.ts.md|src/collections/Receipts.ts]] (mention, line 3)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 51)
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (import, line 6)
 
 ## Packages imported
 
@@ -38,4 +40,5 @@ Screens: [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[sc
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|6c230fc]] fix(m2): payment purposes are wired statically, and the mailer and audit writer kept on the process (D-099) (+36 -38)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+168 -0)
