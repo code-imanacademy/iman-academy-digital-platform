@@ -41,3 +41,12 @@ Session: Claude Code verifier, fresh context, 2026-10-20. Target: the running st
 - The SEO check (runbook step 8) fails on staging today (AC-041: FAIL), caused by earlier sessions' leftover verification fixtures, not by this claim's changes. Reported per the instruction to run and report every automated check the brief named, even one unrelated to the claim under test.
 - Item 4's "render" sub-clause has no applicable published content to test against on this database (see above); this is reported as a finding rather than silently passed.
 - No scope deviation: git status --short showed a clean tree both before and after; the only untracked or ignored paths are the pre-existing ones listed above, none touched by this session.
+
+## Addendum, 2026-10-20: after the fixture clean-up (item 6 re-run)
+
+On Ahmed Azim's request ("unpublish the test pages"), 16 of 16 leftover verification fixtures were taken off the public site with the workflow's Unpublish step, as ahmed.azim@iman.academy (publisher on main), so each is audited and nothing was deleted: pages verify-0610-documents, -events, -people, -programme, -programmes, -publications and verify-1510-testimonials; stories verify-2809-newer and -older; events verify-0610-past-event and -upcoming-event; publication verify-0610-publication; document verify-0610-document; people verify-0610-hidden and -shown; synthetic testimonial 2. Kept published, because the browser checks of step 10 open them: verify-0510-contact (enquiry.spec.ts) and verify-0610-arabic (arabic.spec.ts). The Arabic fixture was given a meta description through the workflow: edited and submitted by ahmed.azim@iman.academy, approved by verify-reviewer-synth@example.test and published by verify-publisher-synth@example.test (the separation of duties refused the same person reviewing their own submission, as it should).
+
+| # | Check | Status | Command | Observed |
+| --- | --- | --- | --- | --- |
+| 6 | SEO check (AC-041), step 8 | PASS | `IADP_IMAGE_TAG=5be54c9 docker compose --profile staging run --rm -e IADP_SEO_BASE=http://app:3000 -e SITE_URL_MAIN=http://localhost:3100 migrate pnpm seo:check` | pages with a title, meta description and canonical URL: 3 of 3; published addresses in the sitemap: 3 of 3; listed addresses that are not published: 0 of 3; AC-041: PASS |
+| 7 | Browser checks, step 10 | PASS | `pnpm test:browser` | 8 passed (18.2s) |
