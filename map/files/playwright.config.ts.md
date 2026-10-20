@@ -22,6 +22,7 @@ last_commit: "2026-10-14 adacd01"
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 513)
 - [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (mention, line 39)
+- [[files/engineering/reports/verification-2026-10-20.md.md|engineering/reports/verification-2026-10-20.md]] (mention, line 29)
 
 ## Packages imported
 

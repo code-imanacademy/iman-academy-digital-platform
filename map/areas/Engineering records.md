@@ -3,7 +3,7 @@ tags: [area/engineering, area-index]
 ---
 # Engineering records
 
-55 files.
+56 files.
 
 - [[files/engineering/analytics.md.md|engineering/analytics.md]] (8 out, 5 in)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (4 out, 17 in)
@@ -13,10 +13,10 @@ tags: [area/engineering, area-index]
 - [[files/engineering/content/policies/README.md.md|engineering/content/policies/README.md]] (14 out, 2 in)
 - [[files/engineering/content/policies/terms-of-use.md.md|engineering/content/policies/terms-of-use.md]] (0 out, 2 in)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (14 out, 11 in)
-- [[files/engineering/decisions.md.md|engineering/decisions.md]] (45 out, 15 in)
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (45 out, 16 in)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (8 out, 7 in)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (11 out, 14 in)
-- [[files/engineering/features.md.md|engineering/features.md]] (7 out, 9 in)
+- [[files/engineering/features.md.md|engineering/features.md]] (8 out, 9 in)
 - [[files/engineering/features/cross-cutting.md.md|engineering/features/cross-cutting.md]] (2 out, 1 in)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (9 out, 3 in)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (36 out, 2 in)
@@ -30,7 +30,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (7 out, 1 in)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (4 out, 0 in)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (5 out, 0 in)
-- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (14 out, 10 in)
+- [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (14 out, 11 in)
 - [[files/engineering/reports/audit-2026-09-23.md.md|engineering/reports/audit-2026-09-23.md]] (5 out, 2 in)
 - [[files/engineering/reports/audit-wordpress-export-2026-09-24.md.md|engineering/reports/audit-wordpress-export-2026-09-24.md]] (4 out, 0 in)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (3 out, 1 in)
@@ -40,7 +40,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (8 out, 1 in)
 - [[files/engineering/reports/review-delivery-2026-09-23-2.md.md|engineering/reports/review-delivery-2026-09-23-2.md]] (17 out, 0 in)
 - [[files/engineering/reports/review-delivery-2026-09-23.md.md|engineering/reports/review-delivery-2026-09-23.md]] (11 out, 1 in)
-- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (22 out, 0 in)
+- [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (22 out, 1 in)
 - [[files/engineering/reports/verification-2026-09-27.md.md|engineering/reports/verification-2026-09-27.md]] (4 out, 0 in)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (5 out, 0 in)
 - [[files/engineering/reports/verification-2026-09-30.md.md|engineering/reports/verification-2026-09-30.md]] (2 out, 0 in)
@@ -51,8 +51,9 @@ tags: [area/engineering, area-index]
 - [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (24 out, 0 in)
 - [[files/engineering/reports/verification-2026-10-14.md.md|engineering/reports/verification-2026-10-14.md]] (9 out, 0 in)
 - [[files/engineering/reports/verification-2026-10-15.md.md|engineering/reports/verification-2026-10-15.md]] (4 out, 0 in)
+- [[files/engineering/reports/verification-2026-10-20.md.md|engineering/reports/verification-2026-10-20.md]] (8 out, 0 in)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (5 out, 0 in)
-- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (8 out, 11 in)
+- [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (8 out, 12 in)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (3 out, 0 in)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (3 out, 0 in)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (4 out, 0 in)

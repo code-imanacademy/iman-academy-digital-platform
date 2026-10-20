@@ -48,6 +48,7 @@ Features: F-044, F-037, F-009.
 - [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (F-037)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-009)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-009)
+- [[files/engineering/reports/verification-2026-10-20.md.md|engineering/reports/verification-2026-10-20.md]] (F-037)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (F-009)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (F-009)

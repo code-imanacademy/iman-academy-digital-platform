@@ -27,6 +27,8 @@ Screens: [[screens/Trust home (SCR-040)|Trust home]], [[screens/Content list (SC
 ## Linked from
 
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 568)
+- [[files/engineering/features.md.md|engineering/features.md]] (mention, line 54)
+- [[files/engineering/reports/verification-2026-10-20.md.md|engineering/reports/verification-2026-10-20.md]] (mention, line 19)
 
 ## Packages imported
 

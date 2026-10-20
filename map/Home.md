@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `0ee27e2` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 428 files, 1439 connections between files, 148 commits.
+Built from commit `6bbc553` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 429 files, 1448 connections between files, 149 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 70 | 179 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 55 | 487 |
+| [[areas/Engineering records\|Engineering records]] | 56 | 496 |
 | [[areas/Application\|Application]] | 224 | 574 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-20 [[changes/2026-10|6bbc553]] docs: staging deploy and verification of 5be54c9 (F-029, F-037, F-035, A-062, A-066) (3 files)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (34 files)
 - 2026-10-19 [[changes/2026-10|58722a0]] docs: staging deploy of 29fec34 (F-020 image-check screen, SCR-108) (1 files)
 - 2026-10-19 [[changes/2026-10|e1f78ec]] feat(m1): F-020 image-check screen in the admin: the worklist with thumbnails and the answers side by side (SCR-108, A-061) (14 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-14 [[changes/2026-10|58e2f63]] docs: 2026-10-14 work verified by a fresh-context verifier (adacd01) (1 files)
 - 2026-10-14 [[changes/2026-10|adacd01]] docs: name the three browser checks in playwright.config.ts so the project map links them (1 files)
 - 2026-10-14 [[changes/2026-10|df469f0]] docs: F-005 inventory table on staging (03bb040): AC-006 PASS against the table; AC-011 PASS in Chrome; AC-023 and AC-038 browser halves PASS (4 files)
-- 2026-10-14 [[changes/2026-10|f5839d7]] fix(m0): F-005 review findings: media rows need a WordPress id; id and sub-key changes audited; AC-038 browser check (5 files)
 
 ## Unlinked files
 
