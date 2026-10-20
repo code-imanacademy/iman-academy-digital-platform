@@ -2,11 +2,11 @@
 path: "engineering/reports/verification-2026-10-20.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 9535
-lines: 44
-commits: 1
+bytes: 11189
+lines: 53
+commits: 2
 first_commit: 2026-10-20
-last_commit: "2026-10-20 6bbc553"
+last_commit: "2026-10-20 c7fb9c1"
 ---
 # verification-2026-10-20.md
 
@@ -24,6 +24,8 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 7)
 - [[files/engineering/requirements/m0-m1.md.md|engineering/requirements/m0-m1.md]] (mention, line 7)
 - [[files/playwright.config.ts.md|playwright.config.ts]] (mention, line 29)
+- [[files/tests/browser/arabic.spec.ts.md|tests/browser/arabic.spec.ts]] (mention, line 47)
+- [[files/tests/browser/enquiry.spec.ts.md|tests/browser/enquiry.spec.ts]] (mention, line 47)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (mention, line 22)
 - [[files/tests/int/trust-site.int.test.ts.md|tests/int/trust-site.int.test.ts]] (mention, line 19)
 
@@ -33,4 +35,5 @@ Screens: [[screens/Standard content page (SCR-002)|Standard content page]], [[sc
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|c7fb9c1]] docs: staging fixture clean-up; the SEO check passes again (AC-041) (+9 -0)
 - 2026-10-20 [[changes/2026-10|6bbc553]] docs: staging deploy and verification of 5be54c9 (F-029, F-037, F-035, A-062, A-066) (+43 -0)
