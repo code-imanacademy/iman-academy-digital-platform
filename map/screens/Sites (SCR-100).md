@@ -47,6 +47,8 @@ Features: F-037.
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-037)
 - [[files/engineering/test-strategy.md.md|engineering/test-strategy.md]] (F-037)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (F-037)
+- [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-037)
+- [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (F-037)
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (F-037)
 - [[files/src/scripts/site-domain.ts.md|src/scripts/site-domain.ts]] (F-037)
 - [[files/tests/int/trust-site.int.test.ts.md|tests/int/trust-site.int.test.ts]] (F-037)

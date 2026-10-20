@@ -25,6 +25,7 @@ last_commit: "2026-09-24 a148fab"
 - [[files/src/app/sitemap.ts.md|src/app/sitemap.ts]] (import, line 9)
 - [[files/src/modules/cms/form-submit.ts.md|src/modules/cms/form-submit.ts]] (import, line 24)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (import, line 12)
+- [[files/src/modules/fundraising/donate.ts.md|src/modules/fundraising/donate.ts]] (import, line 18)
 - [[files/src/scripts/site-domain.ts.md|src/scripts/site-domain.ts]] (mention, line 6)
 - [[files/tests/int/trust-site.int.test.ts.md|tests/int/trust-site.int.test.ts]] (import, line 14)
 

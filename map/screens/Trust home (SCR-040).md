@@ -57,6 +57,8 @@ Features: F-044, F-037, F-009.
 - [[files/src/migrations/20260927_073722_site_settings.ts.md|src/migrations/20260927_073722_site_settings.ts]] (F-009)
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (F-009)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (F-009)
+- [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-037)
+- [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (F-037)
 - [[files/src/scripts/site-domain.ts.md|src/scripts/site-domain.ts]] (F-037)
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (F-009)
 - [[files/tests/int/trust-site.int.test.ts.md|tests/int/trust-site.int.test.ts]] (F-037)

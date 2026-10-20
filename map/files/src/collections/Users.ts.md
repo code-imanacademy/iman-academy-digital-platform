@@ -30,7 +30,7 @@ Screens: [[screens/Staff sign-in (SCR-045)|Staff sign-in]], [[screens/Account re
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 33)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (mention, line 3)
 - [[files/src/modules/identity/auth.ts.md|src/modules/identity/auth.ts]] (mention, line 169)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 35)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 41)
 
 ## Packages imported
 

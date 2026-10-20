@@ -62,6 +62,8 @@ Features: F-009, F-033, F-037.
 - [[files/src/modules/cms/href.ts.md|src/modules/cms/href.ts]] (F-009)
 - [[files/src/modules/cms/operations-link.test.tsx.md|src/modules/cms/operations-link.test.tsx]] (F-033)
 - [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (F-033)
+- [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-037)
+- [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (F-037)
 - [[files/src/scripts/site-domain.ts.md|src/scripts/site-domain.ts]] (F-037)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (F-033)
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (F-009)

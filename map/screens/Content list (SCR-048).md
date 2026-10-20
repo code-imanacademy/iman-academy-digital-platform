@@ -107,6 +107,8 @@ Features: F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-037.
 - [[files/src/modules/cms/programmes.ts.md|src/modules/cms/programmes.ts]] (F-011)
 - [[files/src/modules/cms/publications.test.tsx.md|src/modules/cms/publications.test.tsx]] (F-017)
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (F-017)
+- [[files/src/modules/cms/seo.test.ts.md|src/modules/cms/seo.test.ts]] (F-037)
+- [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]] (F-037)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (F-012)
 - [[files/src/modules/cms/testimonials.test.tsx.md|src/modules/cms/testimonials.test.tsx]] (F-015)
 - [[files/src/modules/cms/testimonials.ts.md|src/modules/cms/testimonials.ts]] (F-015)

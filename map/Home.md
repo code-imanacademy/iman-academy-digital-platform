@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `0684ff6` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 430 files, 1469 connections between files, 151 commits.
+Built from commit `3834d82` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 459 files, 1582 connections between files, 152 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 70 | 179 |
+| [[areas/Tests\|Tests]] | 73 | 192 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 57 | 517 |
-| [[areas/Application\|Application]] | 224 | 574 |
+| [[areas/Engineering records\|Engineering records]] | 57 | 518 |
+| [[areas/Application\|Application]] | 250 | 673 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (44 files)
 - 2026-10-20 [[changes/2026-10|0684ff6]] docs: Milestone 1 exit check of the local build (51 of 51 criteria classified) (1 files)
 - 2026-10-20 [[changes/2026-10|c7fb9c1]] docs: staging fixture clean-up; the SEO check passes again (AC-041) (1 files)
 - 2026-10-20 [[changes/2026-10|6bbc553]] docs: staging deploy and verification of 5be54c9 (F-029, F-037, F-035, A-062, A-066) (3 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (17 files)
 - 2026-10-15 [[changes/2026-10|7d267ff]] docs: staging inventory and redirect reload for D-097 (ed08c8d): 6 redirects added, table check PASS (1 files)
 - 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (6 files)
-- 2026-10-14 [[changes/2026-10|58e2f63]] docs: 2026-10-14 work verified by a fresh-context verifier (adacd01) (1 files)
 
 ## Unlinked files
 
@@ -202,6 +202,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20261014_132451_migration_inventory.json.md|src/migrations/20261014_132451_migration_inventory.json]]
 - [[files/src/migrations/20261015_055750_testimonials.json.md|src/migrations/20261015_055750_testimonials.json]]
 - [[files/src/migrations/20261020_061233_search_config.json.md|src/migrations/20261020_061233_search_config.json]]
+- [[files/src/migrations/20261020_085651_payments_and_fundraising.json.md|src/migrations/20261020_085651_payments_and_fundraising.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

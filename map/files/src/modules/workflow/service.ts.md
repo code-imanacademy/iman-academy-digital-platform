@@ -2,11 +2,11 @@
 path: "src/modules/workflow/service.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 13008
-lines: 387
-commits: 10
+bytes: 13030
+lines: 388
+commits: 11
 first_commit: 2026-09-24
-last_commit: "2026-10-15 5653ccc"
+last_commit: "2026-10-20 3834d82"
 ---
 # service.ts
 
@@ -26,16 +26,20 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 259)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 98)
+- [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (import, line 24)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 33)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 4)
 - [[files/src/modules/cms/form-submit.ts.md|src/modules/cms/form-submit.ts]] (import, line 21)
+- [[files/src/modules/fundraising/receipts.ts.md|src/modules/fundraising/receipts.ts]] (import, line 17)
+- [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (import, line 38)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 20)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 15)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 47)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 55)
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (import, line 9)
 - [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (import, line 14)
 - [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]] (import, line 13)
+- [[files/tests/int/fundraising.int.test.ts.md|tests/int/fundraising.int.test.ts]] (import, line 13)
 - [[files/tests/int/media.int.test.ts.md|tests/int/media.int.test.ts]] (import, line 14)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 11)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (import, line 13)
@@ -57,6 +61,7 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+1 -0)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+2 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+2 -1)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+2 -1)
@@ -66,4 +71,4 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 - 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (+21 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+73 -10)
 - 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+17 -2)
-- 2026-09-24 [[changes/2026-09|a148fab]] feat(m1): editorial workflow, block pages and design tokens (F-024, F-010, F-008; slice S1 parts 3 and 4) (+280 -0)
+- and 1 earlier changes

@@ -47,6 +47,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx]] (import, line 8)
 - [[files/src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx]] (import, line 8)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 7)
+- [[files/src/app/(frontend)/en/support-us/give/[slug]/page.tsx.md|src/app/(frontend)/en/support-us/give/[slug]/page.tsx]] (import, line 9)
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (import, line 11)
 - [[files/src/components/site/media.test.tsx.md|src/components/site/media.test.tsx]] (import, line 19)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (import, line 12)

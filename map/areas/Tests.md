@@ -3,7 +3,7 @@ tags: [area/tests, area-index]
 ---
 # Tests
 
-70 files.
+73 files.
 
 - [[files/src/components/site/arabic.test.tsx.md|src/components/site/arabic.test.tsx]] (2 out, 1 in)
 - [[files/src/components/site/DraftPreview.test.tsx.md|src/components/site/DraftPreview.test.tsx]] (1 out, 0 in)
@@ -11,7 +11,7 @@ tags: [area/tests, area-index]
 - [[files/src/components/site/site-shell.test.tsx.md|src/components/site/site-shell.test.tsx]] (1 out, 0 in)
 - [[files/src/components/site/site.test.tsx.md|src/components/site/site.test.tsx]] (3 out, 3 in)
 - [[files/src/components/site/stories.test.tsx.md|src/components/site/stories.test.tsx]] (2 out, 1 in)
-- [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (1 out, 1 in)
+- [[files/src/modules/access/policy.test.ts.md|src/modules/access/policy.test.ts]] (2 out, 1 in)
 - [[files/src/modules/cms/documents.test.tsx.md|src/modules/cms/documents.test.tsx]] (2 out, 1 in)
 - [[files/src/modules/cms/events.test.tsx.md|src/modules/cms/events.test.tsx]] (3 out, 1 in)
 - [[files/src/modules/cms/forms.test.ts.md|src/modules/cms/forms.test.ts]] (1 out, 3 in)
@@ -38,6 +38,7 @@ tags: [area/tests, area-index]
 - [[files/src/modules/migration/wordpress/to-payload.test.ts.md|src/modules/migration/wordpress/to-payload.test.ts]] (3 out, 0 in)
 - [[files/src/modules/migration/wordpress/yoast.test.ts.md|src/modules/migration/wordpress/yoast.test.ts]] (2 out, 1 in)
 - [[files/src/modules/notify/notify.test.ts.md|src/modules/notify/notify.test.ts]] (4 out, 0 in)
+- [[files/src/modules/payments/money.test.ts.md|src/modules/payments/money.test.ts]] (1 out, 0 in)
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (1 out, 2 in)
 - [[files/src/modules/workflow/engine.test.ts.md|src/modules/workflow/engine.test.ts]] (0 out, 1 in)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (3 out, 1 in)
@@ -49,6 +50,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (4 out, 1 in)
 - [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]] (4 out, 1 in)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (7 out, 1 in)
+- [[files/tests/int/fundraising.int.test.ts.md|tests/int/fundraising.int.test.ts]] (6 out, 0 in)
 - [[files/tests/int/global-setup.ts.md|tests/int/global-setup.ts]] (0 out, 3 in)
 - [[files/tests/int/identity.int.test.ts.md|tests/int/identity.int.test.ts]] (5 out, 4 in)
 - [[files/tests/int/media-worklist.int.test.ts.md|tests/int/media-worklist.int.test.ts]] (2 out, 2 in)
@@ -57,6 +59,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (4 out, 2 in)
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (2 out, 1 in)
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (1 out, 2 in)
+- [[files/tests/int/payments.int.test.ts.md|tests/int/payments.int.test.ts]] (5 out, 0 in)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/preview.int.test.ts.md|tests/int/preview.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (8 out, 1 in)

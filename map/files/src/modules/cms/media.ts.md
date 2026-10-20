@@ -24,6 +24,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Pro
 
 - [[files/engineering/reports/verification-2026-10-01.md.md|engineering/reports/verification-2026-10-01.md]] (mention, line 60)
 - [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (import, line 15)
+- [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (import, line 20)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 17)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 12)
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 12)

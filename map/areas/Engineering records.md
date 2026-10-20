@@ -12,7 +12,7 @@ tags: [area/engineering, area-index]
 - [[files/engineering/content/policies/privacy-policy.md.md|engineering/content/policies/privacy-policy.md]] (1 out, 2 in)
 - [[files/engineering/content/policies/README.md.md|engineering/content/policies/README.md]] (14 out, 2 in)
 - [[files/engineering/content/policies/terms-of-use.md.md|engineering/content/policies/terms-of-use.md]] (0 out, 2 in)
-- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (14 out, 11 in)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (15 out, 11 in)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (45 out, 17 in)
 - [[files/engineering/dependencies.md.md|engineering/dependencies.md]] (8 out, 7 in)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (11 out, 14 in)

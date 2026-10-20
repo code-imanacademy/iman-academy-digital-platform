@@ -19,6 +19,7 @@ last_commit: "2026-09-23 1d89716"
 ## Linked from
 
 - [[files/CLAUDE.md.md|CLAUDE.md]] (mention, line 28)
+- [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 337)
 - [[files/engineering/decisions.md.md|engineering/decisions.md]] (mention, line 146)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 39)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (mention, line 229)
@@ -29,7 +30,11 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (mention, line 141)
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (mention, line 41)
 - [[files/engineering/ux/charter.md.md|engineering/ux/charter.md]] (mention, line 26)
+- [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (mention, line 96)
+- [[files/src/collections/LegalEntities.ts.md|src/collections/LegalEntities.ts]] (mention, line 5)
 - [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (mention, line 49)
+- [[files/src/modules/payments/money.ts.md|src/modules/payments/money.ts]] (mention, line 4)
+- [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (mention, line 380)
 
 ## Changes
 

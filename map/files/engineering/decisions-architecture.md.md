@@ -2,11 +2,11 @@
 path: "engineering/decisions-architecture.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 56514
-lines: 334
-commits: 14
+bytes: 60383
+lines: 347
+commits: 15
 first_commit: 2026-09-23
-last_commit: "2026-10-05 1a5247f"
+last_commit: "2026-10-20 3834d82"
 ---
 # decisions-architecture.md
 
@@ -18,6 +18,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Links to
 
+- [[files/.claude/rules/platform-guardrails.md.md|.claude/rules/platform-guardrails.md]] (mention, line 337)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (mention, line 10)
 - [[files/engineering/environments.md.md|engineering/environments.md]] (mention, line 222)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (mention, line 304)
@@ -25,8 +26,8 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/migration/url-inventory.csv.md|engineering/migration/url-inventory.csv]] (mention, line 289)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (mention, line 10)
 - [[files/Iman_Academy_Digital_Platform_PRD_v1.0.docx.md|Iman_Academy_Digital_Platform_PRD_v1.0.docx]] (cites, line 28)
-- [[files/src/migrations/index.ts.md|src/migrations/index.ts]] (mention, line 20)
 - [[files/src/modules/cms/redirect-lookup.ts.md|src/modules/cms/redirect-lookup.ts]] (mention, line 291)
+- [[files/src/modules/payments/money.ts.md|src/modules/payments/money.ts]] (mention, line 339)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (mention, line 277)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (mention, line 257)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (mention, line 259)
@@ -49,6 +50,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+13 -0)
 - 2026-10-05 [[changes/2026-10|1a5247f]] fix(m1): F-028 re-review and staging findings: restore target names its proxy header; plain message for a missing field (+1 -1)
 - 2026-10-05 [[changes/2026-10|e42c945]] fix(m1): F-028 review findings: trust a client-address header only where the environment names it (+2 -1)
 - 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+17 -0)
@@ -58,5 +60,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-09-30 [[changes/2026-09|3c55e53]] feat(m1): redirect management, slice 1 (F-031; R-091, R-044, AC-042, SCR-025, SCR-055; D-083) (+15 -0)
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+14 -0)
 - 2026-09-27 [[changes/2026-09|c946c4a]] feat(m1): site shell with editable menu, footer, banner and search defaults (F-009; AC-012, AC-013; D-057, D-080) (+9 -0)
-- 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+11 -0)
-- and 4 earlier changes
+- and 5 earlier changes

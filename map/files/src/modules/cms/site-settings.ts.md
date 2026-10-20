@@ -27,7 +27,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Section landing page (SCR-00
 - [[files/src/components/site/SiteChrome.tsx.md|src/components/site/SiteChrome.tsx]] (import, line 13)
 - [[files/src/components/site/SiteNavigation.tsx.md|src/components/site/SiteNavigation.tsx]] (import, line 12)
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]] (import, line 13)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 43)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 49)
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (import, line 12)
 - [[files/tests/int/trust-site.int.test.ts.md|tests/int/trust-site.int.test.ts]] (import, line 15)
 

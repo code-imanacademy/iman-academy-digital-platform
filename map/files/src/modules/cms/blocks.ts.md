@@ -27,6 +27,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 76)
 - [[files/engineering/reports/verification-2026-09-26.md.md|engineering/reports/verification-2026-09-26.md]] (mention, line 155)
 - [[files/src/collections/Events.ts.md|src/collections/Events.ts]] (import, line 12)
+- [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (import, line 19)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 16)
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 11)
 - [[files/src/collections/SiteSettings.ts.md|src/collections/SiteSettings.ts]] (import, line 12)
