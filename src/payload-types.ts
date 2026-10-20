@@ -94,6 +94,13 @@ export interface Config {
     publications: Publication;
     'migration-inventory': MigrationInventory;
     testimonials: Testimonial;
+    'legal-entities': LegalEntity;
+    payments: Payment;
+    'payment-events': PaymentEvent;
+    'dev-gateway-charges': DevGatewayCharge;
+    funds: Fund;
+    donations: Donation;
+    receipts: Receipt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -132,6 +139,13 @@ export interface Config {
     publications: PublicationsSelect<false> | PublicationsSelect<true>;
     'migration-inventory': MigrationInventorySelect<false> | MigrationInventorySelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'legal-entities': LegalEntitiesSelect<false> | LegalEntitiesSelect<true>;
+    payments: PaymentsSelect<false> | PaymentsSelect<true>;
+    'payment-events': PaymentEventsSelect<false> | PaymentEventsSelect<true>;
+    'dev-gateway-charges': DevGatewayChargesSelect<false> | DevGatewayChargesSelect<true>;
+    funds: FundsSelect<false> | FundsSelect<true>;
+    donations: DonationsSelect<false> | DonationsSelect<true>;
+    receipts: ReceiptsSelect<false> | ReceiptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -617,6 +631,10 @@ export interface Role {
         | 'cms.media.manage'
         | 'cms.forms.manage'
         | 'enquiries.handle'
+        | 'payments.read'
+        | 'payments.manage'
+        | 'fundraising.funds.manage'
+        | 'fundraising.donations.read'
       )[]
     | null;
   /**
@@ -1010,7 +1028,11 @@ export interface Workflow {
       | 'cms.navigation.manage'
       | 'cms.media.manage'
       | 'cms.forms.manage'
-      | 'enquiries.handle';
+      | 'enquiries.handle'
+      | 'payments.read'
+      | 'payments.manage'
+      | 'fundraising.funds.manage'
+      | 'fundraising.donations.read';
     /**
      * Counts as a review towards the required approvals.
      */
@@ -1081,7 +1103,7 @@ export interface PublishSchedule {
 export interface ConfigChange {
   id: number;
   /**
-   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites. | Forms: submissions an hour from one visitor: How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through. | Site search: on or off: Whether visitors can search the site at /en/search, and whether the header shows the search link (F-029, A-063). "off" hides both at once; "on" or empty shows them. Search returns published public content only. Whether search is on at cutover is the owner's decision (U-022).
+   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites. | Forms: submissions an hour from one visitor: How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through. | Fundraising: largest online donation, in minor units (high impact: a second administrator approves): The largest single gift the donate form accepts, in minor units of the fund currency: 1000000000 is 10,000,000.00 LKR (F-040, A-069). A larger gift is refused with a request to contact the Academy. Too low turns away a generous donor; too high raises the cost of a mistake or a stolen card. A second administrator approves each change. | Site search: on or off: Whether visitors can search the site at /en/search, and whether the header shows the search link (F-029, A-063). "off" hides both at once; "on" or empty shows them. Search returns published public content only. Whether search is on at cutover is the owner's decision (U-022).
    */
   key:
     | 'site.operations-link.url'
@@ -1089,6 +1111,7 @@ export interface ConfigChange {
     | 'notifications.review-reminder-hours'
     | 'redirects.allowed-hosts'
     | 'forms.rate-limit-per-hour'
+    | 'fundraising.max-donation-minor'
     | 'site.search.enabled';
   /**
    * Empty: every site. Only keys that allow it may be set for one site.
@@ -1132,6 +1155,7 @@ export interface ConfigValue {
     | 'notifications.review-reminder-hours'
     | 'redirects.allowed-hosts'
     | 'forms.rate-limit-per-hour'
+    | 'fundraising.max-donation-minor'
     | 'site.search.enabled';
   site?: (number | null) | Site;
   value?:
@@ -1621,6 +1645,325 @@ export interface Testimonial {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Who receives money. Every fund, payment and receipt belongs to exactly one (A-068). The legal details are to be confirmed by the owner.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-entities".
+ */
+export interface LegalEntity {
+  id: number;
+  /**
+   * Fixed identifier used by the code.
+   */
+  key: string;
+  name: string;
+  /**
+   * The site whose funds this entity receives (A-068).
+   */
+  site: number | Site;
+  /**
+   * Starts each receipt number of this entity; each entity numbers its own.
+   */
+  receiptPrefix: string;
+  /**
+   * Printed on receipts: legal name, registration and address. "[TO CONFIRM]" until U-034 and U-048.
+   */
+  issuerDetails?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Every payment attempt. Amounts are in minor units (150050 is 1,500.50 LKR). Exceptions need a person.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payments".
+ */
+export interface Payment {
+  id: number;
+  /**
+   * Given to the provider; no personal data.
+   */
+  reference: string;
+  purpose: 'donation' | 'order';
+  /**
+   * The id of the donation or order paid for.
+   */
+  subject: string;
+  entity: number | LegalEntity;
+  site: number | Site;
+  amountMinor: number;
+  currency: 'LKR';
+  provider: string;
+  status: 'created' | 'pending' | 'confirmed' | 'failed' | 'cancelled' | 'refunded' | 'exception';
+  description?: string | null;
+  /**
+   * The page the payer ends on, after the payment service has verified.
+   */
+  resultUrl: string;
+  /**
+   * The provider's checkout for this payment, started once and reused.
+   */
+  checkoutUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The history of every payment, including rejected webhooks. Never edited.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payment-events".
+ */
+export interface PaymentEvent {
+  id: number;
+  payment?: (number | null) | Payment;
+  type:
+    | 'created'
+    | 'checkout-started'
+    | 'pending'
+    | 'confirmed'
+    | 'failed'
+    | 'cancelled'
+    | 'refunded'
+    | 'mismatch'
+    | 'webhook-rejected'
+    | 'return-unverified'
+    | 'resolved';
+  source: 'service' | 'webhook' | 'verification' | 'return' | 'staff';
+  provider?: string | null;
+  /**
+   * The provider's id of the statement, once only.
+   */
+  providerEventId?: string | null;
+  amountMinor?: number | null;
+  currency?: string | null;
+  /**
+   * A reason class or a staff note; never card data.
+   */
+  detail?: string | null;
+  actor?: (number | null) | User;
+  occurredAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dev-gateway-charges".
+ */
+export interface DevGatewayCharge {
+  id: number;
+  reference: string;
+  outcome: 'open' | 'pending' | 'confirmed' | 'failed' | 'cancelled';
+  amountMinor: number;
+  currency: string;
+  description?: string | null;
+  returnUrl: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "funds".
+ */
+export interface Fund {
+  id: number;
+  title: string;
+  /**
+   * The address: /en/support-us/give/<slug>.
+   */
+  slug: string;
+  /**
+   * Fixed once created: it decides who receives the money.
+   */
+  site: number | Site;
+  /**
+   * The site's legal entity (A-068).
+   */
+  entity?: (number | null) | LegalEntity;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  kind: 'fund' | 'campaign';
+  /**
+   * Money given to a restricted fund is used only for its purpose (U-033).
+   */
+  classification: 'unrestricted' | 'restricted';
+  /**
+   * Such as "Zakat" or "The new science building". Shown to donors.
+   */
+  restrictedPurpose?: string | null;
+  /**
+   * One or two sentences, on cards and in search results.
+   */
+  summary: string;
+  image?: (number | null) | Media;
+  layout?:
+    | (
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            image: number | Media;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'image';
+          }
+        | {
+            heading?: string | null;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            label: string;
+            href: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'callToAction';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            items: {
+              value: string;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statistics';
+          }
+        | {
+            text: string;
+            /**
+             * Choose Qur'anic only for exact verses. Qur'anic text is checked by a qualified reviewer before it is published (D-059).
+             */
+            kind: 'arabic' | 'quran';
+            translation?: string | null;
+            /**
+             * Such as "Al-Baqarah 2:255", shown in English below the text.
+             */
+            reference?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arabicText';
+          }
+      )[]
+    | null;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  /**
+   * LKR until more are accepted (U-027).
+   */
+  currency: 'LKR';
+  /**
+   * Off: the page shows, the donate form does not.
+   */
+  acceptingDonations?: boolean | null;
+  /**
+   * Progress counts confirmed donations only (A-069).
+   */
+  showTarget?: boolean | null;
+  /**
+   * 500000000 is 5,000,000.00 LKR.
+   */
+  targetMinor?: number | null;
+  /**
+   * Amounts offered as buttons, in minor units. The donor may type another.
+   */
+  suggestedAmounts?:
+    | {
+        amountMinor: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 10000 is 100.00 LKR.
+   */
+  minimumMinor?: number | null;
+  /**
+   * Lists show funds from the lowest number up.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Every gift, in minor units (150050 is 1,500.50 LKR). Only confirmed ones count.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donations".
+ */
+export interface Donation {
+  id: number;
+  /**
+   * No personal data; shown to the donor.
+   */
+  reference: string;
+  fund: number | Fund;
+  entity: number | LegalEntity;
+  site: number | Site;
+  amountMinor: number;
+  currency: 'LKR';
+  status: 'awaiting-payment' | 'confirmed' | 'refunded';
+  donorName: string;
+  donorEmail: string;
+  /**
+   * Only the donor opts in, on the form (R-129).
+   */
+  recognition?: boolean | null;
+  recognitionName?: string | null;
+  confirmedAt?: string | null;
+  /**
+   * A keyed hash of the network address, for the rate limit.
+   */
+  sourceHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Issued receipts, one per confirmed donation, numbered per legal entity. Never edited.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "receipts".
+ */
+export interface Receipt {
+  id: number;
+  number: string;
+  donation: number | Donation;
+  entity: number | LegalEntity;
+  site: number | Site;
+  amountMinor: number;
+  currency: string;
+  issuedAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1751,6 +2094,34 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonials';
         value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'legal-entities';
+        value: number | LegalEntity;
+      } | null)
+    | ({
+        relationTo: 'payments';
+        value: number | Payment;
+      } | null)
+    | ({
+        relationTo: 'payment-events';
+        value: number | PaymentEvent;
+      } | null)
+    | ({
+        relationTo: 'dev-gateway-charges';
+        value: number | DevGatewayCharge;
+      } | null)
+    | ({
+        relationTo: 'funds';
+        value: number | Fund;
+      } | null)
+    | ({
+        relationTo: 'donations';
+        value: number | Donation;
+      } | null)
+    | ({
+        relationTo: 'receipts';
+        value: number | Receipt;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2789,6 +3160,205 @@ export interface TestimonialsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-entities_select".
+ */
+export interface LegalEntitiesSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  site?: T;
+  receiptPrefix?: T;
+  issuerDetails?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payments_select".
+ */
+export interface PaymentsSelect<T extends boolean = true> {
+  reference?: T;
+  purpose?: T;
+  subject?: T;
+  entity?: T;
+  site?: T;
+  amountMinor?: T;
+  currency?: T;
+  provider?: T;
+  status?: T;
+  description?: T;
+  resultUrl?: T;
+  checkoutUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payment-events_select".
+ */
+export interface PaymentEventsSelect<T extends boolean = true> {
+  payment?: T;
+  type?: T;
+  source?: T;
+  provider?: T;
+  providerEventId?: T;
+  amountMinor?: T;
+  currency?: T;
+  detail?: T;
+  actor?: T;
+  occurredAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dev-gateway-charges_select".
+ */
+export interface DevGatewayChargesSelect<T extends boolean = true> {
+  reference?: T;
+  outcome?: T;
+  amountMinor?: T;
+  currency?: T;
+  description?: T;
+  returnUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "funds_select".
+ */
+export interface FundsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  site?: T;
+  entity?: T;
+  workflowState?: T;
+  kind?: T;
+  classification?: T;
+  restrictedPurpose?: T;
+  summary?: T;
+  image?: T;
+  layout?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        image?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        callToAction?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              label?: T;
+              href?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        statistics?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        arabicText?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              translation?: T;
+              reference?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  startsAt?: T;
+  endsAt?: T;
+  currency?: T;
+  acceptingDonations?: T;
+  showTarget?: T;
+  targetMinor?: T;
+  suggestedAmounts?:
+    | T
+    | {
+        amountMinor?: T;
+        id?: T;
+      };
+  minimumMinor?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donations_select".
+ */
+export interface DonationsSelect<T extends boolean = true> {
+  reference?: T;
+  fund?: T;
+  entity?: T;
+  site?: T;
+  amountMinor?: T;
+  currency?: T;
+  status?: T;
+  donorName?: T;
+  donorEmail?: T;
+  recognition?: T;
+  recognitionName?: T;
+  confirmedAt?: T;
+  sourceHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "receipts_select".
+ */
+export interface ReceiptsSelect<T extends boolean = true> {
+  number?: T;
+  donation?: T;
+  entity?: T;
+  site?: T;
+  amountMinor?: T;
+  currency?: T;
+  issuedAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

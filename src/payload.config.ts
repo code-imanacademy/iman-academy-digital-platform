@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 11 (2026-10-05: forms and enquiries, F-028, D-092)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T06:50Z | Version: 12 (2026-10-20: the payment module, F-038, D-098)
 // Payload CMS configuration (D-002, D-016). The database is PostgreSQL (D-003, D-055). GraphQL is
 // turned off (architecture section 6). Collections arrive with their features from slice S1 onwards.
 import { postgresAdapter } from '@payloadcms/db-postgres'
@@ -29,6 +29,12 @@ import { MigrationInventory } from './collections/MigrationInventory'
 import { Documents } from './collections/Documents'
 import { People } from './collections/People'
 import { Testimonials } from './collections/Testimonials'
+import { DevGatewayCharges } from './collections/DevGatewayCharges'
+import { LegalEntities } from './collections/LegalEntities'
+import { PaymentEvents, Payments } from './collections/Payments'
+import { Donations } from './collections/Donations'
+import { Funds } from './collections/Funds'
+import { Receipts } from './collections/Receipts'
 import { Stories } from './collections/Stories'
 import { StoryCategories, StoryTags } from './collections/StoryTaxonomies'
 import { Sites } from './collections/Sites'
@@ -41,6 +47,8 @@ import { installAuditProtection, registerAuditWriter } from './modules/audit/aud
 import { newEnquiriesFor } from './modules/cms/enquiries'
 import { mayCheckImages, mediaWorklistFor } from './modules/cms/media-worklist-staff'
 import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
+import { ensureLegalEntities } from './modules/payments/entities'
+import { registerDonationPayments } from './modules/fundraising/receipts'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
 import { failedSchedulesFor } from './modules/workflow/schedule'
@@ -149,6 +157,15 @@ export default buildConfig({
     Publications,
     MigrationInventory,
     Testimonials,
+    // Milestone 2: the payment module (F-038, D-098).
+    LegalEntities,
+    Payments,
+    PaymentEvents,
+    DevGatewayCharges,
+    // Fundraising (F-039 to F-041).
+    Funds,
+    Donations,
+    Receipts,
   ],
   // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
   // rule that one active system administrator always remains (F-022).
@@ -160,6 +177,8 @@ export default buildConfig({
     await installAdministrationGuard(payload)
     await ensureWorkflowDefaults(await createLocalReq({}, payload))
     await ensureSiteSettingsDefaults(payload)
+    await ensureLegalEntities(payload)
+    registerDonationPayments()
   },
   // Outbound mail (F-026, D-077): SMTP as no-reply@iman.academy only when the credential is set
   // outside local development and tests. Otherwise no adapter: src/modules/notify/mailer.ts never

@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:10Z | Version: 2 (2026-10-05: forms and the enquiry compartment, F-028, D-092)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:10Z | Version: 3 (2026-10-20: the money compartment, F-038, D-098)
 // The permission vocabulary of the platform (F-022, D-018). Codes are declared here, in code, so a
 // check can never name a permission that does not exist. Which codes a role holds is data that
 // authorised administrators edit without a code change (R-082). Admissions, fundraising, shop,
@@ -37,6 +37,17 @@ export const PERMISSIONS = {
   // The enquiry compartment (D-092): the public's names, addresses and messages. No content, Trust
   // or shop role holds it.
   'enquiries.handle': { label: 'Read enquiries and mark them handled', privileged: true },
+  // The money compartment (F-038, D-098): payments and their history. No content, Trust content
+  // or enquiry role holds it (AC-029).
+  'payments.read': { label: 'Read payments and their history', privileged: true },
+  'payments.manage': {
+    label: 'Record refunds and resolve payment exceptions',
+    privileged: true,
+  },
+  // Fundraising (F-039, F-040): funds of a site, and its donors' names and emails, a compartment of
+  // their own that no content, Trust content, enquiry or shop role holds.
+  'fundraising.funds.manage': { label: 'Create and change funds and campaigns', privileged: false },
+  'fundraising.donations.read': { label: 'Read donations and donor details', privileged: true },
 } as const satisfies Record<string, PermissionDefinition>
 
 export type Permission = keyof typeof PERMISSIONS
@@ -112,6 +123,20 @@ export const DEFAULT_ROLES: ReadonlyArray<{
     name: 'Enquiry handler',
     description: "Reads the enquiries sent through the site's forms and marks them handled.",
     permissions: ['enquiries.handle'],
+    locked: false,
+  },
+  {
+    key: 'fundraising-officer',
+    name: 'Fundraising officer',
+    description:
+      "Drafts the site's funds and campaigns, and reads its donations, donors and payments. Assign it per site: the Trust's money is the Trust's.",
+    permissions: [
+      'cms.content.create',
+      'cms.content.edit',
+      'fundraising.funds.manage',
+      'fundraising.donations.read',
+      'payments.read',
+    ],
     locked: false,
   },
 ]

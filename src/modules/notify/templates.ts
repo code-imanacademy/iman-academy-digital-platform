@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 2 (2026-10-05: a new enquiry, F-028)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 3 (2026-10-20: the donation receipt, F-041)
 // Email templates (F-026, D-025, AC-036). Each has a key and a version; the outbox records which
 // version rendered a message. They live in code for Milestone 1; staff-editable templates
 // (MG-008 notification_template) can replace this list without changing the outbox. Plain text
@@ -109,6 +109,44 @@ ${link}
 It is also in the work queue on the admin dashboard of everyone who handles enquiries.${footer}`,
     }),
   } satisfies Template<{ form: string; site: string; link: string }>,
+  // The donor's receipt (F-041, R-136 to R-139, A-069): sent once, after confirmation only, in the
+  // name of the fund's legal entity. Its issuer wording is the entity's; until the owner gives it
+  // (U-034, U-048) it reads "[TO CONFIRM ...]", and production refuses to send such a receipt (R-134).
+  'fundraising.receipt': {
+    version: 1,
+    render: (d: {
+      donor: string
+      amount: string
+      fund: string
+      entity: string
+      issuer: string
+      number: string
+      date: string
+    }) => ({
+      subject: `Your donation receipt ${d.number} from ${d.entity}`,
+      text: `Dear ${d.donor},
+
+Thank you for your donation. This is your receipt.
+
+Receipt number: ${d.number}
+Date: ${d.date}
+Amount: ${d.amount}
+Given to: ${d.fund}
+Received by: ${d.entity}
+
+${d.issuer}
+
+Keep this email as your record of the gift.${footer.replace('Iman Academy website', `${d.entity} website`)}`,
+    }),
+  } satisfies Template<{
+    donor: string
+    amount: string
+    fund: string
+    entity: string
+    issuer: string
+    number: string
+    date: string
+  }>,
 } as const
 
 export type TemplateKey = keyof typeof TEMPLATES

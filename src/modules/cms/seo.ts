@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-03T11:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-03T11:30Z | Version: 2 (2026-10-20: another site keeps the main address port, for trust.localhost, F-037)
 // Search engines (F-030, R-090, AC-041, A-049): the canonical address, title, description, social
 // preview and structured data of every public page, and whether the environment may be indexed at
 // all. Only production is indexed; staging and development never are, whatever their address.
@@ -44,8 +44,10 @@ export function robotsRules(origin: string, env: { IADP_ENV: string }): Metadata
 export function siteOrigin(site: SeoSite | null | undefined, mainUrl: string): string {
   const main = mainUrl.replace(/\/+$/, '')
   if (!site || site.key === 'main' || !site.domain) return main
-  const protocol = new URL(main).protocol
-  return `${protocol}//${site.domain.toLowerCase()}`
+  // The other site's host on the main address's protocol and port: on a developer PC the Trust is
+  // trust.localhost:3100 beside localhost:3100; in production both use the default port.
+  const { protocol, port } = new URL(main)
+  return `${protocol}//${site.domain.toLowerCase()}${port ? `:${port}` : ''}`
 }
 
 /** The absolute address of a path on a site: "/" for the home page. Pure. */

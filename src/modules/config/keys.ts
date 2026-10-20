@@ -94,6 +94,20 @@ export const CONFIG_KEYS = {
       .max(100, 'Use at most 100.'),
     defaultValue: 5,
   }),
+  'fundraising.max-donation-minor': define({
+    label: 'Fundraising: largest online donation, in minor units',
+    impact:
+      'The largest single gift the donate form accepts, in minor units of the fund currency: 1000000000 is 10,000,000.00 LKR (F-040, A-069). A larger gift is refused with a request to contact the Academy. Too low turns away a generous donor; too high raises the cost of a mistake or a stolen card. A second administrator approves each change.',
+    highImpact: true,
+    scope: 'global-or-site',
+    input: 'whole-number',
+    schema: z
+      .number({ error: 'Enter a whole number of minor units, for example 1000000000.' })
+      .int('Enter a whole number of minor units, for example 1000000000.')
+      .min(100, 'Use at least 100 (1.00 LKR).')
+      .max(100_000_000_000, 'Use at most 100000000000 (1,000,000,000.00 LKR).'),
+    defaultValue: 1_000_000_000,
+  }),
   'site.search.enabled': define({
     label: 'Site search: on or off',
     impact:

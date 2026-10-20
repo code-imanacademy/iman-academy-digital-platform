@@ -38,6 +38,7 @@ export const WORKFLOW_OF: Partial<Record<CollectionSlug, string>> = {
   documents: 'editorial',
   events: 'editorial',
   publications: 'editorial',
+  funds: 'editorial',
 }
 
 /** Set on the request context by this service, and only by it, when it changes an item. */

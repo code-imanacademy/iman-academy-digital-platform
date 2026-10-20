@@ -1,11 +1,25 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 2 (2026-10-20: donor receipts only for the donor-data compartment, second review of fundraising)
 // Messages waiting for, or past, delivery (F-026, MG-008, D-025). Append-only (D-049): written
 // only by src/modules/notify/outbox.ts, and the database refuses UPDATE and DELETE. A message's
 // state is its latest attempt (outbox-attempts). Personal data (the recipient, the text): only
-// those who may read the audit log see it (R-042). Retention is the owner's (U-013).
-import type { CollectionConfig } from 'payload'
+// those who may read the audit log see it (R-042). A donor's receipt (fundraising.*) names the
+// donor and the gift, so it is seen only by those who also hold fundraising.donations.read (the
+// donor compartment, D-098). Retention is the owner's (U-013).
+import type { Access, CollectionConfig, Where } from 'payload'
 
-import { never, requires } from '../modules/access/payload-access'
+import { never, userOf } from '../modules/access/payload-access'
+import { can } from '../modules/access/policy'
+import { TEMPLATES } from '../modules/notify/templates'
+
+/** The templates whose text names a donor and a gift (F-041). */
+const DONOR_TEMPLATES = Object.keys(TEMPLATES).filter((k) => k.startsWith('fundraising.'))
+
+const read: Access = ({ req }) => {
+  const user = userOf(req)
+  if (!can(user, 'audit.read')) return false
+  if (can(user, 'fundraising.donations.read')) return true
+  return { template: { not_in: DONOR_TEMPLATES } } as Where
+}
 
 export const OutboxMessages: CollectionConfig = {
   slug: 'outbox-messages',
@@ -14,7 +28,7 @@ export const OutboxMessages: CollectionConfig = {
     defaultColumns: ['createdAt', 'recipient', 'template', 'subject'],
     description: 'Outgoing email, newest first. Its delivery is under Outbox attempts.',
   },
-  access: { read: requires('audit.read'), create: never, update: never, delete: never },
+  access: { read, create: never, update: never, delete: never },
   timestamps: true,
   defaultSort: '-createdAt',
   fields: [

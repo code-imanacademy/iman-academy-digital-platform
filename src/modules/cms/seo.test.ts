@@ -64,6 +64,10 @@ describe('canonical addresses are the site’s own (D-023)', () => {
       'https://iman.academy',
     )
     expect(siteOrigin(null, 'http://localhost:3000')).toBe('http://localhost:3000')
+    // On a developer PC the Trust shares the main address's port (F-037, A-064).
+    expect(siteOrigin({ key: 'trust', domain: 'trust.localhost' }, 'http://localhost:3100')).toBe(
+      'http://trust.localhost:3100',
+    )
   })
 
   it('the home page is "/" and a nested page keeps its path', () => {

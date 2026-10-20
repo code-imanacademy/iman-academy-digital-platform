@@ -24,6 +24,7 @@ import * as migration_20261006_172213_arabic_text from './20261006_172213_arabic
 import * as migration_20261014_132451_migration_inventory from './20261014_132451_migration_inventory';
 import * as migration_20261015_055750_testimonials from './20261015_055750_testimonials';
 import * as migration_20261020_061233_search_config from './20261020_061233_search_config';
+import * as migration_20261020_085651_payments_and_fundraising from './20261020_085651_payments_and_fundraising';
 
 export const migrations = [
   {
@@ -154,6 +155,11 @@ export const migrations = [
   {
     up: migration_20261020_061233_search_config.up,
     down: migration_20261020_061233_search_config.down,
-    name: '20261020_061233_search_config'
+    name: '20261020_061233_search_config',
+  },
+  {
+    up: migration_20261020_085651_payments_and_fundraising.up,
+    down: migration_20261020_085651_payments_and_fundraising.down,
+    name: '20261020_085651_payments_and_fundraising'
   },
 ];

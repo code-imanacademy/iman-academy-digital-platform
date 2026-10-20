@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 6 (2026-09-27T12:00Z: events from outside a Payload request, for sign-in, F-027)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 7 (2026-10-20: payment events are append-only too, D-098)
 // The audit module (F-027 core, D-021): append-only events, written only here, in the same
 // transaction as the change they record (the caller passes its req). Sensitive values are never
 // stored, only that they changed. The database refuses UPDATE and DELETE on the table, so not even
@@ -149,6 +149,8 @@ export const APPEND_ONLY_TABLES = [
   'config_values',
   'outbox_messages',
   'outbox_attempts',
+  'payment_events',
+  'receipts',
 ] as const
 
 /**

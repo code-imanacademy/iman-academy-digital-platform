@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:10Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:10Z | Version: 2 (2026-10-20: the money compartment, D-098)
 // Unit tests for can() (F-022: R-042, R-082, AC-029; D-018; D-023; A-006).
 import { describe, expect, it } from 'vitest'
 
@@ -43,16 +43,31 @@ describe('can', () => {
   it('refuses permissions that do not exist, such as admissions or money data (AC-029)', () => {
     const tampered = {
       id: 9,
-      permissions: ['admissions.medical.read', 'fundraising.donations.read'],
+      permissions: ['admissions.medical.read', 'admissions.income.read'],
     }
     const user = person({ role: tampered }, { role: admin })
     expect(can(user, 'admissions.medical.read')).toBe(false)
-    expect(can(user, 'fundraising.donations.read')).toBe(false)
+    expect(can(user, 'admissions.income.read')).toBe(false)
     expect(can(user, 'shop.orders.read')).toBe(false)
   })
 
   it('a content role never reads the audit log (AC-029)', () => {
     expect(can(person({ role: contributor }, { role: publisher }), 'audit.read')).toBe(false)
+  })
+
+  it('no shipped content, Trust content or enquiry role holds money or donor data (AC-029, D-098)', async () => {
+    const { DEFAULT_ROLES } = await import('./permissions')
+    const money = ['payments.read', 'payments.manage', 'fundraising.donations.read']
+    for (const key of [
+      'content-contributor',
+      'content-reviewer',
+      'publisher',
+      'trust-content-editor',
+      'enquiry-handler',
+    ]) {
+      const role = DEFAULT_ROLES.find((r) => r.key === key)!
+      expect(role.permissions.filter((p) => money.includes(p))).toEqual([])
+    }
   })
 
   it('limits a site-bound assignment to its site (D-023)', () => {
