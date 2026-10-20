@@ -48,7 +48,6 @@ import { newEnquiriesFor } from './modules/cms/enquiries'
 import { mayCheckImages, mediaWorklistFor } from './modules/cms/media-worklist-staff'
 import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
 import { ensureLegalEntities } from './modules/payments/entities'
-import { registerDonationPayments } from './modules/fundraising/receipts'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
 import { failedSchedulesFor } from './modules/workflow/schedule'
@@ -178,7 +177,6 @@ export default buildConfig({
     await ensureWorkflowDefaults(await createLocalReq({}, payload))
     await ensureSiteSettingsDefaults(payload)
     await ensureLegalEntities(payload)
-    registerDonationPayments()
   },
   // Outbound mail (F-026, D-077): SMTP as no-reply@iman.academy only when the credential is set
   // outside local development and tests. Otherwise no adapter: src/modules/notify/mailer.ts never

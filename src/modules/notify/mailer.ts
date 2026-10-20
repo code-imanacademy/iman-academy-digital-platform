@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T18:30Z | Version: 2 (2026-10-20: the registered instance is kept on the process, debugging of 2026-10-20)
 // The email channel (F-026; D-025, D-063, D-072, D-077). One place decides how a message leaves:
 //   capture       local development and tests: kept in this process, never delivered
 //   smtp          staging and production with the credential set: sent through Payload's SMTP
@@ -28,11 +28,13 @@ export interface OutgoingEmail {
   link?: string
 }
 
-let registered: Payload | undefined
+// Kept on the process, not the module: the production server runs route handlers and pages in two
+// module runtimes, and start-up runs once, in whichever is reached first (debugging of 2026-10-20).
+const globalForMailer = globalThis as unknown as { iadpMailerPayload?: Payload }
 
 /** Called once at start-up, so code outside a Payload request (Better Auth) can send. */
 export function registerMailer(payload: Payload): void {
-  registered = payload
+  globalForMailer.iadpMailerPayload = payload
 }
 
 export function deliveryMode(env: Env = getEnv()): DeliveryMode {
@@ -70,6 +72,7 @@ export async function sendEmail(message: OutgoingEmail): Promise<SendResult> {
     sendLocalMessage(message)
     return { outcome: 'sent' }
   }
+  const registered = globalForMailer.iadpMailerPayload
   if (mode === 'unconfigured' || !registered) {
     return { outcome: 'failed', retryable: true, errorClass: 'no-provider' }
   }

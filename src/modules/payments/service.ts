@@ -39,37 +39,23 @@ import { lockItem } from '../workflow/service'
 import { isAmountMinor, isCurrency, sameMoney, type Money } from './money'
 import { activeProvider, providerFor } from './providers'
 import { InvalidWebhook, type ProviderReport } from './providers/types'
+import { purposeHandlers } from './purposes'
+import { SubjectRefused, type PaymentRecord, type PurposeHandler } from './subject'
 
 type Id = number | string
 
-export interface PaymentRecord {
-  id: Id
-  reference: string
-  purpose: PaymentPurpose
-  subject: string
-  entity: Id | { id: Id }
-  site: Id | { id: Id }
-  amountMinor: number
-  currency: Money['currency']
-  provider: string
-  status: PaymentStatus
-  description?: string | null
-  resultUrl: string
-  checkoutUrl?: string | null
-}
+export { SubjectRefused, type PaymentRecord, type PurposeHandler } from './subject'
 
-/** What the owner of a subject does once its payment is confirmed or refunded, inside the step. */
-export interface PurposeHandler {
-  onConfirmed(req: PayloadRequest, payment: PaymentRecord): Promise<void>
-  onRefunded?(req: PayloadRequest, payment: PaymentRecord): Promise<void>
-}
+// Substitutes for the static handlers of purposes.ts, for tests only: a test stands in for an owner.
+const overrides = new Map<PaymentPurpose, PurposeHandler>()
 
-const handlers = new Map<PaymentPurpose, PurposeHandler>()
-
-/** Fundraising registers 'donation', the shop 'order'. Registering again replaces the handler. */
+/** Replaces the handler of a purpose in this module instance. For tests; production uses purposes.ts. */
 export function registerPurpose(purpose: PaymentPurpose, handler: PurposeHandler): void {
-  handlers.set(purpose, handler)
+  overrides.set(purpose, handler)
 }
+
+const handlerOf = (purpose: PaymentPurpose): PurposeHandler | undefined =>
+  overrides.get(purpose) ?? purposeHandlers[purpose]
 
 /** A payment cannot start here: no provider is registered (A-067). Shown to the payer as such. */
 export class PaymentsUnavailable extends APIError {
@@ -328,13 +314,6 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 }
 
 /**
- * Thrown by a purpose handler that refuses a confirmation, such as a payment that does not match
- * its donation. The confirmation is rolled back, and the payment is then made an exception with a
- * mismatch event, so it is visible to staff and never paid (second review, finding 4).
- */
-export class SubjectRefused extends Error {}
-
-/**
  * Applies what a provider says, once (AC-053, AC-055, AC-060). Returns the payment after it, or
  * null for an unknown reference.
  */
@@ -403,7 +382,7 @@ export async function applyReport(
         }
         const paid = await setStatus(req, payment.id, 'confirmed')
         await addEvent(req, { ...event, type: 'confirmed' })
-        const handler = handlers.get(paid.purpose)
+        const handler = handlerOf(paid.purpose)
         if (!handler) throw new Error(`No handler for ${paid.purpose} payments.`)
         await handler.onConfirmed(req, paid)
         return paid
@@ -575,7 +554,7 @@ export async function recordRefund(
       detail: note.trim().slice(0, 200),
       actor,
     })
-    await handlers.get(refunded.purpose)?.onRefunded?.(req, refunded)
+    await handlerOf(refunded.purpose)?.onRefunded?.(req, refunded)
     return refunded
   })
 }

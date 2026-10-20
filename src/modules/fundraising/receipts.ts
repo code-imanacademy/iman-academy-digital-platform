@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-20T12:50Z | Version: 1
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-20T12:50Z | Version: 2 (2026-10-20: a static handler, not a start-up registration, debugging of 2026-10-20)
 // What happens when a donation's payment is confirmed or refunded (F-040, F-041; R-136 to R-139,
 // AC-053, AC-072, AC-074). The payment service calls these inside its confirmation step, under the
 // payment's lock and in the same transaction, so a confirmation and its receipt stand or fall
@@ -12,7 +12,7 @@ import { DONATIONS_CONTEXT } from '../../collections/Donations'
 import { LEGAL_ENTITIES } from '../../collections/LegalEntities'
 import { enqueueEmail } from '../notify/outbox'
 import { formatMoney, sameMoney, type Currency } from '../payments/money'
-import { SubjectRefused, registerPurpose, type PaymentRecord } from '../payments/service'
+import { SubjectRefused, type PaymentRecord, type PurposeHandler } from '../payments/subject'
 import { getEnv } from '../system/env'
 import { lockItem } from '../workflow/service'
 import { DONATIONS, FUNDS, RECEIPTS } from './funds'
@@ -129,40 +129,38 @@ async function readDonation(req: PayloadRequest, id: Id) {
   })) as unknown as DonationRecord
 }
 
-/** Registered at start-up: donations are the 'donation' purpose of the payment service. */
-export function registerDonationPayments(): void {
-  registerPurpose('donation', {
-    async onConfirmed(req: PayloadRequest, payment: PaymentRecord) {
-      const donation = await readDonation(req, payment.subject)
-      if (donation.status !== 'awaiting-payment') return
-      // The payment is for this gift's money and entity, or something is badly wrong: refuse, and
-      // the confirmation is rolled back and the payment becomes a visible exception (SubjectRefused).
-      if (
-        !sameMoney(payment, donation) ||
-        String(idOf(payment.entity)) !== String(idOf(donation.entity))
-      )
-        throw new SubjectRefused(`payment does not match donation ${donation.reference}`)
-      const confirmed = (await req.payload.update({
-        collection: DONATIONS as never,
-        id: donation.id,
-        data: { status: 'confirmed', confirmedAt: new Date().toISOString() } as never,
-        overrideAccess: true,
-        context: ctx,
-        req,
-      })) as unknown as DonationRecord
-      await issueReceipt(req, confirmed)
-    },
-    async onRefunded(req: PayloadRequest, payment: PaymentRecord) {
-      const donation = await readDonation(req, payment.subject)
-      if (donation.status !== 'confirmed') return
-      await req.payload.update({
-        collection: DONATIONS as never,
-        id: donation.id,
-        data: { status: 'refunded' } as never,
-        overrideAccess: true,
-        context: ctx,
-        req,
-      })
-    },
-  })
+/** Donations are the "donation" purpose of the payment service (src/modules/payments/purposes.ts). */
+export const donationPayments: PurposeHandler = {
+  async onConfirmed(req: PayloadRequest, payment: PaymentRecord) {
+    const donation = await readDonation(req, payment.subject)
+    if (donation.status !== 'awaiting-payment') return
+    // The payment is for this gift's money and entity, or something is badly wrong: refuse, and
+    // the confirmation is rolled back and the payment becomes a visible exception (SubjectRefused).
+    if (
+      !sameMoney(payment, donation) ||
+      String(idOf(payment.entity)) !== String(idOf(donation.entity))
+    )
+      throw new SubjectRefused(`payment does not match donation ${donation.reference}`)
+    const confirmed = (await req.payload.update({
+      collection: DONATIONS as never,
+      id: donation.id,
+      data: { status: 'confirmed', confirmedAt: new Date().toISOString() } as never,
+      overrideAccess: true,
+      context: ctx,
+      req,
+    })) as unknown as DonationRecord
+    await issueReceipt(req, confirmed)
+  },
+  async onRefunded(req: PayloadRequest, payment: PaymentRecord) {
+    const donation = await readDonation(req, payment.subject)
+    if (donation.status !== 'confirmed') return
+    await req.payload.update({
+      collection: DONATIONS as never,
+      id: donation.id,
+      data: { status: 'refunded' } as never,
+      overrideAccess: true,
+      context: ctx,
+      req,
+    })
+  },
 }

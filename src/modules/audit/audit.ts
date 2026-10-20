@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 7 (2026-10-20: payment events are append-only too, D-098)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T12:15Z | Version: 8 (2026-10-20: payment events and receipts append-only, D-098; the writer kept on the process)
 // The audit module (F-027 core, D-021): append-only events, written only here, in the same
 // transaction as the change they record (the caller passes its req). Sensitive values are never
 // stored, only that they changed. The database refuses UPDATE and DELETE on the table, so not even
@@ -47,16 +47,18 @@ export async function recordAudit(
   })
 }
 
-let registered: Payload | undefined
+// Kept on the process, not the module: the production server runs route handlers and pages in two
+// module runtimes, and start-up runs once, in whichever is reached first (debugging of 2026-10-20).
+const globalForAudit = globalThis as unknown as { iadpAuditPayload?: Payload }
 
 /** Called once at start-up, so code outside a Payload request (Better Auth) can write events. */
 export function registerAuditWriter(payload: Payload): void {
-  registered = payload
+  globalForAudit.iadpAuditPayload = payload
 }
 
 /** The Payload instance registered at start-up, for code outside a Payload request. */
 export function auditPayload(): Payload | undefined {
-  return registered
+  return globalForAudit.iadpAuditPayload
 }
 
 /**
@@ -71,7 +73,7 @@ export async function recordAuditUnbound(
   input: AuditInput & { actor: number | null },
   options: { onceEvery?: number; sameAfter?: string[] } = {},
 ): Promise<boolean> {
-  const payload = registered
+  const payload = globalForAudit.iadpAuditPayload
   if (!payload) return false
   if (options.onceEvery) {
     const recent = await payload.count({
