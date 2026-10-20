@@ -48,6 +48,8 @@ import { newEnquiriesFor } from './modules/cms/enquiries'
 import { mayCheckImages, mediaWorklistFor } from './modules/cms/media-worklist-staff'
 import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
 import { ensureLegalEntities } from './modules/payments/entities'
+import { resolveException } from './modules/payments/service'
+import { can } from './modules/access/policy'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
 import { failedSchedulesFor } from './modules/workflow/schedule'
@@ -67,7 +69,11 @@ export default buildConfig({
       // The work queue of the signed-in person (F-026, AC-036, AC-033).
       afterDashboard: ['/modules/workflow/admin/WorkQueue#WorkQueue'],
       // The image-check worklist (F-020, SCR-108, A-061): a link in the menu, and its screen.
-      afterNavLinks: ['/modules/cms/admin/MediaWorklistLink#MediaWorklistLink'],
+      afterNavLinks: [
+        '/modules/cms/admin/MediaWorklistLink#MediaWorklistLink',
+        // The payment exceptions screen (F-086, R-304).
+        '/modules/payments/admin/PaymentExceptionsLink#PaymentExceptionsLink',
+      ],
       views: {
         mediaWorklist: {
           Component: '/modules/cms/admin/MediaWorklistView#MediaWorklistView',
@@ -75,10 +81,53 @@ export default buildConfig({
           exact: true,
           meta: { title: 'Image checks' },
         },
+        paymentExceptions: {
+          Component: '/modules/payments/admin/PaymentExceptionsView#PaymentExceptionsView',
+          path: '/payment-exceptions',
+          exact: true,
+          meta: { title: 'Payment exceptions' },
+        },
       },
     },
   },
   endpoints: [
+    {
+      // Records what was done about a payment on the exceptions view (F-086, R-304). JSON only.
+      path: '/payment-exceptions/:id/resolve',
+      method: 'post',
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: 'Sign in first.' }, { status: 401 })
+        const user = await req.payload.findByID({
+          collection: 'users',
+          id: req.user.id,
+          depth: 1,
+          overrideAccess: true,
+        })
+        if (!can(user as never, 'payments.manage'))
+          return Response.json(
+            { error: 'Your roles do not let you manage payments.' },
+            { status: 403 },
+          )
+        if (!req.headers.get('content-type')?.includes('application/json'))
+          return Response.json({ error: 'Send JSON.' }, { status: 415 })
+        const body = (await req.json?.().catch(() => null)) as { note?: unknown } | null
+        try {
+          await resolveException(
+            req.payload,
+            req.routeParams?.id as string,
+            user.id,
+            typeof body?.note === 'string' ? body.note : '',
+          )
+          return Response.json({ ok: true })
+        } catch (error) {
+          const status = (error as { status?: number }).status ?? 500
+          return Response.json(
+            { error: status < 500 ? (error as Error).message : 'Something went wrong.' },
+            { status },
+          )
+        }
+      },
+    },
     {
       // The image-check worklist of the signed-in person (F-020, SCR-108, A-061). Reads only.
       path: '/media-worklist',

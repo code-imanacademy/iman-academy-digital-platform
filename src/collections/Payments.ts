@@ -120,6 +120,18 @@ export const Payments: CollectionConfig = {
       },
     },
     {
+      name: 'attention',
+      label: 'Needs a person',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      admin: {
+        readOnly: true,
+        description:
+          'Set by a mismatch or a rejected webhook; cleared when someone records what was done (Payment exceptions).',
+      },
+    },
+    {
       name: 'checkoutUrl',
       type: 'text',
       admin: {

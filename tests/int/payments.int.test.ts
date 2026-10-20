@@ -422,3 +422,140 @@ describe('third review (2026-10-20)', () => {
     expect((await events(payment.id)).filter((e) => e.type === 'mismatch')).toHaveLength(1)
   })
 })
+
+describe('the payment exceptions view (F-086, AC-185, R-304)', () => {
+  const finance = async (keys: string[]) => {
+    const roles = []
+    for (const key of keys) {
+      const role = (
+        await payload.find({ collection: 'roles', where: { key: { equals: key } }, limit: 1 })
+      ).docs[0]!
+      roles.push({ role: role.id, site: null })
+    }
+    const doc = await payload.create({
+      collection: 'users',
+      data: {
+        email: `finance-${randomUUID()}@example.test`,
+        name: 'Synthetic Finance',
+        signInMethod: 'google',
+        status: 'active',
+        roles,
+      },
+      overrideAccess: true,
+    })
+    const user = await payload.findByID({
+      collection: 'users',
+      id: doc.id,
+      depth: 1,
+      overrideAccess: true,
+    })
+    return { ...user, collection: 'users' as const }
+  }
+  let financeRole: string
+  beforeAll(async () => {
+    // A synthetic finance role for the test: payments.read and payments.manage, held by no default role.
+    financeRole = `finance-${randomUUID().slice(0, 6)}`
+    await payload.create({
+      collection: 'roles',
+      data: {
+        key: financeRole,
+        name: 'Synthetic finance',
+        description: 'Test only',
+        permissions: ['payments.read', 'payments.manage'],
+        locked: false,
+      } as never,
+      overrideAccess: true,
+    })
+  })
+
+  it('a payment whose webhook signature failed appears with the reason and stays unconfirmed (AC-185)', async () => {
+    const { exceptions } = { exceptions: await import('../../src/modules/payments/exceptions') }
+    const s = subject()
+    const { payment } = await begin(s)
+    const charge = await dev.settleDevCharge(payload, payment.reference, 'confirmed')
+    expect((await deliver(dev.devWebhookBody(charge!), '0'.repeat(64))).status).toBe(400)
+    const user = await finance([financeRole])
+    const view = await exceptions.paymentExceptions(payload, user)
+    const row = view.rows.find((r) => r.reference === payment.reference)
+    expect(row?.reasons).toEqual(['Webhook rejected (signature)'])
+    expect(row?.status).toBe('pending')
+    expect(confirmedSubjects).not.toContain(s)
+  })
+
+  it('a person records what was done, which takes it off the view and stays in its history', async () => {
+    const { exceptions } = { exceptions: await import('../../src/modules/payments/exceptions') }
+    const { payment } = await begin(subject())
+    await deliver(
+      JSON.stringify({
+        eventId: `${payment.reference}:short`,
+        reference: payment.reference,
+        outcome: 'confirmed',
+        amountMinor: 1,
+        currency: 'LKR',
+      }),
+    )
+    const user = await finance([financeRole])
+    await expect(service.resolveException(payload, payment.id, user.id, ' ')).rejects.toThrow(
+      /Say what/,
+    )
+    await service.resolveException(payload, payment.id, user.id, 'Refunded at the provider')
+    const view = await exceptions.paymentExceptions(payload, user)
+    expect(view.rows.find((r) => r.reference === payment.reference)).toBeUndefined()
+    expect(await statusOf(payment.id)).toBe('exception')
+    const resolved = (await events(payment.id)).find((e) => e.type === 'resolved')
+    expect(resolved?.detail).toBe('Refunded at the provider')
+  })
+
+  it('a payment pending too long appears; content staff read no exceptions', async () => {
+    const { exceptions } = { exceptions: await import('../../src/modules/payments/exceptions') }
+    const { payment } = await begin(subject())
+    const later = new Date(Date.now() + 25 * 3600_000)
+    const user = await finance([financeRole])
+    const view = await exceptions.paymentExceptions(payload, user, later)
+    expect(view.rows.find((r) => r.reference === payment.reference)?.reasons).toEqual([
+      expect.stringMatching(/^Pending for 2[45] hours$/),
+    ])
+    const contentOnly = await finance(['publisher'])
+    await expect(exceptions.paymentExceptions(payload, contentOnly)).rejects.toThrow()
+  })
+})
+
+describe('review of the exceptions view (2026-10-20)', () => {
+  it('says how many payments need a person in all', async () => {
+    const exceptions = await import('../../src/modules/payments/exceptions')
+    const role = `finance-${randomUUID().slice(0, 6)}`
+    const r = await payload.create({
+      collection: 'roles',
+      data: {
+        key: role,
+        name: 'Synthetic finance',
+        description: 'Test only',
+        permissions: ['payments.read'],
+        locked: false,
+      } as never,
+      overrideAccess: true,
+    })
+    const doc = await payload.create({
+      collection: 'users',
+      data: {
+        email: `fin-${randomUUID()}@example.test`,
+        name: 'Synthetic',
+        signInMethod: 'google',
+        status: 'active',
+        roles: [{ role: r.id, site: null }],
+      },
+      overrideAccess: true,
+    })
+    const user = {
+      ...(await payload.findByID({
+        collection: 'users',
+        id: doc.id,
+        depth: 1,
+        overrideAccess: true,
+      })),
+      collection: 'users' as const,
+    }
+    const view = await exceptions.paymentExceptions(payload, user)
+    expect(view.total).toBeGreaterThanOrEqual(view.rows.length)
+  })
+})

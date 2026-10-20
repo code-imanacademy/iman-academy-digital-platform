@@ -25,6 +25,7 @@ import * as migration_20261014_132451_migration_inventory from './20261014_13245
 import * as migration_20261015_055750_testimonials from './20261015_055750_testimonials';
 import * as migration_20261020_061233_search_config from './20261020_061233_search_config';
 import * as migration_20261020_085651_payments_and_fundraising from './20261020_085651_payments_and_fundraising';
+import * as migration_20261020_100644_payment_exceptions from './20261020_100644_payment_exceptions';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261020_085651_payments_and_fundraising.up,
     down: migration_20261020_085651_payments_and_fundraising.down,
-    name: '20261020_085651_payments_and_fundraising'
+    name: '20261020_085651_payments_and_fundraising',
+  },
+  {
+    up: migration_20261020_100644_payment_exceptions.up,
+    down: migration_20261020_100644_payment_exceptions.down,
+    name: '20261020_100644_payment_exceptions'
   },
 ];

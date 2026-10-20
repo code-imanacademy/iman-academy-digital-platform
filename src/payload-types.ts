@@ -1103,7 +1103,7 @@ export interface PublishSchedule {
 export interface ConfigChange {
   id: number;
   /**
-   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites. | Forms: submissions an hour from one visitor: How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through. | Fundraising: largest online donation, in minor units (high impact: a second administrator approves): The largest single gift the donate form accepts, in minor units of the fund currency: 1000000000 is 10,000,000.00 LKR (F-040, A-069). A larger gift is refused with a request to contact the Academy. Too low turns away a generous donor; too high raises the cost of a mistake or a stolen card. A second administrator approves each change. | Site search: on or off: Whether visitors can search the site at /en/search, and whether the header shows the search link (F-029, A-063). "off" hides both at once; "on" or empty shows them. Search returns published public content only. Whether search is on at cutover is the owner's decision (U-022).
+   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites. | Forms: submissions an hour from one visitor: How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through. | Fundraising: largest online donation, in minor units (high impact: a second administrator approves): The largest single gift the donate form accepts, in minor units of the fund currency: 1000000000 is 10,000,000.00 LKR (F-040, A-069). A larger gift is refused with a request to contact the Academy. Too low turns away a generous donor; too high raises the cost of a mistake or a stolen card. A second administrator approves each change. | Payments: hours before a pending payment needs a person: A payment still pending after this many hours appears on the payment exceptions view (F-086, R-304), so a gift or order stuck at the provider is noticed. Too short fills the view with payments that would have completed; too long leaves a donor waiting unseen. Applies to every site. | Site search: on or off: Whether visitors can search the site at /en/search, and whether the header shows the search link (F-029, A-063). "off" hides both at once; "on" or empty shows them. Search returns published public content only. Whether search is on at cutover is the owner's decision (U-022).
    */
   key:
     | 'site.operations-link.url'
@@ -1112,6 +1112,7 @@ export interface ConfigChange {
     | 'redirects.allowed-hosts'
     | 'forms.rate-limit-per-hour'
     | 'fundraising.max-donation-minor'
+    | 'payments.pending-alert-hours'
     | 'site.search.enabled';
   /**
    * Empty: every site. Only keys that allow it may be set for one site.
@@ -1156,6 +1157,7 @@ export interface ConfigValue {
     | 'redirects.allowed-hosts'
     | 'forms.rate-limit-per-hour'
     | 'fundraising.max-donation-minor'
+    | 'payments.pending-alert-hours'
     | 'site.search.enabled';
   site?: (number | null) | Site;
   value?:
@@ -1700,6 +1702,10 @@ export interface Payment {
    * The page the payer ends on, after the payment service has verified.
    */
   resultUrl: string;
+  /**
+   * Set by a mismatch or a rejected webhook; cleared when someone records what was done (Payment exceptions).
+   */
+  attention?: boolean | null;
   /**
    * The provider's checkout for this payment, started once and reused.
    */
@@ -3190,6 +3196,7 @@ export interface PaymentsSelect<T extends boolean = true> {
   status?: T;
   description?: T;
   resultUrl?: T;
+  attention?: T;
   checkoutUrl?: T;
   updatedAt?: T;
   createdAt?: T;

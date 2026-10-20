@@ -121,6 +121,57 @@ async function addEvent(
     context: ctx,
     req,
   })
+  // A mismatch or a rejected webhook puts the payment on the exceptions view until a person
+  // records what was done (F-086, R-304, AC-185). Every exception is reached through a mismatch.
+  if (event.payment != null && ATTENTION_EVENTS.includes(event.type))
+    await req.payload.update({
+      collection: PAYMENTS as never,
+      id: event.payment,
+      data: { attention: true } as never,
+      overrideAccess: true,
+      context: ctx,
+      req,
+    })
+}
+
+const ATTENTION_EVENTS: PaymentEventType[] = ['mismatch', 'webhook-rejected']
+
+/**
+ * Records what a person did about a payment on the exceptions view, and takes it off the view
+ * (F-086, R-304). The payment's status does not change here: a refund is recordRefund, and any
+ * money moved by hand at the provider is described in the note. Needs payments.manage; the caller
+ * checks it.
+ */
+export async function resolveException(
+  payload: Payload,
+  paymentId: Id,
+  actor: Id,
+  note: string,
+): Promise<PaymentRecord> {
+  const text = note.trim()
+  if (!text) throw new APIError('Say what was done.', 400, null, true)
+  return inTransaction(payload, async (req) => {
+    await lockItem(req, PAYMENTS, paymentId)
+    const payment = (await readPayment(req, paymentId)) as PaymentRecord & { attention?: boolean }
+    if (!payment.attention)
+      throw new APIError('This payment is not on the exceptions view.', 409, null, true)
+    await addEvent(req, {
+      payment: paymentId,
+      type: 'resolved',
+      source: 'staff',
+      provider: payment.provider,
+      detail: text.slice(0, 200),
+      actor,
+    })
+    return (await req.payload.update({
+      collection: PAYMENTS as never,
+      id: paymentId,
+      data: { attention: false } as never,
+      overrideAccess: true,
+      context: ctx,
+      req,
+    })) as unknown as PaymentRecord
+  })
 }
 
 async function setStatus(req: PayloadRequest, id: Id, status: PaymentStatus) {
@@ -490,6 +541,9 @@ export async function handleWebhook(
     }
     await inTransaction(payload, async (req) => {
       const payment = typeof reference === 'string' ? await byReference(req, reference) : null
+      // Locked like every other write to a known payment, so it cannot cross a person recording an
+      // action on the exceptions view (review of F-086, finding 1).
+      if (payment) await lockItem(req, PAYMENTS, payment.id)
       await addRejected(req, payment?.id ?? null, providerKey, error.reason)
     })
     return { status: 400 }

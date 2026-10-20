@@ -108,6 +108,20 @@ export const CONFIG_KEYS = {
       .max(100_000_000_000, 'Use at most 100000000000 (1,000,000,000.00 LKR).'),
     defaultValue: 1_000_000_000,
   }),
+  'payments.pending-alert-hours': define({
+    label: 'Payments: hours before a pending payment needs a person',
+    impact:
+      'A payment still pending after this many hours appears on the payment exceptions view (F-086, R-304), so a gift or order stuck at the provider is noticed. Too short fills the view with payments that would have completed; too long leaves a donor waiting unseen. Applies to every site.',
+    highImpact: false,
+    scope: 'global',
+    input: 'whole-number',
+    schema: z
+      .number({ error: 'Enter a whole number of hours, for example 24.' })
+      .int('Enter a whole number of hours, for example 24.')
+      .min(1, 'Use at least 1 hour.')
+      .max(720, 'Use at most 720 hours (30 days).'),
+    defaultValue: 24,
+  }),
   'site.search.enabled': define({
     label: 'Site search: on or off',
     impact:
