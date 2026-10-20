@@ -24,6 +24,7 @@ last_commit: "2026-09-23 1d89716"
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 39)
 - [[files/engineering/features/m3.md.md|engineering/features/m3.md]] (mention, line 229)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (mention, line 201)
+- [[files/engineering/reports/verification-2026-10-20-m2-recheck.md.md|engineering/reports/verification-2026-10-20-m2-recheck.md]] (mention, line 8)
 - [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (mention, line 8)
 - [[files/engineering/reports/verification-2026-10-20.md.md|engineering/reports/verification-2026-10-20.md]] (mention, line 8)
 - [[files/engineering/requirements/cross-cutting.md.md|engineering/requirements/cross-cutting.md]] (mention, line 162)

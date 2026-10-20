@@ -191,7 +191,7 @@ tags: [area/application, area-index]
 - [[files/src/modules/config/keys.ts.md|src/modules/config/keys.ts]] (1 out, 8 in)
 - [[files/src/modules/config/resolve.ts.md|src/modules/config/resolve.ts]] (1 out, 2 in)
 - [[files/src/modules/config/service.ts.md|src/modules/config/service.ts]] (2 out, 11 in)
-- [[files/src/modules/fundraising/donate.ts.md|src/modules/fundraising/donate.ts]] (7 out, 3 in)
+- [[files/src/modules/fundraising/donate.ts.md|src/modules/fundraising/donate.ts]] (7 out, 4 in)
 - [[files/src/modules/fundraising/funds.ts.md|src/modules/fundraising/funds.ts]] (1 out, 7 in)
 - [[files/src/modules/fundraising/receipts.ts.md|src/modules/fundraising/receipts.ts]] (9 out, 3 in)
 - [[files/src/modules/identity/accounts.ts.md|src/modules/identity/accounts.ts]] (3 out, 3 in)

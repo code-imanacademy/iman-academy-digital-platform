@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `5554a76` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 468 files, 1612 connections between files, 154 commits.
+Built from commit `59158d6` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 469 files, 1619 connections between files, 155 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 73 | 193 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 58 | 528 |
+| [[areas/Engineering records\|Engineering records]] | 59 | 535 |
 | [[areas/Application\|Application]] | 258 | 692 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-20 [[changes/2026-10|59158d6]] docs: staging verification of the donation fix and the exceptions view (83dfd03) (3 files)
 - 2026-10-20 [[changes/2026-10|5554a76]] feat(m2): the payment exceptions view (F-086, R-304, AC-185) (14 files)
 - 2026-10-20 [[changes/2026-10|6c230fc]] fix(m2): payment purposes are wired statically, and the mailer and audit writer kept on the process (D-099) (9 files)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (44 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-15 [[changes/2026-10|4329e10]] docs: 2026-10-15 work verified by a fresh-context verifier (a432d26); the six D-097 targets written out (1 files)
 - 2026-10-15 [[changes/2026-10|bdc457e]] docs: F-015 on staging (d7155bc): AC-019 PASS; the D-097 reload recorded (3 files)
 - 2026-10-15 [[changes/2026-10|3d5997e]] fix(m1): F-015 review of 5653ccc: every change of a testimonial's consent is audited, without the note (3 files)
-- 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (17 files)
 
 ## Unlinked files
 

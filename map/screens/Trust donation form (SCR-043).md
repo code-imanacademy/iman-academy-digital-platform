@@ -41,6 +41,7 @@ Features: F-044, F-040.
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (F-044)
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-040)
 - [[files/engineering/reports/drafting-findings-2026-09-23.md.md|engineering/reports/drafting-findings-2026-09-23.md]] (F-040)
+- [[files/engineering/reports/verification-2026-10-20-m2-recheck.md.md|engineering/reports/verification-2026-10-20-m2-recheck.md]] (F-040)
 - [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (F-040)
 - [[files/src/app/(frontend)/api/donate/route.ts.md|src/app/(frontend)/api/donate/route.ts]] (F-040)
 - [[files/src/app/(frontend)/en/donate/page.tsx.md|src/app/(frontend)/en/donate/page.tsx]] (F-040)

@@ -2,11 +2,11 @@
 path: "engineering/features.md"
 group: "Engineering records"
 tags: [area/engineering, ext/md]
-bytes: 31840
+bytes: 32704
 lines: 233
-commits: 48
+commits: 49
 first_commit: 2026-09-23
-last_commit: "2026-10-20 6bbc553"
+last_commit: "2026-10-20 59158d6"
 ---
 # features.md
 
@@ -42,6 +42,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|59158d6]] docs: staging verification of the donation fix and the exceptions view (83dfd03) (+5 -5)
 - 2026-10-20 [[changes/2026-10|6bbc553]] docs: staging deploy and verification of 5be54c9 (F-029, F-037, F-035, A-062, A-066) (+5 -5)
 - 2026-10-15 [[changes/2026-10|3d670ce]] docs(m1): F-035 first drafts of the privacy policy, terms of use, cookie policy and enquiry notice (D-095) (+1 -1)
 - 2026-10-15 [[changes/2026-10|bdc457e]] docs: F-015 on staging (d7155bc): AC-019 PASS; the D-097 reload recorded (+1 -1)
@@ -51,5 +52,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-06 [[changes/2026-10|2c0d67f]] docs: F-019 on staging (8940c77): AC-023 PASS (+1 -1)
 - 2026-10-06 [[changes/2026-10|22c3bab]] docs: F-017 on staging (53cdf41): AC-021 PASS (+1 -1)
 - 2026-10-06 [[changes/2026-10|0e6780a]] docs: F-013 on staging (2ea3ccf): AC-017 PASS (+1 -1)
-- 2026-10-06 [[changes/2026-10|5137704]] docs: F-018 on staging (7098613): AC-022 PASS; versions refused to the public (+1 -1)
-- and 38 earlier changes
+- and 39 earlier changes

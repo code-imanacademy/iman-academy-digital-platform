@@ -30,7 +30,7 @@ Screens: [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[sc
 
 ## Linked from
 
-- none
+- [[files/engineering/reports/verification-2026-10-20-m2-recheck.md.md|engineering/reports/verification-2026-10-20-m2-recheck.md]] (mention, line 7)
 
 ## Changes
 

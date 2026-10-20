@@ -41,6 +41,7 @@ Features: F-040, F-087, F-054.
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-040)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-087)
 - [[files/engineering/reports/review-2026-09-23.md.md|engineering/reports/review-2026-09-23.md]] (F-087)
+- [[files/engineering/reports/verification-2026-10-20-m2-recheck.md.md|engineering/reports/verification-2026-10-20-m2-recheck.md]] (F-040)
 - [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (F-040)
 - [[files/src/app/(frontend)/api/donate/route.ts.md|src/app/(frontend)/api/donate/route.ts]] (F-040)
 - [[files/src/app/(frontend)/en/donate/page.tsx.md|src/app/(frontend)/en/donate/page.tsx]] (F-040)

@@ -38,6 +38,7 @@ Features: F-044, F-041, F-038.
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-044, F-041, F-038)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-044, F-041, F-038)
 - [[files/engineering/scope.md.md|engineering/scope.md]] (F-044, F-041, F-038)
+- [[files/engineering/reports/verification-2026-10-20-m2-recheck.md.md|engineering/reports/verification-2026-10-20-m2-recheck.md]] (F-041, F-038)
 - [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (F-041, F-038)
 - [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-041, F-038)
 - [[files/engineering/features/m0-foundations.md.md|engineering/features/m0-foundations.md]] (F-038)

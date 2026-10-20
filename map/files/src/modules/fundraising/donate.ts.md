@@ -28,6 +28,7 @@ Screens: [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[sc
 
 ## Linked from
 
+- [[files/engineering/reports/verification-2026-10-20-m2-recheck.md.md|engineering/reports/verification-2026-10-20-m2-recheck.md]] (mention, line 12)
 - [[files/src/app/(frontend)/api/donate/route.ts.md|src/app/(frontend)/api/donate/route.ts]] (import, line 10)
 - [[files/src/collections/Donations.ts.md|src/collections/Donations.ts]] (mention, line 3)
 - [[files/tests/int/fundraising.int.test.ts.md|tests/int/fundraising.int.test.ts]] (import, line 14)
