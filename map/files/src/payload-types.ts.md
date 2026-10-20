@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 85646
-lines: 3424
-commits: 25
+bytes: 86232
+lines: 3431
+commits: 26
 first_commit: 2026-09-24
-last_commit: "2026-10-20 3834d82"
+last_commit: "2026-10-20 5554a76"
 ---
 # payload-types.ts
 
@@ -14,11 +14,11 @@ last_commit: "2026-10-20 3834d82"
 
 ## Screens and workflows
 
-Screens: [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Site search results (no workflow yet) (SCR-024)|Site search results (no workflow yet)]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[screens/Donation form (SCR-028)|Donation form]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Trust donation form (SCR-043)|Trust donation form]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Donations and donors (SCR-058)|Donations and donors]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
+Screens: [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Contact and enquiry (SCR-022)|Contact and enquiry]], [[screens/Site search results (no workflow yet) (SCR-024)|Site search results (no workflow yet)]], [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[screens/Donation form (SCR-028)|Donation form]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Trust donation form (SCR-043)|Trust donation form]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Enquiry inbox (SCR-054)|Enquiry inbox]], [[screens/Redirect manager (SCR-055)|Redirect manager]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Donations and donors (SCR-058)|Donations and donors]], [[screens/Payment exceptions (SCR-060)|Payment exceptions]], [[screens/Notification templates and outbox (SCR-101)|Notification templates and outbox]]
 
 ## Links to
 
-- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 1577)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 1579)
 
 ## Linked from
 
@@ -36,12 +36,13 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 9)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
 - [[files/src/modules/cms/testimonials.ts.md|src/modules/cms/testimonials.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 210)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 259)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 17)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 17)
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|5554a76]] feat(m2): the payment exceptions view (F-086, R-304, AC-185) (+8 -1)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+572 -2)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+5 -3)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+87 -0)
@@ -51,5 +52,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+229 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+139 -1)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+160 -0)
-- 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+200 -31)
-- and 15 earlier changes
+- and 16 earlier changes

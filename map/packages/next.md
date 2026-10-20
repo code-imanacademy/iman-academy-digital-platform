@@ -34,6 +34,7 @@ Imported by:
 - [[files/src/modules/cms/admin/MediaWorklistView.tsx.md|src/modules/cms/admin/MediaWorklistView.tsx]]
 - [[files/src/modules/cms/public-context.ts.md|src/modules/cms/public-context.ts]]
 - [[files/src/modules/cms/seo.ts.md|src/modules/cms/seo.ts]]
+- [[files/src/modules/payments/admin/PaymentExceptionsView.tsx.md|src/modules/payments/admin/PaymentExceptionsView.tsx]]
 - [[files/src/modules/workflow/admin/WorkflowPanel.tsx.md|src/modules/workflow/admin/WorkflowPanel.tsx]]
 - [[files/src/proxy.ts.md|src/proxy.ts]]
 - [[files/tests/int/redirects.int.test.ts.md|tests/int/redirects.int.test.ts]]

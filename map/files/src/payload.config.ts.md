@@ -2,11 +2,11 @@
 path: "src/payload.config.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 8819
-lines: 222
-commits: 24
+bytes: 10755
+lines: 271
+commits: 25
 first_commit: 2026-09-24
-last_commit: "2026-10-20 6c230fc"
+last_commit: "2026-10-20 5554a76"
 ---
 # payload.config.ts
 
@@ -51,18 +51,20 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (import, line 42)
 - [[files/src/collections/Workflows.ts.md|src/collections/Workflows.ts]] (import, line 43)
 - [[files/src/modules/access/defaults.ts.md|src/modules/access/defaults.ts]] (import, line 44)
+- [[files/src/modules/access/policy.ts.md|src/modules/access/policy.ts]] (import, line 52)
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]] (import, line 45)
 - [[files/src/modules/audit/audit.ts.md|src/modules/audit/audit.ts]] (import, line 46)
 - [[files/src/modules/cms/enquiries.ts.md|src/modules/cms/enquiries.ts]] (import, line 47)
 - [[files/src/modules/cms/media-worklist-staff.ts.md|src/modules/cms/media-worklist-staff.ts]] (import, line 48)
 - [[files/src/modules/cms/site-settings.ts.md|src/modules/cms/site-settings.ts]] (import, line 49)
-- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 51)
+- [[files/src/modules/notify/mailer.ts.md|src/modules/notify/mailer.ts]] (import, line 53)
 - [[files/src/modules/payments/entities.ts.md|src/modules/payments/entities.ts]] (import, line 50)
-- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 55)
-- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 52)
-- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 53)
-- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 54)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 210)
+- [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (import, line 51)
+- [[files/src/modules/system/env.ts.md|src/modules/system/env.ts]] (import, line 57)
+- [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 54)
+- [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 55)
+- [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 56)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 259)
 
 ## Linked from
 
@@ -85,6 +87,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|5554a76]] feat(m2): the payment exceptions view (F-086, R-304, AC-185) (+50 -1)
 - 2026-10-20 [[changes/2026-10|6c230fc]] fix(m2): payment purposes are wired statically, and the mailer and audit writer kept on the process (D-099) (+0 -2)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+20 -1)
 - 2026-10-19 [[changes/2026-10|e1f78ec]] feat(m1): F-020 image-check screen in the admin: the worklist with thumbnails and the answers side by side (SCR-108, A-061) (+38 -0)
@@ -94,5 +97,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+2 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+5 -0)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+2 -0)
-- 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+8 -1)
-- and 14 earlier changes
+- and 15 earlier changes

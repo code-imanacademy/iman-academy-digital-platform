@@ -55,11 +55,13 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/modules/config/access.ts.md|src/modules/config/access.ts]] (import, line 9)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 8)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 11)
+- [[files/src/modules/payments/admin/PaymentExceptionsView.tsx.md|src/modules/payments/admin/PaymentExceptionsView.tsx]] (import, line 10)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 19)
 - [[files/src/modules/workflow/engine.ts.md|src/modules/workflow/engine.ts]] (import, line 7)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 10)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 22)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 17)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 52)
 
 ## Changes
 

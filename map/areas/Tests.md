@@ -59,7 +59,7 @@ tags: [area/tests, area-index]
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (4 out, 2 in)
 - [[files/tests/int/outbox.int.test.ts.md|tests/int/outbox.int.test.ts]] (2 out, 1 in)
 - [[files/tests/int/payload.int.test.ts.md|tests/int/payload.int.test.ts]] (1 out, 2 in)
-- [[files/tests/int/payments.int.test.ts.md|tests/int/payments.int.test.ts]] (5 out, 0 in)
+- [[files/tests/int/payments.int.test.ts.md|tests/int/payments.int.test.ts]] (6 out, 0 in)
 - [[files/tests/int/people.int.test.ts.md|tests/int/people.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/preview.int.test.ts.md|tests/int/preview.int.test.ts]] (3 out, 1 in)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (8 out, 1 in)

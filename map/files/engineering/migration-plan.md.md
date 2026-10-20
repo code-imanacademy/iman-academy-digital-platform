@@ -65,7 +65,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - [[files/src/modules/migration/wordpress/to-payload.ts.md|src/modules/migration/wordpress/to-payload.ts]] (mention, line 3)
 - [[files/src/modules/migration/wordpress/types.ts.md|src/modules/migration/wordpress/types.ts]] (mention, line 4)
 - [[files/src/modules/migration/wordpress/yoast.ts.md|src/modules/migration/wordpress/yoast.ts]] (mention, line 8)
-- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 1577)
+- [[files/src/payload-types.ts.md|src/payload-types.ts]] (mention, line 1579)
 - [[files/src/scripts/wp-import-dry-run.ts.md|src/scripts/wp-import-dry-run.ts]] (mention, line 8)
 - [[files/src/scripts/wp-import.ts.md|src/scripts/wp-import.ts]] (mention, line 9)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (mention, line 185)

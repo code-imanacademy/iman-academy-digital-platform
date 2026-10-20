@@ -2,11 +2,11 @@
 path: "src/migrations/index.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 6835
-lines: 166
-commits: 24
+bytes: 7112
+lines: 172
+commits: 25
 first_commit: 2026-09-24
-last_commit: "2026-10-20 3834d82"
+last_commit: "2026-10-20 5554a76"
 ---
 # index.ts
 
@@ -41,6 +41,7 @@ last_commit: "2026-10-20 3834d82"
 - [[files/src/migrations/20261015_055750_testimonials.ts.md|src/migrations/20261015_055750_testimonials.ts]] (import, line 25)
 - [[files/src/migrations/20261020_061233_search_config.ts.md|src/migrations/20261020_061233_search_config.ts]] (import, line 26)
 - [[files/src/migrations/20261020_085651_payments_and_fundraising.ts.md|src/migrations/20261020_085651_payments_and_fundraising.ts]] (import, line 27)
+- [[files/src/migrations/20261020_100644_payment_exceptions.ts.md|src/migrations/20261020_100644_payment_exceptions.ts]] (import, line 28)
 
 ## Linked from
 
@@ -48,6 +49,7 @@ last_commit: "2026-10-20 3834d82"
 
 ## Changes
 
+- 2026-10-20 [[changes/2026-10|5554a76]] feat(m2): the payment exceptions view (F-086, R-304, AC-185) (+7 -1)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+7 -1)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+7 -1)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+7 -1)
@@ -57,5 +59,4 @@ last_commit: "2026-10-20 3834d82"
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+7 -1)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+7 -1)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+13 -1)
-- 2026-10-05 [[changes/2026-10|912c00c]] feat(m1): F-028 slice 1, enquiry and contact forms (D-092, A-050; AC-038, AC-039) (+7 -1)
-- and 14 earlier changes
+- and 15 earlier changes

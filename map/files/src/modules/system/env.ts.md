@@ -55,7 +55,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/modules/system/env.test.ts.md|src/modules/system/env.test.ts]] (import, line 5)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 18)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 13)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 55)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 57)
 - [[files/src/scripts/media-assume-dev.ts.md|src/scripts/media-assume-dev.ts]] (import, line 19)
 - [[files/src/scripts/media-worklist.ts.md|src/scripts/media-worklist.ts]] (import, line 17)
 - [[files/src/scripts/seo-check.ts.md|src/scripts/seo-check.ts]] (import, line 16)

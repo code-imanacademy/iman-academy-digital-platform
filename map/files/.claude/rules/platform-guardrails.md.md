@@ -35,7 +35,7 @@ last_commit: "2026-09-23 1d89716"
 - [[files/src/collections/LegalEntities.ts.md|src/collections/LegalEntities.ts]] (mention, line 5)
 - [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (mention, line 49)
 - [[files/src/modules/payments/money.ts.md|src/modules/payments/money.ts]] (mention, line 4)
-- [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (mention, line 359)
+- [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (mention, line 410)
 
 ## Changes
 
