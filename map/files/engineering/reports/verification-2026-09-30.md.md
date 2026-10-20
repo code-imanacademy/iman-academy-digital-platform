@@ -23,7 +23,7 @@ Screens: [[screens/Page not found or gone (SCR-025)|Page not found or gone]], [[
 
 ## Linked from
 
-- none
+- [[files/engineering/reports/m1-exit-check-2026-10-20.md.md|engineering/reports/m1-exit-check-2026-10-20.md]] (mention, line 55)
 
 ## Changes
 

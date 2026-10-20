@@ -45,7 +45,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Linked from
 
-- none
+- [[files/engineering/reports/m1-exit-check-2026-10-20.md.md|engineering/reports/m1-exit-check-2026-10-20.md]] (mention, line 54)
 
 ## Changes
 

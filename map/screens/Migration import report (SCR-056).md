@@ -52,6 +52,7 @@ Features: F-005, F-032, F-036.
 - [[files/engineering/flags.md.md|engineering/flags.md]] (F-036)
 - [[files/engineering/infrastructure.md.md|engineering/infrastructure.md]] (F-036)
 - [[files/engineering/reports/dry-run-wordpress-2026-09-26.md.md|engineering/reports/dry-run-wordpress-2026-09-26.md]] (F-032)
+- [[files/engineering/reports/m1-exit-check-2026-10-20.md.md|engineering/reports/m1-exit-check-2026-10-20.md]] (F-036)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-032)
 - [[files/engineering/reports/verification-2026-10-04.md.md|engineering/reports/verification-2026-10-04.md]] (F-032)
 - [[files/engineering/reports/verification-2026-10-06.md.md|engineering/reports/verification-2026-10-06.md]] (F-032)

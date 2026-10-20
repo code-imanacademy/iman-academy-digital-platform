@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `c7fb9c1` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 429 files, 1450 connections between files, 150 commits.
+Built from commit `0684ff6` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 430 files, 1469 connections between files, 151 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -141,7 +141,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | [[areas/Tests\|Tests]] | 70 | 179 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
-| [[areas/Engineering records\|Engineering records]] | 56 | 498 |
+| [[areas/Engineering records\|Engineering records]] | 57 | 517 |
 | [[areas/Application\|Application]] | 224 | 574 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-20 [[changes/2026-10|0684ff6]] docs: Milestone 1 exit check of the local build (51 of 51 criteria classified) (1 files)
 - 2026-10-20 [[changes/2026-10|c7fb9c1]] docs: staging fixture clean-up; the SEO check passes again (AC-041) (1 files)
 - 2026-10-20 [[changes/2026-10|6bbc553]] docs: staging deploy and verification of 5be54c9 (F-029, F-037, F-035, A-062, A-066) (3 files)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (34 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-15 [[changes/2026-10|7d267ff]] docs: staging inventory and redirect reload for D-097 (ed08c8d): 6 redirects added, table check PASS (1 files)
 - 2026-10-15 [[changes/2026-10|ed08c8d]] docs+feat(m1): owner answers U-095, U-008, U-103, U-104 (D-094 to D-097); six empty old pages redirect (6 files)
 - 2026-10-14 [[changes/2026-10|58e2f63]] docs: 2026-10-14 work verified by a fresh-context verifier (adacd01) (1 files)
-- 2026-10-14 [[changes/2026-10|adacd01]] docs: name the three browser checks in playwright.config.ts so the project map links them (1 files)
 
 ## Unlinked files
 

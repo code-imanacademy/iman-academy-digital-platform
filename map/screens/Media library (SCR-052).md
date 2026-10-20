@@ -57,6 +57,7 @@ Features: F-020, F-016, F-006.
 - [[files/engineering/open-questions/m0-m1.md.md|engineering/open-questions/m0-m1.md]] (F-020)
 - [[files/engineering/open-questions/m3.md.md|engineering/open-questions/m3.md]] (F-016)
 - [[files/engineering/release-runbook.md.md|engineering/release-runbook.md]] (F-020)
+- [[files/engineering/reports/m1-exit-check-2026-10-20.md.md|engineering/reports/m1-exit-check-2026-10-20.md]] (F-006)
 - [[files/engineering/reports/review-2026-09-23-2.md.md|engineering/reports/review-2026-09-23-2.md]] (F-016)
 - [[files/engineering/reports/verification-2026-09-28.md.md|engineering/reports/verification-2026-09-28.md]] (F-020)
 - [[files/engineering/requirements/m3-acceptance.md.md|engineering/requirements/m3-acceptance.md]] (F-016)
