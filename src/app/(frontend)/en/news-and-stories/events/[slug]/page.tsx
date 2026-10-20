@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function EventPage({ params }: Props) {
-  const { site, settings, operationsLink, event } = await load(params)
+  const { site, settings, operationsLink, search, event } = await load(params)
   if (!site || !event) notFound()
   const image = visibleMedia(event.featuredImage)
   const origin = siteOrigin(site, getEnv().SITE_URL_MAIN)
@@ -64,7 +64,7 @@ export default async function EventPage({ params }: Props) {
           ]),
         ]}
       />
-      <SiteHeader siteName={site.name} settings={settings} />
+      <SiteHeader siteName={site.name} settings={settings} search={search} />
       <main id="main">
         <article>
           <EventHeader event={event} past={!isUpcoming(event, new Date())} />

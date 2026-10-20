@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 3 (2026-10-06: a programme's card image, F-011; a profile's image, F-014; a publication's cover, F-017)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 4 (2026-10-20: a consent and an alternative text assumed for development count outside production only, A-062, A-066)
 // The rules of the media library (F-020, D-086, D-089, R-080, AC-024): which images are ready for
 // the public, and which alternative text is real. An image is ready once it has alternative text
 // (or is marked decorative) and a publisher has said whether it shows a student, with a consent
@@ -28,16 +28,41 @@ const filled = (field: string): Where => ({
   and: [{ [field]: { exists: true } }, { [field]: { not_equals: '' } }],
 })
 
-export const PUBLIC_MEDIA: Where = {
-  and: [
-    { or: [{ decorative: { equals: true } }, filled('alt')] },
-    {
-      or: [
-        { showsStudent: { equals: 'no' } },
-        { and: [{ showsStudent: { equals: 'yes' } }, filled('consentReference')] },
-      ],
-    },
-  ],
+/**
+ * The consent reference `pnpm media:assume-dev` writes in local development and staging (A-062):
+ * consent assumed so the site can be built, never a consent given. It counts only where
+ * assumedConsentAllowed says so, and never in production, so no assumed image reaches the public.
+ */
+export const ASSUMED_CONSENT = 'Assumed for development (A-062), not a real consent'
+
+/**
+ * The alternative text `pnpm media:assume-dev` writes on an image with none (A-066): a marked
+ * placeholder that counts as alternative text only where ASSUMED_CONSENT counts, never in
+ * production, where the image stays off the public pages until it is described (D-089, AC-024).
+ */
+export const ASSUMED_ALT = 'Description pending (A-066)'
+
+/** Whether the assumed values count here: local development, tests and staging only. */
+export function assumedConsentAllowed(env: { IADP_ENV: string }): boolean {
+  return env.IADP_ENV === 'local' || env.IADP_ENV === 'test' || env.IADP_ENV === 'staging'
+}
+
+const isAssumed = (ref: string | null | undefined) => ref?.trim() === ASSUMED_CONSENT
+const isAssumedAlt = (alt: string | null | undefined) => alt?.trim() === ASSUMED_ALT
+
+/** The rule for the public read. `allowAssumed` is assumedConsentAllowed(getEnv()) on the server. */
+export function publicMedia(allowAssumed: boolean): Where {
+  const consent: Where[] = [{ showsStudent: { equals: 'yes' } }, filled('consentReference')]
+  if (!allowAssumed) consent.push({ consentReference: { not_equals: ASSUMED_CONSENT } })
+  const described: Where = allowAssumed
+    ? filled('alt')
+    : { and: [filled('alt'), { alt: { not_equals: ASSUMED_ALT } }] }
+  return {
+    and: [
+      { or: [{ decorative: { equals: true } }, described] },
+      { or: [{ showsStudent: { equals: 'no' } }, { and: consent }] },
+    ],
+  }
 }
 
 export interface MediaLike {
@@ -48,9 +73,9 @@ export interface MediaLike {
   consentReference?: string | null
 }
 
-/** The same rule as PUBLIC_MEDIA, for one record. */
-export function isPublicMedia(m: MediaLike): boolean {
-  return mediaIssue(m) === null
+/** The same rule as publicMedia, for one record. */
+export function isPublicMedia(m: MediaLike, allowAssumed = false): boolean {
+  return mediaIssue(m, allowAssumed) === null
 }
 
 /**
@@ -70,12 +95,21 @@ export function realAltText(value: unknown): string | null {
 
 export type MediaIssue = 'missing' | 'no-alt' | 'not-checked' | 'no-consent'
 
-/** Why an image is not shown to the public yet, or null when it is ready (AC-024, D-089). */
-export function mediaIssue(m: MediaLike | null | undefined): MediaIssue | null {
+/**
+ * Why an image is not shown to the public yet, or null when it is ready (AC-024, D-089). An assumed
+ * consent (A-062) is no consent, and an assumed alternative text (A-066) no text, unless
+ * `allowAssumed`, which fails closed when left out.
+ */
+export function mediaIssue(
+  m: MediaLike | null | undefined,
+  allowAssumed = false,
+): MediaIssue | null {
   if (!m) return 'missing'
-  if (!m.decorative && !m.alt?.trim()) return 'no-alt'
+  if (!m.decorative && (!m.alt?.trim() || (isAssumedAlt(m.alt) && !allowAssumed))) return 'no-alt'
   if (m.showsStudent !== 'no' && m.showsStudent !== 'yes') return 'not-checked'
   if (m.showsStudent === 'yes' && !m.consentReference?.trim()) return 'no-consent'
+  if (m.showsStudent === 'yes' && isAssumed(m.consentReference) && !allowAssumed)
+    return 'no-consent'
   return null
 }
 
@@ -118,6 +152,7 @@ export function mediaIdsOf(doc: {
 export async function imagesNotShown(
   req: PayloadRequest,
   doc: Parameters<typeof mediaIdsOf>[0],
+  allowAssumed = false,
 ): Promise<{ id: number | string; issue: MediaIssue }[]> {
   const ids = mediaIdsOf(doc)
   if (!ids.length) return []
@@ -131,7 +166,7 @@ export async function imagesNotShown(
   })
   const byId = new Map(found.docs.map((d) => [String(d.id), d as unknown as MediaLike]))
   return ids
-    .map((id) => ({ id, issue: mediaIssue(byId.get(String(id))) }))
+    .map((id) => ({ id, issue: mediaIssue(byId.get(String(id)), allowAssumed) }))
     .filter((i): i is { id: number | string; issue: MediaIssue } => i.issue !== null)
 }
 
@@ -140,6 +175,9 @@ export const IMPORT_CONTEXT = 'iadpWordPressImport'
 
 /** Set by `pnpm media:sizes`, which only adds the smaller copies of images stored before them. */
 export const SIZES_CONTEXT = 'iadpMediaSizes'
+
+/** Set by `pnpm media:assume-dev` (A-062, A-066), which writes only the assumed values, outside production. */
+export const ASSUME_DEV_CONTEXT = 'iadpAssumeDev'
 
 /**
  * An item uses only images of its own site (D-023), checked on the server on every save that names

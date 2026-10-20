@@ -11,8 +11,10 @@ import path from 'node:path'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { assumedConsentAllowed } from '../modules/cms/media'
 import { buildWorklist, WORKLIST_COLLECTIONS, worklistCsv } from '../modules/cms/media-worklist'
 import { loadWorklistInput } from '../modules/cms/media-worklist-load'
+import { getEnv } from '../modules/system/env'
 
 const [out, firstArg] = process.argv.slice(2)
 if (!out) {
@@ -33,7 +35,13 @@ const first = (firstArg ?? '')
 const payload = await getPayload({ config })
 const { items, media } = await loadWorklistInput(payload)
 
-const { rows, counts } = buildWorklist(items, media, first)
+const { rows, counts } = buildWorklist(
+  items,
+  media,
+  first,
+  undefined,
+  assumedConsentAllowed(getEnv()),
+)
 await mkdir(path.dirname(file), { recursive: true })
 await writeFile(file, '﻿' + worklistCsv(rows))
 

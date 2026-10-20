@@ -13,11 +13,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NotFound() {
-  const { site, settings, operationsLink } = await publicContext()
+  const { site, settings, operationsLink, search } = await publicContext()
   const siteName = site?.name ?? 'Iman Academy'
   return (
     <>
-      <SiteHeader siteName={siteName} settings={settings} />
+      <SiteHeader siteName={siteName} settings={settings} search={search} />
       <main
         id="main"
         className="mx-auto flex min-h-[50vh] max-w-2xl flex-col justify-center gap-4 p-6"

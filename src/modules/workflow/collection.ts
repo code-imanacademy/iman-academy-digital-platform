@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 4 (2026-10-06: the public's read condition per collection, F-014)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-28T04:10Z | Version: 5 (2026-10-20: images not shown follow the assumed-consent rule, A-062)
 // What every workflow-managed collection shares (F-024, F-025, D-082): who reads it, its workflow
 // and schedule endpoints, and the guard that keeps publishing inside the workflow service (R-046).
 // Pages, stories and people use this one module, so the rule cannot drift between them. Moved out of
@@ -14,7 +14,8 @@ import {
 } from 'payload'
 
 import { userOf } from '../access/payload-access'
-import { imagesNotShown } from '../cms/media'
+import { assumedConsentAllowed, imagesNotShown } from '../cms/media'
+import { getEnv } from '../system/env'
 import { can, sitesFor } from '../access/policy'
 import { WORKFLOW_CONTEXT, applyTransition, lockItem, workflowStatus } from './service'
 import { scheduleStep, schedulesOf, type Direction } from './schedule'
@@ -81,7 +82,7 @@ export function workflowEndpoints(collection: CollectionSlug): Endpoint[] {
         try {
           const item = await readable(req, collection, id)
           // The images of this version the public will not see yet (D-089): ids and reasons only.
-          const notShown = await imagesNotShown(req, item as never)
+          const notShown = await imagesNotShown(req, item as never, assumedConsentAllowed(getEnv()))
           return Response.json({
             ...(await workflowStatus(req, collection, id)),
             imagesNotShown: notShown,

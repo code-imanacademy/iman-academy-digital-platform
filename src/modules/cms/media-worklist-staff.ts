@@ -8,6 +8,8 @@
 import type { Payload } from 'payload'
 
 import { can, type PrincipalLike } from '../access/policy'
+import { getEnv } from '../system/env'
+import { assumedConsentAllowed } from './media'
 import { buildWorklist, type WorklistResult, type WorklistRow } from './media-worklist'
 import { loadWorklistInput } from './media-worklist-load'
 
@@ -53,7 +55,13 @@ export async function mediaWorklistFor(
       can(user, 'cms.media.manage', { site: id }) || can(user, 'cms.content.publish', { site: id })
     )
   }
-  const { rows, counts } = buildWorklist(items, media, opts.first ?? [], mayEdit)
+  const { rows, counts } = buildWorklist(
+    items,
+    media,
+    opts.first ?? [],
+    mayEdit,
+    assumedConsentAllowed(getEnv()),
+  )
 
   const offset = Math.max(0, Math.floor(opts.offset ?? 0))
   const limit = Math.min(MAX_PAGE, Math.max(1, Math.floor(opts.limit ?? WORKLIST_PAGE)))

@@ -1,10 +1,11 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 3 (2026-10-06T06:10Z: the operations application link, F-033)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 4 (2026-10-20: the search link while search is on, F-029, A-063)
 // The site header and footer (F-008, F-009). Both are drawn from the site's published settings
 // (src/modules/cms/site-settings.ts): the banner, the four-section menu with the visible
 // Admissions call to action beside it (D-057), and the footer with the Academy's address, section
 // phone numbers and links (AC-013). With no settings published, a site still gets its name and
 // the copyright line. Every stored link is checked again here: one that is not safe renders as "#".
 // The footer's last line carries the one operations application link when one is configured (F-033).
+// The header shows a Search link while site search is on for the site (F-029, A-063).
 import type { ReactNode } from 'react'
 
 import { isSafeHref } from '../../modules/cms/href'
@@ -17,10 +18,13 @@ const safe = (href: string | null | undefined) => (href && isSafeHref(href) ? hr
 export function SiteHeader({
   siteName,
   settings,
+  search = false,
   now = new Date(),
 }: {
   siteName: string
   settings?: SiteSettingsData | null
+  /** Whether site search is on (searchEnabled in src/modules/cms/search.ts). */
+  search?: boolean
   now?: Date
 }) {
   const banner = settings?.banner
@@ -51,6 +55,11 @@ export function SiteHeader({
         </a>
         <nav aria-label="Primary" className="flex items-center gap-3">
           {settings?.sections?.length ? <SiteNavigation sections={settings.sections} /> : null}
+          {search && (
+            <a href="/en/search" className="px-2 py-3 font-bold underline-offset-4 hover:underline">
+              Search
+            </a>
+          )}
           {settings?.callToAction?.label && (
             <a
               href={safe(settings.callToAction.href)}

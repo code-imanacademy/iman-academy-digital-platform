@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:40Z | Version: 2 (2026-09-27T14:10Z: the directions link kept, review finding 5)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-27T12:40Z | Version: 3 (2026-10-20: the Trust site's own defaults, F-037, A-064)
 // Site settings (F-009, R-069, D-057): each site's menu, footer, social links, banner and search
 // defaults, edited by holders of cms.navigation.manage and published without a deployment. The
 // defaults below are today's iman.academy menu and footer as the audit recorded them
@@ -151,6 +151,26 @@ export const DEFAULT_MAIN_SETTINGS: SiteSettingsData = {
   seo: { titleSuffix: 'Iman Academy', defaultDescription: null },
 }
 
+/**
+ * The Trust site's own menu and footer (F-037, R-097, A-064): a start that staff replace, with no
+ * Academy section numbers or address (the Trust's own are not known) and no money links (F-044,
+ * Milestone 2). The Trust's pages are still on the main site under /en/explore/iman-academy-trust
+ * until the owner moves them (U-052).
+ */
+export const DEFAULT_TRUST_SETTINGS: SiteSettingsData = {
+  sections: [{ label: 'The Trust', links: [link('Home', '/')] }],
+  callToAction: { label: 'Visit Iman Academy', href: 'https://iman.academy/' },
+  footer: { address: null, directionsUrl: null, phones: [], links: [] },
+  social: [],
+  banner: { enabled: false },
+  seo: { titleSuffix: 'Iman Academy Trust', defaultDescription: null },
+}
+
+const DEFAULTS: Record<string, SiteSettingsData> = {
+  main: DEFAULT_MAIN_SETTINGS,
+  trust: DEFAULT_TRUST_SETTINGS,
+}
+
 /** Whether the banner shows now: switched on, with text, inside its optional window. Pure. */
 export function bannerIsLive(banner: SiteSettingsData['banner'], now = new Date()): boolean {
   if (!banner?.enabled || !banner.text?.trim()) return false
@@ -176,29 +196,29 @@ export async function publishedSettings(payload: Payload, siteId: number | strin
   return (found.docs[0] as unknown as SiteSettingsData | undefined) ?? null
 }
 
-/** Creates the main site's settings from the defaults when it has none (start-up, idempotent). */
+/** Creates each site's settings from its defaults when it has none (start-up, idempotent). */
 export async function ensureSiteSettingsDefaults(payload: Payload): Promise<void> {
-  const main = await payload.find({
+  const sites = await payload.find({
     collection: 'sites',
-    where: { key: { equals: 'main' } },
-    limit: 1,
+    where: { key: { in: Object.keys(DEFAULTS) } },
+    limit: Object.keys(DEFAULTS).length,
     depth: 0,
     overrideAccess: true,
   })
-  const site = main.docs[0]
-  if (!site) return
-  const existing = await payload.find({
-    collection: SITE_SETTINGS,
-    where: { site: { equals: site.id } },
-    limit: 1,
-    depth: 0,
-    draft: true,
-    overrideAccess: true,
-  })
-  if (existing.docs.length) return
-  await payload.create({
-    collection: SITE_SETTINGS,
-    data: { site: site.id, ...DEFAULT_MAIN_SETTINGS, _status: 'published' } as never,
-    overrideAccess: true,
-  })
+  for (const site of sites.docs) {
+    const existing = await payload.find({
+      collection: SITE_SETTINGS,
+      where: { site: { equals: site.id } },
+      limit: 1,
+      depth: 0,
+      draft: true,
+      overrideAccess: true,
+    })
+    if (existing.docs.length) continue
+    await payload.create({
+      collection: SITE_SETTINGS,
+      data: { site: site.id, ...DEFAULTS[site.key as string], _status: 'published' } as never,
+      overrideAccess: true,
+    })
+  }
 }

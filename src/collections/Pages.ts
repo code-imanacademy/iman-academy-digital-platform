@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 10 (2026-10-06: the programme kind and its facts, F-011, A-052; document, event and publication addresses reserved, F-018, F-013, F-017)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:10Z | Version: 11 (2026-10-20: /en/search reserved for the search results, F-029)
 // Pages built from the approved Academy blocks (F-010, R-070, AC-014), each belonging to a site
 // (D-023) and moved through the editorial workflow (F-024). Only the workflow service publishes:
 // any other attempt to publish, through the admin panel, the API or code, is refused (R-046).
@@ -28,9 +28,9 @@ import {
 // Addresses the news and stories routes own (D-082), and the document (F-018), event (F-013) and
 // publication (F-017) addresses: a page there would never be shown. /en/documents,
 // /en/news-and-stories/events and /en/news-and-stories/publications themselves stay pages, the lists
-// (SCR-021, SCR-012, SCR-015).
+// (SCR-021, SCR-012, SCR-015). /en/search is the search results (SCR-024, F-029).
 const RESERVED =
-  /^en\/(?:news-and-stories\/(?:stories|category|tag)(?:\/|$)|news-and-stories\/(?:events|publications)\/|documents\/)/
+  /^en\/(?:news-and-stories\/(?:stories|category|tag)(?:\/|$)|news-and-stories\/(?:events|publications)\/|documents\/|search(?:\/|$))/
 
 // Field validators do not run on draft saves, so the hook refuses it on every save.
 const notReserved: CollectionBeforeChangeHook = ({ data }) => {

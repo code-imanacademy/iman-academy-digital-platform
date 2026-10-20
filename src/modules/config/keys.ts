@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T17:00Z | Version: 2 (2026-10-05: the forms rate limit, F-028, AC-039)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-26T17:00Z | Version: 3 (2026-10-20: site search on or off, F-029, A-063)
 // The configuration keys of the platform (F-023, D-020, R-083). A key is declared here, in code,
 // with its type, its default, the explanation of its impact that an administrator reads before
 // saving, and whether a change needs a second administrator's approval. Its value is data, changed
@@ -93,6 +93,16 @@ export const CONFIG_KEYS = {
       .min(1, 'Use at least 1.')
       .max(100, 'Use at most 100.'),
     defaultValue: 5,
+  }),
+  'site.search.enabled': define({
+    label: 'Site search: on or off',
+    impact:
+      'Whether visitors can search the site at /en/search, and whether the header shows the search link (F-029, A-063). "off" hides both at once; "on" or empty shows them. Search returns published public content only. Whether search is on at cutover is the owner\'s decision (U-022).',
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'text',
+    schema: z.enum(['on', 'off'], { error: 'Enter on or off.' }).nullable(),
+    defaultValue: 'on',
   }),
 } as const
 

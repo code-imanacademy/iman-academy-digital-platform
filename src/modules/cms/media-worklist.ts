@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-16T09:00Z | Version: 2 (2026-10-19: a site scope, for the admin worklist screen SCR-108, A-061)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-16T09:00Z | Version: 3 (2026-10-20: an assumed consent counts outside production only, A-062)
 // The image-check worklist (F-020, F-032; D-086, D-089): the images that pages, stories, events,
 // profiles, publications and testimonials actually use and that the public does not see yet, each
 // once, in the order a publisher should check them. An image takes the rank of the most important
@@ -97,12 +97,15 @@ const useName = (item: WorklistItem) =>
 /**
  * `inScope` limits the rows and every count to the images of some sites (by site key); an image
  * that no longer exists belongs to the site of its most important use. Without it, every site.
+ * `allowAssumed` is assumedConsentAllowed(getEnv()): an assumed consent (A-062) is no consent in
+ * production, so those images come back on the list there.
  */
 export function buildWorklist(
   items: WorklistItem[],
   media: WorklistMedia[],
   first: string[] = [],
   inScope: (site: string | null) => boolean = () => true,
+  allowAssumed = false,
 ): WorklistResult {
   const byId = new Map(media.map((m) => [String(m.id), m]))
   const sorted = [...items].sort(
@@ -145,7 +148,7 @@ export function buildWorklist(
   // Map order is insertion order, and items were walked most important first.
   for (const [key, users] of uses) {
     const m = byId.get(key)
-    const issue = mediaIssue(m)
+    const issue = mediaIssue(m, allowAssumed)
     if (issue === null) {
       usedReady++
       continue
@@ -172,7 +175,7 @@ export function buildWorklist(
       usedReady,
       usedNotReady,
       unused: unusedMedia.length,
-      unusedNotReady: unusedMedia.filter((m) => mediaIssue(m) !== null).length,
+      unusedNotReady: unusedMedia.filter((m) => mediaIssue(m, allowAssumed) !== null).length,
     },
   }
 }

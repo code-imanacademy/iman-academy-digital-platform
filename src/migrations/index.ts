@@ -23,6 +23,7 @@ import * as migration_20261006_165857_publications from './20261006_165857_publi
 import * as migration_20261006_172213_arabic_text from './20261006_172213_arabic_text';
 import * as migration_20261014_132451_migration_inventory from './20261014_132451_migration_inventory';
 import * as migration_20261015_055750_testimonials from './20261015_055750_testimonials';
+import * as migration_20261020_061233_search_config from './20261020_061233_search_config';
 
 export const migrations = [
   {
@@ -148,6 +149,11 @@ export const migrations = [
   {
     up: migration_20261015_055750_testimonials.up,
     down: migration_20261015_055750_testimonials.down,
-    name: '20261015_055750_testimonials'
+    name: '20261015_055750_testimonials',
+  },
+  {
+    up: migration_20261020_061233_search_config.up,
+    down: migration_20261020_061233_search_config.down,
+    name: '20261020_061233_search_config'
   },
 ];

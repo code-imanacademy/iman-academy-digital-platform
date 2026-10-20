@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:10Z | Version: 4 (2026-10-01T12:00Z: only a publisher answers "shows a student", D-089)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:10Z | Version: 5 (2026-10-20: the assumed consent and description of development, A-062, A-066)
 // The media library (F-020, D-086, R-080; SCR-052): one record per image, of one site (D-023),
 // with its alternative text and whether it shows a student. The files sit in IADP_MEDIA_DIR until
 // F-006 chooses a store. Payload checks this collection's read access on every file request, so
@@ -26,11 +26,15 @@ import { changedFields, recordAudit } from '../modules/audit/audit'
 import { legacySourceField, legacySourceIndex } from '../modules/cms/legacy-source'
 import { payloadImageSizes } from '../modules/cms/image-sizes'
 import {
+  ASSUME_DEV_CONTEXT,
+  ASSUMED_ALT,
+  ASSUMED_CONSENT,
   IMPORT_CONTEXT,
   MEDIA_TYPES,
-  PUBLIC_MEDIA,
   SHOWS_STUDENT,
   SIZES_CONTEXT,
+  assumedConsentAllowed,
+  publicMedia,
 } from '../modules/cms/media'
 import { getEnv } from '../modules/system/env'
 import { STAFF_CONTENT, bySite } from '../modules/workflow/collection'
@@ -43,7 +47,8 @@ const readMedia: Access = ({ req }) => {
   const reach = MEDIA_ROLES.map((p) => bySite(user, p))
   if (reach.includes(true)) return true
   const limited = reach.filter((r): r is Where => typeof r === 'object')
-  return limited.length ? { or: [PUBLIC_MEDIA, ...limited] } : PUBLIC_MEDIA
+  const publicRule = publicMedia(assumedConsentAllowed(getEnv()))
+  return limited.length ? { or: [publicRule, ...limited] } : publicRule
 }
 
 /** Consent and import details are for staff only; the public API never shows them. */
@@ -73,6 +78,37 @@ const guard: CollectionBeforeChangeHook = async ({
   // Only the import (F-032) runs with no signed-in person, and it says so (review finding 2);
   // any other write without a person is refused below, since no one's roles cover it.
   if (!req.user && context[IMPORT_CONTEXT] === true) return data
+  // The assumed consent of A-062 and alternative text of A-066 are never written where they would
+  // not count, so production holds only real consents and descriptions, whoever types them.
+  const allowAssumed = assumedConsentAllowed(getEnv())
+  if (data.consentReference === ASSUMED_CONSENT && !allowAssumed)
+    throw new APIError('An assumed consent is for development only (A-062).', 400, null, true)
+  if (data.alt === ASSUMED_ALT && !allowAssumed)
+    throw new APIError('An assumed description is for development only (A-066).', 400, null, true)
+  // `pnpm media:assume-dev` (A-062, A-066), outside production only: an unchecked image gets
+  // "shows a student" with the assumed consent, an image with no alternative text the assumed
+  // one, and nothing else changes.
+  if (!req.user && context[ASSUME_DEV_CONTEXT] === true) {
+    const was = (k: string) => (originalDoc as Record<string, unknown> | undefined)?.[k] ?? null
+    const changed = Object.keys(data).filter(
+      (k) => k !== 'updatedAt' && JSON.stringify(data[k] ?? null) !== JSON.stringify(was(k)),
+    )
+    const consentOk =
+      was('showsStudent') === 'unchecked' &&
+      data.showsStudent === 'yes' &&
+      data.consentReference === ASSUMED_CONSENT
+    const altOk = !was('alt') && data.alt === ASSUMED_ALT
+    if (
+      operation !== 'update' ||
+      !allowAssumed ||
+      !changed.length ||
+      changed.some((k) =>
+        k === 'alt' ? !altOk : k === 'showsStudent' || k === 'consentReference' ? !consentOk : true,
+      )
+    )
+      throw new APIError('Only the assumed values may be written this way.', 400, null, true)
+    return data
+  }
   // `pnpm media:sizes` adds the copies of an image stored before them, and nothing else.
   if (!req.user && context[SIZES_CONTEXT] === true) {
     // Payload hands this hook the whole record, so the rule is on values: nothing but sizes changes.

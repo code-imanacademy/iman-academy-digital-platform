@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PublicationPage({ params }: Props) {
-  const { site, settings, operationsLink, publication } = await load(params)
+  const { site, settings, operationsLink, search, publication } = await load(params)
   if (!site || !publication) notFound()
   const cover = visibleMedia(publication.cover)
   const origin = siteOrigin(site, getEnv().SITE_URL_MAIN)
@@ -65,7 +65,7 @@ export default async function PublicationPage({ params }: Props) {
           ]),
         ]}
       />
-      <SiteHeader siteName={site.name} settings={settings} />
+      <SiteHeader siteName={site.name} settings={settings} search={search} />
       <main id="main">
         <article>
           <PublicationHeader publication={publication} />

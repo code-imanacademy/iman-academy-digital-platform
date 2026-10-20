@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 8 (2026-10-15: staff draft preview, A-060)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-09-24T15:25Z | Version: 9 (2026-10-20: the header search link, F-029, A-063)
 // Every public page (F-010): the published page of the request's site at this address. Read with
 // the public's access, so only published content is ever shown (R-046); "/" is the page "home".
 // Staff whose roles cover the site see the newest version instead, drafts included, marked as a
@@ -33,6 +33,7 @@ import { withPeopleLists } from '../../../modules/cms/people'
 import { withTestimonialLists } from '../../../modules/cms/testimonials'
 import { findPage, previewerFor, type Previewer } from '../../../modules/cms/preview'
 import { withProgrammeLists } from '../../../modules/cms/programmes'
+import { searchEnabled } from '../../../modules/cms/search'
 import { siteForHost, slugForPath } from '../../../modules/cms/site'
 import { publishedSettings } from '../../../modules/cms/site-settings'
 import { withStoryLists } from '../../../modules/cms/stories'
@@ -47,14 +48,22 @@ async function load(params: Props['params']) {
   const payload = await getPayload({ config })
   const site = await siteForHost(payload, (await headers()).get('host'))
   if (!site)
-    return { site: null, page: null, settings: null, operationsLink: null, previewer: null }
+    return {
+      site: null,
+      page: null,
+      settings: null,
+      operationsLink: null,
+      search: false,
+      previewer: null,
+    }
   const previewer = await previewerFor(payload, site.id, await headers())
-  const [page, settings, opsLink] = await Promise.all([
+  const [page, settings, opsLink, search] = await Promise.all([
     findPage(payload, site.id, slugForPath(slug), previewer),
     publishedSettings(payload, site.id),
     operationsLink(payload, site.id),
+    searchEnabled(payload, site.id),
   ])
-  return { site, page, settings, operationsLink: opsLink, previewer }
+  return { site, page, settings, operationsLink: opsLink, search, previewer }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -98,12 +107,12 @@ async function ancestorTitles(siteId: number | string, slug: string, previewer: 
 
 export default async function PublicPage({ params }: Props) {
   const { slug } = await params
-  const { site, page, settings, operationsLink: opsLink, previewer } = await load(params)
+  const { site, page, settings, operationsLink: opsLink, search, previewer } = await load(params)
   if (!page || !site) {
     if (!slug?.length) {
       return (
         <>
-          <SiteHeader siteName={site?.name ?? 'Iman Academy'} settings={settings} />
+          <SiteHeader siteName={site?.name ?? 'Iman Academy'} settings={settings} search={search} />
           <main
             id="main"
             className="mx-auto flex min-h-[50vh] max-w-2xl flex-col justify-center gap-4 p-6"
@@ -163,7 +172,7 @@ export default async function PublicPage({ params }: Props) {
     <>
       <JsonLd data={structured} />
       {previewer && <DraftPreviewBanner page={page} />}
-      <SiteHeader siteName={site.name} settings={settings} />
+      <SiteHeader siteName={site.name} settings={settings} search={search} />
       <main id="main">
         <Hero heading={page.hero.heading} intro={page.hero.intro} />
         {page.kind === 'programme' && <ProgrammeFacts facts={page.programme} />}

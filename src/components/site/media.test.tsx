@@ -6,7 +6,16 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { isPublicMedia, mediaIdsOf, mediaIssue, realAltText } from '../../modules/cms/media'
+import {
+  ASSUMED_ALT,
+  ASSUMED_CONSENT,
+  assumedConsentAllowed,
+  isPublicMedia,
+  mediaIdsOf,
+  mediaIssue,
+  publicMedia,
+  realAltText,
+} from '../../modules/cms/media'
 import { Blocks } from './blocks'
 import { visibleMedia } from './media'
 
@@ -28,6 +37,55 @@ describe('which images the public may see (D-086, D-047)', () => {
     expect(isPublicMedia({ id: 1, showsStudent: 'yes', consentReference: '  ' })).toBe(false)
     expect(isPublicMedia({ id: 1, showsStudent: 'unchecked' })).toBe(false)
     expect(isPublicMedia({ id: 1 })).toBe(false)
+  })
+})
+
+describe('a consent assumed for development (A-062)', () => {
+  const assumed = {
+    id: 3,
+    alt: 'Sports day',
+    showsStudent: 'yes',
+    consentReference: ASSUMED_CONSENT,
+  }
+
+  it('counts only where allowed, and fails closed when not said', () => {
+    expect(mediaIssue(assumed)).toBe('no-consent')
+    expect(isPublicMedia(assumed)).toBe(false)
+    expect(mediaIssue(assumed, true)).toBeNull()
+    expect(isPublicMedia({ ...assumed, consentReference: ` ${ASSUMED_CONSENT} ` })).toBe(false)
+    // A real consent is unaffected either way.
+    expect(isPublicMedia(ready, false)).toBe(true)
+  })
+
+  it('is allowed in local development, tests and staging, never in production', () => {
+    expect(assumedConsentAllowed({ IADP_ENV: 'local' })).toBe(true)
+    expect(assumedConsentAllowed({ IADP_ENV: 'test' })).toBe(true)
+    expect(assumedConsentAllowed({ IADP_ENV: 'staging' })).toBe(true)
+    expect(assumedConsentAllowed({ IADP_ENV: 'production' })).toBe(false)
+    expect(assumedConsentAllowed({ IADP_ENV: 'restore-target' })).toBe(false)
+  })
+
+  it('is excluded from the public read in production by the query too', () => {
+    const where = JSON.stringify(publicMedia(false))
+    expect(where).toContain(JSON.stringify({ consentReference: { not_equals: ASSUMED_CONSENT } }))
+    expect(JSON.stringify(publicMedia(true))).not.toContain('not_equals":"Assumed')
+  })
+})
+
+describe('a description assumed for development (A-066)', () => {
+  const described = { id: 4, alt: ASSUMED_ALT, showsStudent: 'no' }
+
+  it('is alternative text only where allowed, and fails closed when not said', () => {
+    expect(mediaIssue(described)).toBe('no-alt')
+    expect(mediaIssue(described, true)).toBeNull()
+    expect(mediaIssue({ ...described, decorative: true })).toBeNull()
+  })
+
+  it('is excluded from the public read in production by the query too', () => {
+    expect(JSON.stringify(publicMedia(false))).toContain(
+      JSON.stringify({ alt: { not_equals: ASSUMED_ALT } }),
+    )
+    expect(JSON.stringify(publicMedia(true))).not.toContain(ASSUMED_ALT)
   })
 })
 

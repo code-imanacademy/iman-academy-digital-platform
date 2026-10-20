@@ -498,3 +498,155 @@ describe('empty texts (review of D-089, finding 1)', () => {
     expect(await publicRead(image.id)).toBeNull()
   })
 })
+
+describe('a consent assumed for development (A-062; review of 2026-10-20, finding 1)', () => {
+  const env = async () => (await import('../../src/modules/system/env')).getEnv()
+  const media = () => import('../../src/modules/cms/media')
+
+  /** Runs `fn` as if this were production, then puts the test environment back. */
+  async function asProduction<T>(fn: () => Promise<T>): Promise<T> {
+    const e = await env()
+    const was = e.IADP_ENV
+    ;(e as { IADP_ENV: string }).IADP_ENV = 'production'
+    try {
+      return await fn()
+    } finally {
+      ;(e as { IADP_ENV: string }).IADP_ENV = was
+    }
+  }
+
+  it('the script may write the assumed consent and nothing else, with no signed-in person', async () => {
+    const { ASSUME_DEV_CONTEXT, ASSUMED_CONSENT } = await media()
+    const image = await upload({ alt: 'Sports day' })
+    const assume = (data: Record<string, unknown>) =>
+      payload.update({
+        collection: 'media',
+        id: image.id,
+        data,
+        overrideAccess: true,
+        context: { [ASSUME_DEV_CONTEXT]: true },
+      })
+    await expect(
+      assume({ showsStudent: 'yes', consentReference: ASSUMED_CONSENT, alt: 'Changed' }),
+    ).rejects.toThrow(/Only the assumed values/)
+    await expect(assume({ showsStudent: 'no' })).rejects.toThrow(/Only the assumed values/)
+    await expect(
+      assume({ showsStudent: 'yes', consentReference: 'Photo consent v2' }),
+    ).rejects.toThrow(/Only the assumed values/)
+    const done = await assume({ showsStudent: 'yes', consentReference: ASSUMED_CONSENT })
+    expect(done).toMatchObject({ showsStudent: 'yes', alt: 'Sports day' })
+    // In tests, as in local development and staging, it counts: the public reads the image.
+    expect((await publicRead(image.id))?.id).toBe(image.id)
+    const audit = await payload.find({
+      collection: 'audit-events',
+      where: {
+        and: [{ action: { equals: 'media.consent' } }, { subjectId: { equals: String(image.id) } }],
+      },
+      overrideAccess: true,
+    })
+    expect(audit.docs[0]).toMatchObject({ actorLabel: 'system' })
+  })
+
+  it('in production it is never public, never written, and the script context is refused', async () => {
+    const { ASSUME_DEV_CONTEXT, ASSUMED_CONSENT } = await media()
+    const image = await upload({ alt: 'Sports day' })
+    await payload.update({
+      collection: 'media',
+      id: image.id,
+      data: { showsStudent: 'yes', consentReference: ASSUMED_CONSENT },
+      overrideAccess: true,
+      context: { [ASSUME_DEV_CONTEXT]: true },
+    })
+    await asProduction(async () => {
+      expect(await publicRead(image.id)).toBeNull()
+      const other = await upload({ alt: 'Field' })
+      await expect(
+        payload.update({
+          collection: 'media',
+          id: other.id,
+          data: { showsStudent: 'yes', consentReference: ASSUMED_CONSENT },
+          overrideAccess: false,
+          user: publisher,
+        }),
+      ).rejects.toThrow(/for development only/)
+      await expect(
+        payload.update({
+          collection: 'media',
+          id: other.id,
+          data: { showsStudent: 'yes', consentReference: ASSUMED_CONSENT },
+          overrideAccess: true,
+          context: { [ASSUME_DEV_CONTEXT]: true },
+        }),
+      ).rejects.toThrow()
+      // A real consent replaces the assumed one, and the image is public again.
+      await payload.update({
+        collection: 'media',
+        id: image.id,
+        data: { consentReference: 'Photo consent v2, 2026-09-01' },
+        overrideAccess: false,
+        user: publisher,
+      })
+      expect((await publicRead(image.id))?.id).toBe(image.id)
+    })
+  })
+})
+
+describe('a description assumed for development (A-066)', () => {
+  const media = () => import('../../src/modules/cms/media')
+
+  it('the script may fill an empty description and answer an unchecked image, and nothing else', async () => {
+    const { ASSUME_DEV_CONTEXT, ASSUMED_ALT, ASSUMED_CONSENT } = await media()
+    const image = await upload({ alt: null })
+    const assume = (data: Record<string, unknown>) =>
+      payload.update({
+        collection: 'media',
+        id: image.id,
+        data,
+        overrideAccess: true,
+        context: { [ASSUME_DEV_CONTEXT]: true },
+      })
+    // Not another text, and not over a real one.
+    await expect(assume({ alt: 'Something else' })).rejects.toThrow(/Only the assumed values/)
+    const done = await assume({
+      alt: ASSUMED_ALT,
+      showsStudent: 'yes',
+      consentReference: ASSUMED_CONSENT,
+    })
+    expect(done).toMatchObject({ alt: ASSUMED_ALT, showsStudent: 'yes' })
+    expect((await publicRead(image.id))?.id).toBe(image.id)
+    const described = await upload({ alt: 'Sports day' })
+    await expect(
+      payload.update({
+        collection: 'media',
+        id: described.id,
+        data: { alt: ASSUMED_ALT },
+        overrideAccess: true,
+        context: { [ASSUME_DEV_CONTEXT]: true },
+      }),
+    ).rejects.toThrow(/Only the assumed values/)
+  })
+
+  it('in production an assumed description is no description, and cannot be typed', async () => {
+    const { ASSUMED_ALT } = await media()
+    const e = (await import('../../src/modules/system/env')).getEnv() as { IADP_ENV: string }
+    const image = await answered({ showsStudent: 'no' }, { alt: ASSUMED_ALT })
+    expect((await publicRead(image.id))?.id).toBe(image.id)
+    const was = e.IADP_ENV
+    e.IADP_ENV = 'production'
+    try {
+      expect(await publicRead(image.id)).toBeNull()
+      const other = await upload()
+      await expect(
+        payload.update({
+          collection: 'media',
+          id: other.id,
+          data: { alt: ASSUMED_ALT },
+          overrideAccess: false,
+          user: contributor,
+        }),
+      ).rejects.toThrow(/for development only/)
+    } finally {
+      e.IADP_ENV = was
+    }
+  })
+})
