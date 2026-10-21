@@ -28,8 +28,10 @@ Users: Shop manager.
 
 Features: F-048.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-048)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-048)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-048)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-048)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-048)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-048)
+- [[files/src/modules/commerce/admin/ShopOrdersLink.tsx.md|src/modules/commerce/admin/ShopOrdersLink.tsx]] (F-048)

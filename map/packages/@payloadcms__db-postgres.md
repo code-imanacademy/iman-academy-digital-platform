@@ -34,6 +34,7 @@ Imported by:
 - [[files/src/migrations/20261020_061233_search_config.ts.md|src/migrations/20261020_061233_search_config.ts]]
 - [[files/src/migrations/20261020_085651_payments_and_fundraising.ts.md|src/migrations/20261020_085651_payments_and_fundraising.ts]]
 - [[files/src/migrations/20261020_100644_payment_exceptions.ts.md|src/migrations/20261020_100644_payment_exceptions.ts]]
+- [[files/src/migrations/20261020_113228_shop.ts.md|src/migrations/20261020_113228_shop.ts]]
 - [[files/src/modules/access/protection.ts.md|src/modules/access/protection.ts]]
 - [[files/src/modules/cms/search.ts.md|src/modules/cms/search.ts]]
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]]

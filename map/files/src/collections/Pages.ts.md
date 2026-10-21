@@ -2,11 +2,11 @@
 path: "src/collections/Pages.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 5602
-lines: 142
-commits: 15
+bytes: 5681
+lines: 143
+commits: 16
 first_commit: 2026-09-24
-last_commit: "2026-10-20 3834d82"
+last_commit: "2026-10-21 3a56260"
 ---
 # Pages.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-20 3834d82"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Site search results (no workflow yet) (SCR-024)|Site search results (no workflow yet)]], [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[screens/Donation form (SCR-028)|Donation form]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Trust fund or campaign page (SCR-042)|Trust fund or campaign page]], [[screens/Trust donation form (SCR-043)|Trust donation form]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Donations and donors (SCR-058)|Donations and donors]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Legal entities and receipt templates (SCR-103)|Legal entities and receipt templates]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-002)|Standard content page]], [[screens/Admissions information page (SCR-003)|Admissions information page]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Student Life pathway page (SCR-005)|Student Life pathway page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Support Us landing (SCR-007)|Support Us landing]], [[screens/Support option page (SCR-008)|Support option page]], [[screens/News and stories index (SCR-009)|News and stories index]], [[screens/Story collection page (SCR-010)|Story collection page]], [[screens/Events listing (SCR-012)|Events listing]], [[screens/Event detail (SCR-013)|Event detail]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Documents and downloads (SCR-021)|Documents and downloads]], [[screens/Site search results (no workflow yet) (SCR-024)|Site search results (no workflow yet)]], [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[screens/Donation form (SCR-028)|Donation form]], [[screens/Donation outcome (SCR-029)|Donation outcome]], [[screens/Shop catalogue (SCR-033)|Shop catalogue]], [[screens/Product page (SCR-034)|Product page]], [[screens/Cart (SCR-035)|Cart]], [[screens/Checkout (SCR-036)|Checkout]], [[screens/Order outcome and status (SCR-037)|Order outcome and status]], [[screens/Enquiry and orientation registration (SCR-039)|Enquiry and orientation registration]], [[screens/Trust content page (SCR-041)|Trust content page]], [[screens/Trust fund or campaign page (SCR-042)|Trust fund or campaign page]], [[screens/Trust donation form (SCR-043)|Trust donation form]], [[screens/Staff dashboard and work queue (SCR-047)|Staff dashboard and work queue]], [[screens/Content list (SCR-048)|Content list]], [[screens/Content editor (SCR-049)|Content editor]], [[screens/Version compare and review (SCR-050)|Version compare and review]], [[screens/Publishing schedule (SCR-051)|Publishing schedule]], [[screens/Fund and campaign editor (SCR-057)|Fund and campaign editor]], [[screens/Donations and donors (SCR-058)|Donations and donors]], [[screens/Product editor (SCR-063)|Product editor]], [[screens/Workflow definitions (SCR-098)|Workflow definitions]], [[screens/Legal entities and receipt templates (SCR-103)|Legal entities and receipt templates]]
 
 ## Links to
 
@@ -37,6 +37,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 
 ## Changes
 
+- 2026-10-21 [[changes/2026-10|3a56260]] feat(m2): the shop with catalogue, checkout, stock, orders and refunds (F-045 to F-049, A-070, A-071) (+3 -2)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+3 -2)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+3 -3)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+8 -7)
@@ -46,5 +47,4 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Standard content page (SCR-0
 - 2026-10-01 [[changes/2026-10|3bee8f6]] feat(m1): D-089 pages publish while their images wait; only publishers answer "shows a student" (+2 -4)
 - 2026-10-01 [[changes/2026-10|fd74262]] feat(m1): F-020 the media library, and the import's images (D-086; AC-024; F-032) (+5 -1)
 - 2026-09-30 [[changes/2026-09|ac4590e]] fix(m1): F-032 review findings (never overwrite a person's edits; term failures, errors, every category) (+6 -1)
-- 2026-09-30 [[changes/2026-09|d65e695]] feat(m1): F-032 slice B, the WordPress loader into draft pages and stories (R-092; D-050, D-070, D-073, D-085) (+3 -1)
-- and 5 earlier changes
+- and 6 earlier changes

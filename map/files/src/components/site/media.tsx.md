@@ -25,6 +25,8 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 - [[files/src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/events/[slug]/page.tsx]] (import, line 11)
 - [[files/src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/publications/[slug]/page.tsx]] (import, line 10)
 - [[files/src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx.md|src/app/(frontend)/en/news-and-stories/stories/[slug]/page.tsx]] (import, line 10)
+- [[files/src/app/(frontend)/en/shop/[slug]/page.tsx.md|src/app/(frontend)/en/shop/[slug]/page.tsx]] (import, line 10)
+- [[files/src/app/(frontend)/en/shop/page.tsx.md|src/app/(frontend)/en/shop/page.tsx]] (import, line 7)
 - [[files/src/app/(frontend)/en/support-us/give/[slug]/page.tsx.md|src/app/(frontend)/en/support-us/give/[slug]/page.tsx]] (import, line 11)
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 21)
 - [[files/src/components/site/events.tsx.md|src/components/site/events.tsx]] (import, line 10)

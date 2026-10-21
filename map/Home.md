@@ -3,7 +3,7 @@ tags: [home]
 ---
 # Project map
 
-Built from commit `59158d6` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 469 files, 1619 connections between files, 155 commits.
+Built from commit `3a56260` (committed content only; map-only commits are not counted). 19 workflows, 108 screens on 5 surfaces, 489 files, 1707 connections between files, 156 commits.
 
 Screens and workflows come from [[files/engineering/ux/screens.md.md|engineering/ux/screens.md]]. Open the [[Project Map.canvas|screen and workflow canvas]], the [[Files.canvas|file canvas]], or the graph view.
 
@@ -138,11 +138,11 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 | Area | Files | Connections out |
 | --- | --- | --- |
 | [[areas/Specification\|Specification]] | 6 | 0 |
-| [[areas/Tests\|Tests]] | 73 | 193 |
+| [[areas/Tests\|Tests]] | 74 | 201 |
 | [[areas/UX\|UX]] | 27 | 67 |
 | [[areas/Migration\|Migration]] | 5 | 4 |
 | [[areas/Engineering records\|Engineering records]] | 59 | 535 |
-| [[areas/Application\|Application]] | 258 | 692 |
+| [[areas/Application\|Application]] | 277 | 772 |
 | [[areas/Tools\|Tools]] | 14 | 42 |
 | [[areas/Harness\|Harness]] | 7 | 24 |
 | [[areas/Delivery\|Delivery]] | 2 | 7 |
@@ -150,6 +150,7 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 
 ## Recent changes
 
+- 2026-10-21 [[changes/2026-10|3a56260]] feat(m2): the shop with catalogue, checkout, stock, orders and refunds (F-045 to F-049, A-070, A-071) (36 files)
 - 2026-10-20 [[changes/2026-10|59158d6]] docs: staging verification of the donation fix and the exceptions view (83dfd03) (3 files)
 - 2026-10-20 [[changes/2026-10|5554a76]] feat(m2): the payment exceptions view (F-086, R-304, AC-185) (14 files)
 - 2026-10-20 [[changes/2026-10|6c230fc]] fix(m2): payment purposes are wired statically, and the mailer and audit writer kept on the process (D-099) (9 files)
@@ -169,7 +170,6 @@ Screens no workflow passes through: [[screens/Site search results (no workflow y
 - 2026-10-15 [[changes/2026-10|01e2362]] feat(m1): staff draft preview: staff whose roles cover a site see its draft pages at their public addresses (A-060) (6 files)
 - 2026-10-15 [[changes/2026-10|4329e10]] docs: 2026-10-15 work verified by a fresh-context verifier (a432d26); the six D-097 targets written out (1 files)
 - 2026-10-15 [[changes/2026-10|bdc457e]] docs: F-015 on staging (d7155bc): AC-019 PASS; the D-097 reload recorded (3 files)
-- 2026-10-15 [[changes/2026-10|3d5997e]] fix(m1): F-015 review of 5653ccc: every change of a testimonial's consent is audited, without the note (3 files)
 
 ## Unlinked files
 
@@ -204,6 +204,7 @@ Files with no connection in or out. Each is either self-contained or missing a l
 - [[files/src/migrations/20261020_061233_search_config.json.md|src/migrations/20261020_061233_search_config.json]]
 - [[files/src/migrations/20261020_085651_payments_and_fundraising.json.md|src/migrations/20261020_085651_payments_and_fundraising.json]]
 - [[files/src/migrations/20261020_100644_payment_exceptions.json.md|src/migrations/20261020_100644_payment_exceptions.json]]
+- [[files/src/migrations/20261020_113228_shop.json.md|src/migrations/20261020_113228_shop.json]]
 - [[files/src/modules/identity/policy.test.ts.md|src/modules/identity/policy.test.ts]]
 
 ## Broken references

@@ -28,6 +28,8 @@ Users: Public visitor, Donor.
 
 Features: F-087.
 
+- [[files/src/app/(frontend)/en/shop/[slug]/page.tsx.md|src/app/(frontend)/en/shop/[slug]/page.tsx]] (names this screen)
+- [[files/src/collections/Products.ts.md|src/collections/Products.ts]] (names this screen)
 - [[files/engineering/architecture.md.md|engineering/architecture.md]] (F-087)
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (F-087)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-087)

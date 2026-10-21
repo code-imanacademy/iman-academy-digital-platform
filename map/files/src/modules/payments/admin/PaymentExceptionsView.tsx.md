@@ -24,7 +24,7 @@ Screens: [[screens/Payment exceptions (SCR-060)|Payment exceptions]]
 
 ## Linked from
 
-- [[files/src/app/(payload)/admin/importMap.js.md|src/app/(payload)/admin/importMap.js]] (import, line 21)
+- [[files/src/app/(payload)/admin/importMap.js.md|src/app/(payload)/admin/importMap.js]] (import, line 22)
 
 ## Packages imported
 

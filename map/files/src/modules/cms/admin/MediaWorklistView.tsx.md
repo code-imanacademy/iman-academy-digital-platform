@@ -23,7 +23,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 ## Linked from
 
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 287)
-- [[files/src/app/(payload)/admin/importMap.js.md|src/app/(payload)/admin/importMap.js]] (import, line 20)
+- [[files/src/app/(payload)/admin/importMap.js.md|src/app/(payload)/admin/importMap.js]] (import, line 21)
 
 ## Packages imported
 

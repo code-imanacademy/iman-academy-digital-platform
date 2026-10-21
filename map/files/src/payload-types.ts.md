@@ -2,11 +2,11 @@
 path: "src/payload-types.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 86232
-lines: 3431
-commits: 26
+bytes: 98873
+lines: 3887
+commits: 27
 first_commit: 2026-09-24
-last_commit: "2026-10-20 5554a76"
+last_commit: "2026-10-21 3a56260"
 ---
 # payload-types.ts
 
@@ -18,7 +18,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Links to
 
-- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 1579)
+- [[files/engineering/migration-plan.md.md|engineering/migration-plan.md]] (mention, line 1609)
 
 ## Linked from
 
@@ -36,12 +36,13 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/modules/cms/publications.ts.md|src/modules/cms/publications.ts]] (import, line 9)
 - [[files/src/modules/cms/stories.ts.md|src/modules/cms/stories.ts]] (import, line 7)
 - [[files/src/modules/cms/testimonials.ts.md|src/modules/cms/testimonials.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 259)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (mention, line 278)
 - [[files/tests/int/programmes.int.test.ts.md|tests/int/programmes.int.test.ts]] (import, line 17)
 - [[files/tests/int/wp-import.int.test.ts.md|tests/int/wp-import.int.test.ts]] (import, line 17)
 
 ## Changes
 
+- 2026-10-21 [[changes/2026-10|3a56260]] feat(m2): the shop with catalogue, checkout, stock, orders and refunds (F-045 to F-049, A-070, A-071) (+458 -2)
 - 2026-10-20 [[changes/2026-10|5554a76]] feat(m2): the payment exceptions view (F-086, R-304, AC-185) (+8 -1)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+572 -2)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+5 -3)
@@ -51,5 +52,4 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+213 -0)
 - 2026-10-06 [[changes/2026-10|0c56ca3]] feat(m1): F-013 events: upcoming until they end, then kept at their address (A-055; AC-017) (+229 -0)
 - 2026-10-06 [[changes/2026-10|39b8141]] feat(m1): F-018 documents and downloads: a stable address that serves the current version (A-054; AC-022) (+139 -1)
-- 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+160 -0)
-- and 16 earlier changes
+- and 17 earlier changes

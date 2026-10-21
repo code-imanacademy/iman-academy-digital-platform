@@ -20,7 +20,9 @@ last_commit: "2026-10-20 3834d82"
 
 - [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (import, line 23)
 - [[files/src/collections/LegalEntities.ts.md|src/collections/LegalEntities.ts]] (mention, line 3)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 50)
+- [[files/src/collections/Products.ts.md|src/collections/Products.ts]] (import, line 25)
+- [[files/src/modules/commerce/checkout.ts.md|src/modules/commerce/checkout.ts]] (import, line 26)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 52)
 - [[files/tests/int/payments.int.test.ts.md|tests/int/payments.int.test.ts]] (import, line 26)
 
 ## Packages imported

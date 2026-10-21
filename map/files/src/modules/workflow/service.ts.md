@@ -2,11 +2,11 @@
 path: "src/modules/workflow/service.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 13030
-lines: 388
-commits: 11
+bytes: 13055
+lines: 389
+commits: 12
 first_commit: 2026-09-24
-last_commit: "2026-10-20 3834d82"
+last_commit: "2026-10-21 3a56260"
 ---
 # service.ts
 
@@ -27,15 +27,19 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 - [[files/engineering/decisions-architecture.md.md|engineering/decisions-architecture.md]] (mention, line 259)
 - [[files/engineering/features/m1-platform-and-cutover.md.md|engineering/features/m1-platform-and-cutover.md]] (mention, line 98)
 - [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (import, line 24)
+- [[files/src/collections/Products.ts.md|src/collections/Products.ts]] (import, line 34)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 33)
 - [[files/src/collections/WorkflowEvents.ts.md|src/collections/WorkflowEvents.ts]] (mention, line 4)
 - [[files/src/modules/cms/form-submit.ts.md|src/modules/cms/form-submit.ts]] (import, line 21)
+- [[files/src/modules/commerce/checkout.ts.md|src/modules/commerce/checkout.ts]] (import, line 29)
+- [[files/src/modules/commerce/orders.ts.md|src/modules/commerce/orders.ts]] (import, line 25)
+- [[files/src/modules/commerce/stock.ts.md|src/modules/commerce/stock.ts]] (import, line 11)
 - [[files/src/modules/fundraising/receipts.ts.md|src/modules/fundraising/receipts.ts]] (import, line 17)
 - [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (import, line 38)
 - [[files/src/modules/workflow/collection.ts.md|src/modules/workflow/collection.ts]] (import, line 20)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 15)
 - [[files/src/modules/workflow/schedule.test.ts.md|src/modules/workflow/schedule.test.ts]] (import, line 9)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 56)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 59)
 - [[files/src/scripts/demo-home.ts.md|src/scripts/demo-home.ts]] (import, line 9)
 - [[files/tests/int/documents.int.test.ts.md|tests/int/documents.int.test.ts]] (import, line 14)
 - [[files/tests/int/events.int.test.ts.md|tests/int/events.int.test.ts]] (import, line 13)
@@ -48,6 +52,7 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 - [[files/tests/int/publications.int.test.ts.md|tests/int/publications.int.test.ts]] (import, line 13)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 12)
 - [[files/tests/int/search.int.test.ts.md|tests/int/search.int.test.ts]] (import, line 12)
+- [[files/tests/int/shop.int.test.ts.md|tests/int/shop.int.test.ts]] (import, line 29)
 - [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (import, line 12)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (import, line 13)
 - [[files/tests/int/testimonials.int.test.ts.md|tests/int/testimonials.int.test.ts]] (import, line 14)
@@ -61,6 +66,7 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 
 ## Changes
 
+- 2026-10-21 [[changes/2026-10|3a56260]] feat(m2): the shop with catalogue, checkout, stock, orders and refunds (F-045 to F-049, A-070, A-071) (+1 -0)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+1 -0)
 - 2026-10-15 [[changes/2026-10|5653ccc]] feat(m1): F-015 testimonials with consent state: published only with consent recorded (D-094, A-059; AC-019) (+2 -1)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+2 -1)
@@ -70,5 +76,4 @@ Screens: [[screens/Testimonials (SCR-014)|Testimonials]], [[screens/Contact and 
 - 2026-09-28 [[changes/2026-09|a23f1ee]] feat(m1): news and stories (F-012; R-072, SCR-009, SCR-010, SCR-011; D-082) (+5 -2)
 - 2026-09-27 [[changes/2026-09|ee79540]] fix(m1): F-025 review findings: site-scoped status and schedules, a failing row never stops a round (+21 -1)
 - 2026-09-27 [[changes/2026-09|68eb888]] feat(m1): scheduled publishing and unpublishing, F-025 (AC-035; D-038, D-078) (+73 -10)
-- 2026-09-26 [[changes/2026-09|84e5afe]] feat(m1): workflow notifications and work queue, F-026 part b; review fixes for part a (+17 -2)
-- and 1 earlier changes
+- and 2 earlier changes

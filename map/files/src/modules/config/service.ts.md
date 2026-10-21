@@ -23,17 +23,20 @@ Screens: [[screens/Configuration (SCR-096)|Configuration]], [[screens/Pending co
 
 ## Linked from
 
+- [[files/src/app/(frontend)/en/shop/cart/page.tsx.md|src/app/(frontend)/en/shop/cart/page.tsx]] (import, line 9)
 - [[files/src/collections/ConfigChanges.ts.md|src/collections/ConfigChanges.ts]] (import, line 27)
 - [[files/src/collections/ConfigValues.ts.md|src/collections/ConfigValues.ts]] (mention, line 3)
 - [[files/src/collections/Redirects.ts.md|src/collections/Redirects.ts]] (import, line 32)
 - [[files/src/modules/cms/form-submit.ts.md|src/modules/cms/form-submit.ts]] (import, line 17)
 - [[files/src/modules/cms/operations-link.ts.md|src/modules/cms/operations-link.ts]] (import, line 8)
 - [[files/src/modules/cms/search.ts.md|src/modules/cms/search.ts]] (import, line 12)
+- [[files/src/modules/commerce/checkout.ts.md|src/modules/commerce/checkout.ts]] (import, line 22)
 - [[files/src/modules/fundraising/donate.ts.md|src/modules/fundraising/donate.ts]] (import, line 16)
 - [[files/src/modules/payments/exceptions.ts.md|src/modules/payments/exceptions.ts]] (import, line 10)
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 11)
 - [[files/tests/int/config.int.test.ts.md|tests/int/config.int.test.ts]] (import, line 10)
 - [[files/tests/int/notifications.int.test.ts.md|tests/int/notifications.int.test.ts]] (import, line 208)
+- [[files/tests/int/shop.int.test.ts.md|tests/int/shop.int.test.ts]] (import, line 15)
 
 ## Packages imported
 

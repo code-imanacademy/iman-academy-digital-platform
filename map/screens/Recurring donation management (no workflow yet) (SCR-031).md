@@ -28,6 +28,9 @@ Users: Donor.
 
 Features: F-043.
 
+- [[files/src/app/(frontend)/en/shop/page.tsx.md|src/app/(frontend)/en/shop/page.tsx]] (names this screen)
+- [[files/src/collections/Products.ts.md|src/collections/Products.ts]] (names this screen)
+- [[files/src/modules/commerce/catalogue.ts.md|src/modules/commerce/catalogue.ts]] (names this screen)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-043)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-043)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-043)

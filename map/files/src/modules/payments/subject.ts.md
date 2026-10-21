@@ -20,8 +20,9 @@ last_commit: "2026-10-20 6c230fc"
 
 ## Linked from
 
+- [[files/src/modules/commerce/orders.ts.md|src/modules/commerce/orders.ts]] (import, line 24)
 - [[files/src/modules/fundraising/receipts.ts.md|src/modules/fundraising/receipts.ts]] (import, line 15)
-- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (import, line 7)
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (import, line 8)
 - [[files/src/modules/payments/service.ts.md|src/modules/payments/service.ts]] (import, line 43)
 
 ## Packages imported

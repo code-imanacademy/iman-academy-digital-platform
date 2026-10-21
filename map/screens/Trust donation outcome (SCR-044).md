@@ -51,7 +51,6 @@ Features: F-044, F-041, F-038.
 - [[files/engineering/requirements/m3-requirements.md.md|engineering/requirements/m3-requirements.md]] (F-038)
 - [[files/src/app/(frontend)/api/payments/webhook/[provider]/route.ts.md|src/app/(frontend)/api/payments/webhook/[provider]/route.ts]] (F-038)
 - [[files/src/app/(frontend)/payments/return/[reference]/route.ts.md|src/app/(frontend)/payments/return/[reference]/route.ts]] (F-038)
-- [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (F-041)
 - [[files/src/collections/Payments.ts.md|src/collections/Payments.ts]] (F-038)
 - [[files/src/collections/Receipts.ts.md|src/collections/Receipts.ts]] (F-041)
 - [[files/src/modules/access/permissions.ts.md|src/modules/access/permissions.ts]] (F-038)

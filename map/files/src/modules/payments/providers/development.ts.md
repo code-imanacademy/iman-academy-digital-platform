@@ -25,6 +25,7 @@ last_commit: "2026-10-20 3834d82"
 - [[files/src/modules/payments/providers/index.ts.md|src/modules/payments/providers/index.ts]] (import, line 8)
 - [[files/tests/int/fundraising.int.test.ts.md|tests/int/fundraising.int.test.ts]] (import, line 15)
 - [[files/tests/int/payments.int.test.ts.md|tests/int/payments.int.test.ts]] (import, line 12)
+- [[files/tests/int/shop.int.test.ts.md|tests/int/shop.int.test.ts]] (import, line 33)
 
 ## Packages imported
 

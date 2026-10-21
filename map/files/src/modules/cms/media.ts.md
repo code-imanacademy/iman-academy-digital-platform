@@ -2,11 +2,11 @@
 path: "src/modules/cms/media.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 9386
-lines: 221
-commits: 6
+bytes: 9713
+lines: 227
+commits: 7
 first_commit: 2026-10-01
-last_commit: "2026-10-20 0ee27e2"
+last_commit: "2026-10-21 3a56260"
 ---
 # media.ts
 
@@ -14,7 +14,7 @@ last_commit: "2026-10-20 0ee27e2"
 
 ## Screens and workflows
 
-Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Content list (SCR-048)|Content list]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Image checks (SCR-108)|Image checks]]
+Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Programme page]], [[screens/Section landing page (SCR-006)|Section landing page]], [[screens/Publications catalogue (SCR-015)|Publications catalogue]], [[screens/Publication detail (SCR-016)|Publication detail]], [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/People listing (SCR-019)|People listing]], [[screens/Person profile (SCR-020)|Person profile]], [[screens/Shop catalogue (SCR-033)|Shop catalogue]], [[screens/Product page (SCR-034)|Product page]], [[screens/Content list (SCR-048)|Content list]], [[screens/Media library (SCR-052)|Media library]], [[screens/Migration import report (SCR-056)|Migration import report]], [[screens/Product editor (SCR-063)|Product editor]], [[screens/Image checks (SCR-108)|Image checks]]
 
 ## Links to
 
@@ -27,6 +27,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Pro
 - [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (import, line 20)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 17)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 12)
+- [[files/src/collections/Products.ts.md|src/collections/Products.ts]] (import, line 22)
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 12)
 - [[files/src/collections/Stories.ts.md|src/collections/Stories.ts]] (import, line 18)
 - [[files/src/collections/Testimonials.ts.md|src/collections/Testimonials.ts]] (import, line 19)
@@ -47,6 +48,7 @@ Screens: [[screens/Home (SCR-001)|Home]], [[screens/Programme page (SCR-004)|Pro
 
 ## Changes
 
+- 2026-10-21 [[changes/2026-10|3a56260]] feat(m2): the shop with catalogue, checkout, stock, orders and refunds (F-045 to F-049, A-070, A-071) (+8 -2)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+56 -18)
 - 2026-10-06 [[changes/2026-10|978435d]] feat(m1): F-017 publications catalogue: title, authors, edition and ISBN, no sale in Milestone 1 (A-056; AC-021) (+7 -2)
 - 2026-10-06 [[changes/2026-10|4aea09e]] feat(m1): F-011 programmes and F-014 people profiles (A-052, A-053; AC-015, AC-018) (+17 -3)

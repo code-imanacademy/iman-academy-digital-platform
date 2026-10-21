@@ -26,6 +26,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 - [[files/src/components/site/blocks.tsx.md|src/components/site/blocks.tsx]] (import, line 10)
 - [[files/src/modules/cms/form-submit.ts.md|src/modules/cms/form-submit.ts]] (import, line 22)
 - [[files/src/modules/cms/forms.ts.md|src/modules/cms/forms.ts]] (mention, line 5)
+- [[files/src/modules/commerce/checkout.ts.md|src/modules/commerce/checkout.ts]] (import, line 23)
 - [[files/src/modules/fundraising/donate.ts.md|src/modules/fundraising/donate.ts]] (import, line 17)
 - [[files/tests/int/forms.int.test.ts.md|tests/int/forms.int.test.ts]] (import, line 13)
 

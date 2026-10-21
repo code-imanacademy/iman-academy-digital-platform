@@ -34,9 +34,11 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/collections/Funds.ts.md|src/collections/Funds.ts]] (import, line 17)
 - [[files/src/collections/Media.ts.md|src/collections/Media.ts]] (import, line 24)
 - [[files/src/collections/MigrationInventory.ts.md|src/collections/MigrationInventory.ts]] (import, line 14)
-- [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (import, line 11)
+- [[files/src/collections/Orders.ts.md|src/collections/Orders.ts]] (import, line 17)
+- [[files/src/collections/OutboxMessages.ts.md|src/collections/OutboxMessages.ts]] (import, line 12)
 - [[files/src/collections/Pages.ts.md|src/collections/Pages.ts]] (import, line 15)
 - [[files/src/collections/People.ts.md|src/collections/People.ts]] (import, line 11)
+- [[files/src/collections/Products.ts.md|src/collections/Products.ts]] (import, line 19)
 - [[files/src/collections/Publications.ts.md|src/collections/Publications.ts]] (import, line 10)
 - [[files/src/collections/PublishSchedules.ts.md|src/collections/PublishSchedules.ts]] (import, line 10)
 - [[files/src/collections/Receipts.ts.md|src/collections/Receipts.ts]] (import, line 10)
@@ -52,6 +54,8 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/modules/cms/enquiries.ts.md|src/modules/cms/enquiries.ts]] (import, line 8)
 - [[files/src/modules/cms/media-worklist-staff.ts.md|src/modules/cms/media-worklist-staff.ts]] (import, line 10)
 - [[files/src/modules/cms/preview.ts.md|src/modules/cms/preview.ts]] (import, line 10)
+- [[files/src/modules/commerce/admin/ShopOrdersView.tsx.md|src/modules/commerce/admin/ShopOrdersView.tsx]] (import, line 11)
+- [[files/src/modules/commerce/endpoints.ts.md|src/modules/commerce/endpoints.ts]] (import, line 9)
 - [[files/src/modules/config/access.ts.md|src/modules/config/access.ts]] (import, line 9)
 - [[files/src/modules/identity/payload-strategy.ts.md|src/modules/identity/payload-strategy.ts]] (import, line 8)
 - [[files/src/modules/identity/policy.ts.md|src/modules/identity/policy.ts]] (mention, line 11)
@@ -61,7 +65,7 @@ Screens: [[screens/Household record and guardian restrictions (SCR-075)|Househol
 - [[files/src/modules/workflow/notifications.ts.md|src/modules/workflow/notifications.ts]] (import, line 10)
 - [[files/src/modules/workflow/schedule.ts.md|src/modules/workflow/schedule.ts]] (import, line 22)
 - [[files/src/modules/workflow/service.ts.md|src/modules/workflow/service.ts]] (import, line 17)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 52)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 55)
 
 ## Changes
 

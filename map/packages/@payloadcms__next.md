@@ -13,4 +13,5 @@ Imported by:
 - [[files/src/app/(payload)/api/[...slug]/route.ts.md|src/app/(payload)/api/[...slug]/route.ts]]
 - [[files/src/app/(payload)/layout.tsx.md|src/app/(payload)/layout.tsx]]
 - [[files/src/modules/cms/admin/MediaWorklistView.tsx.md|src/modules/cms/admin/MediaWorklistView.tsx]]
+- [[files/src/modules/commerce/admin/ShopOrdersView.tsx.md|src/modules/commerce/admin/ShopOrdersView.tsx]]
 - [[files/src/modules/payments/admin/PaymentExceptionsView.tsx.md|src/modules/payments/admin/PaymentExceptionsView.tsx]]

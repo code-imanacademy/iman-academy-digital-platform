@@ -39,6 +39,7 @@ last_commit: "2026-09-24 dcf55a7"
 - [[files/tests/int/redirects.int.test.ts.md|tests/int/redirects.int.test.ts]] (import, line 18)
 - [[files/tests/int/schedule.int.test.ts.md|tests/int/schedule.int.test.ts]] (import, line 16)
 - [[files/tests/int/search.int.test.ts.md|tests/int/search.int.test.ts]] (import, line 16)
+- [[files/tests/int/shop.int.test.ts.md|tests/int/shop.int.test.ts]] (import, line 38)
 - [[files/tests/int/site-settings.int.test.ts.md|tests/int/site-settings.int.test.ts]] (import, line 15)
 - [[files/tests/int/sitemap.int.test.ts.md|tests/int/sitemap.int.test.ts]] (import, line 18)
 - [[files/tests/int/stories.int.test.ts.md|tests/int/stories.int.test.ts]] (import, line 18)

@@ -29,8 +29,15 @@ Users: Shop manager.
 
 Features: F-047.
 
+- [[files/engineering/decisions.md.md|engineering/decisions.md]] (F-047)
 - [[files/engineering/features.md.md|engineering/features.md]] (F-047)
 - [[files/engineering/features/m2.md.md|engineering/features/m2.md]] (F-047)
 - [[files/engineering/open-questions/m2.md.md|engineering/open-questions/m2.md]] (F-047)
 - [[files/engineering/requirements/m2-acceptance.md.md|engineering/requirements/m2-acceptance.md]] (F-047)
 - [[files/engineering/requirements/m2-requirements.md.md|engineering/requirements/m2-requirements.md]] (F-047)
+- [[files/src/modules/commerce/admin/ShopActions.tsx.md|src/modules/commerce/admin/ShopActions.tsx]] (F-047)
+- [[files/src/modules/commerce/admin/ShopOrdersView.tsx.md|src/modules/commerce/admin/ShopOrdersView.tsx]] (F-047)
+- [[files/src/modules/commerce/endpoints.ts.md|src/modules/commerce/endpoints.ts]] (F-047)
+- [[files/src/modules/commerce/orders.ts.md|src/modules/commerce/orders.ts]] (F-047)
+- [[files/src/modules/commerce/stock.ts.md|src/modules/commerce/stock.ts]] (F-047)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (F-047)

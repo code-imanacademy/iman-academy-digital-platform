@@ -30,7 +30,7 @@ Screens: [[screens/Gallery album (SCR-018)|Gallery album]], [[screens/Media libr
 - [[files/engineering/features/m1-site-and-content.md.md|engineering/features/m1-site-and-content.md]] (mention, line 287)
 - [[files/src/modules/cms/admin/MediaWorklist.tsx.md|src/modules/cms/admin/MediaWorklist.tsx]] (import, line 12)
 - [[files/src/modules/cms/media-worklist.ts.md|src/modules/cms/media-worklist.ts]] (mention, line 7)
-- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 48)
+- [[files/src/payload.config.ts.md|src/payload.config.ts]] (import, line 50)
 - [[files/tests/int/media-worklist.int.test.ts.md|tests/int/media-worklist.int.test.ts]] (import, line 12)
 
 ## Packages imported

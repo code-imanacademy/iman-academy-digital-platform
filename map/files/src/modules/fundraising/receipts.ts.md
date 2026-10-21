@@ -32,7 +32,7 @@ Screens: [[screens/Fund or campaign page (SCR-027)|Fund or campaign page]], [[sc
 
 - [[files/engineering/reports/verification-2026-10-20-m2.md.md|engineering/reports/verification-2026-10-20-m2.md]] (mention, line 23)
 - [[files/src/collections/Receipts.ts.md|src/collections/Receipts.ts]] (mention, line 3)
-- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (import, line 6)
+- [[files/src/modules/payments/purposes.ts.md|src/modules/payments/purposes.ts]] (import, line 7)
 
 ## Packages imported
 

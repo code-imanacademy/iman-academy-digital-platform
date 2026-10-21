@@ -2,11 +2,11 @@
 path: "src/modules/config/keys.ts"
 group: "Application"
 tags: [area/application, ext/ts]
-bytes: 7940
-lines: 166
-commits: 6
+bytes: 11296
+lines: 237
+commits: 7
 first_commit: 2026-09-26
-last_commit: "2026-10-20 5554a76"
+last_commit: "2026-10-21 3a56260"
 ---
 # keys.ts
 
@@ -37,6 +37,7 @@ Screens: [[screens/Admissions information page (SCR-003)|Admissions information 
 
 ## Changes
 
+- 2026-10-21 [[changes/2026-10|3a56260]] feat(m2): the shop with catalogue, checkout, stock, orders and refunds (F-045 to F-049, A-070, A-071) (+71 -0)
 - 2026-10-20 [[changes/2026-10|5554a76]] feat(m2): the payment exceptions view (F-086, R-304, AC-185) (+14 -0)
 - 2026-10-20 [[changes/2026-10|3834d82]] feat(m2): the payment service with a development gateway, and one-time donations with receipts (F-038 to F-041, D-098, A-067 to A-069) (+14 -0)
 - 2026-10-20 [[changes/2026-10|0ee27e2]] feat(m1): site search, the Trust site tree, legal page drafts and development-only image assumptions (F-029, F-037, F-035, A-062 to A-066) (+11 -1)
