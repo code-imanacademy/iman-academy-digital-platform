@@ -35,6 +35,8 @@ import { PaymentEvents, Payments } from './collections/Payments'
 import { Donations } from './collections/Donations'
 import { Funds } from './collections/Funds'
 import { Receipts } from './collections/Receipts'
+import { OrderEvents, Orders, StockAdjustments } from './collections/Orders'
+import { ProductCategories, Products } from './collections/Products'
 import { Stories } from './collections/Stories'
 import { StoryCategories, StoryTags } from './collections/StoryTaxonomies'
 import { Sites } from './collections/Sites'
@@ -49,6 +51,7 @@ import { mayCheckImages, mediaWorklistFor } from './modules/cms/media-worklist-s
 import { ensureSiteSettingsDefaults } from './modules/cms/site-settings'
 import { ensureLegalEntities } from './modules/payments/entities'
 import { resolveException } from './modules/payments/service'
+import { shopEndpoints } from './modules/commerce/endpoints'
 import { can } from './modules/access/policy'
 import { deliveryMode, registerMailer } from './modules/notify/mailer'
 import { workQueue } from './modules/workflow/notifications'
@@ -73,6 +76,8 @@ export default buildConfig({
         '/modules/cms/admin/MediaWorklistLink#MediaWorklistLink',
         // The payment exceptions screen (F-086, R-304).
         '/modules/payments/admin/PaymentExceptionsLink#PaymentExceptionsLink',
+        // The shop orders screen (F-047 to F-049).
+        '/modules/commerce/admin/ShopOrdersLink#ShopOrdersLink',
       ],
       views: {
         mediaWorklist: {
@@ -87,10 +92,18 @@ export default buildConfig({
           exact: true,
           meta: { title: 'Payment exceptions' },
         },
+        shopOrders: {
+          Component: '/modules/commerce/admin/ShopOrdersView#ShopOrdersView',
+          path: '/shop-orders',
+          exact: true,
+          meta: { title: 'Shop orders' },
+        },
       },
     },
   },
   endpoints: [
+    // The shop manager's actions (F-047 to F-049).
+    ...shopEndpoints,
     {
       // Records what was done about a payment on the exceptions view (F-086, R-304). JSON only.
       path: '/payment-exceptions/:id/resolve',
@@ -214,6 +227,12 @@ export default buildConfig({
     Funds,
     Donations,
     Receipts,
+    // The shop (F-045 to F-049).
+    ProductCategories,
+    Products,
+    Orders,
+    OrderEvents,
+    StockAdjustments,
   ],
   // Default sites and roles (A-005, D-023), the append-only audit table (D-021), and the database
   // rule that one active system administrator always remains (F-022).

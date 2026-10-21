@@ -48,7 +48,7 @@ describe('can', () => {
     const user = person({ role: tampered }, { role: admin })
     expect(can(user, 'admissions.medical.read')).toBe(false)
     expect(can(user, 'admissions.income.read')).toBe(false)
-    expect(can(user, 'shop.orders.read')).toBe(false)
+    expect(can(user, 'admissions.decisions.record')).toBe(false)
   })
 
   it('a content role never reads the audit log (AC-029)', () => {
@@ -57,7 +57,13 @@ describe('can', () => {
 
   it('no shipped content, Trust content or enquiry role holds money or donor data (AC-029, D-098)', async () => {
     const { DEFAULT_ROLES } = await import('./permissions')
-    const money = ['payments.read', 'payments.manage', 'fundraising.donations.read']
+    const money = [
+      'payments.read',
+      'payments.manage',
+      'fundraising.donations.read',
+      'shop.orders.read',
+      'shop.orders.manage',
+    ]
     for (const key of [
       'content-contributor',
       'content-reviewer',

@@ -48,6 +48,15 @@ export const PERMISSIONS = {
   // their own that no content, Trust content, enquiry or shop role holds.
   'fundraising.funds.manage': { label: 'Create and change funds and campaigns', privileged: false },
   'fundraising.donations.read': { label: 'Read donations and donor details', privileged: true },
+  // The shop (F-045 to F-049): products of a site, its orders with the buyers' names, emails, phones
+  // and addresses (a compartment of their own), and its stock.
+  'shop.products.manage': {
+    label: 'Create and change products and shop categories',
+    privileged: false,
+  },
+  'shop.orders.read': { label: 'Read orders and buyer details', privileged: true },
+  'shop.orders.manage': { label: 'Move orders and record refunds', privileged: true },
+  'shop.stock.manage': { label: 'Adjust stock', privileged: false },
 } as const satisfies Record<string, PermissionDefinition>
 
 export type Permission = keyof typeof PERMISSIONS
@@ -135,6 +144,22 @@ export const DEFAULT_ROLES: ReadonlyArray<{
       'cms.content.edit',
       'fundraising.funds.manage',
       'fundraising.donations.read',
+      'payments.read',
+    ],
+    locked: false,
+  },
+  {
+    key: 'shop-manager',
+    name: 'Shop manager',
+    description:
+      "Drafts the site's products, keeps its stock, and moves and refunds its orders. Assign it per site.",
+    permissions: [
+      'cms.content.create',
+      'cms.content.edit',
+      'shop.products.manage',
+      'shop.orders.read',
+      'shop.orders.manage',
+      'shop.stock.manage',
       'payments.read',
     ],
     locked: false,

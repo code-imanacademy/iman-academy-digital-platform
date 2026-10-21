@@ -4,21 +4,27 @@
 // state is its latest attempt (outbox-attempts). Personal data (the recipient, the text): only
 // those who may read the audit log see it (R-042). A donor's receipt (fundraising.*) names the
 // donor and the gift, so it is seen only by those who also hold fundraising.donations.read (the
-// donor compartment, D-098). Retention is the owner's (U-013).
+// donor compartment, D-098); a buyer's order confirmation (shop.*) only with shop.orders.read.
+// Retention is the owner's (U-013).
 import type { Access, CollectionConfig, Where } from 'payload'
 
 import { never, userOf } from '../modules/access/payload-access'
 import { can } from '../modules/access/policy'
 import { TEMPLATES } from '../modules/notify/templates'
 
-/** The templates whose text names a donor and a gift (F-041). */
-const DONOR_TEMPLATES = Object.keys(TEMPLATES).filter((k) => k.startsWith('fundraising.'))
+/** Templates whose text names a donor or a buyer, and the compartment that may read them. */
+const COMPARTMENTS = [
+  { prefix: 'fundraising.', permission: 'fundraising.donations.read' },
+  { prefix: 'shop.', permission: 'shop.orders.read' },
+] as const
 
 const read: Access = ({ req }) => {
   const user = userOf(req)
   if (!can(user, 'audit.read')) return false
-  if (can(user, 'fundraising.donations.read')) return true
-  return { template: { not_in: DONOR_TEMPLATES } } as Where
+  const hidden = COMPARTMENTS.filter((c) => !can(user, c.permission)).flatMap((c) =>
+    Object.keys(TEMPLATES).filter((k) => k.startsWith(c.prefix)),
+  )
+  return hidden.length ? ({ template: { not_in: hidden } } as Where) : true
 }
 
 export const OutboxMessages: CollectionConfig = {

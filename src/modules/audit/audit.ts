@@ -153,6 +153,8 @@ export const APPEND_ONLY_TABLES = [
   'outbox_attempts',
   'payment_events',
   'receipts',
+  'order_events',
+  'stock_adjustments',
 ] as const
 
 /**

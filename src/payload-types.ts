@@ -101,6 +101,11 @@ export interface Config {
     funds: Fund;
     donations: Donation;
     receipts: Receipt;
+    'product-categories': ProductCategory;
+    products: Product;
+    orders: Order;
+    'order-events': OrderEvent;
+    'stock-adjustments': StockAdjustment;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -146,6 +151,11 @@ export interface Config {
     funds: FundsSelect<false> | FundsSelect<true>;
     donations: DonationsSelect<false> | DonationsSelect<true>;
     receipts: ReceiptsSelect<false> | ReceiptsSelect<true>;
+    'product-categories': ProductCategoriesSelect<false> | ProductCategoriesSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
+    'order-events': OrderEventsSelect<false> | OrderEventsSelect<true>;
+    'stock-adjustments': StockAdjustmentsSelect<false> | StockAdjustmentsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -635,6 +645,10 @@ export interface Role {
         | 'payments.manage'
         | 'fundraising.funds.manage'
         | 'fundraising.donations.read'
+        | 'shop.products.manage'
+        | 'shop.orders.read'
+        | 'shop.orders.manage'
+        | 'shop.stock.manage'
       )[]
     | null;
   /**
@@ -1032,7 +1046,11 @@ export interface Workflow {
       | 'payments.read'
       | 'payments.manage'
       | 'fundraising.funds.manage'
-      | 'fundraising.donations.read';
+      | 'fundraising.donations.read'
+      | 'shop.products.manage'
+      | 'shop.orders.read'
+      | 'shop.orders.manage'
+      | 'shop.stock.manage';
     /**
      * Counts as a review towards the required approvals.
      */
@@ -1103,7 +1121,7 @@ export interface PublishSchedule {
 export interface ConfigChange {
   id: number;
   /**
-   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites. | Forms: submissions an hour from one visitor: How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through. | Fundraising: largest online donation, in minor units (high impact: a second administrator approves): The largest single gift the donate form accepts, in minor units of the fund currency: 1000000000 is 10,000,000.00 LKR (F-040, A-069). A larger gift is refused with a request to contact the Academy. Too low turns away a generous donor; too high raises the cost of a mistake or a stolen card. A second administrator approves each change. | Payments: hours before a pending payment needs a person: A payment still pending after this many hours appears on the payment exceptions view (F-086, R-304), so a gift or order stuck at the provider is noticed. Too short fills the view with payments that would have completed; too long leaves a donor waiting unseen. Applies to every site. | Site search: on or off: Whether visitors can search the site at /en/search, and whether the header shows the search link (F-029, A-063). "off" hides both at once; "on" or empty shows them. Search returns published public content only. Whether search is on at cutover is the owner's decision (U-022).
+   * Operations application link: address (high impact: a second administrator approves): The address of the separate school operations application, shown as one link on the public site (R-093). A wrong address sends parents and staff to the wrong place, so a second administrator approves each change. Leave empty to hide the link. | Operations application link: text: The words of the operations application link, on every public page that shows it. | Reminder delay for waiting reviews, in hours: How long a draft waits in review before its reviewers are reminded (F-026). Empty means no reminders are sent. Applies to every site. | Redirects: allowed hosts (high impact: a second administrator approves): Other web sites a redirect may send visitors to, as host names separated by spaces, for example "example.org www.example.org" (F-031). The platform's own site addresses are always allowed. Adding a host lets publishers send any old address there, so a second administrator approves each change. Empty means only this platform's sites. | Forms: submissions an hour from one visitor: How many form submissions the site accepts from one visitor's address in an hour, across all its forms (F-028, AC-039). More are refused and not stored. Too low turns away a family that sends twice; too high lets a flood of spam through. | Fundraising: largest online donation, in minor units (high impact: a second administrator approves): The largest single gift the donate form accepts, in minor units of the fund currency: 1000000000 is 10,000,000.00 LKR (F-040, A-069). A larger gift is refused with a request to contact the Academy. Too low turns away a generous donor; too high raises the cost of a mistake or a stolen card. A second administrator approves each change. | Payments: hours before a pending payment needs a person: A payment still pending after this many hours appears on the payment exceptions view (F-086, R-304), so a gift or order stuck at the provider is noticed. Too short fills the view with payments that would have completed; too long leaves a donor waiting unseen. Applies to every site. | Shop: guest checkout, on or off: Whether a visitor can buy without an account (A-071, AC-085). "off" asks buyers to sign in; no buyer accounts exist yet (U-059), so off closes the shop to everyone. "on" or empty allows guests. | Shop: pickup from the Academy, on or off: Whether buyers may collect their order (AC-092). With pickup and delivery both off nobody can check out. | Shop: delivery, on or off: Whether buyers may ask for delivery to an address (AC-092). No delivery charge is added: set this on only once the delivery terms and charge are decided (U-040, U-045). | Shop: checkouts an hour from one visitor: How many orders the shop accepts from one visitor's address in an hour (A-071). More are refused before anything is reserved. Too low turns away a buyer who retries; too high lets someone tie up stock with unpaid orders. Separate from the forms' limit (shop review of 2026-10-20). | Shop: minutes an unpaid order holds its stock: How long an order waiting for payment keeps the stock it reserved (A-070, U-055). Too short and a buyer who pays slowly may find the item gone; too long and stock sits unavailable in abandoned orders. | Shop: refund policy version in force: The version of the refund policy buyers accept at checkout; each order stores it (A-018, AC-086). Raise it whenever the policy text changes, so later orders record the new one and earlier ones keep theirs. A buyer part-way through checkout is asked to read it again. | Site search: on or off: Whether visitors can search the site at /en/search, and whether the header shows the search link (F-029, A-063). "off" hides both at once; "on" or empty shows them. Search returns published public content only. Whether search is on at cutover is the owner's decision (U-022).
    */
   key:
     | 'site.operations-link.url'
@@ -1113,6 +1131,12 @@ export interface ConfigChange {
     | 'forms.rate-limit-per-hour'
     | 'fundraising.max-donation-minor'
     | 'payments.pending-alert-hours'
+    | 'shop.guest-checkout'
+    | 'shop.fulfilment-pickup'
+    | 'shop.fulfilment-delivery'
+    | 'shop.checkout-rate-limit-per-hour'
+    | 'shop.reservation-minutes'
+    | 'shop.refund-policy-version'
     | 'site.search.enabled';
   /**
    * Empty: every site. Only keys that allow it may be set for one site.
@@ -1158,6 +1182,12 @@ export interface ConfigValue {
     | 'forms.rate-limit-per-hour'
     | 'fundraising.max-donation-minor'
     | 'payments.pending-alert-hours'
+    | 'shop.guest-checkout'
+    | 'shop.fulfilment-pickup'
+    | 'shop.fulfilment-delivery'
+    | 'shop.checkout-rate-limit-per-hour'
+    | 'shop.reservation-minutes'
+    | 'shop.refund-policy-version'
     | 'site.search.enabled';
   site?: (number | null) | Site;
   value?:
@@ -1971,6 +2001,236 @@ export interface Receipt {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-categories".
+ */
+export interface ProductCategory {
+  id: number;
+  name: string;
+  slug: string;
+  site: number | Site;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  title: string;
+  /**
+   * The address: /en/shop/<slug>.
+   */
+  slug: string;
+  /**
+   * Fixed once created: it decides who receives the money.
+   */
+  site: number | Site;
+  entity?: (number | null) | LegalEntity;
+  /**
+   * Changed only by the workflow panel.
+   */
+  workflowState?: string | null;
+  /**
+   * The product code, such as TSHIRT. Variants have their own.
+   */
+  sku: string;
+  category?: (number | null) | ProductCategory;
+  summary: string;
+  /**
+   * Shown once ready for the public (D-089).
+   */
+  images?: (number | Media)[] | null;
+  layout?:
+    | (
+        | {
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            image: number | Media;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'image';
+          }
+        | {
+            heading?: string | null;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            label: string;
+            href: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'callToAction';
+          }
+        | {
+            quote: string;
+            attribution?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            heading?: string | null;
+            items: {
+              value: string;
+              label: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statistics';
+          }
+        | {
+            text: string;
+            /**
+             * Choose Qur'anic only for exact verses. Qur'anic text is checked by a qualified reviewer before it is published (D-059).
+             */
+            kind: 'arabic' | 'quran';
+            translation?: string | null;
+            /**
+             * Such as "Al-Baqarah 2:255", shown in English below the text.
+             */
+            reference?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arabicText';
+          }
+      )[]
+    | null;
+  /**
+   * 250000 is 2,500.00 LKR. A variant may have its own.
+   */
+  priceMinor: number;
+  currency: 'LKR';
+  /**
+   * Sizes or colours. With variants, a buyer must choose one (AC-083).
+   */
+  variants?:
+    | {
+        label: string;
+        sku: string;
+        priceMinor?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A-017. Stock is added under Stock adjustments.
+   */
+  stockMode: 'tracked' | 'untracked';
+  /**
+   * Off: the page shows, it cannot be bought.
+   */
+  available?: boolean | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Orders, in minor units (250000 is 2,500.00 LKR). Move them and record refunds on the Shop orders screen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  reference: string;
+  site: number | Site;
+  entity: number | LegalEntity;
+  status: 'pending-payment' | 'paid' | 'processing' | 'ready' | 'fulfilled' | 'cancelled' | 'refunded' | 'exception';
+  buyerName: string;
+  buyerEmail: string;
+  buyerPhone?: string | null;
+  fulfilment: 'pickup' | 'delivery';
+  deliveryAddress?: string | null;
+  lines: {
+    product: number | Product;
+    title: string;
+    sku: string;
+    variantLabel?: string | null;
+    quantity: number;
+    unitPriceMinor: number;
+    lineTotalMinor: number;
+    id?: string | null;
+  }[];
+  totalMinor: number;
+  currency: 'LKR';
+  /**
+   * Fixed at checkout (AC-086).
+   */
+  policyVersion: number;
+  reservationExpiresAt?: string | null;
+  paidAt?: string | null;
+  refundedMinor?: number | null;
+  sourceHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "order-events".
+ */
+export interface OrderEvent {
+  id: number;
+  order: number | Order;
+  site: number | Site;
+  from?: string | null;
+  to: string;
+  /**
+   * A refund, in minor units.
+   */
+  amountMinor?: number | null;
+  gatewayReference?: string | null;
+  note?: string | null;
+  actor?: (number | null) | User;
+  occurredAt: string;
+}
+/**
+ * Stock received, counted or written off. Add one on the Shop orders screen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stock-adjustments".
+ */
+export interface StockAdjustment {
+  id: number;
+  product: number | Product;
+  site: number | Site;
+  sku: string;
+  /**
+   * Units added (positive) or taken away (negative).
+   */
+  change: number;
+  reason: string;
+  actor: number | User;
+  occurredAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -2128,6 +2388,26 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'receipts';
         value: number | Receipt;
+      } | null)
+    | ({
+        relationTo: 'product-categories';
+        value: number | ProductCategory;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'orders';
+        value: number | Order;
+      } | null)
+    | ({
+        relationTo: 'order-events';
+        value: number | OrderEvent;
+      } | null)
+    | ({
+        relationTo: 'stock-adjustments';
+        value: number | StockAdjustment;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -3366,6 +3646,182 @@ export interface ReceiptsSelect<T extends boolean = true> {
   amountMinor?: T;
   currency?: T;
   issuedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-categories_select".
+ */
+export interface ProductCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  site?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  site?: T;
+  entity?: T;
+  workflowState?: T;
+  sku?: T;
+  category?: T;
+  summary?: T;
+  images?: T;
+  layout?:
+    | T
+    | {
+        richText?:
+          | T
+          | {
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        image?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        callToAction?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              label?: T;
+              href?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              attribution?: T;
+              id?: T;
+              blockName?: T;
+            };
+        statistics?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        arabicText?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              translation?: T;
+              reference?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  priceMinor?: T;
+  currency?: T;
+  variants?:
+    | T
+    | {
+        label?: T;
+        sku?: T;
+        priceMinor?: T;
+        id?: T;
+      };
+  stockMode?: T;
+  available?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  reference?: T;
+  site?: T;
+  entity?: T;
+  status?: T;
+  buyerName?: T;
+  buyerEmail?: T;
+  buyerPhone?: T;
+  fulfilment?: T;
+  deliveryAddress?: T;
+  lines?:
+    | T
+    | {
+        product?: T;
+        title?: T;
+        sku?: T;
+        variantLabel?: T;
+        quantity?: T;
+        unitPriceMinor?: T;
+        lineTotalMinor?: T;
+        id?: T;
+      };
+  totalMinor?: T;
+  currency?: T;
+  policyVersion?: T;
+  reservationExpiresAt?: T;
+  paidAt?: T;
+  refundedMinor?: T;
+  sourceHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "order-events_select".
+ */
+export interface OrderEventsSelect<T extends boolean = true> {
+  order?: T;
+  site?: T;
+  from?: T;
+  to?: T;
+  amountMinor?: T;
+  gatewayReference?: T;
+  note?: T;
+  actor?: T;
+  occurredAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stock-adjustments_select".
+ */
+export interface StockAdjustmentsSelect<T extends boolean = true> {
+  product?: T;
+  site?: T;
+  sku?: T;
+  change?: T;
+  reason?: T;
+  actor?: T;
+  occurredAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

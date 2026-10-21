@@ -584,7 +584,9 @@ export async function verifyPayment(
 
 /**
  * Records that a confirmed payment was refunded (F-049; the refund itself is made at the provider
- * until an adapter can do it). Needs payments.manage; the caller checks it.
+ * until an adapter can do it). Who may: a holder of payments.manage, or, for an order's payment,
+ * a holder of shop.orders.manage for the order's site recording the order's refund (AC-094, shop
+ * review of 2026-10-20, finding 1). The caller checks it.
  */
 export async function recordRefund(
   payload: Payload,
@@ -593,25 +595,43 @@ export async function recordRefund(
   note: string,
 ): Promise<PaymentRecord> {
   if (!note.trim()) throw new APIError('Give the reason for the refund.', 400, null, true)
-  return inTransaction(payload, async (req) => {
-    await lockItem(req, PAYMENTS, paymentId)
-    const payment = await readPayment(req, paymentId)
-    if (payment.status !== 'confirmed')
-      throw new APIError('Only a confirmed payment can be refunded.', 409, null, true)
-    const refunded = await setStatus(req, paymentId, 'refunded')
-    await addEvent(req, {
-      payment: paymentId,
-      type: 'refunded',
-      source: 'staff',
-      provider: payment.provider,
-      money: { amountMinor: payment.amountMinor, currency: payment.currency },
-      detail: note.trim().slice(0, 200),
-      actor,
-    })
-    await handlerOf(refunded.purpose)?.onRefunded?.(req, refunded)
-    return refunded
-  })
+  return inTransaction(payload, (req) => recordRefundIn(req, paymentId, actor, note))
 }
+
+/**
+ * The same step inside the caller's transaction, so a purpose's own refund record and the
+ * payment's commit together or not at all (shop review of 2026-10-20, finding 3). Takes the
+ * payment's lock; a caller that also locks its subject takes the payment's lock first, as the
+ * confirmation step does (payment, then subject).
+ */
+export async function recordRefundIn(
+  req: PayloadRequest,
+  paymentId: Id,
+  actor: Id,
+  note: string,
+): Promise<PaymentRecord> {
+  if (!note.trim()) throw new APIError('Give the reason for the refund.', 400, null, true)
+  await lockItem(req, PAYMENTS, paymentId)
+  const payment = await readPayment(req, paymentId)
+  if (payment.status !== 'confirmed')
+    throw new APIError('Only a confirmed payment can be refunded.', 409, null, true)
+  const refunded = await setStatus(req, paymentId, 'refunded')
+  await addEvent(req, {
+    payment: paymentId,
+    type: 'refunded',
+    source: 'staff',
+    provider: payment.provider,
+    money: { amountMinor: payment.amountMinor, currency: payment.currency },
+    detail: note.trim().slice(0, 200),
+    actor,
+  })
+  await handlerOf(refunded.purpose)?.onRefunded?.(req, refunded)
+  return refunded
+}
+
+/** Takes a payment's lock in the caller's transaction (payment before subject, always). */
+export const lockPayment = (req: PayloadRequest, paymentId: Id) =>
+  lockItem(req, PAYMENTS, paymentId)
 
 /** The payer-facing status of a payment by its reference, for the result page. No other data. */
 export async function paymentStatus(payload: Payload, reference: string) {

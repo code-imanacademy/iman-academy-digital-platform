@@ -147,6 +147,35 @@ Keep this email as your record of the gift.${footer.replace('Iman Academy websit
     number: string
     date: string
   }>,
+  // The buyer's order confirmation (F-046, F-055): sent once, after the payment is confirmed only.
+  'shop.order-confirmed': {
+    version: 1,
+    render: (d: {
+      buyer: string
+      reference: string
+      total: string
+      lines: string
+      fulfilment: string
+    }) => ({
+      subject: `Your Iman Academy shop order ${d.reference}`,
+      text: `Dear ${d.buyer},
+
+Thank you. Your payment is confirmed and your order is being prepared.
+
+Order: ${d.reference}
+${d.lines}
+Total paid: ${d.total}
+Receiving it: ${d.fulfilment}
+
+We will tell you when it is ready. Keep this email as your record of the order.${footer}`,
+    }),
+  } satisfies Template<{
+    buyer: string
+    reference: string
+    total: string
+    lines: string
+    fulfilment: string
+  }>,
 } as const
 
 export type TemplateKey = keyof typeof TEMPLATES

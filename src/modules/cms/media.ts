@@ -1,4 +1,4 @@
-// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 4 (2026-10-20: a consent and an alternative text assumed for development count outside production only, A-062, A-066)
+// Author: M Azim Abdul Majeed | Assisted-by: Claude Code | Created: 2026-10-01T07:00Z | Version: 5 (2026-10-20: a product's images, F-045; 2026-10-20: a consent and an alternative text assumed for development count outside production only, A-062, A-066)
 // The rules of the media library (F-020, D-086, D-089, R-080, AC-024): which images are ready for
 // the public, and which alternative text is real. An image is ready once it has alternative text
 // (or is marked decorative) and a publisher has said whether it shows a student, with a consent
@@ -127,6 +127,7 @@ export function mediaIdsOf(doc: {
   programme?: { cardImage?: unknown } | null
   image?: unknown
   cover?: unknown
+  images?: unknown
 }): (number | string)[] {
   const ids: (number | string)[] = []
   const add = (v: unknown) => {
@@ -142,6 +143,8 @@ export function mediaIdsOf(doc: {
   add(doc.programme?.cardImage)
   add(doc.image)
   add(doc.cover)
+  // A product's images (F-045).
+  for (const image of (Array.isArray(doc.images) ? doc.images : []) as unknown[]) add(image)
   return ids
 }
 
@@ -190,7 +193,8 @@ export const mediaOfOwnSite: CollectionBeforeChangeHook = async ({ data, origina
     data.featuredImage === undefined &&
     data.programme === undefined &&
     data.image === undefined &&
-    data.cover === undefined
+    data.cover === undefined &&
+    data.images === undefined
   )
     return data
   const ids = mediaIdsOf({
@@ -203,6 +207,8 @@ export const mediaOfOwnSite: CollectionBeforeChangeHook = async ({ data, origina
     image: data.image !== undefined ? data.image : originalDoc?.image,
     // A publication's cover (F-017).
     cover: data.cover !== undefined ? data.cover : originalDoc?.cover,
+    // A product's images (F-045).
+    images: data.images !== undefined ? data.images : originalDoc?.images,
   })
   if (!ids.length) return data
   const site = idOf(data.site ?? originalDoc?.site)

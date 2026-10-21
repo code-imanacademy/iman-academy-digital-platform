@@ -122,6 +122,77 @@ export const CONFIG_KEYS = {
       .max(720, 'Use at most 720 hours (30 days).'),
     defaultValue: 24,
   }),
+  'shop.guest-checkout': define({
+    label: 'Shop: guest checkout, on or off',
+    impact:
+      'Whether a visitor can buy without an account (A-071, AC-085). "off" asks buyers to sign in; no buyer accounts exist yet (U-059), so off closes the shop to everyone. "on" or empty allows guests.',
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'text',
+    schema: z.enum(['on', 'off'], { error: 'Enter on or off.' }).nullable(),
+    defaultValue: 'on',
+  }),
+  'shop.fulfilment-pickup': define({
+    label: 'Shop: pickup from the Academy, on or off',
+    impact:
+      'Whether buyers may collect their order (AC-092). With pickup and delivery both off nobody can check out.',
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'text',
+    schema: z.enum(['on', 'off'], { error: 'Enter on or off.' }).nullable(),
+    defaultValue: 'on',
+  }),
+  'shop.fulfilment-delivery': define({
+    label: 'Shop: delivery, on or off',
+    impact:
+      'Whether buyers may ask for delivery to an address (AC-092). No delivery charge is added: set this on only once the delivery terms and charge are decided (U-040, U-045).',
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'text',
+    schema: z.enum(['on', 'off'], { error: 'Enter on or off.' }).nullable(),
+    defaultValue: 'off',
+  }),
+  'shop.checkout-rate-limit-per-hour': define({
+    label: 'Shop: checkouts an hour from one visitor',
+    impact:
+      "How many orders the shop accepts from one visitor's address in an hour (A-071). More are refused before anything is reserved. Too low turns away a buyer who retries; too high lets someone tie up stock with unpaid orders. Separate from the forms' limit (shop review of 2026-10-20).",
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'whole-number',
+    schema: z
+      .number({ error: 'Enter a whole number, for example 5.' })
+      .int('Enter a whole number, for example 5.')
+      .min(1, 'Use at least 1.')
+      .max(100, 'Use at most 100.'),
+    defaultValue: 5,
+  }),
+  'shop.reservation-minutes': define({
+    label: 'Shop: minutes an unpaid order holds its stock',
+    impact:
+      'How long an order waiting for payment keeps the stock it reserved (A-070, U-055). Too short and a buyer who pays slowly may find the item gone; too long and stock sits unavailable in abandoned orders.',
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'whole-number',
+    schema: z
+      .number({ error: 'Enter a whole number of minutes, for example 30.' })
+      .int('Enter a whole number of minutes, for example 30.')
+      .min(5, 'Use at least 5 minutes.')
+      .max(1440, 'Use at most 1440 minutes (a day).'),
+    defaultValue: 30,
+  }),
+  'shop.refund-policy-version': define({
+    label: 'Shop: refund policy version in force',
+    impact:
+      'The version of the refund policy buyers accept at checkout; each order stores it (A-018, AC-086). Raise it whenever the policy text changes, so later orders record the new one and earlier ones keep theirs. A buyer part-way through checkout is asked to read it again.',
+    highImpact: false,
+    scope: 'global-or-site',
+    input: 'whole-number',
+    schema: z
+      .number({ error: 'Enter a whole number, for example 1.' })
+      .int('Enter a whole number, for example 1.')
+      .min(1, 'Use at least 1.'),
+    defaultValue: 1,
+  }),
   'site.search.enabled': define({
     label: 'Site search: on or off',
     impact:

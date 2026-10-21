@@ -29,9 +29,10 @@ import {
 // publication (F-017) addresses: a page there would never be shown. /en/documents,
 // /en/news-and-stories/events and /en/news-and-stories/publications themselves stay pages, the lists
 // (SCR-021, SCR-012, SCR-015). /en/search is the search results (SCR-024, F-029); the fund pages
-// (/en/support-us/give/..., SCR-027) and /en/donate (SCR-028, SCR-029) are fundraising's (F-039, F-040).
+// (/en/support-us/give/..., SCR-027) and /en/donate (SCR-028, SCR-029) are fundraising's (F-039, F-040);
+// /en/shop and everything under it is the shop's (F-045, F-046).
 const RESERVED =
-  /^en\/(?:news-and-stories\/(?:stories|category|tag)(?:\/|$)|news-and-stories\/(?:events|publications)\/|documents\/|search(?:\/|$)|support-us\/give\/|donate(?:\/|$))/
+  /^en\/(?:news-and-stories\/(?:stories|category|tag)(?:\/|$)|news-and-stories\/(?:events|publications)\/|documents\/|search(?:\/|$)|support-us\/give\/|donate(?:\/|$)|shop(?:\/|$))/
 
 // Field validators do not run on draft saves, so the hook refuses it on every save.
 const notReserved: CollectionBeforeChangeHook = ({ data }) => {
